@@ -1,0 +1,64 @@
+{
+  "quoteId": "andrew-ng-ff1fda2d3fff",
+  "quoteDigest": "567096981bb4bf1c1449792ce63c6f1bcf57612eaae0f47dff4407479bb5c266",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:09:49.804763+00:00",
+  "axes": {
+    "openness": {
+      "score": 1,
+      "rationale": "GPT-4를 넘어서는 AI 개발을 6개월간 중단하자는 제안에 반대한다.",
+      "excerpt": "6 month moratorium on making AI progress beyond GPT-4 is a terrible idea",
+      "sourceUrl": "https://x.com/AndrewYNg/status/1641121451611947009",
+      "locator": "X status 1641121451611947009"
+    },
+    "outlook": {
+      "score": 0,
+      "rationale": "AI가 창출하는 큰 가치와 현실적인 위험을 함께 저울질하자고 한다.",
+      "excerpt": "Lets balance the huge value AI is creating vs. realistic risks.",
+      "sourceUrl": "https://x.com/AndrewYNg/status/1641121451611947009",
+      "locator": "X status 1641121451611947009 · 같은 저자의 인접 본문"
+    }
+  },
+  "source": {
+    "url": "https://x.com/AndrewYNg/status/1641121451611947009",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1641121451611947009&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:09:41.305319+00:00",
+    "sha256": "74e5663403051fff9e1166f173204e4b73fa26983463be49f71888506ed9318e",
+    "reviewHash": "74e5663403051fff9e1166f173204e4b73fa26983463be49f71888506ed9318e",
+    "anchors": [
+      {
+        "axis": "openness",
+        "kind": "quote",
+        "locator": "X status 1641121451611947009",
+        "excerptHash": "9c7fdb2a86be5ceab90dd293def7f051400accd5f48dd3d5dbce163cd7edbb72",
+        "offset": 15,
+        "speakerId": "andrew-ng",
+        "checkedAt": "2026-12-04T15:09:41.305319+00:00"
+      },
+      {
+        "axis": "outlook",
+        "kind": "context",
+        "locator": "X status 1641121451611947009 · 같은 저자의 인접 본문",
+        "excerptHash": "95b33e75f7a2d7cc74dd943a57c5ceeb0ad784c5ee41d4b4739e04baf5ce6f5f",
+        "offset": 213,
+        "speakerId": "andrew-ng",
+        "checkedAt": "2026-12-04T15:09:41.305319+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "1fa6c26c89ad56794b7277b1fa8823112bc1b770681924f7d6e80af28c504edc",
+      "outputHash": "6c2840bba3ba6cf19f5df2d5087622ae4913268954133dfc889ca386ffa8ba9c",
+      "reason": "개발 제한에 대한 입장은 특정 유예안에 한정되며, AI의 결과를 평가할 때는 교육·의료·식품 분야의 기대 효용과 현실적인 위험을 함께 고려한다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "18312317f522e11cc4fc345fdaa28ffb5362e96de0d14548e68ff8201232c7ff",
+      "outputHash": "905407d3740e6fc7721ffef73e7cf3473eb224f3bf2c8363afe642f7e571617a",
+      "reason": "개방성은 GPT-4를 넘어서는 AI 개발에 대한 6개월 유예안에 반대한다는 점에서 +1이다. 전망은 같은 발언에서 AI가 창출하는 큰 가치와 현실적인 위험을 명시적으로 저울질하자고 하므로 0이다. 두 발췌는 같은 화자의 연속 원문이며 합계 24단어다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "8496c3cc089ac417d8b270696f520d551e2db5f9e9e172d5f31317532f69e883"
+}

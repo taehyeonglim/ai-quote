@@ -1,0 +1,45 @@
+{
+  "quoteId": "satya-nadella-8a6320fd1de0",
+  "quoteDigest": "d6d7912d3edb3164325d017d6acfd1858e6b75ec4978882734f049b67ca59fcf",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:10:20.002892+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "AI에 접근하기 쉬워질 것으로 보지만, 누가 어떤 조건에서 접근하거나 이용할 수 있어야 하는지에 대한 입장은 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "AI 사용량이 급증할 것으로 예상하지만, 그 증가가 사람이나 사회에 가져올 구체적 이익이나 피해는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/satyanadella/status/1883753899255046301",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1883753899255046301&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:10:12.600546+00:00",
+    "sha256": "4f1ced28364d50a3d2925fab2a4ed7682f637e17c40a3b2fc09645866f43319d",
+    "reviewHash": "4f1ced28364d50a3d2925fab2a4ed7682f637e17c40a3b2fc09645866f43319d",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "9e05a77b4bab07b471f32dbebe14bcd9b1dd7f3c4dd53192ccc406497ff9ff71",
+      "outputHash": "fa5efe31f30e6be9eee5d5a2867a4de0799117abe5bf3c336bdc6197d465751d",
+      "reason": "발언은 AI의 효율과 접근성이 높아지면서 사용량이 급증할 것이라는 전망에 그친다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "7120eb4de8afd0abcf3fe535b26c135671832864798198109df18304c4f56c76",
+      "outputHash": "05ab0c30fd1f50ca6e88f8c8e16453f2c57bdada5356706ea67900b0ccf30cf4",
+      "reason": "같은 화자의 발언은 AI의 효율과 접근성이 높아지면 사용량이 급증할 것으로 내다본다. 누가 어떤 조건에서 AI에 접근하거나 이용해야 하는지에 대한 입장과 사용 증가가 사람이나 사회에 가져올 구체적 이익이나 피해는 제시하지 않는다. 두 축의 설명과 빈 인용란은 채점 기준에 부합한다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "1f4c44920c7dc3c2154f1e6e8bf21923a264fb52be92c398e85286cdb2a74fa1"
+}
