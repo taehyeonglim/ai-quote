@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-04T14:16:04.520780+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 신디케이션 기록에서 샘 올트먼의 @sama 게시물 첫 문장에 이 구절이 나온다. X 원문 페이지는 브라우징 도구에서 열리지 않았으나, 게시물 ID의 시각은 기록의 게시일인 2026년 11월 30일(UTC)과 일치한다. 같은 날 공개된 OpenAI 공동 기고문에서도 인간 대비 초지능의 역량에 상한을 두자는 제안을 확인했다.",
+      "inputHash": "c73d4ec5cc6a8a27ad1015cd9ed325ecceb507c6fc1cae60ba43c5893ead32f7",
+      "outputHash": "c25e152f2d1e6cfbc8a8c4db07e966de3b4eec6483a41461e6bb550076361ba1"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 신디케이션 원문에서 샘 올트먼의 @sama 계정, 인용문의 연속된 영어 문구, 2026년 11월 30일 게시일(UTC)을 확인했다. 공유 링크는 해당 문구를 직접 담은 동일 게시물을 가리킨다. 인용문 직후에는 안전 조치에 대한 신뢰가 높아지고 인간의 역량이 커지면 한도를 높일 수 있다는 설명이 이어진다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "6e06b3b523d94fdd0ee6c3a6db51c2cc0a3a701126797e496068cb83b1ab72ee",
+      "outputHash": "ba8677b03b3d79565741ed4af1354b6b1e74ea28c0fcbdcaa28fe87ab21efc55"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "4259e197caba965bc6ca7b38c3ecd5b52358ed370a7dd48e0e4e5b1db5369168",
+      "outputHash": "b63c1678e2b41aa41c4a67282260e6e76ec4af74c5c80e2a14529a7c626b44b8"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 인간과 비교한 초지능의 지적 능력에 상한이 필요하다는 원문의 뜻을 정확히 전달한다. X 게시물의 작성자와 UTC 기준 게시일이 일치하며, 인류가 미래에 대한 통제권을 유지해야 한다는 이유와 안전 조치에 대한 신뢰 및 인간의 역량이 커짐에 따라 시간이 지나면서 상한을 높일 수 있다는 설명도 게시물에서 확인된다. 인용문과 편집자 설명은 명확히 구분되어 있다.",
+      "inputHash": "478821031b67d30d21cee82b78f9deb8955b0575ae9ffa5930067b85d04a180c",
+      "outputHash": "43ea19c6051b44fb7050f076d8ef6c5607a8620890dda39bce3f1587c29c468a"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2127475421830852976",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2127475421830852976&token=1&lang=en",
+      "checkedAt": "2026-12-04T14:15:37.706373+00:00",
+      "status": "ok",
+      "sha256": "e5a894f2ffa7d931b5ec3a7c1d6ca8af6831b04640407337477128f623773ebc",
+      "excerpt": "n (@sama) 2026-11-30T18:50:41.000Z We need limits on how smart superintelligence can get relative to people; these limits can increase over ti",
+      "locator": "샘 올트먼(@sama)의 X 게시물(https://x.com/sama/status/2127475421830852976), 본문 첫 문장. X 신디케이션 게시 시각은 2026년 11월 30일 18:50:41 UTC.",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-11-30T18:50:41.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "fetchedUrl": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "checkedAt": "2026-12-04T14:15:37.706585+00:00",
+      "status": "ok",
+      "sha256": "2b00352149d6c2d66b43851e585c76191e8c307e52c49a2cb6876211829d5d3b",
+      "excerpt": "People must remain in control of the future 2026-12-02T01:05 November 30, 2026 Company People must remain in control of the future By Sam Altman, Greg Brockman, and OpenAI Share Our core belief is that AI should maximize",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "People must remain in control of the future",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-02T01:05",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-2b718102a227",
+  "decision": "verified",
+  "reason": "번역은 인간과 비교한 초지능의 지적 능력에 상한이 필요하다는 원문의 뜻을 정확히 전달한다. X 게시물의 작성자와 UTC 기준 게시일이 일치하며, 인류가 미래에 대한 통제권을 유지해야 한다는 이유와 안전 조치에 대한 신뢰 및 인간의 역량이 커짐에 따라 시간이 지나면서 상한을 높일 수 있다는 설명도 게시물에서 확인된다. 인용문과 편집자 설명은 명확히 구분되어 있다.",
+  "quoteDigest": "171e65a36cbc85b6a0aa3d310e187482fd369df67b3c9281e897c3c69714da0b"
+}

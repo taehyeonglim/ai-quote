@@ -319,5 +319,20 @@
     "ko": "하지만 다시 말해, 저희 영상 생성 모델인 Veo 같은 걸 보면 액체를 꽤 잘 모델링할 수 있습니다. 놀라울 정도로 잘요.",
     "context": "2025년 7월 23일 공개된 렉스 프리드먼 팟캐스트 475회에서 구글 딥마인드 CEO 데미스 허사비스는 유체 역학 계산이 어렵다는 이야기를 하던 중 Veo를 예로 들었다. 그는 투명한 액체가 유압 프레스에 눌려 빠져나오는 생성 영상 장면을 언급했다.",
     "topic": "세계 모델"
+  },
+  {
+    "person": "sam-altman",
+    "en": "We need limits on how smart superintelligence can get relative to people",
+    "date": "2026-11-30",
+    "dateKind": "posted",
+    "url": "https://x.com/sama/status/2127475421830852976",
+    "source": "샘 올트먼의 X 게시물",
+    "sharedUrl": "https://x.com/sama/status/2127475421830852976",
+    "sharedDate": "2026-11-30",
+    "sharedLabel": "X @sama",
+    "id": "sam-altman-2b718102a227",
+    "ko": "우리는 초지능이 인간에 비해 얼마나 똑똑해질 수 있는지에 상한을 두어야 한다.",
+    "context": "샘 올트먼은 2026년 11월 30일 X 게시물에서 인류가 미래에 대한 통제권을 계속 유지하려면 이런 상한이 필요하다고 밝혔다. 그는 안전 조치에 대한 신뢰가 높아지고 인간의 역량이 커짐에 따라 시간이 지나면서 그 상한을 높일 수 있다고 덧붙였다.",
+    "topic": "AI 안전"
   }
 ]
