@@ -880,5 +880,20 @@
     "ko": "초지능 AI는 어떤 기업이든 소프트웨어에서 가진 우위를 없앤다.",
     "context": "일론 머스크는 2026년 11월 28일 X에서 초지능 AI가 기업의 소프트웨어 우위에 미칠 영향에 대한 견해를 밝혔다.",
     "topic": "초지능 AI와 소프트웨어 경쟁 우위"
+  },
+  {
+    "person": "sam-altman",
+    "en": "We are now confident we know how to build AGI as we have traditionally understood it.",
+    "date": "2025-01-06",
+    "dateKind": "publication",
+    "url": "https://blog.samaltman.com/reflections",
+    "source": "샘 올트먼 개인 블로그 〈Reflections〉",
+    "sharedUrl": "https://x.com/tsarnick/status/1876084710734184904",
+    "sharedDate": "2025-01-06",
+    "sharedLabel": "X · Tsarathustra (@tsarnick)",
+    "id": "sam-altman-b20999a971c6",
+    "ko": "우리는 이제 우리가 전통적으로 이해해 온 의미의 범용인공지능(AGI)을 어떻게 만들지 알고 있다고 확신합니다.",
+    "context": "샘 올트먼은 2025년 1월 6일 개인 블로그에 게시한 신년 회고 글 〈Reflections〉에서 OpenAI의 연구와 모델 배포 성과를 돌아보며 이같이 밝혔다. 이어 2025년에 처음으로 AI 에이전트가 ‘노동력에 합류해’ 기업의 산출량에 실질적인 변화를 가져오는 모습을 볼 수도 있다고 내다봤다.",
+    "topic": "범용인공지능"
   }
 ]
