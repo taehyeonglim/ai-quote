@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-04T15:06:03.724144+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 신디케이션 기록에서 조이 불람위니(@jovialjoy)가 2024년 9월 19일 22:52:14(UTC)에 직접 게시한 문장을 확인했다. 불람위니가 링크드인에 올린 글에도 같은 문장이 실려 있다.",
+      "inputHash": "2deb7553eb815c66398d3492a804307cdc800273fdd69a18cf5d064abe2692fc",
+      "outputHash": "f8a0949bbd5488663c05e2e9ecf7fbeb042ecdcb204b6a7a8d3c554f8f6ce9f4"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X가 제공한 게시물 원문에서 조이 불람위니(@jovialjoy)가 해당 영어 문장을 직접 게시한 사실을 확인했다. 원문에 기록된 게시 시각은 2024년 9월 19일 22시 52분 14초(UTC)이며, 공유 출처로 지정된 링크도 이 게시물과 동일하다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "ddd2e4558c0688c36ab968bf79978c09478880bcb46fe3da87105cc95cde70f2",
+      "outputHash": "05c35245fbc5c4c05b35e866ec881f2627bd6e5369c312f1d1c40185bc14f38d"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "09fff4f061dca8b5ba4322c9e1612f5ba17d1e738944ccabdf6101d36edad04c",
+      "outputHash": "8674fc76a63b169992d53af03ed51881e8a5a56cf61cfd511d59215689be8242"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 당위적 부정과 ‘공짜 먹잇감’ 비유를 충실히 살렸다. 맥락에 적힌 게시일, 링크드인 AI 학습에 개인정보가 쓰이는 것을 거부할 수 있다는 안내, 11월 20일 기한과 신청 링크 공유는 모두 X 게시물에서 확인된다. 기한도 불람위니가 당시 안내한 내용으로 명확히 귀속되어 있다.",
+      "inputHash": "b77595c7c6d1946bf4ea7044e796e91ec5099839847e12dd74f12f13d34454c2",
+      "outputHash": "1fdac850a50ad81a5fa42e5b072b4c6997f4f1b56d2c9878858453fcd407592f"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/jovialjoy/status/1836901138412769517",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1836901138412769517&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:05:40.566375+00:00",
+      "status": "ok",
+      "sha256": "de57e5c5c0e1e00bfa188e4fb7607639832dee61fd6bd07654867ce734be1ca6",
+      "excerpt": ") 2024-09-19T22:52:14.000Z 📣 PSA : Your personal data should not be free food for training corporate AI systems. You have until Nov 20 to opt out o",
+      "locator": "조이 불람위니(@jovialjoy)의 X 게시물 본문 첫 문장. https://x.com/jovialjoy/status/1836901138412769517",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Dr. Joy Buolamwini (@jovialjoy)",
+      "sourceAuthor": "Dr. Joy Buolamwini (@jovialjoy)",
+      "sourcePublishedAt": "2024-09-19T22:52:14.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.linkedin.com/posts/buolamwini_optoutclub-unmaskingai-activity-7242657401856741377-zR4q",
+      "fetchedUrl": "https://www.linkedin.com/posts/buolamwini_optoutclub-unmaskingai-activity-7242657401856741377-zR4q",
+      "checkedAt": "2026-12-04T15:05:40.566577+00:00",
+      "status": "ok",
+      "sha256": "4aada7a0dfb99bc74a3a079de326426517d94a3d4149de6402d10de3f45fd623",
+      "excerpt": "#optoutclub #unmaskingai | Dr. Joy Buolamwini | 145 comments 2y Edited Dr. Joy Buolamwini Dr. Joy Buolamwini is an Influencer Poet of Code on a Mission to Protect What Is Human in A World of Machines | Best-Selling Autho",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "#optoutclub #unmaskingai | Dr. Joy Buolamwini | 145 comments",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2y Edited",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "joy-buolamwini-d83ba58fb2eb",
+  "decision": "verified",
+  "reason": "번역은 원문의 당위적 부정과 ‘공짜 먹잇감’ 비유를 충실히 살렸다. 맥락에 적힌 게시일, 링크드인 AI 학습에 개인정보가 쓰이는 것을 거부할 수 있다는 안내, 11월 20일 기한과 신청 링크 공유는 모두 X 게시물에서 확인된다. 기한도 불람위니가 당시 안내한 내용으로 명확히 귀속되어 있다.",
+  "quoteDigest": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763"
+}

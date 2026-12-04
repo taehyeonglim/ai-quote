@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-04T15:05:23.026117+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 원문 데이터에서 안드레이 카파시(@karpathy)가 2025년 12월 26일(UTC)에 게시한 문장과 인용문이 일치한다. 이 문장은 AI 도구의 등장으로 프로그래머가 직접 기여하는 부분이 줄면서 직업의 역할이 달라진다는 관찰을 담고 있다. X 페이지는 브라우징 도구에서 직접 열리지 않았으나, 같은 날 Hacker News에 올라온 글이 동일한 게시물 ID를 링크한 것을 확인했다.",
+      "inputHash": "c6f5a2e3765a4c5b32a9d14f9db4e9506896be1eafa4e5c393cd586cf7a7c3b2",
+      "outputHash": "a1ad395ca854f62ca51506e09a349a8bc5540d620768e49a21f0c03424fa9ee9"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "안드레이 카파시(@karpathy) 본인의 X 원문에 인용문이 한 문장으로 그대로 실려 있다. 출처와 공유 링크는 이 원문을 가리키며, 게시 시각인 2025년 12월 26일 17:36:02 UTC는 제시된 게시일과 일치한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "f88d045f426b315d27cdd73877f81d851556dc2fb70628adbd375532b96c570c",
+      "outputHash": "8763cf0393b33cd07e82d6c6809a8a14f39848994d6ae6e134ae3340a4cb807e"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "813034a71475ee04c8dd3a1c57d49c907e83f845677b308923d32568f80a83f4",
+      "outputHash": "27acdbbc8545773eb8b7a93b26c8b78a134b83df8c4b314e60773b526d58819b"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 프로그래머의 기여가 점점 드물어지면서 직업이 대대적으로 재편되고 있다는 원문의 의미를 충실히 옮겼습니다. 맥락에 적힌 게시자와 UTC 기준 게시일은 X 원문 기록과 일치하며, 게시 시점 기준 약 1년이라는 기간과 도구를 제대로 조합한다면 자신의 역량이 10배가 될 수도 있다고 느꼈다는 조건부 판단도 정확히 전달합니다. 에이전트, 프롬프트, 도구를 새로 익혀야 할 추상화 계층의 구성 요소로 든 설명도 원문에 근거합니다.",
+      "inputHash": "5ebde908455fa5979abc8a86b636a5ffbe7f33cacb34e344b47fa70158672a6c",
+      "outputHash": "b41a5404880fabdf44513177fe8242afdf4189f34d4c283805c8a2dc981a7ae1"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/karpathy/status/2004607146781278521",
+      "fetchedUrl": "https://x.com/karpathy/status/2004607146781278521",
+      "checkedAt": "2026-12-04T15:04:58.966110+00:00",
+      "status": "ok",
+      "sha256": "5cbc504d49be1cd1a500719e29ea34b6d1da82d3374d0e4f243b517cfe8c895e",
+      "excerpt": " this much behind as a programmer. The profession is being dramatically refactored as the bits contributed by the programmer are increasingly sparse and between. I have a sense that I could be 10X",
+      "locator": "안드레이 카파시(@karpathy)의 X 게시물 본문 두 번째 문장. https://x.com/karpathy/status/2004607146781278521",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Andrej Karpathy (@karpathy)",
+      "sourceAuthor": "Andrej Karpathy (@karpathy)",
+      "sourcePublishedAt": "2025-12-26T17:36:02.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=46395714",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/46395714.json",
+      "checkedAt": "2026-12-04T15:04:58.966191+00:00",
+      "status": "ok",
+      "sha256": "6a72273584effe6ba5a9d03be748292724879a4381dd36c2245f8f7aea9e4e15",
+      "excerpt": "Karpathy on Programming: “I've never felt this much behind” 2025-12-26T20:12:09+00:00 https://twitter.com/karpathy/status/2004607146781278521 Karpathy on Programming: “I've never felt this much behind”",
+      "locator": "Hacker News item 46395714",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Karpathy on Programming: “I've never felt this much behind”",
+      "sourceAuthor": "rishabhaiover",
+      "sourcePublishedAt": "2025-12-26T20:12:09+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "andrej-karpathy-d87aaf23688e",
+  "decision": "verified",
+  "reason": "인용문은 프로그래머의 기여가 점점 드물어지면서 직업이 대대적으로 재편되고 있다는 원문의 의미를 충실히 옮겼습니다. 맥락에 적힌 게시자와 UTC 기준 게시일은 X 원문 기록과 일치하며, 게시 시점 기준 약 1년이라는 기간과 도구를 제대로 조합한다면 자신의 역량이 10배가 될 수도 있다고 느꼈다는 조건부 판단도 정확히 전달합니다. 에이전트, 프롬프트, 도구를 새로 익혀야 할 추상화 계층의 구성 요소로 든 설명도 원문에 근거합니다.",
+  "quoteDigest": "4b6088c367654e0b9a5896119c8645ff1202c52a141b643516d107da07313fa8"
+}

@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T15:03:37.660249+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "LawZero 공식 출범 발표문은 이 문장을 요슈아 벤지오의 직접 인용으로 실었다. 날짜는 발표문에 명시된 몬트리올 현지 공개일이다. Hacker News에서 WillieCubed가 같은 날(UTC) 해당 발표문에 직접 링크했다.",
+      "inputHash": "ccdf4610d7e39c096514bb2a77574f88ac61213db694a3176cefb0bcd8067f85",
+      "outputHash": "ad443ec3dd7fa8b46d0c8ff5afd57d9e02ac7d1f5641b48c01cd111cfe2122f8"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "LawZero 공식 출범 발표문은 해당 문장 전체를 요슈아 벤지오의 직접 인용으로 싣고 있으며, 인용문은 역량과 자율적 행동 수준이 높아질수록 해당 행동이 가속된다는 조건까지 원문과 일치한다. 2025년 6월 3일은 발표문의 게시일이다. Hacker News에서 WillieCubed는 같은 제목과 원문 URL로 발표문 전체를 공유했으며, 게시 기록은 2025년 6월 3일 20시 57분 29초(UTC)다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "3801107fd53dffa93a760d0e57e044b450c8ba22f10bd70c4159822e66bf6b36",
+      "outputHash": "b6fc515fc811aa28b4dc973321ec1a9370dde96ca60d8fd9b17fbd416ad383dc"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "569feeaf27a67c92edd7248d853fce39b7b08eb9f5be5c012611ff03acaaa385",
+      "outputHash": "c4a3a6f37782126c897d89b6eae7263ba88d7e2fb2af798e0108518f95392731"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 징후가 이미 나타나고 있다는 진술과 시스템의 역량 및 자율적으로 행동하는 정도가 높아질수록 그 추세가 가속될 것이라는 단정적 전망을 충실히 옮겼습니다. LawZero 공식 발표문에서 발언자와 공개일인 2025년 6월 3일이 확인되며, 벤지오의 같은 날 블로그 글은 LawZero가 비영리 AI 안전 연구기관이라는 설명을 뒷받침합니다. 문맥 설명은 ‘현재’를 발표 당시로 명확히 한정하고, 징후에 대한 판단과 향후 전망을 모두 벤지오에게 귀속합니다.",
+      "inputHash": "9aa630299e62fc6fd25acf5c01f9d23f93647bbfffd05fb807bc365e7ffda9e1",
+      "outputHash": "1d7a0686a2078ba8b87a44788eae1fd56f85604a0de0cdae41ae1abb0366ee6b"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://lawzero.org/en/news/yoshua-bengio-launches-lawzero-new-nonprofit-advancing-safe-design-ai",
+      "fetchedUrl": "https://lawzero.org/en/news/yoshua-bengio-launches-lawzero-new-nonprofit-advancing-safe-design-ai",
+      "checkedAt": "2026-12-04T15:03:11.598260+00:00",
+      "status": "ok",
+      "sha256": "7453412e05489d47eea614d81cefeab95be8d32f68463842b2445a92ed320e76",
+      "excerpt": "d Scientific Director at LawZero. “Current frontier systems are already showing signs of self-preservation and deceptive behaviours, and this will only accelerate as their capabilities and degree of agency increase. LawZero is my team’s constructive ",
+      "locator": "LawZero 공식 출범 발표문에서 ‘Scientist AI’ 소제목 바로 앞에 있는 벤지오 직접 인용 단락. 공유 기록은 Hacker News 게시물 44174643.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "LawZero | Yoshua Bengio Launches LawZero: A New Nonprofit Advancing Safe-by-Design AI",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=44174643",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/44174643.json",
+      "checkedAt": "2026-12-04T15:03:11.598494+00:00",
+      "status": "ok",
+      "sha256": "e816b1ed4ae2319e523dc0be0dec3566dc1551e35c56331947c9cfecc825b3e7",
+      "excerpt": "Yoshua Bengio Launches LawZero: A New Nonprofit Advancing Safe-by-Design AI 2025-06-03T20:57:29+00:00 https://lawzero.org/en/news/yoshua-bengio-launches-lawzero-new-nonprofit-advancing-safe-design-ai Yoshua Bengio Launch",
+      "locator": "Hacker News item 44174643",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Yoshua Bengio Launches LawZero: A New Nonprofit Advancing Safe-by-Design AI",
+      "sourceAuthor": "WillieCubed",
+      "sourcePublishedAt": "2025-06-03T20:57:29+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://yoshuabengio.org/en/blog/introducing-lawzero",
+      "fetchedUrl": "https://yoshuabengio.org/en/blog/introducing-lawzero",
+      "checkedAt": "2026-12-04T15:03:11.598645+00:00",
+      "status": "ok",
+      "sha256": "4f074546410d0639e19cc3e27856dea59f5dbe4638e901c8674a00485af6d3de",
+      "excerpt": "Yoshua Bengio | Introducing LawZero Introducing LawZero Published 03 June 2025 By Yoshua Bengio Category AI safety I am launching a new non-profit AI safety research organization called LawZero, to prioritize safety over",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Yoshua Bengio | Introducing LawZero",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.prnewswire.com/news-releases/yoshua-bengio-launches-lawzero-a-new-nonprofit-advancing-safe-by-design-ai-302471271.html",
+      "fetchedUrl": "https://www.prnewswire.com/news-releases/yoshua-bengio-launches-lawzero-a-new-nonprofit-advancing-safe-by-design-ai-302471271.html",
+      "checkedAt": "2026-12-04T15:03:11.598767+00:00",
+      "status": "ok",
+      "sha256": "c04434cb31f5d387e16ed163f43c1f6ec88d58bb79bb98b9724ec40dad30f2a2",
+      "excerpt": "Yoshua Bengio Launches LawZero: A New Nonprofit Advancing Safe-by-Design AI LawZero Yoshua Bengio Launches LawZero: A New Nonprofit Advancing Safe-by-Design AI News provided by LawZero Jun 03, 2025, 06:30 ET Share this a",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Yoshua Bengio Launches LawZero: A New Nonprofit Advancing Safe-by-Design AI",
+      "sourceAuthor": "LawZero",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yoshua-bengio-1a2e7728438f",
+  "decision": "verified",
+  "reason": "한국어 인용문은 징후가 이미 나타나고 있다는 진술과 시스템의 역량 및 자율적으로 행동하는 정도가 높아질수록 그 추세가 가속될 것이라는 단정적 전망을 충실히 옮겼습니다. LawZero 공식 발표문에서 발언자와 공개일인 2025년 6월 3일이 확인되며, 벤지오의 같은 날 블로그 글은 LawZero가 비영리 AI 안전 연구기관이라는 설명을 뒷받침합니다. 문맥 설명은 ‘현재’를 발표 당시로 명확히 한정하고, 징후에 대한 판단과 향후 전망을 모두 벤지오에게 귀속합니다.",
+  "quoteDigest": "a147a1df3a4f5932df786bd6395e83c838d953dddaf4a9ddecf131949696bb8d"
+}
