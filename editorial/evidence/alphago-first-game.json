@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-12-04T13:27:24.784132+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X의 공식 신디케이션 기록에서 데미스 허사비스가 2017-05-23(UTC)에 게시한 글의 첫 문장이 인용문과 정확히 일치한다. 게시물 ID에서 산출한 시각도 기록의 06:52:36 UTC와 일치한다. Hacker News 게시물은 같은 날 올라왔으며 동일한 게시물 ID의 트위터 원문으로 연결된다.",
+      "inputHash": "41037aa098ec93ae2ede061e133e517cf0a1b6942f0b4917c012a530a44dbfc8",
+      "outputHash": "0656633074faddf73cf3b40f38e6740eb35b1229029c49d6c73f2265381d4adf"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 원문에서 데미스 허사비스(@demishassabis)가 인용문을 그대로 게시한 사실을 확인했다. 2017년 5월 23일은 X 게시일이며, Hacker News 항목도 같은 날 게시되어 동일한 트윗 ID의 원문을 직접 링크한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "6e885af43bde64e9a811bff5fa4c1f7a6c9d13e18ca142297080171a4cee3b2e",
+      "outputHash": "2a6b932d5bf6c3c54f6cdd5c3dd852da464eb95dee458a4bc5ec3c4472f625df"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "d39fda505266af22b5a21134d3543464eb6370aca2288881c29f2b23707dcbc7",
+      "outputHash": "d56891949129393bf597e18b9a6979c82a1d31b5213390eba080d48d0c4dc990"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "‘첫 대국에서 승리했습니다’는 원문의 1국 승리 발표를 정확히 옮겼습니다. 원문은 게시자와 게시일, 커제의 분투, 대국에서 나온 훌륭한 수에 대한 설명을 모두 뒷받침하며, 직접 인용과 편집 설명도 명확히 구분되어 있습니다.",
+      "inputHash": "a33a0cb64aa498b09fd19508dc00eabb47dabe4434dd65f02c393c8a32956486",
+      "outputHash": "b25f2488d9a0e0c34f66a7ed4bf2b79f749cd6ff13b12b586c27904092da3e4e"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "d39fda505266af22b5a21134d3543464eb6370aca2288881c29f2b23707dcbc7",
+      "outputHash": "d56891949129393bf597e18b9a6979c82a1d31b5213390eba080d48d0c4dc990"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "‘첫 대국에서 승리했습니다’는 원문의 1국 승리 발표를 정확히 옮겼습니다. 원문은 게시자와 게시일, 커제의 분투, 대국에서 나온 훌륭한 수에 대한 설명을 모두 뒷받침하며, 직접 인용과 편집 설명도 명확히 구분되어 있습니다.",
+      "inputHash": "a33a0cb64aa498b09fd19508dc00eabb47dabe4434dd65f02c393c8a32956486",
+      "outputHash": "b25f2488d9a0e0c34f66a7ed4bf2b79f749cd6ff13b12b586c27904092da3e4e"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/demishassabis/status/866909712305995776",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=866909712305995776&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:26:48.933139+00:00",
+      "status": "ok",
+      "sha256": "03673ab7f989612e12d80b39ffa5a404368081dad3da0df9ca3c01d3a8fddeb3",
+      "excerpt": "hassabis) 2017-05-23T06:52:36.000Z #AlphaGo wins game 1! Ke Jie fought bravely and some won",
+      "locator": "X 공식 신디케이션 응답의 게시물 866909712305995776 본문 첫 문장(2017-05-23 06:52:36 UTC). Hacker News 공식 API의 항목 14399355에 기록된 원문 링크와 게시 시각(2017-05-23 06:59:21 UTC).",
+      "intermediary": false,
+      "via": "X syndication"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=14399355",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/14399355.json",
+      "checkedAt": "2026-12-04T13:26:48.933360+00:00",
+      "status": "ok",
+      "sha256": "ed0ce3c8baa93776c7ccbe4e9373ed710b2946ecb825c4f8dcaadce30e10c3b2",
+      "excerpt": "AlphaGo wins game 1 2017-05-23T06:59:21+00:00 https://twitter.com/demishassabis/status/866909712305995776 AlphaGo wins game 1",
+      "locator": "Hacker News item 14399355",
+      "intermediary": false,
+      "via": "HN Firebase"
+    },
+    {
+      "url": "https://cdn.syndication.twimg.com/tweet-result?id=866909712305995776&token=1&lang=en",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=866909712305995776&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:26:48.933511+00:00",
+      "status": "ok",
+      "sha256": "03673ab7f989612e12d80b39ffa5a404368081dad3da0df9ca3c01d3a8fddeb3",
+      "excerpt": "{\"__typename\":\"Tweet\",\"favorite_count\":532,\"lang\":\"en\",\"created_at\":\"2017-05-23T06:52:36.000Z\",\"display_text_range\":[0,81],\"entities\":{\"hashtags\":[{\"indices\":[0,8],\"text\":\"AlphaGo\"}]},\"id_str\":\"866909712305995776\",\"text\"",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML"
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/14399355.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/14399355.json",
+      "checkedAt": "2026-12-04T13:26:48.933671+00:00",
+      "status": "ok",
+      "sha256": "ed0ce3c8baa93776c7ccbe4e9373ed710b2946ecb825c4f8dcaadce30e10c3b2",
+      "excerpt": "{\"by\":\"mzl\",\"descendants\":1,\"id\":14399355,\"kids\":[14402604],\"score\":117,\"time\":1495522761,\"title\":\"AlphaGo wins game 1\",\"type\":\"story\",\"url\":\"https://twitter.com/demishassabis/status/866909712305995776\"}",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML"
+    }
+  ],
+  "quoteId": "alphago-first-game",
+  "decision": "verified",
+  "reason": "‘첫 대국에서 승리했습니다’는 원문의 1국 승리 발표를 정확히 옮겼습니다. 원문은 게시자와 게시일, 커제의 분투, 대국에서 나온 훌륭한 수에 대한 설명을 모두 뒷받침하며, 직접 인용과 편집 설명도 명확히 구분되어 있습니다.",
+  "quoteDigest": "a23af092952b45ee773c597f3ca7d6d5a9bf5eaa94a262a40c7e2d432472485e"
+}

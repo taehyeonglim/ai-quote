@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-04T13:25:16.677130+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 원문에서 제프리 힌튼이 앤드루 응에게 보낸 답글에 “My current estimate is 0.1.”이 그대로 확인된다. 직전 문장은 AI를 강하게 규제하지 않을 경우 향후 30년 내 AI가 인류 멸종을 초래할 확률을 묻고 있으므로, 0.1은 그 조건에 대한 힌튼 자신의 추정치인 10%다. 게시 시각은 2023년 10월 31일 20시 15분 19초 UTC이며, 원문과 공유 링크는 같은 답글을 가리킨다. 한국시간으로는 11월 1일이므로 날짜를 별도로 대조할 때는 UTC 기준인지 확인하면 된다.",
+      "inputHash": "08324885c79f31bd26f9f693e0436dba1bab9d35855451ff7114c8b43cabf3b9",
+      "outputHash": "da3aeff2966dba73925f9f8f401b61d7811a0129369e04de2cfb02afe4b936c0"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 응답에서 제프리 힌튼 계정이 앤드루 응에게 보낸 답글과 정확히 일치하는 연속 문구를 확인했다. 0.1은 AI가 강하게 규제되지 않을 경우 향후 30년 안에 AI로 인해 인류가 멸종할 확률에 대한 힌튼 자신의 추정치다. 제시된 공유 URL은 이 문구가 담긴 답글 자체이며, 생성 시각은 2023년 10월 31일 20시 15분 19초(UTC)로 게시일을 뒷받침한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "f9afae29148a7ae605e8bc505db8f5c15f29899d8611bc409f235d76cdf049bd",
+      "outputHash": "f1a8d27a45546c720def288872f11a50f02361108b32ede1720fe0202f027cba"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "9dc7e15cc3da5669b58d1cf5c7928085a746530de29c81064325d0ed5042beff",
+      "outputHash": "4670d612457124d8d508e88fc2053fdde94c45e3dba846b80c67b76f4439ad92"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 힌튼이 게시 당시 제시한 추정치 0.1을 정확히 옮겼습니다. 맥락 설명은 앤드루 응의 규제 우려와 힌튼의 답글 관계를 원문대로 요약하고, AI를 강하게 규제하지 않는다는 조건과 게시 시점부터 30년 이내라는 기간을 정확히 전달합니다. 0.1을 해당 조건에서 AI가 인류 멸종을 초래할 확률에 대한 힌튼 자신의 추정치인 10%로 풀어 쓴 것도 정확합니다. 게시일은 제공된 UTC 기록과 일치합니다.",
+      "inputHash": "9fb7dac4cf460d258ef2052afe46fc89b15e205c2e30049a6d4f68ca37065fb6",
+      "outputHash": "4a26fe80b8a6aac242caae0ac5a9b70856f92e87ac8ecf8e1069db6aebc98927"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/geoffreyhinton/status/1719447980753719543",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1719447980753719543&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:24:49.394649+00:00",
+      "status": "ok",
+      "sha256": "d01a047627e361a794d7d6ff8ab14f5be8cac0155370ec23d1cb5fec053866b3",
+      "excerpt": "u should be able to give a number. My current estimate is 0.1. I suspect Yann's is <0.01 X post b",
+      "locator": "제프리 힌튼의 X 답글 본문 및 X 공식 신디케이션 응답의 작성자·생성 시각 필드. https://x.com/geoffreyhinton/status/1719447980753719543",
+      "intermediary": false,
+      "via": "X syndication"
+    },
+    {
+      "url": "https://cdn.syndication.twimg.com/tweet-result?id=1719447980753719543&token=1&lang=en",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1719447980753719543&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:24:49.394880+00:00",
+      "status": "ok",
+      "sha256": "d01a047627e361a794d7d6ff8ab14f5be8cac0155370ec23d1cb5fec053866b3",
+      "excerpt": "{\"__typename\":\"Tweet\",\"favorite_count\":665,\"in_reply_to_screen_name\":\"AndrewYNg\",\"in_reply_to_status_id_str\":\"1719378661475017211\",\"in_reply_to_user_id_str\":\"216939636\",\"lang\":\"en\",\"created_at\":\"2023-10-31T20:15:19.000Z\"",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML"
+    }
+  ],
+  "quoteId": "estimating-risk",
+  "decision": "verified",
+  "reason": "인용문은 힌튼이 게시 당시 제시한 추정치 0.1을 정확히 옮겼습니다. 맥락 설명은 앤드루 응의 규제 우려와 힌튼의 답글 관계를 원문대로 요약하고, AI를 강하게 규제하지 않는다는 조건과 게시 시점부터 30년 이내라는 기간을 정확히 전달합니다. 0.1을 해당 조건에서 AI가 인류 멸종을 초래할 확률에 대한 힌튼 자신의 추정치인 10%로 풀어 쓴 것도 정확합니다. 게시일은 제공된 UTC 기록과 일치합니다.",
+  "quoteDigest": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984"
+}

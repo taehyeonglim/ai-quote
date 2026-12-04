@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-04T13:26:59.045805+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "페이페이 리가 직접 쓴 에세이의 도입부에 인용문 전체가 그대로 나온다. 원문 게시 시각은 2025-11-10 14:31 UTC이며, 에세이 원문으로 직접 연결되는 Hacker News 토론 글은 같은 날 21:07 UTC에 게시됐다.",
+      "inputHash": "65e0d75081c1ac5391d47807e726528c5d08c6c5e9c5f8d09072d7eb59e58884",
+      "outputHash": "56817de0bc63e74d9c0e6399b87807c64691f77d617a3bc9ba99edde089c519c"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "페이페이 리가 2025년 11월 10일에 게시한 Substack 에세이에서 자신의 연구 경력을 설명하며 쓴 문장이며, 영어 원문과 연속해서 정확히 일치한다. Hacker News 공식 API의 항목 45880939는 같은 에세이 URL을 공유했으며, 공유 시각은 UTC 기준 2025년 11월 10일 21:07:02다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "498649ab346030a9e6eb4afcd5460b035d69f3d625efd04e0463267491dec688",
+      "outputHash": "60f778fa5b771c20a293486bcee5bcb3a41ef6fca5d98fc7254ac1c814f654a8"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "673a165ed506b8f640e68112b5afb7a745c2d54154a3d4815667015ffc45a48a",
+      "outputHash": "caac6db9ef722cdd1e56488a730121285910add1bf3ecb50452e583463161b45"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 시각·공간 지능 탐구가 페이페이 리를 이 분야에 들어선 때부터 글을 쓴 시점까지 이끌어 왔다는 뜻과 북극성 비유를 정확히 전달합니다. 별도로 제시된 맥락의 에세이 게시일, ImageNet 구축, 스탠퍼드 연구실의 로봇 학습 연구, 월드 랩스 공동 창업은 모두 에세이에서 확인됩니다. Hacker News 공유일도 제공된 UTC 기록과 일치합니다.",
+      "inputHash": "be93066d48e7c0ca976a03a649934af4f1f7a96a021afc648fc6ae85826957ea",
+      "outputHash": "1a7d232a453b8901deedb31499818e816c3e0cbf973e2d7274e284dedb53dd15"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence",
+      "fetchedUrl": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence",
+      "checkedAt": "2026-12-04T13:26:24.856805+00:00",
+      "status": "ok",
+      "sha256": "a948e1f06fd77fefa88ed73bcdaff8c40de1f25edd13f5bbbfa7fd43883f7709",
+      "excerpt": "eyond. This is AI’s next frontier. The pursuit of visual and spatial intelligence has been the North Star guiding me since I entered the field. It’s why I spent years building Im",
+      "locator": "Substack 에세이 「From Words to Worlds: Spatial Intelligence is AI’s Next Frontier」의 도입부에서 “This is AI’s next frontier.” 바로 다음 문장. 공유 기록은 Hacker News 공식 API의 항목 45880939.",
+      "intermediary": false,
+      "via": "HTML"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=45880939",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/45880939.json",
+      "checkedAt": "2026-12-04T13:26:24.857089+00:00",
+      "status": "ok",
+      "sha256": "55e7d3df064f6281a2cc5f4c6f915f892ac99917271641102b679788eb62d2e8",
+      "excerpt": "Spatial intelligence is AI’s next frontier 2025-11-10T21:07:02+00:00 https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence Spatial intelligence is AI’s next frontier",
+      "locator": "Hacker News item 45880939",
+      "intermediary": false,
+      "via": "HN Firebase"
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/45880939.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/45880939.json",
+      "checkedAt": "2026-12-04T13:26:24.857248+00:00",
+      "status": "ok",
+      "sha256": "55e7d3df064f6281a2cc5f4c6f915f892ac99917271641102b679788eb62d2e8",
+      "excerpt": "{\"by\":\"mkirchner\",\"descendants\":127,\"id\":45880939,\"kids\":[45881673,45881814,45882315,45882271,45882192,45882091,45884154,45883598,45881454,45886393,45883358,45881812,45882590,45882789,45884858,45891308,45881598,45883293,",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML"
+    }
+  ],
+  "quoteId": "spatial-north-star",
+  "decision": "verified",
+  "reason": "인용문은 시각·공간 지능 탐구가 페이페이 리를 이 분야에 들어선 때부터 글을 쓴 시점까지 이끌어 왔다는 뜻과 북극성 비유를 정확히 전달합니다. 별도로 제시된 맥락의 에세이 게시일, ImageNet 구축, 스탠퍼드 연구실의 로봇 학습 연구, 월드 랩스 공동 창업은 모두 에세이에서 확인됩니다. Hacker News 공유일도 제공된 UTC 기록과 일치합니다.",
+  "quoteDigest": "1af8c567f735b2f1c37e24b7e58000ff86626593e9495c7ba84c6ce2e9db6036"
+}
