@@ -774,5 +774,20 @@
     "ko": "과학자 AI(Scientist AI)는 세계를 더 종합적으로 이해하는 것을 목표로 하는 모델을 기반으로 구축하는 구상이다.",
     "context": "요슈아 벤지오는 2025년 5월 9일 타임(TIME) 기고문에서 통제되지 않은 AI 자율 행동의 위험을 줄이기 위해 연구팀과 함께 추진하던 ‘과학자 AI’를 소개했다. 이 문장은 그가 제안한 과학자 AI가 어떤 모델을 기반으로 설계될지를 설명한다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "We therefore delayed the pretraining of our next model by at least six weeks, from November to January",
+    "date": "2026-11-30",
+    "dateKind": "publication",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "source": "다리오 아모데이 개인 웹사이트 에세이",
+    "sharedUrl": "https://x.com/darioamodei/status/2127395811915145423",
+    "sharedDate": "2026-11-30",
+    "sharedLabel": "X · @DarioAmodei",
+    "id": "dario-amodei-bcdc50fffce3",
+    "ko": "그래서 우리는 차기 모델의 사전학습 일정을 11월에서 1월로 최소 6주 미뤘습니다.",
+    "context": "다리오 아모데이는 2026년 11월 30일 개인 웹사이트에 공개한 에세이 ‘We Must Pace the Frontier, Part 2’에서 앤트로픽이 모델 가중치의 보안을 강화하고 모델 정렬을 개선할 시간을 확보하기 위해 차기 모델의 사전학습을 2026년 11월에서 2027년 1월로 미뤘다고 밝혔다. 2027년 1월까지 안전과 보안 개선이 만족스러운 수준에 이르지 못하면 일정을 더 미루겠다고 덧붙였다.",
+    "topic": "AI 안전"
   }
 ]
