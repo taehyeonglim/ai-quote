@@ -204,11 +204,11 @@ def reconcile_duplicate(record, dry):
             "urls": [base + "quotes/" + old["id"] + "/"], "share": q["sharedUrl"]}
 
 
-def evaluate_one(row, state):
+def evaluate_one(row, state, catalog):
     from .editorial import evaluate
     directory = slot(state, row)
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    result = evaluate(json.loads(row["payload"]), directory)
+    result = evaluate(json.loads(row["payload"]), directory, archive=catalog)
     if result.get("status") not in {"verified", "access_limited", "misquoted", "hold"} or not result.get("reason"):
         raise ValueError("Invalid editorial result")
     return result
@@ -300,7 +300,7 @@ def process(queue, state, rows, catalog, dry, workers):
             row = next(pending_evaluations, None)
             if row is not None:
                 queue.update(row["key"], "evaluating")
-                tasks[executor.submit(evaluate_one, row, state)] = row
+                tasks[executor.submit(evaluate_one, row, state, catalog)] = row
 
         for _ in range(workers):
             submit_next()

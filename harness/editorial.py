@@ -268,14 +268,15 @@ def checkpoint(path, data):
     os.replace(file.name, path)
 
 
-def evaluate(job, workdir, *, agent=run_agent, fetch=fetch_source):
+def evaluate(job, workdir, *, agent=run_agent, fetch=fetch_source, archive=None):
     workdir = Path(workdir)
     stages, checked_docs, factcheck = {}, [], {}
     existing = job.get("quote") if job.get("kind") == "audit" else None
     issue = job.get("issue", {})
     people = {p["id"]: p["english"] for p in PEOPLE}
     source_urls = [existing[k] for k in ("url", "sharedUrl", "video") if existing.get(k)] if existing else seed_urls(issue)
-    archive = json.loads((ROOT / "src/data/quotes.json").read_text())
+    if archive is None:
+        archive = json.loads((ROOT / "src/data/quotes.json").read_text())
     nearby = [q for q in archive if any(event_key(u) == event_key(q["url"]) for u in source_urls)]
     if not existing:
         source_urls += [q[k] for q in nearby for k in ("url", "sharedUrl")]
