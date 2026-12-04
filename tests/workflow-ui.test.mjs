@@ -1,3 +1,4 @@
+import { isolateAstroCache } from "./fixtures/astro-cache.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, symlink } from "node:fs/promises";
@@ -27,6 +28,7 @@ test("workflow map exposes every linked step in static HTML and connects the pub
     await mkdir(path.dirname(dest), { recursive: true });
     await cp(path.join(root, name), dest, { recursive: true });
   }
+  await isolateAstroCache(dir);
   await symlink(
     path.join(root, "node_modules"),
     path.join(dir, "node_modules"),

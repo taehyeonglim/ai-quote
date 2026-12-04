@@ -1,3 +1,4 @@
+import { isolateAstroCache } from "./fixtures/astro-cache.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
@@ -26,6 +27,7 @@ test("only verified quotes appear as share cards and other records retain their 
   for (const name of ["src", "public", "astro.config.mjs", "package.json"]) {
     await cp(path.join(root, name), path.join(dir, name), { recursive: true });
   }
+  await isolateAstroCache(dir);
   await symlink(
     path.join(root, "node_modules"),
     path.join(dir, "node_modules"),

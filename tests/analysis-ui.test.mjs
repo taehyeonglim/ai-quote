@@ -1,3 +1,4 @@
+import { isolateAstroCache } from "./fixtures/astro-cache.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
@@ -42,6 +43,7 @@ for (const [dims, partialOnly] of [
         await mkdir(path.dirname(dest), { recursive: true });
         await cp(path.join(root, name), dest, { recursive: true });
       }
+      await isolateAstroCache(dir);
       await symlink(
         path.join(root, "node_modules"),
         path.join(dir, "node_modules"),

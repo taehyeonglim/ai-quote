@@ -1,0 +1,54 @@
+{
+  "quoteId": "demis-hassabis-9f23041cc7e0",
+  "quoteDigest": "9be85abb37fca22f7ef57c1b27c85e990b620e5742b652186d7b8ba75539ea9d",
+  "evidenceDigest": "127c7780c2ccfbdc812bb7e9faa1ae36c26af4427b7469f5b5aaa484820d76f7",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:56:56.256477+00:00",
+  "familyId": "family-fe6581de37fca61a",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "해사비스는 알파고·알파제로·알파프루프로 이런 유형의 사고형 모델을 개척했다고 말한다. 이 모델들이 세계를 얼마나 충실히 재현하는지, 행동의 결과를 예측하거나 행동을 계획하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "앞서 개발한 모델을 소개하는 발언이다. 개발 속도나 공개 조건을 조정하자는 제안도, AI의 행동을 감시하거나 동기에 개입하자는 제안도 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "alphago-first-game",
+    "quoteDigest": "a23af092952b45ee773c597f3ca7d6d5a9bf5eaa94a262a40c7e2d432472485e",
+    "reason": "두 발언 모두 알파고를 다룬다. 이 발언은 알파고를 사고형 모델의 초기 사례로 들고, 비교 발언은 알파고가 첫 대국에서 이겼다는 구체적인 성과를 전한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/1871309937730613704",
+    "fetchedUrl": "https://x.com/demishassabis/status/1871309937730613704",
+    "checkedAt": "2026-12-04T15:56:46.301390+00:00",
+    "sha256": "f2815ddaf2f209c9db42e2b63f8c544594fbef96689aa41b607d164c80f24483",
+    "reviewHash": "deeefb1881bd93bcfba75653254d2365c2bdf28d1d6b1d2a84d09cf11a0dc26d",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "25a18fcc021d91b452efe3c37b8dab2d44308a41428000f3b8962fa7ff9a9138",
+      "outputHash": "ff9203599b5639687aaab90a66317d50ad2eff60744430fd3ceaabf7a4851bfa",
+      "decision": "proposed",
+      "reason": "2.0 플래시 싱킹을 소개하며 그에 앞서 개발한 모델들을 짚은 발언이다. 이 개발 이력만으로는 세계를 다루는 구체적 능력이나 AI 통제 수단을 판단할 수 없다."
+    },
+    "review": {
+      "inputHash": "58925419c65a037ab71b4de22daca4feae2f03e17fbdd9a875fb7be075aa52d0",
+      "outputHash": "e37980c94ca893f0a3f4ef507440a75a4dcdbd21347bf83911c5c463ab9b7a76",
+      "decision": "approved",
+      "reason": "해사비스는 알파고 등을 사고형 모델의 선례로 들지만, 이 모델들의 세계 재현 정확도나 행동 결과 예측·계획 능력은 설명하지 않는다. 개발 속도나 공개 조건을 조정하거나 AI의 행동·동기에 개입하자는 제안도 없다. 비교 발언은 같은 알파고의 첫 대국 승리를 전해, 개발 이력과 대국 성과의 차이를 정확히 짚는다."
+    }
+  },
+  "placementDigest": "cfab5b541602c89b2cce28f3fe4dfdaa7453e16b3d466f9a4b69e43e3ceb66ee"
+}
