@@ -739,15 +739,19 @@ def main():
         or json.loads((ROOT / "src/data/quotes.json").read_text()) != quotes
     ):
         raise RuntimeError("Edition or catalog changed during placement")
-    for qid, item in sorted(result.items()):
+    for qid, item in result.items():
         if (
             item["status"] == "approved"
             and json.loads((ROOT / "editorial/evidence" / (qid + ".json")).read_text())
-            == evidence[qid]
+            != evidence[qid]
         ):
-            save(folder / (qid + ".json"), item["record"])
-        elif item["status"] == "approved":
             raise RuntimeError("Evidence changed for " + qid)
+    for qid, item in sorted(result.items()):
+        path = folder / (qid + ".json")
+        if item["status"] == "approved" and (
+            not path.is_file() or json.loads(path.read_text()) != item["record"]
+        ):
+            save(path, item["record"])
         print(
             qid,
             item["status"],
