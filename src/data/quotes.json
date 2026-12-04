@@ -804,5 +804,21 @@
     "ko": "벨 연구소는 연구 결과를 공개하고 있었습니다.\n앤트로픽은 정보의 블랙홀입니다.",
     "context": "얀 르쿤은 2026년 11월 28일, 앤트로픽이 오늘날의 벨 연구소라는 X 게시물에 답글을 달았다. 그는 벨 연구소가 연구 결과를 공개했다는 점을 들어 그 비교에 반대했다.",
     "topic": "AI 연구 공개"
+  },
+  {
+    "person": "sam-altman",
+    "en": "But I believe that as this technology progresses, we will see diseases get cured at an unprecedented rate.",
+    "date": "2025-01-21",
+    "dateKind": "event",
+    "url": "https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm",
+    "source": "백악관 스타게이트 프로젝트 발표 공식 속기록",
+    "sharedUrl": "https://x.com/tsarnick/status/1881838015687127364",
+    "sharedDate": "2025-01-21",
+    "sharedLabel": "X · Tsarathustra (@tsarnick)",
+    "video": "https://www.whitehouse.gov/videos/president-trump-gives-remarks-regarding-u-s-infrastructure-investment/",
+    "id": "sam-altman-42e9395b7cb7",
+    "ko": "하지만 저는 이 기술이 발전함에 따라 질병이 전례 없는 속도로 완치되는 모습을 보게 될 것이라고 믿습니다.",
+    "context": "2025년 1월 21일 백악관 스타게이트 프로젝트 발표에서 도널드 트럼프 대통령은 AI가 암을 비롯한 질병에 대응하는 데 어떻게 도움이 될지 물었다. 오픈AI 최고경영자 샘 올트먼은 AI가 발전함에 따라 질병을 완치하는 속도가 전례 없이 빨라질 것이라는 전망을 밝혔다.",
+    "topic": "AI와 질병 치료"
   }
 ]

@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T15:42:26.023449+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "2025년 1월 21일 백악관 스타게이트 발표 공식 속기록에서 샘 올트먼이 AI 기술이 발전하면 전례 없는 속도로 질병을 치료하게 될 것이라고 말한 대목을 확인했다. 이 발언은 X 게시물의 첨부 영상 설명에 나온 질병 치료 대목과 일치한다. 첨부 영상의 재생 시각은 확인하지 못했다.",
+      "inputHash": "bc702920abc28b36911ba0f899c740e29dd7604e6bc86e0aac01cf57788240ea",
+      "outputHash": "56a8384ba99d7d3e18387d78421ca8c38d3f1c117da34a6e5f796db391a99dea"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "GovInfo 공식 속기록에서 샘 올트먼이 2025년 1월 21일 스타게이트 발표 행사 중 트럼프 대통령의 의료 연구 관련 질문에 답하며 인용문을 그대로 말했다. 인용문은 기술이 발전한다는 조건과 올트먼의 전망이라는 표현을 모두 담고 있다. 같은 날 게시된 Tsarathustra의 X 게시물은 스타게이트 발표를 특정하고 질병이 전례 없는 속도로 치료될 것이라는 해당 대목을 요약한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "4d5000f8eeeb6cfde6a4ae52711376a16e3e71594bcbe1b2c262cb0a0625ef23",
+      "outputHash": "4a7696bb2af1af5452b8ca99658da660c90ba1a67a2b08c18a511bbeac869cdc"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "229edff9b7c06f921221a674274fc48aca44b6791849047807a75f0481ea52e9",
+      "outputHash": "dd416a41326d22853effa411fcd5b9e894b15305dfd2fccafb3be8ce00cbb79c"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 기술이 발전함에 따라 질병이 전례 없는 속도로 완치될 것이라는 올트먼의 믿음을 정확히 옮겼습니다. 공식 속기록은 2025년 1월 21일 백악관 스타게이트 프로젝트 발표에서 도널드 트럼프 대통령이 암을 비롯한 질병 대응에 AI가 어떻게 도움이 될지 물었고, 오픈AI 최고경영자 샘 올트먼이 이에 답했다는 맥락을 뒷받침합니다. 문맥은 해당 발언을 전망으로 명확히 요약합니다.",
+      "inputHash": "cdc58ce6fbc413d4db873a93e7a6b4d13552391f69a266187d5ef134749f4d84",
+      "outputHash": "74e5ee51340fc37f12b5ef091fb9d848cf7de25d38c648a0a4ace4e56fa40cae"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm",
+      "fetchedUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm",
+      "checkedAt": "2026-12-04T15:41:57.170769+00:00",
+      "status": "ok",
+      "sha256": "efc3c975cf6991e65dda6d269c4bb3e56738cdfd2fedf0f131fd97546be0041d",
+      "excerpt": "aders about driving progress here. But I believe that as this technology progresses, we will see diseases get cured at an unprecedented rate. We will be amazed at how quickly w",
+      "locator": "GovInfo 공식 속기록 DCPD202500157에서 트럼프 대통령이 AI의 질병 대응 역할을 묻고 래리 엘리슨이 발언하기 직전에 나오는 샘 올트먼의 답변.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "DCPD202500157",
+      "sourceAuthor": "Daniel Sweet",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/tsarnick/status/1881838015687127364",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1881838015687127364&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:41:57.171111+00:00",
+      "status": "ok",
+      "sha256": "1dbb6793ceade9bbed7101cc1d5ca53dade83d8bc70e2d296553e625a28d4988",
+      "excerpt": "X post by Tsarathustra (@tsarnick) Tsarathustra (@tsarnick) 2025-01-21T22:55:20.000Z Announcing the Stargate Project, a $500 billion AI infrastructure investment in the US, Sam Altman and President Trump say this is abou",
+      "locator": "X status 1881838015687127364",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Tsarathustra (@tsarnick)",
+      "sourceAuthor": "Tsarathustra (@tsarnick)",
+      "sourcePublishedAt": "2025-01-21T22:55:20.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.whitehouse.gov/videos/president-trump-gives-remarks-regarding-u-s-infrastructure-investment/",
+      "fetchedUrl": "https://www.whitehouse.gov/videos/president-trump-gives-remarks-regarding-u-s-infrastructure-investment/",
+      "checkedAt": "2026-12-04T15:41:57.171453+00:00",
+      "status": "ok",
+      "sha256": "d9d26b4078bf7d6bfd502cd9070dfb978a01906c05b6f70c199117d8d217cf71",
+      "excerpt": "President Trump Gives Remarks Regarding U.S. Infrastructure Investment 2025-01-21T18:11:13-05:00 Videos President Trump Gives Remarks Regarding U.S. Infrastructure Investment January 21, 2025 Explore More Videos 00:49 U.",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "President Trump Gives Remarks Regarding U.S. Infrastructure Investment",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2025-01-21T18:11:13-05:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-infrastructure-investment-ai-january-21-2025",
+      "fetchedUrl": "https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-infrastructure-investment-ai-january-21-2025",
+      "checkedAt": "2026-12-04T15:41:57.171651+00:00",
+      "status": "ok",
+      "sha256": "cf1848750d9170e05ec51923bf1e5695f80d76b81978e75d5debc632665d7ccf",
+      "excerpt": "Remarks: Donald Trump Announces AI Infrastructure Initiative - Factba.se Roll Call 2025-01-21T00:00:00-05:00 Fact ba . se Donald J. Trump Transcripts White House Calendar White House Press Releases Remarks: Donald Trump ",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Remarks: Donald Trump Announces AI Infrastructure Initiative - Factba.se",
+      "sourceAuthor": "Roll Call",
+      "sourcePublishedAt": "2025-01-21T00:00:00-05:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-42e9395b7cb7",
+  "decision": "verified",
+  "reason": "한국어 인용문은 기술이 발전함에 따라 질병이 전례 없는 속도로 완치될 것이라는 올트먼의 믿음을 정확히 옮겼습니다. 공식 속기록은 2025년 1월 21일 백악관 스타게이트 프로젝트 발표에서 도널드 트럼프 대통령이 암을 비롯한 질병 대응에 AI가 어떻게 도움이 될지 물었고, 오픈AI 최고경영자 샘 올트먼이 이에 답했다는 맥락을 뒷받침합니다. 문맥은 해당 발언을 전망으로 명확히 요약합니다.",
+  "quoteDigest": "fa34963001390c3fd5a9552706fd33170035d04f358af4c255ce7e33b32d277e"
+}
