@@ -1,0 +1,45 @@
+{
+  "quoteId": "joy-buolamwini-03698c746389",
+  "quoteDigest": "9b89de3813330b6fbef6795c25a85357579bf3c3507d11728b9ec1dcc6a993d3",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:25:36.990609+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "기계 학습을 언급하지만 누가 어떤 조건에서 AI를 개발하거나 이용할 수 있어야 하는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "학습된 기계가 사회의 한계를 비춘다고 말하지만, 그로 인해 사람이나 사회에 어떤 구체적 이익이나 피해가 생기는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://www.allure.com/story/joy-buolamwini-coded-bias-interview",
+    "fetchedUrl": "https://www.allure.com/story/joy-buolamwini-coded-bias-interview",
+    "checkedAt": "2026-12-04T15:25:30.526695+00:00",
+    "sha256": "d00da34206f2269fbc791c0d0b866094e076db3ceb0074df99746a3cb7849a6b",
+    "reviewHash": "d00da34206f2269fbc791c0d0b866094e076db3ceb0074df99746a3cb7849a6b",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "9b0962cb00f85b71414945aa916c147e2fd247932a7f5e64ed603298eb7eb54b",
+      "outputHash": "59aa8c553954151d8a2088b2b4ffd40a8d71bb9daf4f6b0b8639bb7675e8ab1d",
+      "reason": "제공된 발언은 학습된 기계와 사회의 한계 사이의 관계를 비유하며, AI의 개방 조건과 구체적 결과에 관한 판단은 유보한다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "0cde6d58330876932f4543882c13545c8f392257be07872c20bfd4873b2ceb2b",
+      "outputHash": "d30a01f49ba7152114d48554a3822dfd9a5442f9e65f2e8e12a9cae19e3b40fc",
+      "reason": "개방성은 누가 어떤 조건에서 AI를 개발하거나 이용할 수 있어야 하는지 밝히지 않아 판단할 수 없다. 전망은 학습된 기계가 사회의 한계를 비춘다는 비유에 머물러 사람이나 사회에 생기는 구체적 이익이나 피해를 판단할 수 없다. 두 축 모두 근거 구절을 비워 둔 처리가 적절하다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "987c85f14b310bd09dea15f13f1901a55dcde0839ba6cfa007cfcd82a8175774"
+}

@@ -1,0 +1,64 @@
+{
+  "quoteId": "sundar-pichai-3e686b9529ef",
+  "quoteDigest": "03fc2f70d8bb7e094ff0810491598aecfd09c77d7dfd95e19b36e7031da53b3c",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:25:58.451767+00:00",
+  "axes": {
+    "openness": {
+      "score": 1,
+      "rationale": "MedGemma 2를 의료용 공개 모델로 소개해 해당 모델에 한해 개방 방향을 드러낸다.",
+      "excerpt": "open model for healthcare",
+      "sourceUrl": "https://x.com/sundarpichai/status/2128536733155479702",
+      "locator": "X status 2128536733155479702"
+    },
+    "outlook": {
+      "score": 1,
+      "rationale": "임상의의 허가된 의료 기록 조회, 임상 점수 평가, 근거에 기반한 의료 질의 응답을 지원할 수 있다고 설명한다.",
+      "excerpt": "can help clinicians pull from authorized medical records, evaluate clinical scores, and answer medical questions with grounding",
+      "sourceUrl": "https://x.com/sundarpichai/status/2128536733155479702",
+      "locator": "X status 2128536733155479702 · 같은 저자의 인접 본문"
+    }
+  },
+  "source": {
+    "url": "https://x.com/sundarpichai/status/2128536733155479702",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2128536733155479702&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:25:49.039246+00:00",
+    "sha256": "74506a14687569f90b029e14ddde777790998ebf34ba2ac9f4e3f42be32bfc98",
+    "reviewHash": "74506a14687569f90b029e14ddde777790998ebf34ba2ac9f4e3f42be32bfc98",
+    "anchors": [
+      {
+        "axis": "openness",
+        "kind": "quote",
+        "locator": "X status 2128536733155479702",
+        "excerptHash": "756e857457b8e0b7edbfb4c74fd3887571c3e54c24f133998b16184d4209b847",
+        "offset": 32,
+        "speakerId": "sundar-pichai",
+        "checkedAt": "2026-12-04T15:25:49.039246+00:00"
+      },
+      {
+        "axis": "outlook",
+        "kind": "context",
+        "locator": "X status 2128536733155479702 · 같은 저자의 인접 본문",
+        "excerptHash": "cb56fcf1c9937a6868692ca7283db46760b879d26ade8dea2f5f75273543d8f6",
+        "offset": 151,
+        "speakerId": "sundar-pichai",
+        "checkedAt": "2026-12-04T15:25:49.039246+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "e5ca31d5082f908161205d7568ec19760e15fabc55d29d046f2ca63936785ec9",
+      "outputHash": "71c75c5c26c92bfaad0663cb5ea8e0e2433078364175c4d6da969eba1529fcb1",
+      "reason": "개방성 판단은 MedGemma 2에 한정되며, 긍정적 전망은 임상 업무를 지원할 가능성에 근거한다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "33f30b44bf5a24b9ba8ba54052761635eef54e5fe2530499671147526e8ca3b2",
+      "outputHash": "fc9d16af78655d085986b3cf8ca7024ce26a94035620864932453c7841151832",
+      "reason": "의료용 공개 모델이라는 소개는 MedGemma 2에 한정된 개방성을 보여 준다. 같은 화자의 인접 본문은 허가된 의료 기록 조회, 임상 점수 평가, 근거에 기반한 의료 질의 응답을 지원할 수 있다고 밝혀 제한적인 긍정 전망을 뒷받침한다. 두 발췌는 각각 해당 원문의 연속 구절이며 합계 20단어다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "40d02a03b80c8b2d96276b32d246d15ae1b61334e7036a5bdb03602f793c7385"
+}

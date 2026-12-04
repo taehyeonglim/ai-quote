@@ -1,0 +1,45 @@
+{
+  "quoteId": "geoffrey-hinton-440f6f5683a3",
+  "quoteDigest": "6f4b9ac7301490317c90a5ab052863a2dd70548a499b5500479af04bfbd486e8",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:25:36.034728+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "규제가 사실상 없다고 지적하지만, 개발·공개·접근·이용을 어떤 조건에서 허용해야 한다는 입장은 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "훈련 연산량 확대 계획과 모델 성능의 불확실성을 언급하지만, AI가 사람이나 사회에 가져올 구체적 이익이나 해악은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/geoffreyhinton/status/1717967329202491707",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1717967329202491707&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:25:27.857824+00:00",
+    "sha256": "d18c2547e1b5a66e73cc68451247ac1032883be7e8eec3c2a4f5994481feff47",
+    "reviewHash": "d18c2547e1b5a66e73cc68451247ac1032883be7e8eec3c2a4f5994481feff47",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "7fe482a4f7745265ad1a6a8500857aff48b4dcd88d35cfc08eef8e819a70015f",
+      "outputHash": "6d80b2a944b04249a4b97d63f5d2cc132d491b5501e72c1c598a2b7d94900177",
+      "reason": "발언은 기업의 훈련 계획, 모델 성능의 불확실성, 규제 현황을 전하며, 두 축의 방향을 판단할 근거는 부족하다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "36f537bfd75292490655082f324f6bc817029c465a5eb0c32329b1012aaf8085",
+      "outputHash": "28b238ef6cb74f60b09eb709d67624896bb2a38a038f82c611c176dd5881c406",
+      "reason": "인용문은 제프리 힌턴의 게시물 본문과 연속해서 일치한다. 같은 화자가 규제가 사실상 없다고 지적하지만 개발·공개·접근·이용을 어떤 조건에서 허용해야 하는지에 대한 입장은 밝히지 않는다. 훈련 연산량 확대 계획과 모델 성능의 불확실성도 사람·사회·과학·경제에 미칠 구체적인 이익이나 해악을 제시하지 않는다. 두 축을 모두 ‘unknown’으로 판정하고 발췌문과 passageId를 비워 둔 처리가 적절하다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "8213216f62c0120e3b382d8cd17d6740f9d78823b7645307dea6833e2a197d2e"
+}

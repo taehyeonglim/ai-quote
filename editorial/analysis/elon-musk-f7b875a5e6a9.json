@@ -1,0 +1,55 @@
+{
+  "quoteId": "elon-musk-f7b875a5e6a9",
+  "quoteDigest": "7a585f17f62df9579f443a0c5024b9d0a6f607f2b4587df2fa9fa6eb27d18d26",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:25:18.780286+00:00",
+  "axes": {
+    "openness": {
+      "score": 1,
+      "rationale": "Grok을 오픈소스로 공개할 계획을 밝혀 해당 모델에 한해 개방 방향을 보인다.",
+      "excerpt": "will open source Grok",
+      "sourceUrl": "https://x.com/elonmusk/status/1767108624038449405",
+      "locator": "X status 1767108624038449405"
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "AI가 사람이나 사회에 가져올 구체적인 이익이나 피해를 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/1767108624038449405",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1767108624038449405&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:25:11.726753+00:00",
+    "sha256": "410a50d31dacaacaebbcd3d0a211801163c4c5e3e29daca2adab44092b19ab28",
+    "reviewHash": "410a50d31dacaacaebbcd3d0a211801163c4c5e3e29daca2adab44092b19ab28",
+    "anchors": [
+      {
+        "axis": "openness",
+        "kind": "quote",
+        "locator": "X status 1767108624038449405",
+        "excerptHash": "bae6d0bf47e1d3e167b1ca200fef984f316848bf96c31c83ed813e6260f872f6",
+        "offset": 16,
+        "speakerId": "elon-musk",
+        "checkedAt": "2026-12-04T15:25:11.726753+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "bd5d3fcf69849a0ecc6b3604498a8bb708202cf903f5fc436d5b69c6f5855ed4",
+      "outputHash": "145453db20d4a120af43f9d257737c074a42aa33b93ecea4ce79599e554e0aa3",
+      "reason": "Grok의 공개 계획은 제한적인 개방의 근거이며, AI의 영향에 대한 전망은 이 발언에서 확인할 수 없다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "a22f7cd7de846b43506a63f6f732f0de65271258b10b17f526cc3a9430038062",
+      "outputHash": "3f5414d577c24126370f1b68fb3225619a49b7651e6f5cb86ae72e062a9679ad",
+      "reason": "같은 화자의 원문에 연속해서 나오는 ‘will open source Grok’은 해당 모델의 공개 계획을 밝혀 개방성 1을 뒷받침한다. 이 발언은 AI가 가져올 구체적인 이익이나 피해를 언급하지 않으므로 전망은 unknown이며, 근거 인용을 비워 둔 것이 적절하다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "1745497882cca960f3984cf13233f93411afb5288457050328b1b245216a16bc"
+}
