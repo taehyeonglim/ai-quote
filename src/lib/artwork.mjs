@@ -14,6 +14,9 @@ export const PALETTE = {
 const FACE_Y = {
   "elon-musk": .28, "yann-lecun": .27, "geoffrey-hinton": .31,
   "sam-altman": .25, "fei-fei-li": .18, "demis-hassabis": .28,
+  "jensen-huang": .44, "dario-amodei": .44, "yoshua-bengio": .49,
+  "andrew-ng": .32, "joy-buolamwini": .44, "sundar-pichai": .38,
+  "satya-nadella": .40, "andrej-karpathy": .33,
 };
 
 let setup;

@@ -8,8 +8,9 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from scripts.people import PEOPLE, SIGNED_ESSAYS, personal_author, social_platform, speaker_label
+
 from .editorial import (
-    PEOPLE,
     ROOT,
     SPECS,
     checkpoint,
@@ -30,19 +31,6 @@ SCHEMAS = {
 }
 RUBRIC = (SPECS / "quote-analysis-rubric.md").read_text()
 PEOPLE_BY_ID = {p["id"]: p["english"] for p in PEOPLE}
-X_HANDLES = {
-    "elon-musk": "elonmusk",
-    "yann-lecun": "ylecun",
-    "geoffrey-hinton": "geoffreyhinton",
-    "sam-altman": "sama",
-    "fei-fei-li": "drfeifei",
-    "demis-hassabis": "demishassabis",
-}
-SIGNED_ESSAYS = {
-    "ia.samaltman.com": "sam-altman",
-    "blog.samaltman.com": "sam-altman",
-    "drfeifei.substack.com": "fei-fei-li",
-}
 MARKS = str.maketrans("’‘“”", "''\"\"")
 DIGEST = re.compile(r"^[a-f0-9]{64}$")
 
@@ -117,7 +105,7 @@ def source_passages(quote, doc):
         matches = [
             (i, s)
             for i, s in matches
-            if s.get("speaker", "").casefold() == author.casefold()
+            if speaker_label(quote["person"], s.get("speaker", ""))
         ]
         if not matches:
             raise InsufficientEvidence(
@@ -138,8 +126,7 @@ def source_passages(quote, doc):
             adjacent = idx + offset
             if (
                 0 <= adjacent < len(segments)
-                and segments[adjacent].get("speaker", "").casefold()
-                == author.casefold()
+                and speaker_label(quote["person"], segments[adjacent].get("speaker", ""))
             ):
                 other = segments[adjacent]
                 words = flat(other["text"]).split()
@@ -165,15 +152,14 @@ def source_passages(quote, doc):
     passages = {"quote": {"text": text[slice(*span)], "locator": location}}
     host = urlsplit(quote["url"]).hostname.removeprefix("www.")
     signed = SIGNED_ESSAYS.get(host) == quote["person"]
-    if host in {"x.com", "twitter.com"}:
-        handle = re.search(r"@([A-Za-z0-9_]+)\)?$", doc.get("author", ""))
-        if handle and handle[1].casefold() != X_HANDLES.get(quote["person"]):
+    platform = social_platform(quote["url"])
+    if platform:
+        if personal_author(platform, doc.get("author", "")) != quote["person"]:
             raise InsufficientEvidence(
-                "원문 계정과 인용된 화자가 달라 자동 분석을 보류했습니다."
+                "원문 소셜 계정이 등록된 화자의 개인 계정인지 확인할 수 없습니다."
             )
         signed = bool(
-            handle
-            and doc.get("via") in {"X syndication", "X syndication + official permalink"}
+            doc.get("via") in {"X syndication", "X syndication + official permalink", "Threads post", "Threads official embed"}
             and not any(
                 "Article preview:" in line for line in doc.get("text", "").splitlines()
             )

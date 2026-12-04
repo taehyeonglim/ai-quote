@@ -2,9 +2,9 @@
 import Layout from "../../components/Layout.astro";
 import Entries from "../../components/Entries.astro";
 import Portrait from "../../components/Portrait.astro";
-import { people, quotes, latest, path } from "../../data/archive";
+import { publishedPeople, quotes, latest, path } from "../../data/archive";
 export function getStaticPaths() {
-  return people.map((p) => ({ params: { id: p.id }, props: { p } }));
+  return publishedPeople.map((p) => ({ params: { id: p.id }, props: { p } }));
 }
 const { p } = Astro.props;
 const items = latest(quotes.filter((q) => q.person === p.id));

@@ -93,6 +93,13 @@ test("only verified quotes appear as share cards and other records retain their 
 
   const home = await read(dir, "dist/index.html");
   const archive = await read(dir, "dist/archive/index.html");
+  const directory = await read(dir, "dist/people/index.html");
+  const speakers = JSON.parse(await read(dir, "src/data/people.json"));
+  const waiting = speakers.find(p => p.id !== template.person);
+  assert.ok(directory.includes("/people/" + template.person + "/"));
+  assert.ok(!directory.includes("/people/" + waiting.id + "/"));
+  assert.ok(!archive.includes('value="' + waiting.id + '"'));
+  await assert.rejects(read(dir, "dist/people/" + waiting.id + "/index.html"), { code: "ENOENT" });
   const profile = await read(
     dir,
     "dist/people/" + template.person + "/index.html",

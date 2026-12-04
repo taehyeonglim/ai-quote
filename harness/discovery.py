@@ -15,56 +15,13 @@ from urllib.parse import urlencode, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from .editorial import PEOPLE, SPECS, checkpoint, run_agent, safe_url
+from scripts.people import PEOPLE, aliases, name_in, personal_author
+from .editorial import SPECS, checkpoint, run_agent, safe_url
 from .sources import Node, Page, _get, fetch_source
 
 SEED_PROFILES = ("https://x.com/tsarnick", "https://www.threads.com/@choi.openai")
 SPEAKERS = {p["id"]: p["name"] for p in PEOPLE}
-ALIASES = {
-    "elon-musk": ("Elon Musk", "Musk", "일론 머스크", "머스크", "@elonmusk"),
-    "yann-lecun": ("Yann LeCun", "LeCun", "얀 르쿤", "르쿤", "르캉", "@ylecun"),
-    "geoffrey-hinton": (
-        "Geoffrey Hinton",
-        "Hinton",
-        "제프리 힌튼",
-        "힌턴",
-        "힌튼",
-        "@geoffreyhinton",
-    ),
-    "sam-altman": (
-        "Sam Altman",
-        "Altman",
-        "샘 올트먼",
-        "샘 알트먼",
-        "올트먼",
-        "알트먼",
-        "@sama",
-    ),
-    "fei-fei-li": (
-        "Fei-Fei Li",
-        "Fei Fei Li",
-        "Feifei Li",
-        "페이페이 리",
-        "리페이페이",
-        "@drfeifei",
-    ),
-    "demis-hassabis": (
-        "Demis Hassabis",
-        "Hassabis",
-        "데미스 허사비스",
-        "하사비스",
-        "허사비스",
-        "@demishassabis",
-    ),
-}
-OWN_X = {
-    "elonmusk": "elon-musk",
-    "ylecun": "yann-lecun",
-    "geoffreyhinton": "geoffrey-hinton",
-    "sama": "sam-altman",
-    "drfeifei": "fei-fei-li",
-    "demishassabis": "demis-hassabis",
-}
+ALIASES = {p["id"]: aliases(p) for p in PEOPLE}
 AI = re.compile(
     r"(?<![A-Za-z0-9])(ai|agi|asi|llms?|alphafold|alphago|gpt(?:-\d+)?|chatgpt|openai|deepmind|grok|artificial intelligence|machine learning|neural networks?|world models?|superintelligen\w*|language models?|deep learning|spatial intelligence|robotics)(?![A-Za-z0-9])|인공지능|딥러닝|신경망|초지능|언어\s*모델|세계\s*모델|공간\s*지능|알파고|챗지피티",
     re.I,
@@ -224,8 +181,12 @@ def confirm_account(state_dir, profile_url, post_urls):
 def search_groups(as_of, registry):
     """Two named accounts, newly qualified sharers and an open discovery path."""
     people = list(ALIASES)
-    shift = as_of.toordinal() % len(people)
+    daily_limit = min(6, len(people))
+    shift = (as_of.toordinal() * daily_limit) % len(people)
     rotation = people[shift:] + people[:shift]
+    # The search roles have a bounded session. Rotate the lead names while
+    # accepting matching leads for anyone in the full catalog every day.
+    daily = rotation[:daily_limit]
     promoted = [
         p
         for p, posts in registry["profiles"].items()
@@ -245,7 +206,8 @@ def search_groups(as_of, registry):
             f"site:{site}/{urlsplit(p).path.strip('/')} (AI OR 인공지능 OR AGI) (interview OR says OR 인터뷰 OR 발언) after:{cutoff}"
             for p in profiles
         ]
-        for group in (rotation[:3], rotation[3:]):
+        for start in range(0, len(daily), 3):
+            group = daily[start:start + 3]
             names = " OR ".join('"' + ALIASES[k][0] + '"' for k in group)
             korean = " OR ".join('"' + SPEAKERS[k] + '"' for k in group)
             queries += [
@@ -261,7 +223,7 @@ def search_groups(as_of, registry):
             }
         )
     queries = []
-    for person in rotation:
+    for person in daily:
         queries += [
             f'"{ALIASES[person][0]}" (AI OR AGI) (interview OR says) ("x.com" OR "threads.net" OR "threads.com")',
             f'"{SPEAKERS[person]}" (AI OR 인공지능) (인터뷰 OR 발언 OR 번역) (스레드 OR 트위터 OR 레딧 OR 뉴스레터)',
@@ -302,21 +264,7 @@ def account_from_document(doc, parts):
 
 
 def matching_people(text):
-    words = text.casefold()
-    compact = re.sub(r"[\s\-·]", "", words)
-    results = []
-    for person, aliases in ALIASES.items():
-        for name in aliases:
-            if re.search(r"[가-힣]", name):
-                matched = re.sub(r"\s", "", name) in compact
-            else:
-                matched = re.search(
-                    r"(?<![\w@])" + re.escape(name.casefold()) + r"(?!\w)", words
-                )
-            if matched:
-                results.append(person)
-                break
-    return results
+    return [person for person, names in ALIASES.items() if name_in(text, names)]
 
 
 def attributed_people(text):
@@ -737,7 +685,7 @@ def discover(
             else:
                 body = row.get("anchorText", "") if from_feed and referring else ""
             speakers = attributed_people(body)
-            self_authored = OWN_X.get(author) if platform == "X" and direct else None
+            self_authored = personal_author(platform.casefold(), doc.get("author", "")) if direct else None
             if self_authored and not speakers:
                 speakers = [self_authored]
             if (

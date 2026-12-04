@@ -8,6 +8,10 @@ export type Quote = Omit<(typeof records)[number], "status"> & {
   reviewUrl?: string;
 };
 export const allQuotes = records as Quote[];
+// Keep established profile URLs for corrected records. Research candidates live
+// outside the published catalogue until their first quote clears editorial review.
+const archivedSpeakers = new Set(allQuotes.map(q => q.person));
+export const publishedPeople = people.filter(person => archivedSpeakers.has(person.id));
 const reviewFiles = import.meta.glob("../../editorial/evidence/*.json");
 const migrationIssues: Record<string, { reviewIssue: number }> = migrationReviews;
 export function pendingReviewIssue(id: string) {

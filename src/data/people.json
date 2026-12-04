@@ -8,7 +8,17 @@
     "artist": "Gage Skidmore",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
+    "aliases": [
+      "Musk",
+      "머스크"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "elonmusk",
+        "source": "https://x.com/elonmusk/status/1767738797276451090"
+      }
+    }
   },
   {
     "id": "yann-lecun",
@@ -19,7 +29,19 @@
     "artist": "Jérémy Barande",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg",
+    "aliases": [
+      "LeCun",
+      "Yann Le Cun",
+      "르쿤",
+      "르캉"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "ylecun",
+        "source": "https://www.youtube.com/watch?v=5t1vTLU7s40"
+      }
+    }
   },
   {
     "id": "geoffrey-hinton",
@@ -30,7 +52,18 @@
     "artist": "Cmichel67",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg",
+    "aliases": [
+      "Hinton",
+      "힌턴",
+      "힌튼"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "geoffreyhinton",
+        "source": "https://x.com/geoffreyhinton/status/1652993570721210372"
+      }
+    }
   },
   {
     "id": "sam-altman",
@@ -41,7 +74,23 @@
     "artist": "首相官邸ホームページ / Office of the Prime Minister of Japan Official Website",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg",
+    "aliases": [
+      "Altman",
+      "샘 알트먼",
+      "올트먼",
+      "알트먼"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "sama",
+        "source": "https://blog.samaltman.com/"
+      }
+    },
+    "essayDomains": [
+      "ia.samaltman.com",
+      "blog.samaltman.com"
+    ]
   },
   {
     "id": "fei-fei-li",
@@ -52,7 +101,21 @@
     "artist": "ITU Pictures",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg",
+    "aliases": [
+      "Fei Fei Li",
+      "Feifei Li",
+      "리페이페이"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "drfeifei",
+        "source": "https://x.com/drfeifei/status/1863618536318345688"
+      }
+    },
+    "essayDomains": [
+      "drfeifei.substack.com"
+    ]
   },
   {
     "id": "demis-hassabis",
@@ -63,6 +126,192 @@
     "artist": "John Sears",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg",
+    "aliases": [
+      "Hassabis",
+      "하사비스",
+      "허사비스"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "demishassabis",
+        "source": "https://x.com/demishassabis/status/866909712305995776"
+      }
+    }
+  },
+  {
+    "id": "jensen-huang",
+    "name": "젠슨 황",
+    "english": "Jensen Huang",
+    "role": "NVIDIA 공동창업자",
+    "bio": "GPU를 이용한 컴퓨팅과 AI 모델의 학습·추론에 필요한 하드웨어를 논한다.",
+    "aliases": [
+      "Jen-Hsun Huang",
+      "젠순 황",
+      "젠슨황"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "jensenhuang",
+        "source": "https://investor.nvidia.com/files/doc_financials/2027/NVDA-2027-Q2-10Q-Final-including-exhibits.pdf#page=2"
+      }
+    },
+    "artist": "Anderseidesvik",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg"
+  },
+  {
+    "id": "dario-amodei",
+    "name": "다리오 아모데이",
+    "english": "Dario Amodei",
+    "role": "Anthropic 공동창업자",
+    "bio": "대규모 언어 모델의 능력과 안전성, AI 개발이 사회에 미치는 영향을 다룬다.",
+    "aliases": [],
+    "accounts": {
+      "x": {
+        "handle": "darioamodei",
+        "source": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0002130357/391da6b2-730a-4921-97cc-908a3c2a65cc.pdf#page=3"
+      }
+    },
+    "artist": "TechCrunch",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg"
+  },
+  {
+    "id": "yoshua-bengio",
+    "name": "요슈아 벤지오",
+    "english": "Yoshua Bengio",
+    "role": "딥러닝 연구자",
+    "bio": "표현 학습과 심층 신경망을 연구했다. AI 안전성과 개발 방식에 관해 발언한다.",
+    "aliases": [
+      "Bengio",
+      "요수아 벤지오",
+      "벤지오"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "yoshua_bengio",
+        "source": "https://yoshuabengio.org/en"
+      }
+    },
+    "artist": "Xuthoria",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg"
+  },
+  {
+    "id": "andrew-ng",
+    "name": "앤드루 응",
+    "english": "Andrew Ng",
+    "role": "머신러닝 연구자·교육자",
+    "bio": "머신러닝을 가르치며 기업과 개발자가 AI를 실제 문제에 적용하는 방법을 설명한다.",
+    "aliases": [
+      "Andrew Y. Ng",
+      "앤드류 응",
+      "앤드류 앤지"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "andrewyng",
+        "source": "https://www.andrewng.org/contact"
+      }
+    },
+    "artist": "Steve Jurvetson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_WSJ_(2).jpg"
+  },
+  {
+    "id": "joy-buolamwini",
+    "name": "조이 부올람위니",
+    "english": "Joy Buolamwini",
+    "role": "알고리즘 편향 연구자",
+    "bio": "얼굴 분석 시스템의 성별·피부색에 따른 성능 차이를 연구했다.",
+    "aliases": [
+      "Buolamwini",
+      "조이 불람위니",
+      "부올람위니"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "jovialjoy",
+        "source": "https://www.media.mit.edu/people/joyab/overview/"
+      }
+    },
+    "artist": "Niccolò Caranti",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Joy_Buolamwini_-_Wikimania_2018_01.jpg"
+  },
+  {
+    "id": "sundar-pichai",
+    "name": "순다르 피차이",
+    "english": "Sundar Pichai",
+    "role": "기술 기업 경영인",
+    "bio": "구글의 제품과 검색에 AI를 어떻게 적용하는지 공개 석상에서 설명해 왔다.",
+    "aliases": [
+      "Pichai",
+      "선다 피차이",
+      "순다 피차이",
+      "피차이"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "sundarpichai",
+        "source": "https://lexfridman.com/sundar-pichai/"
+      }
+    },
+    "artist": "Krystian Maj (Gov.pl)",
+    "license": "CC BY 3.0 pl",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mateusz_Morawiecki_spotka%C5%82_si%C4%99_z_CEO_Google_Sundar_Pichai_w_KPRM_(2022.03.29)_01_(cropped).jpg"
+  },
+  {
+    "id": "satya-nadella",
+    "name": "사티아 나델라",
+    "english": "Satya Nadella",
+    "role": "기술 기업 경영인",
+    "bio": "마이크로소프트의 클라우드 서비스와 업무용 소프트웨어에 AI를 적용하는 방향을 논한다.",
+    "aliases": [
+      "Nadella",
+      "사티야 나델라",
+      "나델라"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "satyanadella",
+        "source": "https://news.microsoft.com/on-the-issues/2020/04/17/microsoft-covid-19-washington-state/"
+      }
+    },
+    "artist": "Brian Smale and Microsoft",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg"
+  },
+  {
+    "id": "andrej-karpathy",
+    "name": "안드레이 카파시",
+    "english": "Andrej Karpathy",
+    "role": "신경망 연구자·교육자",
+    "bio": "컴퓨터 비전과 언어 모델을 연구하고 신경망의 원리와 학습 과정을 가르친다.",
+    "aliases": [
+      "안드레이 카르파티",
+      "Karpathy",
+      "안드레 카파시",
+      "카르파티",
+      "카파시"
+    ],
+    "accounts": {
+      "x": {
+        "handle": "karpathy",
+        "source": "https://karpathy.ai/"
+      }
+    },
+    "artist": "Gladwin Analytics",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png"
   }
 ]

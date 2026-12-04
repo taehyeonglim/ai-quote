@@ -1,11 +1,11 @@
 ---
-import { people, quotes, path } from "../data/archive";
+import { publishedPeople, quotes, path } from "../data/archive";
 import Portrait from "./Portrait.astro";
 import Icon from "./Icon.astro";
 ---
 
 <div class="peoplegrid">
-  {people.map((p) => (
+  {publishedPeople.map((p) => (
     <a href={path("people/" + p.id + "/")} class="personcard">
       <div class="cardimage">
         <Portrait person={p} />

@@ -66,6 +66,7 @@ const report =
             ["people", "인물", path("people/")],
             ["archive", "발언 아카이브", path("archive/")],
             ["analysis", "분석", path("analysis/")],
+            ["how-it-works", "작동방식", path("how-it-works/")],
           ].map(([key, label, href]) => (
             <a href={href} aria-current={active === key ? "page" : undefined}>
               {label}

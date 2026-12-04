@@ -1,0 +1,321 @@
+---
+import Layout from "../../components/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import { path, displayDate } from "../../data/archive";
+import { cardQuotes } from "../../data/card-records";
+import { analysisRecords } from "../../data/analysis-records";
+import { workflow } from "../../data/workflow";
+import "../../styles/workflow.css";
+
+const repo = "https://github.com/taehyeonglim/ai-quote";
+const slug = "yann-lecun-200016634064";
+const example = cardQuotes.find((q) => q.id === slug);
+const analysis = analysisRecords.find(
+  (entry) => entry.quote.id === slug,
+)?.analysis;
+const quoteHref = path("quotes/" + slug + "/");
+const analysisHref = path("analysis/#quote-" + slug);
+type CaseLink = [label: string, href: string];
+const stageCases: Record<string, CaseLink[]> = {};
+if (example) {
+  const original: CaseLink = [
+    "X 원문 · " + displayDate(example.date),
+    example.url,
+  ];
+  const shared: CaseLink = [
+    "X 재공유 · " + displayDate(example.sharedDate),
+    example.sharedUrl,
+  ];
+  const evidence: CaseLink = [
+    "검증 기록",
+    repo + "/blob/main/editorial/evidence/" + slug + ".json",
+  ];
+  const detail: CaseLink = ["발언과 번역", quoteHref];
+  Object.assign(stageCases, {
+    social: [shared],
+    queue: [["후보 이슈 #42", repo + "/issues/42"]],
+    research: [original, shared],
+    verify: [original, evidence],
+    edit: [detail],
+    review: [evidence],
+    release: [detail, ["공유 카드 PNG", path("cards/" + slug + ".png")]],
+  });
+}
+if (analysis) {
+  const trace: CaseLink = ["이 발언의 분석 지도", analysisHref];
+  stageCases.analysis = [trace];
+  stageCases["analysis-review"] = [trace];
+}
+const lanes = [
+  { title: "후보 발견", style: "inputs", ids: ["social", "feeds", "report"] },
+  { title: "작업 배정", style: "merge", ids: ["queue"] },
+  {
+    title: "발언 검증과 번역",
+    style: "sequence",
+    ids: ["research", "verify", "edit", "review"],
+  },
+  { title: "발언 공개", style: "pair", ids: ["pull-request", "release"] },
+  {
+    title: "공개 후 분석",
+    style: "pair analysis-lane",
+    ids: ["analysis", "analysis-review"],
+  },
+];
+const steps = new Map(workflow.map((step) => [step.id, step]));
+const formatScore = (score: number | null) =>
+  score === null ? "근거 부족" : score > 0 ? "+" + score : String(score);
+---
+
+<Layout
+  title="작동방식 · AI Quote"
+  active="how-it-works"
+  description="소셜 게시물이 검증된 발언 카드와 분석 지도로 공개되는 과정을 얀 르쿤의 실제 사례로 살펴봅니다."
+>
+  <article class="workflow-page">
+    <header class="workflow-head">
+      <div>
+        <h1>작동방식</h1>
+        <p>
+          소셜미디어에 공유된 한 문장이 발언 카드와 분석 지도에 오르기까지, 누가
+          어떤 근거를 확인하는지 살펴보세요.
+        </p>
+      </div>
+      <a href="#case">
+        얀 르쿤 사례 보기 <span aria-hidden="true">↓</span>
+      </a>
+    </header>
+    <div class="workflow-grid">
+      <section class="workflow-map" aria-labelledby="workflow-title">
+        <div class="workflow-map-head">
+          <h2 id="workflow-title">수집에서 공개까지</h2>
+          <span>단계를 선택해 살펴보기</span>
+        </div>
+        <div class="flow-lanes">
+          {lanes.map((lane) => (
+            <div class:list={["flow-lane", lane.style]}>
+              <h3>{lane.title}</h3>
+              <ul aria-label={lane.title}>
+                {lane.ids.map((id) => (
+                  <li>
+                    <a class="flow-node" href={"#step-" + id} data-node={id}>
+                      {steps.get(id)!.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+      <aside
+        class="workflow-inspector"
+        id="stage-info"
+        aria-label="선택한 단계의 설명"
+      >
+        <div class="workflow-inspector-title">
+          <h2>단계별 역할</h2>
+          <span aria-hidden="true"></span>
+        </div>
+        {workflow.map((step) => (
+          <section
+            id={"step-" + step.id}
+            class="workflow-step"
+            data-step={step.id}
+          >
+            <p class="step-owner">{step.owner}</p>
+            <h3 tabindex="-1">{step.name}</h3>
+            <p>{step.text}</p>
+            <dl>
+              <dt>다음 단계에 전달하는 자료</dt>
+              <dd>{step.produces}</dd>
+            </dl>
+            {stageCases[step.id]?.length > 0 && (
+              <div class="step-case">
+                <h4>얀 르쿤 사례</h4>
+                <div>
+                  {stageCases[step.id].map(([label, href]) => (
+                    <a href={href}>
+                      {label}{" "}
+                      <Icon
+                        name={href.startsWith("https://") ? "outside" : "arrow"}
+                        size={13}
+                      />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div class="step-links">
+              {step.links.map(([label, url]) => (
+                <a href={url}>
+                  {label} <Icon name="outside" size={13} />
+                </a>
+              ))}
+            </div>
+            <a class="back-to-flow" href={"#workflow-title"} hidden>
+              단계 선택으로 돌아가기 ↑
+            </a>
+          </section>
+        ))}
+      </aside>
+    </div>
+    <section class="workflow-case" id="case" aria-labelledby="case-title">
+      <div class="case-header">
+        <img
+          src={path("portraits/yann-lecun.webp")}
+          width="68"
+          height="68"
+          alt=""
+          loading="lazy"
+        />
+        <div>
+          <p>실제 처리 사례</p>
+          <h2 id="case-title">얀 르쿤의 오픈소스 발언</h2>
+        </div>
+      </div>
+      {example && (
+        <div class="case-excerpt">
+          <blockquote>{example.ko}</blockquote>
+          <p lang="en">{example.en}</p>
+          <div class="case-sources">
+            <a href={example.url}>
+              X 원문{" "}
+              <time datetime={example.date}>{displayDate(example.date)}</time>{" "}
+              <Icon name="outside" size={12} />
+            </a>
+            <a href={example.sharedUrl}>
+              X 재공유{" "}
+              <time datetime={example.sharedDate}>
+                {displayDate(example.sharedDate)}
+              </time>{" "}
+              <Icon name="outside" size={12} />
+            </a>
+          </div>
+        </div>
+      )}
+      <ol class="case-history">
+        <li>
+          <a href={repo + "/issues/42"}>
+            후보 이슈 #42 <Icon name="outside" size={14} />
+          </a>
+          <p>
+            르쿤이 자신의 예전 답글을 인용해 공유한 두 게시물이 후보로
+            등록됐습니다.
+          </p>
+        </li>
+        <li>
+          <a href={repo + "/pull/43"}>
+            편집 PR #43 <Icon name="outside" size={14} />
+          </a>
+          <p>
+            영어 원문과 한국어 번역을 대조하고 원래 쓴 날과 다시 공유한 날을
+            구분해 기록했습니다.
+          </p>
+        </li>
+        <li>
+          <a href={repo + "/pull/44"}>
+            분석 PR #44 <Icon name="outside" size={14} />
+          </a>
+          <p>
+            독립 감수를 거쳐 개방성에 대한 주장과 사회적 효용을 뒷받침하는
+            문장을 각각 연결했습니다.
+          </p>
+        </li>
+      </ol>
+      <div class="case-results">
+        {example && (
+          <a href={quoteHref}>
+            발언·출처 보기 <Icon name="arrow" size={15} />
+          </a>
+        )}
+        {analysis && (
+          <a href={analysisHref}>
+            분석 지도 보기{" "}
+            <span>
+              개방성 {formatScore(analysis.axes.openness.score)} · 사회 전망{" "}
+              {formatScore(analysis.axes.outlook.score)}
+            </span>{" "}
+            <Icon name="arrow" size={15} />
+          </a>
+        )}
+      </div>
+    </section>
+    <section class="workflow-status">
+      <h2>근거가 부족하거나 달라지면</h2>
+      <dl>
+        <dt>신규 후보 보류</dt>
+        <dd>
+          원자료 접근에 실패하거나 화자·문구·날짜를 확인하기 어려우면 보류
+          사유를 남깁니다. 새 근거가 생기면 다시 조사할 수 있습니다.
+        </dd>
+        <dt>출처 재확인</dt>
+        <dd>
+          이미 공개한 발언의 출처에 다시 접근하기 어려우면 상세 페이지에 재확인
+          상태를 표시하고 공유 카드에서 제외합니다.
+        </dd>
+        <dt>정정 안내</dt>
+        <dd>
+          다른 사람이 한 말로 밝혀지는 등 오인용이 확인되면 목록에서 내리고 기존
+          주소에 정정 이유와 근거를 남깁니다.
+        </dd>
+      </dl>
+      <a href={path("about/")}>
+        편집 기준과 사진 출처 <Icon name="arrow" size={14} />
+      </a>
+    </section>
+  </article>
+</Layout>
+<script>
+  const nodes = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-node]"),
+  );
+  const sections = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-step]"),
+  );
+  const mobile = matchMedia("(max-width: 820px)");
+  function select(id: string) {
+    for (const section of sections)
+      section.hidden = section.dataset.step !== id;
+    for (const node of nodes) {
+      if (node.dataset.node === id) node.setAttribute("aria-current", "step");
+      else node.removeAttribute("aria-current");
+    }
+  }
+  function restore() {
+    const target = sections.find(
+      (section) => "#" + section.id === location.hash,
+    );
+    select(target?.dataset.step ?? "social");
+  }
+  for (const node of nodes) {
+    node.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+        return;
+      event.preventDefault();
+      const id = node.dataset.node!;
+      select(id);
+      if (location.hash !== node.hash) history.pushState(null, "", node.hash);
+      if (event.detail === 0 || mobile.matches)
+        document
+          .getElementById("step-" + id)
+          ?.querySelector("h3")
+          ?.focus();
+    });
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    ".back-to-flow",
+  )) {
+    link.hidden = false;
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+        return;
+      event.preventDefault();
+      nodes
+        .find((node) => node.getAttribute("aria-current") === "step")
+        ?.focus();
+    });
+  }
+  window.addEventListener("hashchange", restore);
+  window.addEventListener("popstate", restore);
+  restore();
+</script>

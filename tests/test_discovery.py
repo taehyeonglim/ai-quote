@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from scripts.people import BY_ID
 from harness.discovery import (
     SEED_PROFILES,
     acknowledge_leads,
@@ -182,7 +183,7 @@ class SearchTests(unittest.TestCase):
         groups = search_groups(DAY, load_registry(self.state))
         self.assertIn(profile, groups[0]["profiles"])
         self.assertIn(SEED_PROFILES[1], groups[1]["profiles"])
-        self.assertEqual(len(groups[0]["people"]), 6)
+        self.assertEqual(set(groups[0]["people"]), set(BY_ID))
 
     def test_failure_empty_and_partial_are_distinct(self):
         def fail(g):

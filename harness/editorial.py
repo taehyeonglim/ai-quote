@@ -14,6 +14,7 @@ import tempfile
 import unicodedata
 from urllib.parse import parse_qs, urlsplit
 
+from scripts.people import PEOPLE, personal_author, social_platform, speaker_label
 from scripts.collect import candidate_url, social_post_key
 from .sources import fetch_source
 
@@ -21,7 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SPECS = Path(__file__).with_name("agent_specs")
 SCHEMAS = json.loads((SPECS / "schema.json").read_text())
 FACTS = ("person", "en", "date", "dateKind", "url", "source", "sharedUrl", "sharedDate", "sharedLabel")
-PEOPLE = json.loads((ROOT / "src/data/people.json").read_text())
 
 
 def hash_value(value):
@@ -194,8 +194,7 @@ def proof_problem(record, verification, docs):
     if not exact_span(record["en"], evidence_text(primary)) or not exact_span(verification["proof"], evidence_text(primary)):
         return "hold", "검증자가 제시한 문구 또는 영어 발췌문이 독립 조회 원자료와 일치하지 않습니다."
     aligned = [seg for seg in primary.get("segments", []) if seg.get("speaker") and exact_span(record["en"], seg.get("text", ""))]
-    expected = next((p["english"] for p in PEOPLE if p["id"] == record["person"]), "")
-    if aligned and all(normalized(seg["speaker"]) != normalized(expected) for seg in aligned):
+    if aligned and all(not speaker_label(record["person"], seg["speaker"]) for seg in aligned):
         return "hold", "공식 전사의 해당 발화자가 등록된 인물과 다릅니다."
     primary_date = primary.get("publishedAt", "")[:10]
     if (record["dateKind"] in {"게시일", "인터뷰 공개일"} and date_ok(primary_date)
@@ -207,12 +206,9 @@ def proof_problem(record, verification, docs):
             return "hold", "제작진이 표시한 공개일과 등록일이 달라 별도 날짜 근거가 필요합니다."
     if shared.get("publishedAt") and date_ok(shared["publishedAt"][:10]) and shared["publishedAt"][:10] != record["sharedDate"]:
         return "hold", "소셜 게시물의 생성 날짜와 등록된 공유일이 다릅니다."
-    if urlsplit(record["url"]).hostname in {"x.com", "www.x.com", "twitter.com", "www.twitter.com"}:
-        handle = {"elon-musk": "elonmusk", "sam-altman": "sama", "yann-lecun": "ylecun",
-                  "geoffrey-hinton": "geoffreyhinton", "fei-fei-li": "drfeifei", "demis-hassabis": "demishassabis"}
-        embedded = re.search(r"\(@([\w]+)\)", primary.get("author", ""))
-        if embedded and embedded[1].casefold() != handle.get(record["person"], ""):
-            return "hold", "게시물을 작성한 X 계정과 인용된 화자의 계정이 다릅니다."
+    platform = social_platform(record["url"])
+    if platform and personal_author(platform, primary.get("author", "")) != record["person"]:
+        return "hold", "원문 소셜 계정이 등록된 화자의 개인 계정인지 확인할 수 없습니다."
     if not all(date_ok(record[k]) for k in ("date", "sharedDate")):
         return "hold", "발언 또는 공유 날짜가 유효하지 않습니다."
     if not direct_share(record["sharedUrl"]):
@@ -230,7 +226,7 @@ def proof_problem(record, verification, docs):
         if not any(s.get("status") == "ok" and not s.get("intermediary") and
                    any((abs(segment.get("seconds", -99999) - target) <= 2 or abs(segment.get("excerptSeconds", -99999) - target) <= 2)
                        and (not segment.get("video") or event_key(segment["video"]) == event_key(record["video"]))
-                       and (not segment.get("speaker") or normalized(segment["speaker"]) == normalized(expected))
+                       and (not segment.get("speaker") or speaker_label(record["person"], segment["speaker"]))
                        and exact_span(record["en"], segment.get("text", ""))
                        for segment in s.get("segments", [])) for s in sources):
             return "hold", "인용문을 포함한 발화 구간을 원자료의 타임코드와 대조할 수 없습니다."

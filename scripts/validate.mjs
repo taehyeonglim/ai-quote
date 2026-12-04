@@ -14,7 +14,24 @@ for (const items of [people, quotes]) {
   );
   for (const item of items) assert.match(item.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 }
+const accounts = new Set();
+const domains = new Set();
 for (const p of people) {
+  for (const field of ["name", "english", "role", "bio"]) assert(p[field]?.trim(), p.id + " " + field);
+  assert(Array.isArray(p.aliases) && p.aliases.every(a => typeof a === "string" && a.trim()), p.id + " aliases");
+  for (const [platform, account] of Object.entries(p.accounts ?? {})) {
+    const pattern = {x: /^[a-z0-9_]{1,15}$/i, threads: /^[a-z0-9_.]{1,30}$/i}[platform];
+    assert(pattern?.test(account.handle), p.id + " " + platform + " handle");
+    assert.equal(new URL(account.source).protocol, "https:", p.id + " account evidence");
+    const key = platform + "/" + account.handle.toLowerCase();
+    assert(!accounts.has(key), "Two people share the same personal account: " + key);
+    accounts.add(key);
+  }
+  for (const domain of p.essayDomains ?? []) {
+    assert.equal(domain, new URL("https://" + domain).hostname);
+    assert(!domains.has(domain), "Two people share a personal essay domain: " + domain);
+    domains.add(domain);
+  }
   assert(existsSync("public/portraits/" + p.id + ".webp"));
   assert(p.artist && p.license && p.licenseUrl && p.photoSource);
 }

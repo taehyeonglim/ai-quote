@@ -2,7 +2,7 @@
 import Layout from "../../components/Layout.astro";
 import Entries from "../../components/Entries.astro";
 import Icon from "../../components/Icon.astro";
-import { people, quotes, latest } from "../../data/archive";
+import { publishedPeople, quotes, latest } from "../../data/archive";
 ---
 
 <Layout active="archive" title="발언 아카이브 · AI Quote">
@@ -26,7 +26,7 @@ import { people, quotes, latest } from "../../data/archive";
       <span class="sr">인물 선택</span>
       <select name="person">
         <option value="">모든 인물</option>
-        {people.map((p) => (
+        {publishedPeople.map((p) => (
           <option value={p.id}>{p.name}</option>
         ))}
       </select>

@@ -6,15 +6,16 @@ from html import unescape
 from html.parser import HTMLParser
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-ROOT = Path(__file__).resolve().parents[1]
-PEOPLE = json.loads((ROOT / 'src/data/people.json').read_text())
+if __package__:
+    from .people import PEOPLE, aliases, name_in
+else:  # python3 scripts/collect.py in the scheduled GitHub workflow
+    from people import PEOPLE, aliases, name_in
 REPO = os.getenv('GITHUB_REPOSITORY', 'taehyeonglim/ai-quote')
 FEEDS = {
     'Lex Fridman': 'https://lexfridman.com/feed/podcast/',
@@ -108,7 +109,7 @@ def feed(name, url):
         # Guest names appear in the episode title. Its extensive show notes often
         # mention other researchers who did not participate in the interview.
         attribution = title if name == 'Lex Fridman' else unescape(title + ' ' + body)
-        found = [p['name'] for p in PEOPLE if p['english'].casefold() in attribution.casefold()]
+        found = [p['name'] for p in PEOPLE if name_in(attribution, aliases(p))]
         if found and normalized(url) and AI_TERMS.search(title + " " + body):
             links = Links()
             links.feed(body)

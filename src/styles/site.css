@@ -657,7 +657,7 @@ footer a:first-of-type {
   .navwrap nav {
     order: 2;
     width: 100%;
-    gap: 25px;
+    gap: clamp(12px, 4vw, 25px);
     height: 37px;
   }
   .navwrap nav a {
