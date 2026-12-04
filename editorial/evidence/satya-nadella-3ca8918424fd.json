@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-04T15:19:23.560664+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 신디케이션 기록에서 브래드 스미스(@BradSmi)의 게시물이 사티아 나델라의 원문으로 연결된다. 인용문은 나델라가 공개 가중치 모델에 관한 공동서한을 소개하며 직접 쓴 첫 문장이며, 본인의 링크드인 게시물에도 같은 문장이 실려 있다. 두 X 게시물의 날짜는 UTC 기준이다.",
+      "inputHash": "45395f6770ee9bcd76a0b9f9acf7cb4ff3815d43bb85e739ae5484941d4f890a",
+      "outputHash": "d348aee573e52d11292063a0473842689e65a2634e69229557c97fd8d405308e"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 신디케이션 기록에서 인용문은 사티아 나델라가 2026년 7월 24일 게시한 글의 첫 문장과 정확히 일치한다. 브래드 스미스는 같은 날 자신의 X 게시물에서 나델라의 해당 원문을 직접 공유했다. 두 게시일은 각 게시물의 게시 시각 메타데이터로 확인된다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "48233221611b5abe8070919a4f8d0904ac705c9d761b5f48dba122a1a0c3d40a",
+      "outputHash": "74c6188b16d19e699d6c56b7c5551c6794ef3e2f000f15df9dfdde02180aabe7"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "6235b63616a3fd24da92b262ba2482b0809f70fb9bf2c40dc3709d1a5e2dfac7",
+      "outputHash": "b2143efdb294d647b4bcb8bfa2b2b3595e5337f2b3dda37477fcf4505bd5cd18"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 필수성을 정확히 전달한다. 나델라의 소속과 직함, X 게시일, 공개서한 소개와 공동 서명은 제공 자료로 확인된다. 문맥은 국가안보를 지키면서 미국의 경쟁력과 경제적 기회를 확대한다는 내용을 업계 관계자들과 함께 제시 중인 방안으로 정확히 설명한다.",
+      "inputHash": "2653c14ee0bbf38808413d29c07c05162df8c64da79679d57b8ef4e6cc810e1e",
+      "outputHash": "d4ccbafe5d5ccd4b56100dfd494cb01f2e2e5ad3a495394d159adec8dec56d3a"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/satyanadella/status/2080646162483417097",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2080646162483417097&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:19:00.420806+00:00",
+      "status": "ok",
+      "sha256": "c2f302c2ec569b941cf6d9a0091839bd6c1de91c2745e341ce66855a86d105d2",
+      "excerpt": "anadella) 2026-07-24T13:27:56.000Z Open-weight models are essential to a healthy AI ecosystem. Together with others across our in",
+      "locator": "사티아 나델라의 X 게시물(2080646162483417097) 본문 첫 문장. 브래드 스미스의 X 게시물(2080680143731990757)에 포함된 원문 링크.",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Satya Nadella (@satyanadella)",
+      "sourceAuthor": "Satya Nadella (@satyanadella)",
+      "sourcePublishedAt": "2026-07-24T13:27:56.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/bradsmi/status/2080680143731990757",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2080680143731990757&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:19:00.420907+00:00",
+      "status": "ok",
+      "sha256": "6672a999c6b8079b2f7b391ef142c49e175cdc1ea34d0613dd1a3382822497e7",
+      "excerpt": "X post by Brad Smith (@BradSmi) Brad Smith (@BradSmi) 2026-07-24T15:42:58.000Z Open weight models play a critical role in building a broad AI ecosystem. That's why we are joining so many other industry leaders to support",
+      "locator": "X status 2080680143731990757",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Brad Smith (@BradSmi)",
+      "sourceAuthor": "Brad Smith (@BradSmi)",
+      "sourcePublishedAt": "2026-07-24T15:42:58.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.linkedin.com/posts/satyanadella_open-weights-and-american-ai-leadership-activity-7486411389939392514--paP",
+      "fetchedUrl": "https://www.linkedin.com/posts/satyanadella_open-weights-and-american-ai-leadership-activity-7486411389939392514--paP",
+      "checkedAt": "2026-12-04T15:19:00.420991+00:00",
+      "status": "ok",
+      "sha256": "e37f1a62a26a393a8863f05cf67af5a5091eb7e1e76c8ecaf0be53ef0e20cb00",
+      "excerpt": "Open-Weight Models Boost US Competitiveness | Satya Nadella posted on the topic | LinkedIn 4mo Satya Nadella Satya Nadella is an Influencer Chairman and CEO at Microsoft 4mo Report this post Open-weight models are essent",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Open-Weight Models Boost US Competitiveness | Satya Nadella posted on the topic | LinkedIn",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "4mo",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.linkedin.com/posts/bradsmi_open-weights-and-american-ai-leadership-activity-7486445453878747136-7r8q",
+      "fetchedUrl": "https://www.linkedin.com/posts/bradsmi_open-weights-and-american-ai-leadership-activity-7486445453878747136-7r8q",
+      "checkedAt": "2026-12-04T15:19:00.421091+00:00",
+      "status": "ok",
+      "sha256": "31e4e71057cdacdf0a810c6288119ab9fa5edf9a4dac03cfef532e620a21527b",
+      "excerpt": "Open Weights and American AI Leadership | Brad Smith | 12 comments 4mo Edited Brad Smith Brad Smith is an Influencer Vice Chair and President at Microsoft Corporation 4mo Edited Report this post Open-weight models play a",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Open Weights and American AI Leadership | Brad Smith | 12 comments",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "4mo Edited",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/corporate-responsibility/topics/open-weight/",
+      "fetchedUrl": "https://www.microsoft.com/en-us/corporate-responsibility/topics/open-weight/",
+      "checkedAt": "2026-12-04T15:19:01.030533+00:00",
+      "status": "ok",
+      "sha256": "a7515b40c68d1072d498cb713473f31e95fcf318b1ec0acb50e78e6cdbb70102",
+      "excerpt": "Open Weights and American AI Leadership Skip to main content Corporate Responsibility AI Economy Institute Cybersecurity Sustainability Microsoft on the Issues AI for Good Lab Communities Customer Security and Trust Ener",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Open Weights and American AI Leadership",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "satya-nadella-3ca8918424fd",
+  "decision": "verified",
+  "reason": "인용문은 원문의 필수성을 정확히 전달한다. 나델라의 소속과 직함, X 게시일, 공개서한 소개와 공동 서명은 제공 자료로 확인된다. 문맥은 국가안보를 지키면서 미국의 경쟁력과 경제적 기회를 확대한다는 내용을 업계 관계자들과 함께 제시 중인 방안으로 정확히 설명한다.",
+  "quoteDigest": "2e0e37cdb8f49e32c1fcf3c1f4c94fbb8eefc9ce8d05bd3231db7b8a227bc535"
+}

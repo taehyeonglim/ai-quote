@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T15:18:07.103027+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 신디케이션 기록과 공개 미러에서 페이페이 리 본인 계정의 문구와 2026-07-21 16:00 UTC 게시 시각이 일치한다. 해커뉴스 공유 기록은 같은 게시물을 가리키며, 월드랩스 공식 발표는 스케닉스 합류 맥락을 확인해 준다.",
+      "inputHash": "b0d422efd7083522e368cd6a60a17375a61af5579b47ae14cf0ba60720c0a0ed",
+      "outputHash": "766a83015739fc0b5664b3bb25e741a3123ee7704ae5ca568f259b561aa29b24"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 자료에서 페이페이 리(@drfeifei)가 인용된 두 문장을 연속해서 직접 게시한 사실을 확인했다. 바로 다음 문장에서 스케닉스의 월드랩스 합류를 발표했다. 2026년 7월 21일은 인용문이 실린 해당 X 게시물의 게시일이며, 기록된 시각은 16:00:28 UTC다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "96b22208057eca1876ff893a8eab22f9c6a6249dec543ff0622ea1e2fc372897",
+      "outputHash": "d887ad1323c36b27b7c4b4c875adc8a5f84b501e2cca466e3f96f201db97adea"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "893b716e8655686e90f61ec9cf23bbbf1274120a8dee10a01ee942538dc66532",
+      "outputHash": "6b2060353f8afb5d5ea00fda6278ce4ea4108254e89c269c151d57c18d40459f"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 ‘~만’에 대한 부정과 세계들과의 상호작용이라는 핵심을 충실히 전달합니다. 2026년 7월 21일(UTC) 게시와 합류 발표는 X 원문에서, 스케닉스가 로봇 기업이라는 설명은 월드랩스 발표문에서 확인됩니다. 세계 모델과 시뮬레이션·로봇공학 전문성의 결합을 중요한 단계로 본다는 설명은 페이페이 리의 후속 게시물에 근거하며, 직접 인용과 구분되어 있습니다.",
+      "inputHash": "38ecdbac84f6fb631f26d7ca813dbad08c088179a643e1f754da4d4d3f571b53",
+      "outputHash": "77857b9cc9c8b956adad4bec3f3ffb7ca55085ff4d6e2ecd7e32f337fa7ffe28"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/drfeifei/status/2079597384510898377",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2079597384510898377&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:17:39.248150+00:00",
+      "status": "ok",
+      "sha256": "f0eb8587ecc67866b48b66cb0c305c5f379159a4cfecb60f50f51fb703c0d8d1",
+      "excerpt": "drfeifei) 2026-07-21T16:00:28.000Z The world is not just made of words, and spatial intelligence was never just about perceiving and generating worlds. It's about interacting with them. Today, SceniX is joining World Lab",
+      "locator": "페이페이 리(@drfeifei)의 X 게시물 본문 첫 문단, 스케닉스 합류 발표 바로 앞. https://x.com/drfeifei/status/2079597384510898377",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Fei-Fei Li (@drfeifei)",
+      "sourceAuthor": "Fei-Fei Li (@drfeifei)",
+      "sourcePublishedAt": "2026-07-21T16:00:28.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://teapawt.org/drfeifei/status/2079597384510898377",
+      "fetchedUrl": "https://teapawt.org/drfeifei/status/2079597384510898377",
+      "checkedAt": "2026-12-04T15:17:39.248382+00:00",
+      "status": "ok",
+      "sha256": "082b982a8059eed955fbc29c60dd98ed6e4d950fb43feb3f0f0d9faac2a1e5bf",
+      "excerpt": "Fei-Fei Li (@drfeifei) 2026-07-21T16:00:28Z Fei-Fei Li @drfeifeiJul 21 The world is not just made of words, and spatial intelligence was never just about perceiving and generating worlds. It's about interacting with them",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Fei-Fei Li (@drfeifei)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-07-21T16:00:28Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=48995330",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/48995330.json",
+      "checkedAt": "2026-12-04T15:17:39.248503+00:00",
+      "status": "ok",
+      "sha256": "40d59e0237b34f5c564f012b24697df5f8ab142a88006c66fdfdb6ba54d2269d",
+      "excerpt": "World Labs acquires SceniX 2026-07-21T17:21:35+00:00 https://twitter.com/drfeifei/status/2079597384510898377 World Labs acquires SceniX",
+      "locator": "Hacker News item 48995330",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "World Labs acquires SceniX",
+      "sourceAuthor": "dmarcos",
+      "sourcePublishedAt": "2026-07-21T17:21:35+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://worldlabs.ai/blog/scenix",
+      "fetchedUrl": "https://worldlabs.ai/blog/scenix",
+      "checkedAt": "2026-12-04T15:17:39.248612+00:00",
+      "status": "ok",
+      "sha256": "d32492ba1c7c32a006084b59bd51a95ee08c84157f4b439c5e76a123548215fd",
+      "excerpt": "World Labs Acquires SceniX Today, we're excited to announce that SceniX, a robotics company, is joining World Labs. From the beginning, our ambition has been to advance spatial intelligence: systems that perceive, genera",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "World Labs Acquires SceniX",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "fei-fei-li-a99e1c116fd2",
+  "decision": "verified",
+  "reason": "번역은 원문의 ‘~만’에 대한 부정과 세계들과의 상호작용이라는 핵심을 충실히 전달합니다. 2026년 7월 21일(UTC) 게시와 합류 발표는 X 원문에서, 스케닉스가 로봇 기업이라는 설명은 월드랩스 발표문에서 확인됩니다. 세계 모델과 시뮬레이션·로봇공학 전문성의 결합을 중요한 단계로 본다는 설명은 페이페이 리의 후속 게시물에 근거하며, 직접 인용과 구분되어 있습니다.",
+  "quoteDigest": "5b7c4f3163af8c79a7e1eeb622fbb8ad1e582415a7048c2cb12151059e6e941a"
+}

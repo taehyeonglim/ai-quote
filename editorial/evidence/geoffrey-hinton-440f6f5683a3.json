@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-04T15:19:24.785113+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 신디케이션 원문에 따르면 제프리 힌튼은 2023-10-27(UTC) 자신의 계정에서 새 논문을 소개하며 이 문장을 직접 썼다. 공개 사본에서도 같은 문구를 확인했다. 인용문은 당시 기업들의 훈련 계획에 관한 힌튼의 발언이다.",
+      "inputHash": "5003a0e68dd0e07527fd3e81465aecd082d611ea69238e053ce47ac55f59e4c4",
+      "outputHash": "b7948a5f26ba447bfaf6fe314722a318320d767222d83c944d761ca9b7d823e9"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 자료에서 제프리 힌튼의 계정, 2023년 10월 27일 게시일, 인용문 전문을 확인했다. 게시물은 논문 링크를 공유하며 해당 문장을 본문에 직접 싣고 있다. 원문은 기업의 훈련 계획을 설명하며, 이어 모델이 얼마나 강력해질지는 아무도 모른다고 밝힌다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "22b9cda8e6abfa5b8fc8211f60ce8e38d2f6be35fe9c350de07bddd3b3343f51",
+      "outputHash": "21d8b167d8b54df996f53b22caf31b06f8dfe90c7217209ee5ddeca9d9fc137c"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "ea45246b03a6bd177d49ecbc8d3d5dc3fcd5d172d5675daf53f56b041a26c8d8",
+      "outputHash": "3d2d29aeda62cc578e657996d4b4d6696a8875b59154b503bd9430f8827f898a"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 기업들의 계획이라는 원문의 표현과 당시 최첨단 모델 학습 대비 연산량 100배, 게시 시점부터 18개월 이내라는 조건을 정확히 전달합니다. 맥락 설명의 게시일, AI 위험 관리 논문 소개, 2025년 4월 말이라는 시점 계산, 모델의 성능을 아무도 모른다는 발언과 규제가 사실상 없다는 지적은 모두 제공된 원 게시물과 일치합니다.",
+      "inputHash": "ba62d99eb468e74ea6848c87584d31a966fe362836e7b26f7a13f229ff2e59ac",
+      "outputHash": "5f654683ebde837868f8ea7afed8448747a87630773b70f2c03f9ed9689457f0"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/geoffreyhinton/status/1717967329202491707",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1717967329202491707&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:19:00.159157+00:00",
+      "status": "ok",
+      "sha256": "d18c2547e1b5a66e73cc68451247ac1032883be7e8eec3c2a4f5994481feff47",
+      "excerpt": "New paper: https://t.co/NJyQRsLZ71 Companies are planning to train models with 100x more computation than today’s state of the art, within 18 months. No one knows how powerful they wil",
+      "locator": "제프리 힌튼(@geoffreyhinton)의 X 게시물 본문에서 논문 링크 바로 다음 문장. 공식 신디케이션에 기록된 게시 시각은 2023년 10월 27일 18시 11분 44초(UTC). https://x.com/geoffreyhinton/status/1717967329202491707",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Geoffrey Hinton (@geoffreyhinton)",
+      "sourceAuthor": "Geoffrey Hinton (@geoffreyhinton)",
+      "sourcePublishedAt": "2023-10-27T18:11:44.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://w.twstalker.com/geoffreyhinton/status/1717967329202491707",
+      "fetchedUrl": "https://w.twstalker.com/geoffreyhinton/status/1717967329202491707",
+      "checkedAt": "2026-12-04T15:19:00.159259+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: HTTP 403",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: HTTP 403"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=38056259",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/38056259.json",
+      "checkedAt": "2026-12-04T15:19:00.159336+00:00",
+      "status": "ok",
+      "sha256": "e824a6062368e1cd9a1218fe8386040a4720b014617f0a02435cbbce93966a6a",
+      "excerpt": "Companies will train LLMs with 100X more compute within 18 months – Hinton 2023-10-29T06:31:06+00:00 https://twitter.com/geoffreyhinton/status/1717967329202491707 Companies will train LLMs with 100X more compute within 1",
+      "locator": "Hacker News item 38056259",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Companies will train LLMs with 100X more compute within 18 months – Hinton",
+      "sourceAuthor": "jamesblonde",
+      "sourcePublishedAt": "2023-10-29T06:31:06+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "geoffrey-hinton-440f6f5683a3",
+  "decision": "verified",
+  "reason": "번역은 기업들의 계획이라는 원문의 표현과 당시 최첨단 모델 학습 대비 연산량 100배, 게시 시점부터 18개월 이내라는 조건을 정확히 전달합니다. 맥락 설명의 게시일, AI 위험 관리 논문 소개, 2025년 4월 말이라는 시점 계산, 모델의 성능을 아무도 모른다는 발언과 규제가 사실상 없다는 지적은 모두 제공된 원 게시물과 일치합니다.",
+  "quoteDigest": "6f4b9ac7301490317c90a5ab052863a2dd70548a499b5500479af04bfbd486e8"
+}

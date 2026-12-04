@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-12-04T15:21:28.505634+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "요슈아 벤지오가 직접 쓴 TIME 기고문에서 Scientist AI의 설계 목표를 설명한 문장입니다. TIME은 2025-05-09 10:15 UTC에 기고문을 공개했고, 같은 날 Hacker News의 esafak 계정이 원문을 직접 링크했습니다.",
+      "inputHash": "0f777021a6e98d72a9942aa8e086f3aec4f1a510b06716c5ec66d694f65e3a55",
+      "outputHash": "965cbdaea820824af638cb8abb1cd2d4897023a15484d9c5919e09d10ef2ff87"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "TIME 원문은 요슈아 벤지오가 2025년 5월 9일에 게재한 기고문이며, 인용문은 Scientist AI의 설계 구상을 설명하는 문장과 정확히 일치한다. Hacker News 공식 항목 데이터에서 esafak이 같은 날 해당 기고문 원문을 링크한 사실이 확인된다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "7f14f561dfa13d706010da9c3cac1e55d388feb1afdd9fc1295a3b0431680b85",
+      "outputHash": "68aaf2214eee1a7d5e0ed9a4a6c6524d681adff53d49c06e9cebdcf397259303"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "0901cc24c02582e4fcdbdfa88e085147e85cd82ac6aa25792375fedf7a32c80f",
+      "outputHash": "c95862f7ca5fb9b0ffd5f0cb1dced865638c162ce8e6bd9dc7019a3945e452f7"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 ‘구상이다’로 제안 단계임을 드러내고, 세계를 더 종합적으로 이해하는 것이 기반 모델의 목표라는 원문의 의미를 보존한다. 문맥에 적힌 기고일, 저자, 연구팀과의 추진, 통제되지 않은 AI의 자율 행동에서 비롯되는 위험을 줄이려는 취지는 모두 타임 기고문에서 확인된다.",
+      "inputHash": "3d6c67037a3c533b6ffffb79937b684e18dc9fe109e43e45c9fab5d3b4682587",
+      "outputHash": "5444f4a2f19b31c2f3ac266301df073554b4a51f8e71074060ab0ef3c2b16429"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "0901cc24c02582e4fcdbdfa88e085147e85cd82ac6aa25792375fedf7a32c80f",
+      "outputHash": "c95862f7ca5fb9b0ffd5f0cb1dced865638c162ce8e6bd9dc7019a3945e452f7"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "번역은 ‘구상이다’로 제안 단계임을 드러내고, 세계를 더 종합적으로 이해하는 것이 기반 모델의 목표라는 원문의 의미를 보존한다. 문맥에 적힌 기고일, 저자, 연구팀과의 추진, 통제되지 않은 AI의 자율 행동에서 비롯되는 위험을 줄이려는 취지는 모두 타임 기고문에서 확인된다.",
+      "inputHash": "3d6c67037a3c533b6ffffb79937b684e18dc9fe109e43e45c9fab5d3b4682587",
+      "outputHash": "5444f4a2f19b31c2f3ac266301df073554b4a51f8e71074060ab0ef3c2b16429"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://time.com/7283507/safer-ai-development/",
+      "fetchedUrl": "https://time.com/7283507/safer-ai-development/",
+      "checkedAt": "2026-12-04T15:20:51.656653+00:00",
+      "status": "ok",
+      "sha256": "45afd78b3dba947b1301acf9050f92bd77bb0f2df08b178b4bd1f089ae8bfc71",
+      "excerpt": "ntrolled agency-driven trajectory. Scientist AI would be built on a model that aims to more holistically understand the world. This model might comprise, for ins",
+      "locator": "TIME 기고문 「A Potential Path to Safer AI Development」에서 Scientist AI를 처음 소개하는 문단. 공유 기록은 Hacker News 항목 43936340.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "A Potential Path to Safer AI Development",
+      "sourceAuthor": "Yoshua Bengio",
+      "sourcePublishedAt": "2025-05-09T10:15:00.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=43936340",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/43936340.json",
+      "checkedAt": "2026-12-04T15:20:51.656805+00:00",
+      "status": "ok",
+      "sha256": "cf345025f41454e0a185547ed029583bcd1a3f5eac22d44a89e9eaafd99b7650",
+      "excerpt": "Bengio: A Potential Path to Safer AI Development [Through Non-Agency] 2025-05-09T13:11:31+00:00 https://time.com/7283507/safer-ai-development/ Bengio: A Potential Path to Safer AI Development [Through Non-Agency]",
+      "locator": "Hacker News item 43936340",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Bengio: A Potential Path to Safer AI Development [Through Non-Agency]",
+      "sourceAuthor": "esafak",
+      "sourcePublishedAt": "2025-05-09T13:11:31+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/43936340.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/43936340.json",
+      "checkedAt": "2026-12-04T15:20:51.656887+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "yoshua-bengio-7f96c959b2de",
+  "decision": "verified",
+  "reason": "번역은 ‘구상이다’로 제안 단계임을 드러내고, 세계를 더 종합적으로 이해하는 것이 기반 모델의 목표라는 원문의 의미를 보존한다. 문맥에 적힌 기고일, 저자, 연구팀과의 추진, 통제되지 않은 AI의 자율 행동에서 비롯되는 위험을 줄이려는 취지는 모두 타임 기고문에서 확인된다.",
+  "quoteDigest": "e0858f2f57004197df879cbca9addcd8dffac6a21183f50de59741811316512f"
+}

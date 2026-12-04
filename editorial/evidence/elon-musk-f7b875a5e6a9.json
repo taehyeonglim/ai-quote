@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-04T15:18:37.522624+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 신디케이션 기록에 따르면 일론 머스크는 2024년 3월 11일 08:41 UTC에 본인 계정으로 그 주에 Grok을 오픈소스로 공개하겠다고 예고했다. 지정된 X 게시물이 인용문의 원출처다. Hacker News는 동일한 게시물 ID로 연결되며, 로이터도 같은 날 머스크의 게시물 문구를 그대로 인용했다.",
+      "inputHash": "378e57c238f04e1999f10fc347054d5745c5a1f7ef6cc54666a04401c33b4c78",
+      "outputHash": "26dbfd044aa8dc8ea3332d7e4f0dc296ec2301d270100e1dd2bdffa5182f8ec6"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 신디케이션 원문에서 일론 머스크(@elonmusk)가 2024년 3월 11일 08:41:41 UTC에 게시한 문구가 인용문과 정확히 일치한다. 출처와 공유 링크는 같은 게시물을 가리키며, 두 날짜 모두 게시일과 일치한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "34c242982dfa3b245560244b32950da36a70c2d4a9e3b6ef502ea9f02bce7406",
+      "outputHash": "169eb8b123cbbbc5ebd6a74495de7ce7224f189c8c5a315271a5438d6b2deb25"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "4d910a88b7c97063e42f05bd8b64acfd4aae4c4df7da69a71896855cb91b8d49",
+      "outputHash": "430d5e172a24b06370e1aa0c77fe214cd24397c7d002e381edb39e29efe6015d"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 ‘이번 주’라는 시점과 @xAI가 Grok을 오픈소스로 공개하겠다는 예고를 정확히 옮겼습니다. 머스크 본인의 X 게시물은 발언과 게시일인 2024년 3월 11일을 확인해 주며, 로이터 보도는 Grok을 챗봇으로 설명합니다. 문맥도 공개 계획을 밝힌 것으로 서술해 실제 공개 여부와 구분합니다.",
+      "inputHash": "62cc15c5be6a0e919bcb4198420987b7e2e38f18eb183e578642377f69b15743",
+      "outputHash": "6ef84f9aeb1470033790667f21d20c00fe7873f94a07ed6496f100d642a0bd69"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/1767108624038449405",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1767108624038449405&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:18:13.725099+00:00",
+      "status": "ok",
+      "sha256": "410a50d31dacaacaebbcd3d0a211801163c4c5e3e29daca2adab44092b19ab28",
+      "excerpt": "elonmusk) 2024-03-11T08:41:41.000Z This week, @xAI will open source Grok X post by Elon Musk (@elonmusk)",
+      "locator": "일론 머스크(@elonmusk)의 X 게시물 본문 전체 (https://x.com/elonmusk/status/1767108624038449405)",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Elon Musk (@elonmusk)",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2024-03-11T08:41:41.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=39665944",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/39665944.json",
+      "checkedAt": "2026-12-04T15:18:13.725334+00:00",
+      "status": "ok",
+      "sha256": "40aa2369395d077e964ee919af9c02da0d6bac75c6b60e72fba23fc0b0886c1b",
+      "excerpt": "This week, xAI will open source Grok 2024-03-11T08:49:23+00:00 https://twitter.com/elonmusk/status/1767108624038449405 This week, xAI will open source Grok",
+      "locator": "Hacker News item 39665944",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "This week, xAI will open source Grok",
+      "sourceAuthor": "0xedb",
+      "sourcePublishedAt": "2024-03-11T08:49:23+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://finance.yahoo.com/news/elon-musk-says-ai-startup-090106014.html",
+      "fetchedUrl": "https://finance.yahoo.com/news/elon-musk-says-ai-startup-090106014.html",
+      "checkedAt": "2026-12-04T15:18:13.725453+00:00",
+      "status": "ok",
+      "sha256": "0fae7ade29dace9ac8a7fa0df8a4ca7de9780b02f29a6e2ce3430270e6c0910e",
+      "excerpt": "Elon Musk makes xAI's Grok chatbot open-source amid OpenAI spat 2024-03-11T11:57:11+00:00 Elon Musk makes xAI's Grok chatbot open-source amid OpenAI spat Reuters Updated March 11, 2024 2 min read (Reuters) - Elon Musk sa",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Elon Musk makes xAI's Grok chatbot open-source amid OpenAI spat",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2024-03-11T11:57:11+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-f7b875a5e6a9",
+  "decision": "verified",
+  "reason": "번역은 ‘이번 주’라는 시점과 @xAI가 Grok을 오픈소스로 공개하겠다는 예고를 정확히 옮겼습니다. 머스크 본인의 X 게시물은 발언과 게시일인 2024년 3월 11일을 확인해 주며, 로이터 보도는 Grok을 챗봇으로 설명합니다. 문맥도 공개 계획을 밝힌 것으로 서술해 실제 공개 여부와 구분합니다.",
+  "quoteDigest": "7a585f17f62df9579f443a0c5024b9d0a6f607f2b4587df2fa9fa6eb27d18d26"
+}
