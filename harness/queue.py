@@ -8,6 +8,9 @@ from zoneinfo import ZoneInfo
 
 from scripts.collect import candidate_url, social_post_key
 
+DAILY_LIMIT = 50
+SOCIAL_PRIORITY = 34
+
 
 def stamp():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -123,7 +126,7 @@ class Queue:
         job = self.get("issue-" + str(number))
         return int(bool(job and social_post_key(candidate_url(json.loads(job["payload"])["issue"]["body"]))))
 
-    def reserve(self, issue, limit=6, day=None):
+    def reserve(self, issue, limit=DAILY_LIMIT, day=None):
         day = day or seoul_day()
         with self.db:
             if self.db.execute("SELECT 1 FROM starts WHERE issue=?", (issue,)).fetchone():
@@ -134,7 +137,7 @@ class Queue:
             self.db.execute("INSERT INTO starts(issue,local_day,social) VALUES (?,?,?)", (issue, day, self._social_issue(issue)))
             return True
 
-    def prioritize(self, rows, people, *, priority=4, day=None):
+    def prioritize(self, rows, people, *, priority=SOCIAL_PRIORITY, day=None):
         """Resume started work, then fill reserved social slots and ordinary slots."""
         ranked = self.rotate(rows, people)
         started = {row[0] for row in self.db.execute("SELECT issue FROM starts")}

@@ -22,12 +22,20 @@ class QueueTests(unittest.TestCase):
         job = {"kind": "candidate", "issue": {"number": n, "title": "후보", "body": text}}
         return self.queue.put("issue-" + str(n), job)
 
-    def test_quota_once_per_issue_and_seoul_day(self):
+    def test_quota_upgrade_retains_six_starts_and_allows_44_more(self):
+        day = "2026-12-04"
         for n in range(1, 7):
-            self.assertTrue(self.queue.reserve(n, day="2026-12-04"))
-        self.assertFalse(self.queue.reserve(7, day="2026-12-04"))
-        self.assertTrue(self.queue.reserve(1, day="2026-12-04"))
-        self.assertTrue(self.queue.reserve(7, day="2026-12-05"))
+            self.assertTrue(self.queue.reserve(n, limit=6, day=day))
+        self.assertFalse(self.queue.reserve(7, limit=6, day=day))
+        self.queue.close()
+        upgraded = Queue(self.state / "queue.db")
+        self.addCleanup(upgraded.close)
+        for n in range(7, 51):
+            self.assertTrue(upgraded.reserve(n, day=day))
+        self.assertFalse(upgraded.reserve(51, day=day))
+        self.assertTrue(upgraded.reserve(1, day=day))
+        self.assertEqual(upgraded.db.execute("SELECT COUNT(*) FROM starts").fetchone()[0], 50)
+        self.assertTrue(upgraded.reserve(51, day="2026-12-05"))
 
     def test_distinct_people_before_second_candidate(self):
         rows = [self.issue(number, person) for number, person in [(1, "가"), (2, "가"), (3, "나")]]
@@ -161,20 +169,33 @@ class SocialQueueTests(unittest.TestCase):
         return {"title": "AI 인터뷰", "speakers": ["얀 르쿤"], "url": url,
                 "sources": [url], "profileUrl": "https://x.com/editor", "authorConfirmed": True}
 
-    def test_four_social_two_general_then_fallback(self):
+    def candidates(self, general, social):
         rows = []
-        for n in range(1, 11):
-            url = "https://example.org/story/" + str(n) if n < 4 else "https://threads.net/@alice/post/a" + str(n)
+        for n in range(1, general + social + 1):
+            url = f"https://example.org/story/{n}" if n <= general else f"https://threads.net/@alice/post/a{n}"
             issue = {"number": n, "title": "관련 자료", "body": "### 게시물 URL\n\n" + url}
             rows.append(self.queue.put("issue-" + str(n), {"kind": "candidate", "issue": issue}))
-        ranked = self.queue.prioritize(rows, [], day="2099-01-01")
-        chosen = [r["key"] for _, r in ranked if self.queue.reserve(int(r["key"].split("-")[1]), day="2099-01-01")]
-        self.assertEqual(chosen, ["issue-4", "issue-5", "issue-6", "issue-7", "issue-1", "issue-2"])
-        # Social alone can fill the unclaimed two ordinary slots.
-        ranked = self.queue.prioritize(rows[3:], [], day="2099-01-02")
-        self.assertEqual(len(ranked[:6]), 6)
-        two_reserved = self.queue.prioritize(rows[2:], [], day="2099-01-01")
-        self.assertEqual([r["key"] for _, r in two_reserved][4:6], ["issue-3", "issue-8"])
+        return rows
+
+    def reserve_ranked(self, rows, day):
+        selected = []
+        for _, row in self.queue.prioritize(rows, [], day=day):
+            n = json.loads(row["payload"])["issue"]["number"]
+            if self.queue.reserve(n, day=day):
+                selected.append(n)
+        return selected
+
+    def test_34_social_and_16_general(self):
+        selected = self.reserve_ranked(self.candidates(general=20, social=55), "2099-01-01")
+        self.assertEqual(selected, list(range(21, 55)) + list(range(1, 17)))
+
+    def test_unused_general_slots_fill_with_social(self):
+        selected = self.reserve_ranked(self.candidates(general=3, social=55), "2099-01-01")
+        self.assertEqual(selected, list(range(4, 38)) + [1, 2, 3] + list(range(38, 51)))
+
+    def test_unused_social_slots_fill_with_general(self):
+        selected = self.reserve_ranked(self.candidates(general=55, social=3), "2099-01-01")
+        self.assertEqual(selected, [56, 57, 58] + list(range(1, 48)))
 
     def test_specific_post_required_for_priority(self):
         self.assertIsNone(social_post_key(candidate_url("### 게시물 URL\n\nhttps://x.com/editor/")))
@@ -244,26 +265,18 @@ class SocialQueueTests(unittest.TestCase):
 
     def test_failed_started_jobs_dont_consume_new_or_shift_social_reserved_seats(self):
         day = "2099-01-05"
-        rows = []
-        for n in range(1, 11):
-            url = "https://example.org/news" if n in (1, 2, 3, 4) else f"https://x.com/host/status/{n}12345"
-            issue = {"number": n, "title": "자료", "body": "### 게시물 URL\n\n" + url}
-            rows.append(self.queue.put("issue-" + str(n), {"kind": "candidate", "issue": issue}))
-        # One general and two social reviews started before this tick; a failed one resumes.
-        for n in (1, 5, 6):
+        rows = self.candidates(general=20, social=45)
+        # One ordinary and two social reservations survive a failed earlier run.
+        for n in (1, 21, 22):
             self.assertTrue(self.queue.reserve(n, day=day))
             self.queue.update("issue-" + str(n), "error", error="temporary outage")
-        selected = []
-        for _, row in self.queue.prioritize(rows, [], day=day):
-            n = json.loads(row["payload"])["issue"]["number"]
-            if self.queue.reserve(n, day=day):
-                selected.append(n)
-        self.assertEqual(selected, [1,5,6,7,8,2])
+        selected = self.reserve_ranked(rows, day)
+        self.assertEqual(selected, [1, 21, 22] + list(range(23, 55)) + list(range(2, 17)))
         # Changes to an issue after a review started cannot reclassify the consumed seat.
-        revised = {"number":5,"title":"update","body":"### 게시물 URL\n\nhttps://example.org/changed"}
-        self.queue.put("issue-5", {"kind":"candidate","issue":revised})
+        revised = {"number":21,"title":"update","body":"### 게시물 URL\n\nhttps://example.org/changed"}
+        self.queue.put("issue-21", {"kind":"candidate","issue":revised})
         categories = self.queue.db.execute("SELECT social,COUNT(*) FROM starts GROUP BY social ORDER BY social").fetchall()
-        self.assertEqual([tuple(r) for r in categories], [(0,2),(1,4)])
+        self.assertEqual([tuple(r) for r in categories], [(0,16),(1,34)])
 
     def test_tick_preview_never_writes_live_health_registry_or_quota(self):
         from harness.cli import main
@@ -272,7 +285,7 @@ class SocialQueueTests(unittest.TestCase):
         from io import StringIO
         lead = self.lead(843829)
         packet = {"leads":[lead],"stats":{"allFailed":False},"failures":[]}
-        for n in range(1, 7):
+        for n in range(1, 51):
             self.queue.reserve(n)
         registry = self.state / "discovery/registry.json"
         registry.parent.mkdir()

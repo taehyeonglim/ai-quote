@@ -17,7 +17,7 @@ import tempfile
 import unicodedata
 from urllib.request import urlopen
 
-from .queue import Queue, digest, stamp
+from .queue import DAILY_LIMIT, Queue, digest, stamp
 from .social_queue import confirm_for_published, discover_daily, discovery_report
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +25,6 @@ REPO = "taehyeonglim/ai-quote"
 REMOTE = "https://github.com/" + REPO + ".git"
 DEFAULT_STATE = Path.home() / "Library/Application Support/ai-quote-harness"
 LABEL = "io.github.taehyeonglim.ai-quote"
-DAILY_LIMIT = 6
 TERMINAL = {"published", "held", "rejected"}
 
 
