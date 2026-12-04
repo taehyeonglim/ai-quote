@@ -1,0 +1,14 @@
+{
+  "name": "ai-quote-engagement",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test:runtime": "node test/workerd.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

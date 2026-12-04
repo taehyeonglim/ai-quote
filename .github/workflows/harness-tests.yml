@@ -8,7 +8,8 @@ on:
       - 'tests/**'
       - 'src/**'
       - 'editorial/**'
-      - 'public/portraits/**'
+      - 'public/**'
+      - 'worker/**'
       - 'package*.json'
       - '.github/workflows/*.yml'
   pull_request:
@@ -35,3 +36,5 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node --test tests/*.test.mjs
+      - run: npm ci && npm test && npm run test:runtime
+        working-directory: worker

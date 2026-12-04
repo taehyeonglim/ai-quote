@@ -2,6 +2,7 @@
 import Layout from "../../components/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import { dateLabel } from "../../data/date-label.mjs";
+import { quotePreviewPath } from "../../data/social-preview.mjs";
 import { cardIds } from "../../data/card-records";
 import {
   allQuotes,
@@ -41,8 +42,8 @@ const reviewedDay = reviewedAt?.slice(0, 10);
   description={
     withdrawn || rechecking ? notice + " · " + q.reviewNote : q.context
   }
-  photo={p.id}
-  cardImage={cardIds.has(q.id) ? path("cards/" + q.id + ".png") : undefined}
+  previewImage={cardIds.has(q.id) ? path(quotePreviewPath(q)) : undefined}
+  previewAlt={cardIds.has(q.id) ? p.name + " — " + q.ko : undefined}
   active="archive"
 >
   <a class="crumb" href={path("archive/")}>

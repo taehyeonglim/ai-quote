@@ -273,8 +273,15 @@ def live_revision(gh, merge, records):
             if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
                 return False
             png = get_public(f'cards/{q["id"]}.png', merge)
-            return hashlib.sha256(png).hexdigest() == expected
-        return "png" in row and row["png"] is None
+            if hashlib.sha256(png).hexdigest() != expected:
+                return False
+            image_path = f'social/quotes/{q["id"]}.png'
+        else:
+            if "png" not in row or row["png"] is not None:
+                return False
+            image_path = "social/brand.png"
+        expected_preview = row.get("preview")
+        return bool(expected_preview and hashlib.sha256(get_public(image_path, merge)).hexdigest() == expected_preview)
     try:
         with ThreadPoolExecutor(max_workers=5) as pool:
             if all(pool.map(check, records)):

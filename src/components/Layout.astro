@@ -1,15 +1,21 @@
 ---
 import { path } from "../data/archive";
+import { PREVIEW_WIDTH, PREVIEW_HEIGHT } from "../data/social-preview.mjs";
 import Icon from "./Icon.astro";
 import "../styles/site.css";
 const {
   title = "AI Quote — 인공지능을 말한 사람들",
   description = "인공지능을 말한 사람들. 인터뷰, 연설, 소셜 게시물에서 발언의 원문과 맥락을 따라 읽는 아카이브.",
-  photo = "elon-musk",
-  cardImage,
+  previewImage,
+  previewAlt,
   active = "",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const home = active === "home";
+const imageUrl = new URL(previewImage || path("social/" + (home ? "home" : "brand") + ".png"), Astro.site).href;
+const imageAlt = previewAlt || (home
+  ? "AI Quote · 일론 머스크, 페이페이 리, 제프리 힌튼의 초상"
+  : "AI Quote · 인공지능 발언 아카이브");
 const report =
   "https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml";
 ---
@@ -23,23 +29,26 @@ const report =
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={path("favicon.svg")} />
+    <link rel="icon" type="image/png" sizes="16x16" href={path("favicon-16.png")} />
+    <link rel="icon" type="image/png" sizes="32x32" href={path("favicon-32.png")} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={path("favicon.svg")} />
+    <link rel="apple-touch-icon" sizes="180x180" href={path("apple-touch-icon.png")} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:site_name" content="AI Quote" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta
-      property="og:image"
-      content={new URL(cardImage || path("portraits/" + photo + ".webp"), Astro.site).href}
-    />
-    {cardImage && <>
-      <meta property="og:image:width" content="1080" />
-      <meta property="og:image:height" content="1350" />
-      <meta property="og:image:alt" content={title} />
-    </>}
-    <meta name="twitter:card" content={cardImage ? "summary_large_image" : "summary"} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(PREVIEW_WIDTH)} />
+    <meta property="og:image:height" content={String(PREVIEW_HEIGHT)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
   </head>
   <body>
     <a class="skip" href="#main">
@@ -73,8 +82,34 @@ const report =
     <footer class="shell">
       <span class="footname">AI QUOTE</span>
       <span>인공지능 발언 아카이브</span>
+      <div class="visit-totals" aria-label="방문자 수" title="한국 시간 기준, 같은 브라우저는 하루 한 번 집계합니다.">
+        <span>오늘 방문 <strong data-visit-today>—</strong></span>
+        <span>누적 방문 <strong data-visit-total>—</strong></span>
+        <small data-visit-status role="status"></small>
+      </div>
       <a href={path("about/")}>편집 기준 · 사진 출처</a>
-      <a href="https://github.com/taehyeonglim/ai-quote">GitHub ↗</a>
+      <a href="https://github.com/taehyeonglim/ai-quote">프로젝트 GitHub ↗</a>
+      <a class="footer-credit" href="https://github.com/taehyeonglim">제작 임태형 · 전주교육대학교 <Icon name="outside" size={12} /></a>
     </footer>
+    <script>
+      import { engagementConfigured, getVisitor, visitCounts } from "../lib/engagement-client";
+      const today = document.querySelector<HTMLElement>("[data-visit-today]")!;
+      const total = document.querySelector<HTMLElement>("[data-visit-total]")!;
+      const status = document.querySelector<HTMLElement>("[data-visit-status]")!;
+      async function updateVisits() {
+        try {
+          if (!engagementConfigured) throw new Error("서비스 미설정");
+          const counts = await visitCounts(await getVisitor());
+          today.textContent = counts.today.toLocaleString("ko-KR");
+          total.textContent = counts.total.toLocaleString("ko-KR");
+          status.textContent = "";
+        } catch {
+          status.textContent = "집계 연결 대기";
+        }
+      }
+      void updateVisits();
+      window.addEventListener("pageshow", (event) => { if (event.persisted) void updateVisits(); });
+      window.addEventListener("online", updateVisits);
+    </script>
   </body>
 </html>

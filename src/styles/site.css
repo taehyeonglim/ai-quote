@@ -788,14 +788,6 @@ footer a:first-of-type {
   line-height: 1.12;
   letter-spacing: -0.066em;
 }
-.gallery-credit {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--soft);
-  font-size: 13px;
-}
-.gallery-credit:hover,
 .card-open:hover {
   color: var(--lime);
 }
@@ -940,9 +932,6 @@ footer a:first-of-type {
     gap: 8px;
     margin-bottom: 16px;
   }
-  .gallery-credit {
-    font-size: 12px;
-  }
   .gallery-toolbar {
     padding-block: 10px;
     margin-bottom: 15px;
@@ -961,4 +950,47 @@ footer a:first-of-type {
   .card-actions :is(a, button) {
     min-height: 42px;
   }
+}
+
+.gallery-order, .sort-filter, .visit-totals, .footer-credit {
+  display: flex;
+  align-items: center;
+}
+.gallery-order { margin-left: auto; gap: 13px; }
+.sort-filter { margin: 0; padding: 2px; border: 1px solid var(--line); border-radius: 5px; }
+.sort-filter label { position: relative; cursor: pointer; }
+.sort-filter span { display: block; padding: 4px 10px; border-radius: 3px; color: var(--soft); font-size: 13px; }
+.sort-filter input:checked + span { color: var(--lime); background: #243222; }
+.sort-filter input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 2px; }
+.sort-filter input:disabled + span { color: #909a8c; cursor: default; }
+.engagement-status:not(:empty) {
+  margin: -5px 0 15px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.card-actions { justify-content: flex-start; }
+.card-actions .card-heart {
+  gap: 5px;
+  color: #cad5c2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.card-heart:disabled { color: var(--muted); cursor: default; }
+.card-heart[aria-pressed="true"] { color: var(--lime); }
+.card-heart[aria-pressed="true"] svg { fill: currentColor; }
+.card-heart:not(:disabled):hover { background: #253322; }
+.card-open { margin-left: auto; }
+.heart-feedback:not(:empty) { margin: 1px 18px 10px; color: var(--soft); font-size: 12px; }
+.visit-totals { flex-wrap: wrap; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+.visit-totals strong { color: var(--text); font-family: var(--mono); font-weight: 500; }
+.visit-totals small { font-size: 11px; }
+.footer-credit { gap: 4px; }
+.footer-credit:hover { color: var(--lime); }
+@media (max-width: 640px) {
+  .gallery-order { width: 100%; justify-content: space-between; }
+  .gallery-summary { margin-left: 0; }
+  .visit-totals { flex-basis: 100%; }
+  .card-actions { gap: 2px; }
+  .card-actions .card-heart { padding-inline: 7px; }
+  .card-actions .card-open { padding-inline: 5px; }
 }

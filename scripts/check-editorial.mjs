@@ -1,4 +1,4 @@
-import { checkCard, checkCardInventory } from "./check-card.mjs";
+import { checkCard, checkCardInventory, checkQuotePreview, checkArchivePreviews } from "./check-card.mjs";
 import { digest, evidenceFor, normalized, status } from "../src/data/editorial-evidence.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -107,8 +107,11 @@ function run() {
     for (const item of evidence) {
       const quoteId = item.quoteId;
       const q = after.find(q => q.id === quoteId);
-      checkCard(q, item, people.find(p => p.id === q.person));
-      checkRendered(q, readFileSync("dist/quotes/" + quoteId + "/index.html", "utf8"));
+      const person = people.find(p => p.id === q.person);
+      const png = checkCard(q, item, person);
+      const html = readFileSync("dist/quotes/" + quoteId + "/index.html", "utf8");
+      checkQuotePreview(q, png, person, html);
+      checkRendered(q, html);
     }
   } else if (mode === "--release") {
     const commit = process.env.GITHUB_SHA;
@@ -122,10 +125,13 @@ function run() {
       checkReleaseRecord(q, evidence, pending);
       const html = readFileSync("dist/quotes/" + q.id + "/index.html");
       checkRendered(q, html.toString("utf8"));
-      const png = checkCard(q, evidence, people.find(p => p.id === q.person));
-      quotes[q.id] = {record: digest(q), html: hash(html), png};
+      const person = people.find(p => p.id === q.person);
+      const png = checkCard(q, evidence, person);
+      const preview = checkQuotePreview(q, png, person, html.toString("utf8"));
+      quotes[q.id] = {record: digest(q), html: hash(html), png, preview};
     }
     checkCardInventory(quotes);
+    checkArchivePreviews(quotes);
     writeFileSync("dist/editorial-release.json", JSON.stringify({commit, quotes}));
   } else {
     throw Error("Use --bundle, --paths BASE HEAD, --pr BASE HEAD, or --release");

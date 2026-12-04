@@ -8,6 +8,14 @@
 
 홈에서 인물을 선택하고 **이미지 복사**를 누르면 사진, 한국어 번역, 영어 원문과 출처가 담긴 1080 × 1350 PNG를 가져갈 수 있습니다. 복사를 지원하지 않는 브라우저에서는 같은 이미지를 다운로드할 수 있습니다. 출처 검증과 번역 감수를 마친 발언만 공유용 카드로 제공합니다.
 
+카드는 기본적으로 하트가 많은 순서로 표시하며, 동률이면 최근 발언을 먼저 보여줍니다. 한 브라우저에서 카드마다 하트를 한 번 주거나 취소할 수 있습니다. 푸터의 오늘 방문은 한국 시간 하루 동안의 고유 브라우저 수이고, 누적 방문은 일별 방문 수의 합입니다. 집계는 2026년 12월 4일부터 시작했습니다.
+
+## 방문·하트 집계 운영
+
+정적 페이지는 GitHub Pages에서 제공하고 공유 집계는 전용 Cloudflare Worker와 D1이 처리합니다. 공개 API 주소는 `src/data/engagement-config.json`에 있습니다. 로컬 테스트에서는 `PUBLIC_ENGAGEMENT_API`로 주소를 지정할 수 있습니다. 브라우저 식별자는 방문일별·카드별로 서버에서 HMAC 처리하며, 비밀키는 Worker의 `VISITOR_HMAC_KEY`에 보관합니다. 키를 변경하면 기존 브라우저의 하트를 인식할 수 없으므로 일반 배포에서는 기존 바인딩을 유지합니다.
+
+집계 서버를 변경한 뒤에는 `worker/`에서 `npm ci`, `npm test`, `npx wrangler d1 migrations apply ai-quote-engagement --remote`, `npm run deploy` 순으로 테스트와 배포를 진행합니다.
+
 ## 편집 과정
 
 1. 로그인된 Mac의 Codex가 매일 X와 Threads에서 발언을 공유한 개별 게시물을 찾습니다. Threads의 `@choi.openai`와 X의 `@tsarnick`부터 시작하고, 여섯 인물의 한영 이름과 주제를 조합해 다른 계정과 외부 글에 실린 게시물 링크도 탐색합니다. 별도로 GitHub Actions가 매일 오전 6시 23분(한국 시간)에 Lex Fridman·BBC·Guardian 피드와 Hacker News 검색에서 [후보 이슈](https://github.com/taehyeonglim/ai-quote/issues?q=label%3Acandidate)를 모읍니다. [제보 양식](https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml)으로 개별 게시물을 추가할 수 있습니다.

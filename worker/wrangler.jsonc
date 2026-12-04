@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-quote-engagement",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "PAGES_ORIGIN": "https://taehyeonglim.github.io" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ai-quote-engagement", "database_id": "c5ce984d-c30d-4d75-a503-8de8f6fd70e4", "migrations_dir": "migrations" }
+  ],
+  "triggers": { "crons": ["18 16 * * *"] }
+}

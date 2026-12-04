@@ -143,11 +143,12 @@ class PublicationTest(unittest.TestCase):
         merge = "3" * 40
         manifest = {"commit": merge, "quotes": {r["quote"]["id"]: {
             "html": sha256(b"expected page").hexdigest(), "record": pub.digest(r["quote"]),
-            "png": sha256(b"expected card").hexdigest()}}}
-        for web, card, expected in [(b"expected page", b"expected card", merge),
-                                    (b"other page", b"expected card", None),
-                                    (b"expected page", b"stale card", None)]:
-            with patch.object(pub, "get_public", side_effect=[json.dumps(manifest).encode(), web, card]):
+            "png": sha256(b"expected card").hexdigest(), "preview": sha256(b"preview").hexdigest()}}}
+        for web, card, preview, expected in [(b"expected page", b"expected card", b"preview", merge),
+                                             (b"other page", b"expected card", b"preview", None),
+                                             (b"expected page", b"stale card", b"preview", None),
+                                             (b"expected page", b"expected card", b"other preview", None)]:
+            with patch.object(pub, "get_public", side_effect=[json.dumps(manifest).encode(), web, card, preview]):
                 self.assertEqual(pub.live_revision(Mock(), merge, [r]), expected)
         manifest["quotes"][r["quote"]["id"]]["record"] = "different"
         with patch.object(pub, "get_public", return_value=json.dumps(manifest).encode()) as fetch:

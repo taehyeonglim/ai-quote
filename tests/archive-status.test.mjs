@@ -13,6 +13,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { quotePreviewPath } from "../src/data/social-preview.mjs";
+import { checkPreviewMeta } from "../scripts/check-card.mjs";
 import { isCardEligible } from "../src/data/card.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -111,7 +113,15 @@ test("only verified quotes appear as share cards and other records retain their 
   assert.ok(home.includes("/cards/" + published.id + ".png"));
   assert.ok(home.includes("/quotes/" + published.id + "/"));
   assert.match(home, /data-count>1<\/strong>/);
-  assert.match(home, /href="https:\/\/taehyeonglim.github.io\/cv\/"/);
+  assert.match(home, /class="card-heart"[^>]*aria-pressed="false"/);
+  assert.match(home, /name="sort" value="hearts"/);
+  for (const html of [home, archive, profile]) {
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] || "";
+    assert.match(footer, /data-visit-today/);
+    assert.match(footer, /data-visit-total/);
+    assert.match(footer, /href="https:\/\/github.com\/taehyeonglim">제작 임태형/);
+    assert.ok(!html.includes("taehyeonglim.github.io/cv/"));
+  }
   assert.match(archive, /id="total">3<\/b>/);
   const checkedPage = await detail(rechecking);
   assert.match(checkedPage, /data-status="rechecking"/);
@@ -127,4 +137,23 @@ test("only verified quotes appear as share cards and other records retain their 
   assert.ok(
     !noticePage.includes(withdrawn.ko) && !noticePage.includes(withdrawn.en),
   );
+  checkPreviewMeta(home, "social/home.png");
+  checkPreviewMeta(archive, "social/brand.png");
+  checkPreviewMeta(await detail(published), quotePreviewPath(published));
+  const previews = path.join(dir, "dist/social");
+  for (const q of [held, rechecking, withdrawn]) {
+    checkPreviewMeta(await detail(q), "social/brand.png");
+    await assert.rejects(readFile(path.join(previews, "quotes", q.id + ".png")), {code: "ENOENT"});
+  }
+  for (const file of ["home.png", "brand.png", "quotes/" + published.id + ".png"]) {
+    const pic = await readFile(path.join(previews, file));
+    assert.deepEqual([pic.readUInt32BE(16), pic.readUInt32BE(20)], [1200, 630]);
+  }
+  const copy = await readFile(path.join(dir, "dist/cards", published.id + ".png"));
+  assert.deepEqual([copy.readUInt32BE(16), copy.readUInt32BE(20)], [1080, 1350]);
+  for (const [name, size] of [["favicon-16",16], ["favicon-32",32], ["apple-touch-icon",180]]) {
+    const icon = await readFile(path.join(dir, "dist", name + ".png"));
+    assert(home.includes('/ai-quote/' + name + '.png'));
+    assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [size, size]);
+  }
 });

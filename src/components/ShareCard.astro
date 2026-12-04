@@ -10,6 +10,8 @@ const picture = path("cards/" + q.id + ".png");
 <article
   class="share-card"
   data-speaker={q.person}
+  data-slug={q.id}
+  data-date={q.date}
   aria-labelledby={"card-" + q.id}
 >
   <h2 class="sr" id={"card-" + q.id}>
@@ -33,6 +35,9 @@ const picture = path("cards/" + q.id + ".png");
     </figcaption>
   </figure>
   <div class="card-actions">
+    <button class="card-heart" type="button" disabled aria-pressed="false" aria-label="하트 수 확인 중">
+      <Icon name="heart" size={17} /><span data-hearts>—</span>
+    </button>
     <button class="card-save" type="button" hidden>
       <Icon name="copy" size={16} />
       이미지 복사
@@ -49,6 +54,7 @@ const picture = path("cards/" + q.id + ".png");
       발언·출처 보기 <Icon name="arrow" size={16} />
     </a>
   </div>
+  <p class="heart-feedback" role="status" aria-atomic="true"></p>
   <p class="share-feedback" role="status" aria-atomic="true"></p>
 </article>
 <script>
