@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-b20999a971c6",
+  "quoteDigest": "17e4e406a2a6ac04ce7ca545db0bd41e3a8b1715385ee53f5b13174c942022b0",
+  "evidenceDigest": "183702549f2b785a34e5d9079eb884a7c1a678b1292099006a862773de67c204",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T18:00:41.391860+00:00",
+  "familyId": "family-aefe5652b73b620b",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "기존에 이해해 온 의미의 범용인공지능을 만드는 방법을 안다고 확신했지만, 세계 재현의 정확도나 행동 결과를 예측하고 계획하는 구체적 능력은 언급하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "범용인공지능을 만드는 방법에 대한 자신감을 밝힌 발언이다. 개발 속도나 공개 조건을 조정하자는 제안도, AI의 행동이나 동기에 개입하자는 제안도 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-f77e1f6ef7a0",
+    "quoteDigest": "7db05c212a50740583f8bee40ce3ed8824c04485ac6c8694e4b440c544a1ae79",
+    "reason": "두 사람 모두 범용인공지능 개발을 이야기한다. 올트먼은 이제 만드는 방법을 안다고 확신했고, 허사비스는 평생 그 목표를 향해 일해 왔다고 말했다."
+  },
+  "source": {
+    "url": "https://blog.samaltman.com/reflections",
+    "fetchedUrl": "https://blog.samaltman.com/reflections",
+    "checkedAt": "2026-12-04T18:00:27.655556+00:00",
+    "sha256": "dbd084776bc8d5bac745d5794ebd0c529a6a97075ed8a812b5d8d4c6b087487e",
+    "reviewHash": "dbd084776bc8d5bac745d5794ebd0c529a6a97075ed8a812b5d8d4c6b087487e",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "a4e2dcf94751a9d6bdbf39d5c37eff78c35e2408b713a5cbc091abc06a0e36ea",
+      "outputHash": "8597350dabe607540527f23e9ed6e326a1be582b8fd517258c46541229b2e899",
+      "decision": "proposed",
+      "reason": "범용인공지능을 만드는 방법을 안다는 확신을 표현했다. 모델의 구체적 능력을 입증하거나 개발과 운영에 적용할 조치를 제시한 발언은 아니다."
+    },
+    "review": {
+      "inputHash": "ae76f5576c18e56c9c4367ddd85f2ec3f33f7ee4d0d20d3412e0ae7fba5158c1",
+      "outputHash": "0799738e259522f697d457d3c37ba61f104f9e63b845368edc72f43b0de37ee3",
+      "decision": "approved",
+      "reason": "범용인공지능을 만드는 방법을 안다는 확신을 밝힌다. 세계를 재현하거나 환경과 상호작용하는 구체적 능력도, 개발·공개 조건이나 행동·동기에 대한 개입 방안도 제시하지 않는다. 허사비스가 평생 범용인공지능 개발을 목표로 일해 왔다는 발언과 주제가 맞닿는다."
+    }
+  },
+  "placementDigest": "1c90ba6cb7ebeb6cd1635a360b8ba00319e02ed5c1e2f740eff6aa94b6fbf0b7"
+}

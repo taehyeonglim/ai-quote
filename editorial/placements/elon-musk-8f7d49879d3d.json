@@ -1,0 +1,54 @@
+{
+  "quoteId": "elon-musk-8f7d49879d3d",
+  "quoteDigest": "2db83fe2b4d7f1873ce97964deb0de7bb613b9916fe4570c6bda75a5864716c7",
+  "evidenceDigest": "bcc9b06b301a1f30f17067dca2eff318ff95c357adfd0bb0deced525a3400fa0",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T18:00:05.655372+00:00",
+  "familyId": "g23",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "기업의 소프트웨어 경쟁 우위가 사라진다는 주장에는 세계 재현의 정확도나 행동 결과를 예측하고 계획하는 능력에 관한 설명이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "초지능이 기업 경쟁에 미칠 영향을 단정했다. 개발·공개 조건을 바꾸거나 AI의 행동과 동기에 개입하자는 제안은 하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "satya-nadella-8a6320fd1de0",
+    "quoteDigest": "d6d7912d3edb3164325d017d6acfd1858e6b75ec4978882734f049b67ca59fcf",
+    "reason": "두 발언 모두 AI가 가져올 경제적 변화를 내다본다. 머스크는 초지능이 기업의 소프트웨어 경쟁 우위를 없앤다고 보고, 나델라는 AI의 효율과 접근성이 높아지면 사용이 급증해 AI가 범용 상품이 된다고 본다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2126491449722302494",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126491449722302494&token=1&lang=en",
+    "checkedAt": "2026-12-04T17:59:45.790648+00:00",
+    "sha256": "b132bc810477c9203250726880d4e1acdb65ba55a0f3e3d58f988765e74a3cc6",
+    "reviewHash": "b132bc810477c9203250726880d4e1acdb65ba55a0f3e3d58f988765e74a3cc6",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "1f5694d52d2f7e24faa5b4f0243ed7564365f9ea55523f0df2ee0bdaf34bf894",
+      "outputHash": "cfd610d9007ff305eb9b9dcac20a7462b4ba10d6668fdb7466a00654558224cb",
+      "decision": "proposed",
+      "reason": "초지능이 기업의 소프트웨어 경쟁 우위를 없앤다는 경제적 전망이다."
+    },
+    "review": {
+      "inputHash": "4b807e47c4e672dee5ad8b129fae6d878f94622fb296a52bd7173a53890eed93",
+      "outputHash": "0a49cb378ea2b6cb773f17ba84d6381cb39dd4cb0244d5401909da9b408b745f",
+      "decision": "approved",
+      "reason": "초지능이 기업의 소프트웨어 경쟁 우위를 없앤다는 전망만으로는 세계를 다루는 능력이나 AI 통제 방식을 판단할 수 없다. AI 사용이 급증해 범용 상품이 된다는 나델라의 전망과도 정확히 비교했다."
+    }
+  },
+  "placementDigest": "6a5e76b913af491a3297e8b9de2b0130c14e62eb3b9f8ad4daee7c022f8b2c82"
+}

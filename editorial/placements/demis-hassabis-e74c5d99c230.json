@@ -1,0 +1,54 @@
+{
+  "quoteId": "demis-hassabis-e74c5d99c230",
+  "quoteDigest": "8581b923653e0aaf59960bb09beff28033ee2804f9c52e5f88d0754fa91e455b",
+  "evidenceDigest": "e88db788e353f31583dc4c2a53fe3dce07b77ec87b7220e89a8e12a759e034d8",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T18:00:05.654667+00:00",
+  "familyId": "family-89d17bdff073bf36",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI 발전이 빨라진다는 말에서 세계를 얼마나 충실하게 재현하는지, 환경에 어떻게 작용하는지는 알 수 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "인간의 감독과 상황에 맞춰 바뀌는 안전·보안 기준이 중요하다고 했다. 무엇을 감시하거나 제지할지, 개발이나 공개에 어떤 조건을 둘지는 밝히지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-76e54a7e79f3",
+    "quoteDigest": "7478fd2216ad1fbe9160d1845ac045e9f0359209b9002409cbf6d1d1c1a05c85",
+    "reason": "두 발언 모두 AI 위험을 줄이기 위한 감독을 다룬다. 이 발언은 인간의 감독과 안전·보안 기준의 중요성을 강조하고, 비교 발언은 감독용 AI가 다른 에이전트들을 지켜보며 안전한 범위 안에 있도록 돕는 방안을 제시한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2127511081652568507",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2127511081652568507&token=1&lang=en",
+    "checkedAt": "2026-12-04T17:59:44.056701+00:00",
+    "sha256": "1d52da899bd5d09c0b139466a89fce80ad9bbcc94f73f1fc8fbfc30e0a2f6021",
+    "reviewHash": "1d52da899bd5d09c0b139466a89fce80ad9bbcc94f73f1fc8fbfc30e0a2f6021",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "1f5694d52d2f7e24faa5b4f0243ed7564365f9ea55523f0df2ee0bdaf34bf894",
+      "outputHash": "0f12fb1dd7e30c94a05ce400a8556f987a76c26d479202cead5e8cce800c85e9",
+      "decision": "proposed",
+      "reason": "AI의 잠재력을 살리며 위험을 관리해야 한다는 원칙을 제시했다. 모델이 세계를 다루는 능력이나 구체적인 안전 조치는 언급하지 않았다."
+    },
+    "review": {
+      "inputHash": "4b807e47c4e672dee5ad8b129fae6d878f94622fb296a52bd7173a53890eed93",
+      "outputHash": "01d59f0066ad2822cd8f213be80b2458c56f993fbb93b20f952192b666cf2dd9",
+      "decision": "approved",
+      "reason": "인간의 감독과 안전·보안 기준이 중요하다고 했지만, AI가 세계를 어떻게 다루는지나 감독이 어떤 행동 또는 개발 조건에 적용되는지는 밝히지 않았다. 다른 에이전트를 지켜보는 감독용 AI와의 비교가 적절하다."
+    }
+  },
+  "placementDigest": "8863e3290f728cab1897570bb896630405afd3463ca6bae6c51a2c4f167d1ad3"
+}
