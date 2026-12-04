@@ -850,5 +850,20 @@
     "ko": "저는 지금까지 수백 쪽에 달하는 에세이를 써 왔으며, 그 글들을 관통하는 한 가지 주제는 AI를 정당한 민주적 절차에 따라 통제해야 한다는 것입니다.",
     "context": "다리오 아모데이는 2026년 11월 25일(UTC) X에서 AI에 인간의 의사결정권을 넘기는 문제를 다룬 악시오스 보도에 반박했다. 그는 인간이 AI에 자유의지를 넘겨야 한다는 견해를 부인하고, AI에 통치권을 넘기는 문제와 AI로 특정 업무를 자동화하는 문제를 구분했다.",
     "topic": "AI의 민주적 통제"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "I’ve been working towards AGI my whole life",
+    "date": "2026-08-05",
+    "dateKind": "posted",
+    "url": "https://x.com/demishassabis/status/2085034334914769203",
+    "source": "데미스 허사비스 X 게시물 · 구글 딥마인드 의장 취임 발표",
+    "sharedUrl": "https://x.com/demishassabis/status/2085034334914769203",
+    "sharedDate": "2026-08-05",
+    "sharedLabel": "X · @demishassabis",
+    "id": "demis-hassabis-f77e1f6ef7a0",
+    "ko": "저는 평생 범용인공지능(AGI)을 목표로 노력해 왔습니다.",
+    "context": "데미스 허사비스는 2026년 8월 5일 X 게시물에서 구글 딥마인드 의장과 알파벳 최고과학자라는 새 역할을 맡는다고 발표하며, 범용인공지능이 평생 추구해 온 목표라고 밝혔다. 그는 새 역할을 통해 장기 전략에 집중하고 과학적 돌파구를 앞당기는 데 힘쓸 수 있을 것이라고 설명했다.",
+    "topic": "범용인공지능"
   }
 ]
