@@ -1,0 +1,68 @@
+[
+  {
+    "id": "elon-musk",
+    "name": "일론 머스크",
+    "english": "Elon Musk",
+    "role": "xAI 창업자",
+    "bio": "AI의 발전 속도와 일자리, 초지능 시대의 위험에 대해 공개적으로 발언해 왔다.",
+    "artist": "Gage Skidmore",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg"
+  },
+  {
+    "id": "yann-lecun",
+    "name": "얀 르쿤",
+    "english": "Yann LeCun",
+    "role": "딥러닝 연구자",
+    "bio": "합성곱 신경망을 개척한 연구자. 기계가 세계를 학습하는 방식과 공개 모델의 역할을 논한다.",
+    "artist": "Jérémy Barande",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg"
+  },
+  {
+    "id": "geoffrey-hinton",
+    "name": "제프리 힌튼",
+    "english": "Geoffrey Hinton",
+    "role": "신경망 연구자",
+    "bio": "인공 신경망 연구로 2024년 노벨 물리학상을 공동 수상했다. AI의 통제 가능성을 공개적으로 묻는다.",
+    "artist": "Cmichel67",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg"
+  },
+  {
+    "id": "sam-altman",
+    "name": "샘 올트먼",
+    "english": "Sam Altman",
+    "role": "OpenAI 공동창업자",
+    "bio": "AI의 연산 비용과 보급 속도, 기술의 경제적 효과를 글과 인터뷰에서 다룬다.",
+    "artist": "首相官邸ホームページ / Office of the Prime Minister of Japan Official Website",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg"
+  },
+  {
+    "id": "fei-fei-li",
+    "name": "페이페이 리",
+    "english": "Fei-Fei Li",
+    "role": "컴퓨터 비전 연구자",
+    "bio": "ImageNet 프로젝트를 이끌었다. 기계가 공간을 이해하고 행동하는 데 필요한 능력을 연구한다.",
+    "artist": "ITU Pictures",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg"
+  },
+  {
+    "id": "demis-hassabis",
+    "name": "데미스 허사비스",
+    "english": "Demis Hassabis",
+    "role": "DeepMind 공동창업자",
+    "bio": "게임에서 과학 연구까지 학습 시스템의 적용 범위를 넓혀 왔다. 단백질 구조 예측 연구로 2024년 노벨 화학상을 공동 수상했다.",
+    "artist": "John Sears",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg"
+  }
+]

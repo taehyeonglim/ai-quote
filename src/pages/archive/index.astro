@@ -1,0 +1,35 @@
+---
+import Layout from '../../components/Layout.astro';
+import Entries from '../../components/Entries.astro';
+import Icon from '../../components/Icon.astro';
+import {people,quotes,latest} from '../../data/archive';
+---
+<Layout active="archive" title="발언 아카이브 · AI Quote"><div class="pagehead"><div class="kicker"><i></i> QUOTE ARCHIVE</div><h1>발언 아카이브</h1></div>
+<form class="filters" role="search"><label class="search"><Icon name="search"/><input name="q" type="search" aria-label="발언 검색" placeholder="이름, 키워드, 영어 원문 검색"/></label>
+<label><span class="sr">인물 선택</span><select name="person"><option value="">모든 인물</option>{people.map(p=><option value={p.id}>{p.name}</option>)}</select></label>
+<label><span class="sr">주제 선택</span><select name="topic"><option value="">모든 주제</option>{[...new Set(quotes.map(q=>q.topic))].map(t=><option>{t}</option>)}</select></label><button type="reset">초기화</button></form>
+<p class="result" role="status">발언 <b id="total">{quotes.length}</b>건 · 최신순</p><Entries items={latest(quotes)}/><p id="empty" hidden>검색 결과가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
+</Layout>
+<script>
+const form=document.querySelector<HTMLFormElement>('.filters')!;
+const input=form.elements.namedItem('q') as HTMLInputElement;
+const person=form.elements.namedItem('person') as HTMLSelectElement;
+const topic=form.elements.namedItem('topic') as HTMLSelectElement;
+const params=new URLSearchParams(location.search);
+for(const field of [input,person,topic])field.value=params.get(field.name)||'';
+function filter(){
+ const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ let count=0;
+ for(const el of document.querySelectorAll<HTMLElement>('[data-entry]')){
+   el.hidden=!(terms.every(word=>el.dataset.search!.includes(word))&&(!person.value||person.value===el.dataset.person)&&(!topic.value||topic.value===el.dataset.topic));
+   if(!el.hidden)count++;
+ }
+ document.querySelector('#total')!.textContent=String(count);
+ document.getElementById('empty')!.hidden=count!==0;
+ const query=new URLSearchParams();
+ for(const field of [input,person,topic])if(field.value)query.set(field.name,field.value);
+ history.replaceState(null,'',location.pathname+(query.size?'?'+query:''));
+}
+form.addEventListener('submit',e=>{e.preventDefault();filter()});form.addEventListener('input',filter);
+form.addEventListener('reset',event=>{event.preventDefault();input.value='';person.value='';topic.value='';filter();});filter();
+</script>

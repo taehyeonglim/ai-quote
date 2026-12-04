@@ -1,0 +1,25 @@
+---
+import Layout from '../../components/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import {quotes,profile,path,displayDate,timecode} from '../../data/archive';
+export function getStaticPaths(){return quotes.map(q=>({params:{id:q.id},props:{q}}))}
+const {q}=Astro.props;const p=profile(q.person);
+---
+<Layout title={p.name+' “'+q.ko+'” · AI Quote'} description={q.context} photo={p.id} active="archive">
+<a class="crumb" href={path('archive/')}>← 발언 아카이브</a>
+<article class="detail"><div class="kicker"><i></i> QUOTE RECORD <span class="slash">/</span> {q.topic}</div><div class="bigmark" aria-hidden="true">“</div><h1>{q.ko}</h1>
+<div class="detailmeta"><a class="personchip" href={path('people/'+p.id+'/')}><img src={path('portraits/'+p.id+'.webp')} alt=""/><strong>{p.name}</strong><Icon name="right" size={13}/></a><span>{q.dateKind} <time datetime={q.date}>{displayDate(q.date)}</time></span></div>
+<div class="detailgrid"><div><section><h2>영어 원문</h2><blockquote lang="en">{q.en}</blockquote></section><section><h2>발언의 맥락</h2><p>{q.context}</p></section></div>
+<aside><h2>근거 자료</h2>{q.video&&<a class="source" href={q.video}><Icon name="play"/><span><b>원본 영상 보기</b><small>{typeof q.seconds==='number'?timecode(q.seconds)+'부터 재생':'전체 연설'}</small></span><Icon name="outside" size={15}/></a>}
+<a class="source" href={q.url}><Icon name="file"/><span><b>{q.url===q.sharedUrl?'당사자 원문 보기':'원문 읽기'}</b><small>{q.source}</small></span><Icon name="outside" size={15}/></a>
+<div class="shareinfo"><h3>소셜 게시 기록</h3><a class="source" href={q.sharedUrl}><Icon name="link"/><span><b>{q.sharedLabel}</b><small>게시일 {displayDate(q.sharedDate)}</small></span><Icon name="outside" size={15}/></a></div>
+<button class="copy" type="button"><Icon name="copy" size={15}/><span aria-live="polite">발언 링크 복사</span></button><input class="copyurl" hidden readonly aria-label="복사할 발언 주소"/>
+</aside></div></article></Layout>
+<script>
+document.querySelector('.copy')?.addEventListener('click',async()=>{
+ const label=document.querySelector('.copy span')!;
+ const url=location.origin+location.pathname;
+ try{await navigator.clipboard.writeText(url);label.textContent='링크를 복사했습니다';}
+ catch{const field=document.querySelector<HTMLInputElement>('.copyurl')!;field.value=url;field.hidden=false;field.select();label.textContent='주소를 선택했습니다';}
+});
+</script>

@@ -1,0 +1,11 @@
+---
+import Layout from '../components/Layout.astro';
+import Hero from '../components/Hero.astro';
+import People from '../components/People.astro';
+import Entries from '../components/Entries.astro';
+import Icon from '../components/Icon.astro';
+import {quotes,people,latest,path} from '../data/archive';
+---
+<Layout active="home"><Hero/>
+<section class="homeblock"><div class="sectionhead"><div><div class="kicker"><i></i> PEOPLE INDEX</div><h2>인물별 아카이브 <small>{String(people.length).padStart(2,'0')}</small></h2></div><a class="textlink" href={path('people/')}>전체 인물 <Icon name="arrow" size={16}/></a></div><People/></section>
+<section class="homeblock"><div class="sectionhead"><div><div class="kicker"><i></i> QUOTE ARCHIVE</div><h2>최근 발언</h2></div><a class="textlink" href={path('archive/')}>전체 {quotes.length}건 <Icon name="arrow" size={16}/></a></div><Entries items={latest(quotes).slice(0,5)}/></section></Layout>

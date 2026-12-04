@@ -1,0 +1,23 @@
+name: 발언 제보
+description: 원문이나 소셜 게시물을 검토 목록에 추가합니다.
+title: "[후보] "
+labels: [candidate]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 게시물 URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: speaker
+    attributes:
+      label: 인물
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 발언과 추가 근거
+      description: 원본 영상, 타임코드, 전사, 공유 게시물 등을 적어 주세요.
