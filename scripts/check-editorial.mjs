@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const evidenceDir = "editorial/evidence/";
@@ -151,6 +151,20 @@ function checkRendered(q, html) {
   if (status(q) !== "published") assert(decode(html).includes(q.reviewNote), "Missing public notice");
 }
 
+// These two pre-harness records stayed public pending resolution of the first
+// audit. The exception belongs to the exact original text, not to its slug.
+export function checkReleaseRecord(record, evidence, pending) {
+  if (evidence) {
+    evidenceFor(record, record, evidence);
+    return;
+  }
+  assert.equal(
+    pending[record.id]?.digest,
+    digest(record),
+    "Missing verification receipt for this revision: " + record.id,
+  );
+}
+
 function run() {
   const [mode, baseSha, headSha] = process.argv.slice(2);
   if (mode === "--bundle") {
@@ -176,7 +190,10 @@ function run() {
     const commit = process.env.GITHUB_SHA;
     assert(/^[a-f0-9]{40}$/.test(commit), "Missing release commit");
     const quotes = {};
+    const pending = read("editorial/pending-at-migration.json");
     for (const q of read(quoteFile)) {
+      const file = evidenceDir + q.id + ".json";
+      checkReleaseRecord(q, existsSync(file) ? read(file) : null, pending);
       const html = readFileSync("dist/quotes/" + q.id + "/index.html");
       checkRendered(q, html.toString("utf8"));
       quotes[q.id] = {record: digest(q), html: hash(html)};
