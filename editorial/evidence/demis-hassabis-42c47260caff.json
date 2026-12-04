@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T13:30:56.733139+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "공식 전사 하이라이트의 00:00:27 구간에서 데미스 허사비스가 영상 생성 모델 Veo의 액체 표현 능력을 설명한다. 기존에 수록된 AI 위험 발언과 다른 대목이다. 날짜는 회차 공개일이며, 진행자의 공유 게시물과 게시일은 X 신디케이션 기록에서 확인했다.",
+      "inputHash": "0dbc8ebf76be6908e326e22cd8fc11bbe092ad7adcbdc28d2b5ed38bf38fbb11",
+      "outputHash": "2378fe06812660656141866720402e082b7859343cc090d2374da879782790cd"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "렉스 프리드먼 팟캐스트 475회 공식 전사에서 데미스 허사비스가 인용문 전체를 연속해서 말한다. 앞서 진행자가 유체 역학의 예측 가능성을 언급한 데 이어, 허사비스는 Veo가 영상에서 액체의 움직임을 구현하는 능력을 설명한다. 공식 전사의 27초 구간은 제시된 유튜브 영상과 연결되며, 2025년 7월 23일은 전사의 게시일이다. 렉스 프리드먼의 X 게시물은 같은 대담을 공유하며, X 신디케이션에 기록된 게시일도 2025년 7월 23일이다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "e2d8876707996ae23ff1bf183bc48925939cb8328d96e17d9bb37cc2e03c4956",
+      "outputHash": "bf6da69b97d902784874c6a367088f39846a87c879a003e8c4d0b916cd79e4c0"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "146cf15d24ef4fc01a1586ec71be9745239c576c04f0af5e50b7215e06c14495",
+      "outputHash": "dc64932e8e641cd55f40093032363ee2b7066f15a4fdcc2a535cbad5df6fd394"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 Veo를 예로 든 표현과 액체를 모델링할 수 있다는 능력 진술, ‘놀라울 정도로’라는 강조를 충실히 옮겼습니다. 2025년 7월 23일 공개일과 회차, 허사비스의 직함은 공식 회차 페이지에서 확인되며, 유체 역학 계산의 난점과 유압 프레스에서 투명한 액체가 눌려 빠져나오는 생성 영상에 대한 언급은 공식 전사에 근거합니다. 인용문과 맥락 설명도 명확히 구분됩니다.",
+      "inputHash": "460440c0a0ac747e5f990a71e5c750baa45594ae240c09f2eb1b9678409ba1c0",
+      "outputHash": "cd943f9fd55366d3a335693dffebd94ee6a12f787b023739281ed306ba9a68b6"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://lexfridman.com/demis-hassabis-2-transcript/",
+      "fetchedUrl": "https://lexfridman.com/demis-hassabis-2-transcript/",
+      "checkedAt": "2026-12-04T13:30:24.679809+00:00",
+      "status": "ok",
+      "sha256": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+      "excerpt": "alculations. [27s] Demis Hassabis: But again, if you look at something like Veo, our video generation model, it can model liquids quite well, surprisingly well. And materials, specular lighting, ",
+      "locator": "렉스 프리드먼 팟캐스트 475회 공식 전사 도입부, 연결된 유튜브 영상 27초의 데미스 허사비스 발언. https://lexfridman.com/demis-hassabis-2-transcript/",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Transcript for Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast #475 - Lex Fridman",
+      "sourceAuthor": "Lex Fridman",
+      "sourcePublishedAt": "2025-07-23T18:33:47-04:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/lexfridman/status/1948097403057320093",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1948097403057320093&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:30:24.680169+00:00",
+      "status": "ok",
+      "sha256": "e090e9104895e920c307eed966a1fbce159c7c7ae3cba4e66d21f24cd4c73d48",
+      "excerpt": "X post by Lex Fridman (@lexfridman) Lex Fridman (@lexfridman) 2025-07-23T19:06:29.000Z Here's my conversation with @demishassabis, CEO of Google DeepMind, all about the future of AI & AGI, simulating biology & physics, v",
+      "locator": "X status 1948097403057320093",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Lex Fridman (@lexfridman)",
+      "sourceAuthor": "Lex Fridman (@lexfridman)",
+      "sourcePublishedAt": "2025-07-23T19:06:29.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://youtube.com/watch?v=-HzgcbRXUK8&t=27",
+      "fetchedUrl": "https://www.youtube.com/watch?v=-HzgcbRXUK8",
+      "checkedAt": "2026-12-04T13:30:24.680359+00:00",
+      "status": "ok",
+      "sha256": "c864b08f946f0dfe6070b58881a9b8b3bf526a1aa8cd5a5849b7b4509d1af13e",
+      "excerpt": "Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast #475 Lex Fridman Video published: 2025-07-23T11:39:15-07:00 Demis Hassabis: Future of AI, Simulating Reality, Physics and Vi",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "intermediary": false,
+      "via": "YouTube watch metadata",
+      "sourceTitle": "Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast #475",
+      "sourceAuthor": "Lex Fridman",
+      "sourcePublishedAt": "2025-07-23T11:39:15-07:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://lexfridman.com/demis-hassabis-2/",
+      "fetchedUrl": "https://lexfridman.com/demis-hassabis-2/",
+      "checkedAt": "2026-12-04T13:30:24.680569+00:00",
+      "status": "ok",
+      "sha256": "ef9c933f23a124dee821d70c97957c2d861c6ef094f140a89f534368f4c74d8b",
+      "excerpt": "#475 – Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast Lex Fridman Team 2025-07-23T15:34:16-04:00 #475 – Demis Hassabis: Future of AI, Simulating Reality, Physics and Video",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "#475 – Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast",
+      "sourceAuthor": "Lex Fridman Team",
+      "sourcePublishedAt": "2025-07-23T15:34:16-04:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "demis-hassabis-42c47260caff",
+  "decision": "verified",
+  "reason": "한국어 인용문은 Veo를 예로 든 표현과 액체를 모델링할 수 있다는 능력 진술, ‘놀라울 정도로’라는 강조를 충실히 옮겼습니다. 2025년 7월 23일 공개일과 회차, 허사비스의 직함은 공식 회차 페이지에서 확인되며, 유체 역학 계산의 난점과 유압 프레스에서 투명한 액체가 눌려 빠져나오는 생성 영상에 대한 언급은 공식 전사에 근거합니다. 인용문과 맥락 설명도 명확히 구분됩니다.",
+  "quoteDigest": "bd00ccd90ba295e614a7f0dba22773090da1ae2a3f15d2549cf8f7328234f4ca"
+}
