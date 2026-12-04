@@ -409,5 +409,20 @@
     "ko": "오늘 Plus에 Dots가 들어옵니다! EU에도요.\n\n그리고 ChatGPT 앱 디자인도 바뀌었는데, 저는 새 디자인이 훨씬 더 마음에 듭니다.",
     "context": "샘 올트먼이 2026년 12월 2일(UTC) X에서 OpenAI의 Dots 제공 확대 발표를 공유하며 쓴 글이다. OpenAI는 EU를 포함한 전 세계에서 Plus, Pro, Business, Enterprise 요금제를 대상으로 ChatGPT에서 Dots를 순차적으로 제공하기 시작했다고 밝혔다.",
     "topic": "Dots 제공 확대와 ChatGPT 앱 개편"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "Openness is the only way to make AI platforms reflect the entirety of human knowledge and culture.",
+    "date": "2023-10-29",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/1718670073391378694",
+    "source": "얀 르쿤의 X 답글",
+    "sharedUrl": "https://x.com/ylecun/status/2119184445987287449",
+    "sharedDate": "2026-11-07",
+    "sharedLabel": "얀 르쿤(@ylecun)의 X 인용 게시물",
+    "id": "yann-lecun-200016634064",
+    "ko": "개방성은 AI 플랫폼이 인류의 지식과 문화 전체를 반영하도록 하는 유일한 방법이다.",
+    "context": "얀 르쿤은 2023년 10월 29일 AI의 실존적 위험과 연구개발 규제를 둘러싼 논쟁에서 맥스 테그마크에게 X로 답했다. 그는 AI가 인류의 지식과 문화를 담는 저장소가 될 미래를 내다보며, 위키백과처럼 누구나 기여할 수 있도록 AI 플랫폼을 오픈소스로 공개하고 자유롭게 이용할 수 있게 해야 한다고 주장했다. 또 규제로 오픈소스 AI가 사라지면 미국 서부와 중국의 소수 기업이 필연적으로 AI 플랫폼을 장악하게 될 것이라고 경고했다. 르쿤은 2026년 11월 7일(UTC) 이 답글을 인용하며 3년 전의 글을 다시 상기시켰다.",
+    "topic": "오픈소스"
   }
 ]
