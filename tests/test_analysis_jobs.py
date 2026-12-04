@@ -238,15 +238,47 @@ class JobsTest(unittest.TestCase):
         self.assertEqual(jobs.Snapshot(self.root).edition, batch["edition"])
         self.assertFalse(pending.exists())
 
-    def test_service_stays_independent_of_editorial_queue(self):
-        runtime = self.state / "runtime"
+    def test_analysis_only_install_and_uninstall_while_editorial_run_is_locked(self):
+        runtime = self.state / "analysis/runtime"
         (runtime / "harness").mkdir(parents=True)
         (runtime / "harness/analysis_jobs.py").touch()
-        with patch.object(Path, "home", return_value=self.root), patch.object(cli, "checkout", return_value=runtime), \
-             patch.object(cli, "command", return_value=""):
-            cli.service(self.state, True, analysis_only=True)
-            plist = self.root / "Library/LaunchAgents" / (cli.LABEL + ".analysis.plist")
+        label = cli.LABEL + ".analysis"
+        base = self.root / "Library/LaunchAgents"
+        base.mkdir(parents=True)
+        editorial = base / (cli.LABEL + ".plist")
+        editorial.write_bytes(plistlib.dumps({"Label": cli.LABEL}))
+        original = editorial.read_bytes()
+        plist = base / (label + ".plist")
+        args = ["--state-dir", str(self.state)]
+        with cli.lock(self.state), patch.object(Path, "home", return_value=self.root), \
+             patch.object(cli, "checkout", return_value=runtime) as checkout, patch.object(cli, "command", return_value="") as command, \
+             patch.object(cli.subprocess, "run", return_value=Mock(returncode=0)) as launchctl:
+            cli.main(args + ["install", "--analysis-only"])
             service = plistlib.loads(plist.read_bytes())
+            self.assertEqual(service["WorkingDirectory"], str(runtime))
             self.assertEqual(service["ProgramArguments"][-1], "analyze")
             self.assertFalse(service["RunAtLoad"])
             self.assertEqual(service["StartInterval"], 3600)
+            cli.main(args + ["uninstall", "--analysis-only"])
+            self.assertFalse(plist.exists())
+            checkout.assert_called_once_with((self.state / "analysis").resolve(), refresh=True)
+            launchctl.assert_called_once()
+            self.assertTrue(launchctl.call_args.args[0][-1].endswith("/" + label))
+            self.assertFalse(any(call.args[0][0] == "launchctl" and call.args[0][-1].endswith("/" + cli.LABEL)
+                                 for call in command.call_args_list))
+            self.assertEqual(editorial.read_bytes(), original)
+            with cli.lock(self.state / "analysis"), self.assertRaisesRegex(RuntimeError, "active"):
+                cli.main(args + ["install", "--analysis-only"])
+
+    def test_full_install_uses_distinct_runtime_for_each_agent(self):
+        def runtime(state, *, refresh):
+            result = state / "runtime"
+            (result / "harness").mkdir(parents=True)
+            (result / "harness/analysis_jobs.py").touch()
+            return result
+        with patch.object(Path, "home", return_value=self.root), patch.object(cli, "checkout", side_effect=runtime), \
+             patch.object(cli, "command", return_value=""):
+            cli.main(["--state-dir", str(self.state), "install"])
+        for label, folder in ((cli.LABEL, self.state), (cli.LABEL + ".analysis", self.state / "analysis")):
+            plist = self.root / "Library/LaunchAgents" / (label + ".plist")
+            self.assertEqual(plistlib.loads(plist.read_bytes())["WorkingDirectory"], str((folder / "runtime").resolve()))

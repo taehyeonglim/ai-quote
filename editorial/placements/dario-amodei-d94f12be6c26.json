@@ -1,0 +1,54 @@
+{
+  "quoteId": "dario-amodei-d94f12be6c26",
+  "quoteDigest": "1ef251196b1c7579fdf0d7dbb947272a28d9ea55398485c9c9768bdd92f4ea4c",
+  "evidenceDigest": "9fcee306174a896c807d59eefb81927ea55369fb5bdb405d208fa878a38a4bef",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:58:41.272374+00:00",
+  "familyId": "family-d3e3c7ea274d76fd",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI를 어떤 절차로 다스려야 하는지에 관한 발언이다. AI가 세계를 얼마나 충실하게 재현하는지, 환경에 작용하거나 행동의 결과를 예측할 수 있는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "정당한 민주적 절차를 요구하지만, 개발 속도·능력 한도·공개 조건을 조정할지, AI의 행동을 감시하거나 특정 동기의 형성을 막을지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-f8bd4ac9b82f",
+    "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "reason": "두 발언 모두 AI를 어떻게 관리해야 하는지에 관한 제안이다. 이 발언은 의사결정이 정당한 민주적 절차를 따라야 한다고 말하고, 비교 발언은 모델의 능력을 높이는 속도를 늦추자는 구체적인 조치를 제안한다."
+  },
+  "source": {
+    "url": "https://x.com/darioamodei/status/2125656399392690605",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2125656399392690605&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:58:30.438224+00:00",
+    "sha256": "f0bf15c2909c55c561699d57750027c3a6755cf8218effc2114919d205e64681",
+    "reviewHash": "f0bf15c2909c55c561699d57750027c3a6755cf8218effc2114919d205e64681",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e65b6653ebacb09447f05f2988f917881f19c535f19463bbc7b2359fdf96956c",
+      "outputHash": "9e30ada680427ceeba318db17336e283668b9a7096c010d894a836e64a10bcf4",
+      "decision": "proposed",
+      "reason": "정당한 민주적 절차에 따라 AI를 다스려야 한다는 점이 자신의 글에서 반복해 온 주제라고 말한다. 이 원칙만으로는 AI가 세계를 다루는 능력이나 구체적인 통제 수단을 판단할 수 없다."
+    },
+    "review": {
+      "inputHash": "e29bdfe9f6813f0615d8193ba61c4c73019bdfee47617850edbc31fafc58bc00",
+      "outputHash": "79e3836d8c8d94134e65e9be89f497b9fb4e605ac12bdb74f837d690b54eea9e",
+      "decision": "approved",
+      "reason": "원문은 정당한 민주적 절차로 AI를 다스려야 한다는 원칙을 제시한다. AI가 세계를 재현하거나 환경과 상호작용하는 능력, 개발·공개 조건을 조정하거나 AI의 행동·동기에 개입하는 구체적 조치는 언급하지 않는다. 두 항목의 인용을 비워 둔 것이 적절하며, 별개 발언의 구체적인 제안인 모델 능력 향상 속도 감속과도 정확히 비교했다."
+    }
+  },
+  "placementDigest": "c02d37ceafdb0ad9bdd789951d71bc283f92f75d027a572a7357bb92dd5be4ac"
+}

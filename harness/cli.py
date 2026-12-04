@@ -1,7 +1,7 @@
 """Run with python3 -m harness.cli. Only the coordinator holds publishing credentials."""
 import argparse
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timedelta, timezone
 import fcntl
 import json
@@ -538,24 +538,26 @@ def diagnose(state, scheduled=False):
 
 def service(state, install, *, analysis_only=False):
     domain = f"gui/{os.getuid()}"
-    agents = [(LABEL + ".analysis", "analyze", "analysis/launch", False)]
+    agents = [(LABEL + ".analysis", "analyze", "analysis/launch", False, state / "analysis")]
     if not analysis_only:
-        agents.insert(0, (LABEL, "tick", "launch", True))
-    runtime = None
+        agents.insert(0, (LABEL, "tick", "launch", True, state))
+    runtimes = {}
     dirs = []
     if install:
-        runtime = checkout(state, refresh=True)
-        if command(["git", "-C", str(runtime), "status", "--porcelain"]).strip():
-            raise RuntimeError("Private runtime checkout has local changes")
-        command(["git", "-C", str(runtime), "merge", "--ff-only", "origin/main"])
-        if not (runtime / "harness/analysis_jobs.py").is_file():
-            raise RuntimeError("Deploy the analysis harness to main before installing the LaunchAgent")
+        for label, _, _, _, runtime_state in agents:
+            runtime = checkout(runtime_state, refresh=True)
+            if command(["git", "-C", str(runtime), "status", "--porcelain"]).strip():
+                raise RuntimeError(f"Private runtime checkout has local changes: {runtime}")
+            command(["git", "-C", str(runtime), "merge", "--ff-only", "origin/main"])
+            if not (runtime / "harness/analysis_jobs.py").is_file():
+                raise RuntimeError("Deploy the analysis harness to main before installing the LaunchAgent")
+            runtimes[label] = runtime
         dirs = [str(Path(sys.executable).parent), "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin",
                 "/bin", "/usr/sbin", "/sbin"]
         for tool in ("codex", "gh", "git", "node", "npm"):
             if location := shutil.which(tool):
                 dirs.insert(0, str(Path(location).parent))
-    for label, subcommand, log, on_load in agents:
+    for label, subcommand, log, on_load, _ in agents:
         path = Path.home() / "Library/LaunchAgents" / (label + ".plist")
         if path.exists():
             if plistlib.loads(path.read_bytes()).get("Label") != label:
@@ -566,7 +568,7 @@ def service(state, install, *, analysis_only=False):
             path.unlink()
         if install:
             (state / log).parent.mkdir(parents=True, exist_ok=True)
-            spec = {"Label": label, "WorkingDirectory": str(runtime),
+            spec = {"Label": label, "WorkingDirectory": str(runtimes[label]),
                     "ProgramArguments": [sys.executable, "-m", "harness.cli", "--state-dir", str(state), subcommand],
                     "EnvironmentVariables": {"PATH": ":".join(dict.fromkeys(dirs)), "PYTHONUNBUFFERED": "1",
                                              "PYTHONDONTWRITEBYTECODE": "1"},
@@ -654,7 +656,8 @@ def main(argv=None):
     if args.cmd == "tick" and not args.dry_run:
         diagnose(state, scheduled=True)
     if args.cmd in ("install", "uninstall"):
-        with lock(state), lock(state / "analysis"):
+        editorial_lock = nullcontext() if args.analysis_only else lock(state)
+        with editorial_lock, lock(state / "analysis"):
             service(state, args.cmd == "install", analysis_only=args.analysis_only)
         return
     with tempfile.TemporaryDirectory(prefix="quote-preview-") as preview:
