@@ -789,5 +789,20 @@
     "ko": "그래서 우리는 차기 모델의 사전학습 일정을 11월에서 1월로 최소 6주 미뤘습니다.",
     "context": "다리오 아모데이는 2026년 11월 30일 개인 웹사이트에 공개한 에세이 ‘We Must Pace the Frontier, Part 2’에서 앤트로픽이 모델 가중치의 보안을 강화하고 모델 정렬을 개선할 시간을 확보하기 위해 차기 모델의 사전학습을 2026년 11월에서 2027년 1월로 미뤘다고 밝혔다. 2027년 1월까지 안전과 보안 개선이 만족스러운 수준에 이르지 못하면 일정을 더 미루겠다고 덧붙였다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "Bell Labs was publishing its research.\nAnthropic is an information black hole.",
+    "date": "2026-11-28",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2126662347158618213",
+    "source": "얀 르쿤의 X 답글",
+    "sharedUrl": "https://x.com/ylecun/status/2126662347158618213",
+    "sharedDate": "2026-11-28",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-3dae0b8b318c",
+    "ko": "벨 연구소는 연구 결과를 공개하고 있었습니다.\n앤트로픽은 정보의 블랙홀입니다.",
+    "context": "얀 르쿤은 2026년 11월 28일, 앤트로픽이 오늘날의 벨 연구소라는 X 게시물에 답글을 달았다. 그는 벨 연구소가 연구 결과를 공개했다는 점을 들어 그 비교에 반대했다.",
+    "topic": "AI 연구 공개"
   }
 ]
