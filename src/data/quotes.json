@@ -364,5 +364,20 @@
     "ko": "‘감독’ AI가 있다면, 무리 안의 다른 AI·초지능(SI) 에이전트들(사용자는 제외)을 감시하고 이들이 안전하게 정해진 방향을 유지하도록 돕는 역할을 할 것이다.",
     "context": "데미스 허사비스는 2026년 11월 28일(UTC) X 답글에서 자신이 앞서 주로 어떤 관련 게시물에 답한 것인지 밝히며, 감독 역할을 맡는 AI를 둘 경우 그 감시 대상은 사용자 대신 무리 안의 다른 에이전트들이라고 설명했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "a 'hall monitor' AI would be very useful in the mix to help keep an eye on an AI/SI swarm",
+    "date": "2026-11-28",
+    "dateKind": "posting",
+    "url": "https://x.com/demishassabis/status/2126801707661160914",
+    "source": "데미스 허사비스의 X 답글",
+    "sharedUrl": "https://x.com/demishassabis/status/2126801707661160914",
+    "sharedDate": "2026-11-28",
+    "sharedLabel": "데미스 허사비스 (@demishassabis)",
+    "id": "demis-hassabis-8ca9ed5612f3",
+    "ko": "‘복도 감독관’ 역할을 하는 AI를 함께 두면 AI·초지능 에이전트 무리를 지켜보는 데 큰 도움이 될 것이다.",
+    "context": "데미스 허사비스는 2026년 11월 28일 일론 머스크에게 보낸 X 답글에서 AI·초지능 에이전트 무리에 감시 역할을 맡는 AI를 함께 두는 방안이 유용할 것이라고 말했다. 이후 감시 대상은 사용자가 아니라 무리 안의 다른 에이전트라고 설명했다.",
+    "topic": "AI 안전"
   }
 ]
