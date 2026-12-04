@@ -334,5 +334,20 @@
     "ko": "우리는 초지능이 인간에 비해 얼마나 똑똑해질 수 있는지에 상한을 두어야 한다.",
     "context": "샘 올트먼은 2026년 11월 30일 X 게시물에서 인류가 미래에 대한 통제권을 계속 유지하려면 이런 상한이 필요하다고 밝혔다. 그는 안전 조치에 대한 신뢰가 높아지고 인간의 역량이 커짐에 따라 시간이 지나면서 그 상한을 높일 수 있다고 덧붙였다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "'hall monitor'-type AI would be very useful in the mix to help keep track of an AI/SI swarm and to ensure it stays within bounds.",
+    "date": "2026-11-28",
+    "dateKind": "posting",
+    "url": "https://x.com/demishassabis/status/2126802664591958209",
+    "source": "데미스 허사비스의 X 게시물",
+    "sharedUrl": "https://x.com/demishassabis/status/2126802664591958209",
+    "sharedDate": "2026-11-28",
+    "sharedLabel": "X @demishassabis",
+    "id": "demis-hassabis-9712670e04c2",
+    "ko": "‘복도 선도부원’ 같은 AI를 함께 두면, AI·초지능 에이전트 무리의 동향을 파악하고 그 무리가 정해진 범위를 벗어나지 않도록 하는 데 매우 유용할 것이다.",
+    "context": "데미스 허사비스는 2026년 11월 28일(UTC) 일론 머스크의 X 게시물에 답하며, 여러 AI·초지능 에이전트가 함께 작동할 때 감시 역할을 맡는 AI를 두면 유용하겠다는 견해를 밝혔다. 이후 그는 감시 대상이 무리 안의 다른 AI·초지능 에이전트라고 설명했다.",
+    "topic": "AI 안전"
   }
 ]
