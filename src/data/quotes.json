@@ -349,5 +349,20 @@
     "ko": "‘복도 선도부원’ 같은 AI를 함께 두면, AI·초지능 에이전트 무리의 동향을 파악하고 그 무리가 정해진 범위를 벗어나지 않도록 하는 데 매우 유용할 것이다.",
     "context": "데미스 허사비스는 2026년 11월 28일(UTC) 일론 머스크의 X 게시물에 답하며, 여러 AI·초지능 에이전트가 함께 작동할 때 감시 역할을 맡는 AI를 두면 유용하겠다는 견해를 밝혔다. 이후 그는 감시 대상이 무리 안의 다른 AI·초지능 에이전트라고 설명했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "a 'prefect' AI would help to monitor and keep the other AI/SI agents in a swarm (not the user) safely on track.",
+    "date": "2026-11-28",
+    "dateKind": "posted",
+    "url": "https://x.com/demishassabis/status/2126813758601175132",
+    "source": "데미스 허사비스의 X 답글",
+    "sharedUrl": "https://x.com/demishassabis/status/2126813758601175132",
+    "sharedDate": "2026-11-28",
+    "sharedLabel": "@demishassabis",
+    "id": "demis-hassabis-76e54a7e79f3",
+    "ko": "‘감독’ AI가 있다면, 무리 안의 다른 AI·초지능(SI) 에이전트들(사용자는 제외)을 감시하고 이들이 안전하게 정해진 방향을 유지하도록 돕는 역할을 할 것이다.",
+    "context": "데미스 허사비스는 2026년 11월 28일(UTC) X 답글에서 자신이 앞서 주로 어떤 관련 게시물에 답한 것인지 밝히며, 감독 역할을 맡는 AI를 둘 경우 그 감시 대상은 사용자 대신 무리 안의 다른 에이전트들이라고 설명했다.",
+    "topic": "AI 안전"
   }
 ]
