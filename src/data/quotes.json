@@ -394,5 +394,20 @@
     "ko": "누군가 AI/SI용 ‘KarenBench’를 만들어야 한다. 초지능 하나를 놓고 보면, 얼마나 ‘캐런’ 같을까? 아마 우리가 측정해 봐야 할 항목이다.",
     "context": "일론 머스크는 2026년 11월 28일(UTC) X 게시물에서 인공지능과 초지능이 얼마나 ‘캐런’처럼 구는지 평가할 벤치마크를 제안했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "sam-altman",
+    "en": "Dots come to Plus today! And the EU.\n\nAlso a redesign of the ChatGPT app I like much better.",
+    "date": "2026-12-02",
+    "dateKind": "posted",
+    "url": "https://x.com/sama/status/2128248766792618217",
+    "source": "샘 올트먼의 X 게시물",
+    "sharedUrl": "https://x.com/sama/status/2128248766792618217",
+    "sharedDate": "2026-12-02",
+    "sharedLabel": "샘 올트먼(@sama)의 X 게시물",
+    "id": "sam-altman-28a4fde8dec4",
+    "ko": "오늘 Plus에 Dots가 들어옵니다! EU에도요.\n\n그리고 ChatGPT 앱 디자인도 바뀌었는데, 저는 새 디자인이 훨씬 더 마음에 듭니다.",
+    "context": "샘 올트먼이 2026년 12월 2일(UTC) X에서 OpenAI의 Dots 제공 확대 발표를 공유하며 쓴 글이다. OpenAI는 EU를 포함한 전 세계에서 Plus, Pro, Business, Enterprise 요금제를 대상으로 ChatGPT에서 Dots를 순차적으로 제공하기 시작했다고 밝혔다.",
+    "topic": "Dots 제공 확대와 ChatGPT 앱 개편"
   }
 ]
