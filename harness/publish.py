@@ -133,6 +133,16 @@ def assert_same_head(pr, expected):
         raise PublishRejected("PR changed after its editorial revision was recorded")
 
 
+def pr_head_visible(gh, pr, head, branch, previous):
+    # Git refs and the pull request read model propagate separately after
+    # a fast-forward. Only the previous head we wrote is eligible to wait.
+    if (previous and pr["base"]["ref"] == "main"
+            and pr["head"]["sha"] == previous and gh.ref(branch) == head):
+        return False
+    assert_same_head(pr, head)
+    return True
+
+
 def commit_revision(gh, base_sha, old_head, branch, records, receipt, path):
     previous = gh.file(QUOTE_FILE, base_sha)
     next_records = prepare(previous, records)
@@ -304,7 +314,9 @@ def publish(records, *, job_key, issue=None, dry_run=False, repo=REPO, state_dir
     if pr:
         # When recovering after a locally initiated branch update GitHub can
         # briefly serve the old PR head. It may never be merged under this check.
-        assert_same_head(gh.api("pulls/" + str(pr["number"])), head)
+        wait_for(lambda: pr_head_visible(gh, gh.api("pulls/" + str(pr["number"])),
+                                         head, branch, receipt.get("previous")),
+                 deadline, "Waiting for the recorded PR revision")
         if pr["state"] == "closed" and not pr["merged_at"]:
             raise PublishRejected("The publication PR was closed without merging")
     def retry_failed(run):
@@ -337,7 +349,9 @@ def publish(records, *, job_key, issue=None, dry_run=False, repo=REPO, state_dir
             save(path, receipt)
 
             def checked():
-                assert_same_head(gh.api("pulls/" + str(pr["number"])), head)
+                if not pr_head_visible(gh, gh.api("pulls/" + str(pr["number"])),
+                                       head, branch, receipt.get("previous")):
+                    return False
                 return workflow_passed(gh, "editorial.yml", head, "pull_request", branch, "Verify editorial records", retry_failed)
             wait_for(checked, deadline, "Exact editorial check is still pending: " + pr["html_url"])
             if gh.ref("main") == base:

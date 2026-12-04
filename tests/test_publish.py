@@ -37,6 +37,17 @@ def record():
 
 
 class PublicationTest(unittest.TestCase):
+    def test_pending_previous_pr_revision_is_never_merged(self):
+        gh = Mock()
+        gh.ref.return_value = "new"
+        pr = {"base": {"ref": "main"}, "head": {"sha": "old"}}
+        self.assertFalse(pub.pr_head_visible(gh, pr, "new", "branch", "old"))
+        pr["head"]["sha"] = "different"
+        with self.assertRaises(pub.PublishRejected):
+            pub.pr_head_visible(gh, pr, "new", "branch", "old")
+        pr["head"]["sha"] = "new"
+        self.assertTrue(pub.pr_head_visible(gh, pr, "new", "branch", "old"))
+
     def test_exact_quote_bound_to_evidence(self):
         entries = pub.bind([record()])
         q = entries[0]["quote"]

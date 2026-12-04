@@ -398,7 +398,11 @@ def run(args, queue, state):
             if current["state"] != "open":
                 raise ValueError("Candidate has been closed")
             job = {"kind": "candidate", "issue": clean_issue(current)}
-        if args.fresh or row["state"] in TERMINAL:
+        if row["state"] == "rejected" and row["result"] and not args.fresh:
+            row = queue.put(row["key"], job)
+            queue.update(row["key"], "ready" if row["result"] else "queued")
+            row = queue.get(row["key"])
+        elif args.fresh or row["state"] in TERMINAL:
             row = restart_review(queue, row["key"], job, state)
         else:
             row = queue.put(row["key"], job)
