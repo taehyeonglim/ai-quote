@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-04T15:42:10.378325+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "얀 르쿤은 지정된 @ylecun 답글에서 벨 연구소가 연구를 공개했다는 점을 들어 앤트로픽의 연구 공개 방식을 비판했다. X 원문 페이지는 브라우징 도구에서 열리지 않았지만, 제공된 X 신디케이션 본문과 공개 미러의 문구가 일치한다. 게시물 ID에서 계산한 UTC 날짜도 2026-11-28이다.",
+      "inputHash": "e2432da845e53c12b21ae717852baeb7b176c9e13e2a0ab7c0bf5e1607b1d00e",
+      "outputHash": "a8fc90aa30c2943c6390b752b59a41a1c4e284127fd40ac39f58e9b6b8bb46e1"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 게시물의 작성자는 얀 르쿤(@ylecun)이다. 그의 답글 본문에 인용된 두 영어 문장이 연속해서 나오며, 공유 URL은 같은 답글을 가리킨다. X에 기록된 게시 시각은 2026년 11월 28일 12시 59분 49초(UTC)로, 주장에 명시된 게시일과 공유일에 일치한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "fb988b1e28cc289ad2f87a88878d30699d3cfefc05a9de42f3b90baab72b3988",
+      "outputHash": "728125f9fc17c492dff97ea07a69ca60711f68d7547af893fc4797a655a6761e"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "17f06b74b1047a580cbf81ab02715906e8744d2c571d513076e4ca1b2f1b42e7",
+      "outputHash": "658e1b989c3bf3b3de5a39c345f3a8fc6483f90e684d33ebaa2e4e69440a0d6d"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 벨 연구소의 과거 연구 공개와 앤트로픽에 대한 르쿤의 현재 평가를 원문대로 전달합니다. 2026년 11월 28일이라는 게시일, 답글의 대상, 비교에 반대한 근거가 모두 제공 자료로 확인되며, 인용문과 편집자 설명도 분명히 구분됩니다.",
+      "inputHash": "aab7575a916396f4105f49f14ac64e9ab107c66bd0706f642fdb51f21caaba5c",
+      "outputHash": "878801e5cc9821c44792b61ed1669cc07dc6e35c578acee423def4a33a8eae13"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "17f06b74b1047a580cbf81ab02715906e8744d2c571d513076e4ca1b2f1b42e7",
+      "outputHash": "658e1b989c3bf3b3de5a39c345f3a8fc6483f90e684d33ebaa2e4e69440a0d6d"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "번역은 벨 연구소의 과거 연구 공개와 앤트로픽에 대한 르쿤의 현재 평가를 원문대로 전달합니다. 2026년 11월 28일이라는 게시일, 답글의 대상, 비교에 반대한 근거가 모두 제공 자료로 확인되며, 인용문과 편집자 설명도 분명히 구분됩니다.",
+      "inputHash": "aab7575a916396f4105f49f14ac64e9ab107c66bd0706f642fdb51f21caaba5c",
+      "outputHash": "878801e5cc9821c44792b61ed1669cc07dc6e35c578acee423def4a33a8eae13"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/2126662347158618213",
+      "fetchedUrl": "https://x.com/ylecun/status/2126662347158618213",
+      "checkedAt": "2026-12-04T15:41:23.033379+00:00",
+      "status": "ok",
+      "sha256": "5d9884fd656305a782efe6f00607cc204923267aa9e672e086061b698f95aeb3",
+      "excerpt": "no. bell labs was publishing its research. anthropic is an information black hole. also, until 1984 at&t wslas a",
+      "locator": "얀 르쿤의 X 답글 첫 단락에서 “No.” 바로 다음 두 줄. https://x.com/ylecun/status/2126662347158618213",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Yann LeCun (@ylecun)",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2026-11-28T12:59:49.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://teapawt.net/ylecun/status/2126662347158618213",
+      "fetchedUrl": "https://teapawt.net/ylecun/status/2126662347158618213",
+      "checkedAt": "2026-12-04T15:41:23.033728+00:00",
+      "status": "ok",
+      "sha256": "1c5a16003b790b8ed86c5483c981cf2f6f78e80b0101ae9f13b88832fac091dc",
+      "excerpt": "Yann LeCun (@ylecun) 2026-11-28T12:59:49Z Crémieux @cremieuxrecueilNov 27 I've met many former Bell Labs employees, and they're uniformly: - Extraordinarily smart - Highly accomplished (even after Bell) - Pretty based An",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Yann LeCun (@ylecun)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-11-28T12:59:49Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-3dae0b8b318c",
+  "decision": "verified",
+  "reason": "번역은 벨 연구소의 과거 연구 공개와 앤트로픽에 대한 르쿤의 현재 평가를 원문대로 전달합니다. 2026년 11월 28일이라는 게시일, 답글의 대상, 비교에 반대한 근거가 모두 제공 자료로 확인되며, 인용문과 편집자 설명도 분명히 구분됩니다.",
+  "quoteDigest": "b1fcb1b83d8761bd632654b3295ae49578949cb915422c69104a6aba8ba6fd09"
+}
