@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-04T14:22:45.777096+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 임베드 데이터에서 일론 머스크(@elonmusk)가 지정된 게시물에 직접 쓴 문구를 확인했다. 공개 미러에도 같은 문구와 2026년 11월 28일 21:18 UTC 게시 시각이 표시된다. 이 글은 ‘KarenBench’를 제안하지만 구체적인 평가 방식은 명시하지 않는다. [공개 미러](https://nitter.rdrama.net/elonmusk/status/2126787897961648383)",
+      "inputHash": "3902c793ba28d822274009c11baf2e1c942d00262b298b1dea1b9a74b291f17e",
+      "outputHash": "9e7984fc6d5fe662de614c0b1506d3930baa28168eef5ed64f2ef4eca9230e50"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 자료에서 작성자가 일론 머스크(@elonmusk)이고 인용문 전체가 게시물 본문과 연속해서 정확히 일치함을 확인했다. 원문과 공유 URL은 같은 게시물을 가리키며, 게시 시각은 UTC 기준 2026년 11월 28일 21시 18분 43초다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "d140f33a8cb42b6c6b76def415d9f73b4ae71928bab2268339a757c367c4ef35",
+      "outputHash": "b8e3cc11cb75a259ac862f1a6eb494057c520955d539b021bb898e9d5e854c32"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "792c31a83991e751dd915772d0a8a4cddbe84b4b3d6f687268fa4743d6d34c6c",
+      "outputHash": "2c3a3a88728719ab99f93fdf5f2ee8061adb8b174b3d687fca784cb8e203d00a"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 벤치마크 제작 제안, 개별 초지능에 대한 질문, 측정 필요성에 대한 유보를 충실히 살렸다. 맥락에 적힌 게시자, 게시일(UTC), 플랫폼, 제안 내용은 제공된 X 게시물 기록에서 확인된다.",
+      "inputHash": "a1afa59494cc8ecad796f7a527903982798384ec9891d4a53e5302d77fa71651",
+      "outputHash": "7a55ba613cd294b432564045b306229b40455d654a75f0266d9cc7cd321db7f1"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "792c31a83991e751dd915772d0a8a4cddbe84b4b3d6f687268fa4743d6d34c6c",
+      "outputHash": "2c3a3a88728719ab99f93fdf5f2ee8061adb8b174b3d687fca784cb8e203d00a"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "번역은 벤치마크 제작 제안, 개별 초지능에 대한 질문, 측정 필요성에 대한 유보를 충실히 살렸다. 맥락에 적힌 게시자, 게시일(UTC), 플랫폼, 제안 내용은 제공된 X 게시물 기록에서 확인된다.",
+      "inputHash": "a1afa59494cc8ecad796f7a527903982798384ec9891d4a53e5302d77fa71651",
+      "outputHash": "7a55ba613cd294b432564045b306229b40455d654a75f0266d9cc7cd321db7f1"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2126787897961648383",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126787897961648383&token=1&lang=en",
+      "checkedAt": "2026-12-04T14:21:59.803060+00:00",
+      "status": "ok",
+      "sha256": "b35a5b4e1b32ecb0758452af07694e918f1ed494b4634218fb753931028d4337",
+      "excerpt": "elonmusk) 2026-11-28T21:18:43.000Z Someone should make “KarenBench” for AI/SI. How much of a Karen is any given super intelligence? Something we should probably measure. X post by Elon Musk (@elonmusk)",
+      "locator": "X 공식 신디케이션 자료의 @elonmusk 게시물 2126787897961648383 본문과 게시 시각",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Elon Musk (@elonmusk)",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-11-28T21:18:43.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://nitter.rdrama.net/elonmusk/status/2126787897961648383",
+      "fetchedUrl": "https://nitter.rdrama.net/elonmusk/status/2126787897961648383",
+      "checkedAt": "2026-12-04T14:21:59.803366+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: HTTP 403",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: HTTP 403"
+    }
+  ],
+  "quoteId": "elon-musk-8cf410029a92",
+  "decision": "verified",
+  "reason": "번역은 벤치마크 제작 제안, 개별 초지능에 대한 질문, 측정 필요성에 대한 유보를 충실히 살렸다. 맥락에 적힌 게시자, 게시일(UTC), 플랫폼, 제안 내용은 제공된 X 게시물 기록에서 확인된다.",
+  "quoteDigest": "48e5cae35043c30527ae2430f96ff6715ee08e8cdb65036051dced5f335c146e"
+}
