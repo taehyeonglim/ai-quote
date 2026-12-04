@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-04T15:05:25.835030+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X의 게시물 배포 데이터에서 앤드루 응 본인 계정의 첫 문장과 게시일(2023년 3월 29일 UTC)을 확인했다. 당일 Hacker News 게시물은 같은 게시물 ID로 직접 연결되며, 앤드루 응의 LinkedIn 게시물에도 동일한 문장이 실려 있다.",
+      "inputHash": "5cfb9a3ea20b615504c8d50ae4bc0a071c47583bf16ee4dc74c4220aaba70a2c",
+      "outputHash": "52750bed9b23d4adc5541996aabeebb0ef9bcfc68d1709d4efab28e165361f8c"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X의 공식 신디케이션 자료에서 앤드루 응(@AndrewYNg)이 해당 문장을 직접 게시한 사실을 확인했다. 인용문은 본문의 연속된 문구와 정확히 일치한다. 공유 URL은 같은 원본 게시물을 가리키며, 게시일과 공유일은 X의 게시 시각인 2023년 3월 29일 16:53:39(UTC)와 일치한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "3b2d1e3867ba33dd1fa8e8aa125dc39546bfd9b95f8b41b72946fd773448f1c3",
+      "outputHash": "c84f45d842184685cd5146047a1e3c6c858f71cf7f733c52a14bfa65da4169b4"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "8e1ec671c298c21581896a580c491df5a91db23ef4452e8d8b08c0bdfc4da14c",
+      "outputHash": "b72ec283119f96fa2e2f7cf934ae30e89ffea4d083a07cd0583e809021135699"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 GPT-4를 넘어서는 AI 개발을 6개월간 중단하자는 요구와 그에 대한 앤드루 응의 강한 반대를 정확히 옮겼습니다. 게시일은 출처의 UTC 기록과 일치하며, 교육·의료 분야의 새 AI 활용 사례가 많은 사람에게 도움이 되리라는 전망과 AI의 가치 및 현실적인 위험을 함께 고려하자는 제안도 게시물 본문에 근거합니다.",
+      "inputHash": "aa8222ce79db2db59b9f10e937c74be26b2604443a5ba3bfb8f45f0622556855",
+      "outputHash": "758deef8fc4544277615f76ffd92a1a7825d0c446b3208dfbc0648a372baa9a1"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/AndrewYNg/status/1641121451611947009",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1641121451611947009&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:04:59.876380+00:00",
+      "status": "ok",
+      "sha256": "74e5663403051fff9e1166f173204e4b73fa26983463be49f71888506ed9318e",
+      "excerpt": "rewYNg) 2023-03-29T16:53:39.000Z 1/The call for a 6 month moratorium on making AI progress beyond GPT-4 is a terrible idea. I'm seeing many new applications i",
+      "locator": "앤드루 응(@AndrewYNg)의 X 스레드 첫 게시물 본문 첫 줄, ‘1/’ 바로 뒤. https://x.com/AndrewYNg/status/1641121451611947009",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Andrew Ng (@AndrewYNg)",
+      "sourceAuthor": "Andrew Ng (@AndrewYNg)",
+      "sourcePublishedAt": "2023-03-29T16:53:39.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=35360315",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/35360315.json",
+      "checkedAt": "2026-12-04T15:04:59.876454+00:00",
+      "status": "ok",
+      "sha256": "de364102ea8f2d7c96b72506ce3e541c7ee020fca11dcec54a4ec7f2dd8203ed",
+      "excerpt": "The call for a 6 month moratorium on AI progress beyond GPT-4 is a terrible idea 2023-03-29T17:22:15+00:00 https://twitter.com/AndrewYNg/status/1641121451611947009 The call for a 6 month moratorium on AI progress beyond ",
+      "locator": "Hacker News item 35360315",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "The call for a 6 month moratorium on AI progress beyond GPT-4 is a terrible idea",
+      "sourceAuthor": "tosh",
+      "sourcePublishedAt": "2023-03-29T17:22:15+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.linkedin.com/posts/andrewyng_the-call-for-a-6-month-moratorium-on-making-activity-7046909992645394432-s7_X",
+      "fetchedUrl": "https://www.linkedin.com/posts/andrewyng_the-call-for-a-6-month-moratorium-on-making-activity-7046909992645394432-s7_X",
+      "checkedAt": "2026-12-04T15:04:59.876513+00:00",
+      "status": "ok",
+      "sha256": "c7ade5a1ecc9641d153d6349fcbf5008226586406b29e32e970757c706dffdcc",
+      "excerpt": "The call for a 6 month moratorium on making AI progress beyond GPT-4 is a terrible idea. I'm seeing many new applications in education, healthcare, food, ... that'll help many people. Improving… | Andrew Ng | 1,268 comme",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "The call for a 6 month moratorium on making AI progress beyond GPT-4 is a terrible idea.\n\nI'm seeing many new applications in education, healthcare, food, ... that'll help many people. Improving… | Andrew Ng | 1,268 comm",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "3y",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "andrew-ng-ff1fda2d3fff",
+  "decision": "verified",
+  "reason": "인용문은 GPT-4를 넘어서는 AI 개발을 6개월간 중단하자는 요구와 그에 대한 앤드루 응의 강한 반대를 정확히 옮겼습니다. 게시일은 출처의 UTC 기록과 일치하며, 교육·의료 분야의 새 AI 활용 사례가 많은 사람에게 도움이 되리라는 전망과 AI의 가치 및 현실적인 위험을 함께 고려하자는 제안도 게시물 본문에 근거합니다.",
+  "quoteDigest": "567096981bb4bf1c1449792ce63c6f1bcf57612eaae0f47dff4407479bb5c266"
+}

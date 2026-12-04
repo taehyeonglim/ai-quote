@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T15:07:03.015398+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "인용문은 순다르 피차이가 2023년 12월 6일 15:01 UTC에 올린 제미나이 1.0 소개 게시물의 첫 문장이다. 수브라지트 로이가 같은 날 15:20 UTC에 올린 지정 게시물에 피차이의 원문이 인용되어 있다. 두 X 페이지는 직접 열리지 않아 제공된 X 배포본과 공개 미러에서 문구와 인용 관계를 대조했다.",
+      "inputHash": "a8ff7f08fbb48fec23e9aa68c2657565fe9369b7f23e2de797596a82a5b3c00e",
+      "outputHash": "1cd79bd8ca63928129ef8dbf959fddb6028603655da6ba14744939c860cd9eb4"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 자료에서 순다르 피차이의 계정이 2023년 12월 6일에 게시한 글의 첫 문장이 인용문과 정확히 일치한다. 수브라지트 로이의 X 게시물도 같은 날 게시됐으며, 피차이의 해당 원문을 직접 링크한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "e51e7123f92af574a8c3ea96b671045adf9e8344dfab78c49208ecd43ec87b48",
+      "outputHash": "9306e84d9f931ab820020f6a4e177851157ed5ba9c0b287642efa5502fa7d7a5"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "107f7abf72512d09317ce2d80164389daec520406986e1d0f004dbae464a937b",
+      "outputHash": "488ab0be4db0a5ea6622ecbb10d59f19abdf22c6acc96c06e03848e81d605dd0"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 ‘our’의 비교 범위와 ‘yet’의 시간 범위를 살리면서 성능과 범용성에 대한 피차이의 평가를 정확히 전달한다. X 원문은 발언자와 게시일(2023년 12월 6일), 제미나이 1.0 공개를 확인해 주며, 같은 날 구글 공식 발표문은 피차이의 구글·알파벳 CEO 직함과 비교 범위를 뒷받침한다. 문맥은 이러한 정보를 인용문과 구분해 설명한다.",
+      "inputHash": "eebbca7a837ff6239ac47e49d70682f5910f11b4ca9094929d8bec1a61fc5397",
+      "outputHash": "90bc93ff408eb432c4df5b1115f9210f4867fdd45a47c5b40eb1c6d09da8962e"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sundarpichai/status/1732414873139589372",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1732414873139589372&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:06:39.200074+00:00",
+      "status": "ok",
+      "sha256": "8d60bb4e04937164d16b7132780d65ce5b4287c08da500876b5e33974515c834",
+      "excerpt": "arpichai) 2023-12-06T15:01:07.000Z Introducing Gemini 1.0, our most capable and general AI model yet. Built natively to be multimodal, i",
+      "locator": "순다르 피차이(@sundarpichai)의 X 게시물(1732414873139589372) 본문 첫 문장. 수브라지트 로이(@sroy_subhrajit)의 X 게시물(1732419833231441922)에 해당 원문 링크가 있다.",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Sundar Pichai (@sundarpichai)",
+      "sourceAuthor": "Sundar Pichai (@sundarpichai)",
+      "sourcePublishedAt": "2023-12-06T15:01:07.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/sroy_subhrajit/status/1732419833231441922",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1732419833231441922&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:06:39.200280+00:00",
+      "status": "ok",
+      "sha256": "8eb398007c36ac3a9c30ecaeef689b9fec1baa4ba0330384deeb295ee635e9ea",
+      "excerpt": "X post by Subhrajit Roy (@sroy_subhrajit) Subhrajit Roy (@sroy_subhrajit) 2023-12-06T15:20:49.000Z We launched Gemini today. Been very fortunate to work as a part of the safety research team over the past year! Incredibl",
+      "locator": "X status 1732419833231441922",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Subhrajit Roy (@sroy_subhrajit)",
+      "sourceAuthor": "Subhrajit Roy (@sroy_subhrajit)",
+      "sourcePublishedAt": "2023-12-06T15:20:49.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.nitter.gq/sroy_subhrajit/status/1732419833231441922",
+      "fetchedUrl": "https://www.nitter.gq/sroy_subhrajit/status/1732419833231441922",
+      "checkedAt": "2026-12-04T15:06:39.200374+00:00",
+      "status": "ok",
+      "sha256": "d7e4fdf611f5d925e0c53456d09c39a1a571a506f367974ffce14101427dd0be",
+      "excerpt": "Subhrajit Roy (@sroy_subhrajit) 2023-12-06T15:20:49Z Subhrajit Roy @sroy_subhrajit6 Dec 2023 We launched Gemini today. Been very fortunate to work as a part of the safety research team over the past year! Incredible coll",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Subhrajit Roy (@sroy_subhrajit)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2023-12-06T15:20:49Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/",
+      "fetchedUrl": "https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/",
+      "checkedAt": "2026-12-04T15:06:39.200471+00:00",
+      "status": "ok",
+      "sha256": "ed213cacb9021089cb2b609e41abc0531001dc6b48a232c333c888ba934ba478",
+      "excerpt": "Introducing Gemini: our largest and most capable AI model 2023-12-06 Introducing Gemini: our largest and most capable AI model Dec 06, 2023 | Making AI more helpful for everyone Sundar Pichai CEO of Google and Alphabet D",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Introducing Gemini: our largest and most capable AI model",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2023-12-06",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sundar-pichai-fc2f7bcfbcd1",
+  "decision": "verified",
+  "reason": "번역은 ‘our’의 비교 범위와 ‘yet’의 시간 범위를 살리면서 성능과 범용성에 대한 피차이의 평가를 정확히 전달한다. X 원문은 발언자와 게시일(2023년 12월 6일), 제미나이 1.0 공개를 확인해 주며, 같은 날 구글 공식 발표문은 피차이의 구글·알파벳 CEO 직함과 비교 범위를 뒷받침한다. 문맥은 이러한 정보를 인용문과 구분해 설명한다.",
+  "quoteDigest": "c7e20f40eb4efafb8c43d5439fe816c7cddeee3527036c2bc4b752fe0454a9b1"
+}
