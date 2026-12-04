@@ -2,6 +2,8 @@
 
 [AI Quote](https://taehyeonglim.github.io/ai-quote/)는 AI 연구자와 기업가의 발언을 한국어 번역, 영어 원문, 당시 상황, 원자료와 실제 공유 게시물로 소개합니다. 데이터와 편집 이력은 이 저장소에서 관리합니다.
 
+[첫 운영 보고서](docs/first-editorial-run.md)에서 기존 발언 18건과 신규 후보 6건의 판정, 보류 사유, 배포 기록을 확인할 수 있습니다.
+
 ## 편집 과정
 
 1. GitHub Actions가 매일 오전 6시 23분(한국 시간)에 Lex Fridman·BBC·Guardian 피드와 Hacker News 검색에서 [후보 이슈](https://github.com/taehyeonglim/ai-quote/issues?q=label%3Acandidate)를 모읍니다. [제보 양식](https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml)으로 X·Threads·Reddit 등의 게시물도 추가할 수 있습니다.
