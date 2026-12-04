@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-04T15:42:57.941715+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "허사비스가 지정된 X 게시물에서 제미나이 2.0 플래시 싱킹을 소개하며 알파고, 알파제로, 알파프루프를 이 유형의 모델을 개척한 사례로 직접 언급했다. 게시일은 제공된 게시물 메타데이터의 UTC 기준이다. [마빈 차우가 공개적으로 재인용한 게시물](https://www.linkedin.com/posts/therealmarvin_ai-activity-7279666670116200448-rYHC)에서도 같은 문구를 확인할 수 있다.",
+      "inputHash": "1a81b8f61f84920464050b1e17d56db4aea4be3c518eb0a6ceeacc55feeb2cc7",
+      "outputHash": "6cef7f0b803fb2bf6e26997e7267117961db9ea9124409420460b858be362df9"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "데미스 허사비스가 자신의 X 계정에 올린 연말 결산 글에 인용문이 철자와 문장부호까지 일치하는 연속 구절로 나온다. 원문과 공유 링크는 같은 게시물을 가리키며, 게시 메타데이터는 2024년 12월 23일 21시 40분 31초(UTC)에 게시됐음을 확인해 준다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "6e00f8f49699360b3d332ec2e2934e3202481962d8d283aec107d54ba54cf710",
+      "outputHash": "82b9fcaa11ce836aa84ce669403865952534e195ef24d0224ef2b7378cd8b203"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "e6d1d41a127d3a45a7b9e18d40e4a8853efb14e8f6602400d0d17f3e8ddcaa2e",
+      "outputHash": "66e39327b4db81062bbbe63af90dde24d80cddc3e58fdfeab3fe12fc978204a2"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 원문의 주체와 세 모델명, 그런 유형의 모델을 개척했다는 의미를 충실히 옮겼습니다. 맥락의 작성자, 게시일(2024년 12월 23일 UTC), 구글과 구글 딥마인드의 연말 성과 정리, 팀의 첫 ‘생각하는’ 모델이라는 소개, 게시 당시 곧 더 많은 소식이 나올 것이라는 예고가 모두 원문에서 확인됩니다. 인용문과 편집 설명도 명확히 구분됩니다.",
+      "inputHash": "112d92f4482a7464eb29274f8e13041be1f2c96adf9efea36ad824f43f390c1b",
+      "outputHash": "d4c537cf459218de6679065299f4048d54d7c8c5b20713969676fb9e2494165b"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/demishassabis/status/1871309937730613704",
+      "fetchedUrl": "https://x.com/demishassabis/status/1871309937730613704",
+      "checkedAt": "2026-12-04T15:42:29.217207+00:00",
+      "status": "ok",
+      "sha256": "af915d31333684957bc77e292bbb9f91be840a218fdc057676e642fcbe41d724",
+      "excerpt": "is soon - as many of you remember, we pioneered this type of model with AlphaGo, AlphaZero, AlphaProof…); upgrades to @GeminiApp with Deep",
+      "locator": "데미스 허사비스의 X 원문 두 번째 문단에서 ‘2.0 Flash Thinking’을 소개하는 괄호 안. https://x.com/demishassabis/status/1871309937730613704",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Demis Hassabis (@demishassabis)",
+      "sourceAuthor": "Demis Hassabis (@demishassabis)",
+      "sourcePublishedAt": "2024-12-23T21:40:31.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.linkedin.com/posts/therealmarvin_ai-activity-7279666670116200448-rYHC",
+      "fetchedUrl": "https://www.linkedin.com/posts/therealmarvin_ai-activity-7279666670116200448-rYHC",
+      "checkedAt": "2026-12-04T15:42:29.217515+00:00",
+      "status": "ok",
+      "sha256": "71abebab0dbaf35d6688093ec43af47d8908534e0b16e062c80cb64942a8489e",
+      "excerpt": "#ai | Marvin Chow 1y Edited Marvin Chow Marvin Chow is an Influencer 1y Edited Report this post it's been a crazy 2024 to say the least and #AI has made it even more chaotic. we capped the year with a flurry of new innov",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "#ai | Marvin Chow",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "1y Edited",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "demis-hassabis-9f23041cc7e0",
+  "decision": "verified",
+  "reason": "한국어 인용문은 원문의 주체와 세 모델명, 그런 유형의 모델을 개척했다는 의미를 충실히 옮겼습니다. 맥락의 작성자, 게시일(2024년 12월 23일 UTC), 구글과 구글 딥마인드의 연말 성과 정리, 팀의 첫 ‘생각하는’ 모델이라는 소개, 게시 당시 곧 더 많은 소식이 나올 것이라는 예고가 모두 원문에서 확인됩니다. 인용문과 편집 설명도 명확히 구분됩니다.",
+  "quoteDigest": "9be85abb37fca22f7ef57c1b27c85e990b620e5742b652186d7b8ba75539ea9d"
+}
