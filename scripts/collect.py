@@ -169,8 +169,12 @@ def upsert_candidate(item, known, *, dry_run=False, reopen=True, repo=REPO):
         known[key] = issue
         return 'updated', issue
     body = (f'<!-- candidate: {key} -->\n### 게시물 URL\n\n{item["url"]}\n\n### 인물\n\n'
-            + ', '.join(sorted(item['speakers'])) + '\n\n### 발견 경로\n\n'
-            + '\n'.join('- ' + s for s in sorted(set(item['sources']))))
+            + ', '.join(sorted(item['speakers'])))
+    if item.get('authorConfirmed') and item.get('account'):
+        body += '\n\n### 공유 계정\n\n' + item['platform'] + ' · `' + item['account'] + '`'
+    if item.get('postedAt'):
+        body += '\n\n### 소셜 게시일\n\n' + item['postedAt'][:10]
+    body += '\n\n### 발견 경로\n\n' + '\n'.join('- ' + s for s in sorted(set(item['sources'])))
     data = {'title': '[후보] ' + ' '.join(item['title'].split())[:160], 'body': body, 'labels': ['candidate']}
     issue = {**data, 'state': 'open', 'number': None}
     if not dry_run:

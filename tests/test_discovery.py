@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from datetime import date
@@ -13,6 +14,8 @@ from harness.discovery import (
     post_key,
     search_groups,
     search_roundups,
+    search_x_accounts,
+    attributed_people,
 )
 
 A = "https://x.com/tsarnick/status/1882525450955886818"
@@ -93,6 +96,7 @@ class SearchTests(unittest.TestCase):
             agent=agent,
             fetch=lambda u: self.lookup.get(u, doc(u, "", "", status="inaccessible")),
             roundup=roundup,
+            x_accounts=None,
         )
 
     def test_third_party_clip_post_vs_speaker_and_negative_product_control(self):
@@ -195,6 +199,81 @@ class SearchTests(unittest.TestCase):
         )
         self.assertFalse(partial["stats"]["allFailed"])
         self.assertTrue(partial["stats"]["partial"])
+
+    def test_x_ranked_timeline_has_observed_date_and_hn_permalink(self):
+        synthetic = {
+            "id_str": "1882525450955886818",
+            "permalink": "/tsarnick/status/1882525450955886818",
+            "user": {"screen_name": "tsarnick"},
+            "created_at": "Thu Jan 23 20:26:57 +0000 2025",
+            "full_text": "Demis Hassabis says AGI can help advance science.",
+        }
+        index = {
+            "props": {
+                "pageProps": {
+                    "timeline": {"entries": [{"content": {"tweet": synthetic}}]}
+                }
+            }
+        }
+        dom = (
+            '<script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps(index)
+            + "</script>"
+        )
+
+        def read(url):
+            payload = (
+                dom
+                if "/timeline-profile/" in url
+                else json.dumps(
+                    {
+                        "hits": [
+                            {
+                                "objectID": "100000",
+                                "url": A,
+                                "title": "Demis Hassabis: AI for science",
+                            }
+                        ]
+                    }
+                )
+            )
+            return url, payload.encode(), "utf-8"
+
+        snapshot = search_x_accounts(DAY, [SEED_PROFILES[0]], read=read)
+        self.assertEqual(
+            snapshot["timelineCoverage"][0]["latestVisiblePostDate"], "2025-01-23"
+        )
+        self.assertEqual(
+            snapshot["timelineCoverage"][0]["windowCoverage"], "historical-or-empty"
+        )
+        self.assertEqual(len(snapshot["posts"]), 2)
+        self.assertEqual(
+            snapshot["posts"][1]["evidencePage"],
+            "https://news.ycombinator.com/item?id=100000",
+        )
+        self.assertEqual(
+            search_x_accounts(DAY, [SEED_PROFILES[0]], seen={post_key(A)}, read=read)[
+                "posts"
+            ],
+            [],
+        )
+
+    def test_subject_is_distinguished_from_other_people_named_by_speaker(self):
+        self.assertEqual(
+            attributed_people(
+                "Mark Zuckerberg says Sam Altman deserves credit for AI."
+            ),
+            [],
+        )
+        self.assertEqual(
+            attributed_people(
+                "Geoffrey Hinton says Sam Altman could invest more in AI safety."
+            ),
+            ["geoffrey-hinton"],
+        )
+        self.assertEqual(
+            post_key(A), post_key(A.replace("/tsarnick/status/", "/i/web/status/"))
+        )
 
     def test_roundup_joins_only_statement_adjacent_to_specific_link(self):
         text = f'<article><p>LeCun says AI needs world models.</p><p>출처: <a href="{A}">source</a></p><h3>Products</h3><p>No speaker.</p><p><a href="{B}">post</a></p></article>'

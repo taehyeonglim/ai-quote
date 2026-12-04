@@ -11,7 +11,7 @@ import fcntl
 import json
 from pathlib import Path
 import re
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
@@ -319,6 +319,155 @@ def matching_people(text):
     return results
 
 
+def attributed_people(text):
+    people = matching_people(text)
+    quoted_verb = r"(?:says?|said|discuss(?:es)?|explain(?:s|ed)?|warn(?:s|ed)?|believe(?:s)?|think(?:s)?|argue(?:s|d)?|predict(?:s|ed)?)\b"
+    attributed = [
+        key
+        for key in people
+        if any(
+            re.search(re.escape(alias) + r"\s+" + quoted_verb, text, re.I)
+            for alias in ALIASES[key]
+        )
+    ]
+    if attributed:
+        return attributed
+    # "Zuckerberg says Sam Altman ..." is a statement by Zuckerberg.
+    first_speech = re.search(r"\b" + quoted_verb, text, re.I)
+    if first_speech and not matching_people(text[: first_speech.start()]):
+        return []
+    return people
+
+
+def search_x_accounts(as_of, profiles, seen=(), read=_get):
+    """Inspect the public embeddable timeline and HN's searchable links to each account."""
+    cutoff = as_of - timedelta(days=21)
+    rows, failures, queries, coverage = [], [], [], []
+    for url in profiles[:4]:
+        handle = urlsplit(url).path.strip("/")
+        embed = (
+            "https://syndication.twitter.com/srv/timeline-profile/screen-name/" + handle
+        )
+        queries.append(embed)
+        try:
+            _, body, charset = read(embed)
+            dom = Page(body.decode(charset, errors="replace"))
+            node = next(
+                (
+                    n
+                    for n in dom.root.nodes()
+                    if n.tag == "script" and n.attrs.get("id") == "__NEXT_DATA__"
+                ),
+                None,
+            )
+            if node is None:
+                raise ValueError("공개 타임라인 데이터가 없습니다.")
+            entries = json.loads(node.content(raw=True))["props"]["pageProps"][
+                "timeline"
+            ]["entries"]
+            account_rows, dates = [], []
+            for entry in entries[:120]:
+                tweet = entry.get("content", {}).get("tweet", {})
+                if tweet.get("user", {}).get("screen_name", "").lower() != handle:
+                    continue
+                actual = identity(urljoin("https://x.com", tweet.get("permalink", "")))
+                if not actual or actual != ("X", handle, tweet.get("id_str")):
+                    continue
+                pub = parsedate_to_datetime(tweet["created_at"]).date()
+                dates.append(pub)
+                text = tweet.get("full_text") or tweet.get("text", "")
+                if post_key(canonical(actual)) in seen or not (
+                    attributed_people(text)
+                    and AI.search(text)
+                    and STATEMENT.search(text)
+                ):
+                    continue
+                account_rows.append(
+                    (
+                        pub,
+                        {
+                            "postUrl": canonical(actual),
+                            "evidencePage": "",
+                            "originUrls": [],
+                            "summary": "",
+                            "speakerIds": [],
+                        },
+                    )
+                )
+            newest = max(dates) if dates else None
+            current = any(cutoff <= d <= as_of for d in dates)
+            coverage.append(
+                {
+                    "profile": url,
+                    "latestVisiblePostDate": newest.isoformat() if newest else "",
+                    "windowCoverage": "recent-visible"
+                    if current
+                    else "historical-or-empty",
+                    "visiblePosts": len(dates),
+                }
+            )
+            rows.extend(
+                r
+                for _, r in sorted(
+                    account_rows, key=lambda item: item[0], reverse=True
+                )[:6]
+            )
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            failures.append({"url": embed, "reason": str(exc)[:180]})
+        index = "https://hn.algolia.com/api/v1/search?" + urlencode(
+            {
+                "query": handle + "/status",
+                "restrictSearchableAttributes": "url",
+                "tags": "story",
+                "hitsPerPage": 24,
+            }
+        )
+        queries.append(index)
+        try:
+            _, body, _ = read(index)
+            index_rows = []
+            for hit in json.loads(body)["hits"]:
+                parts = identity(hit.get("url", ""))
+                if not (
+                    parts
+                    and parts[:2] == ("X", handle)
+                    and str(hit.get("objectID", "")).isdigit()
+                ):
+                    continue
+                if (
+                    not attributed_people(hit.get("title", ""))
+                    or post_key(canonical(parts)) in seen
+                ):
+                    continue
+                hn = "https://news.ycombinator.com/item?id=" + str(hit["objectID"])
+                index_rows.append(
+                    {
+                        "postUrl": canonical(parts),
+                        "evidencePage": hn,
+                        "originUrls": [],
+                        "speakerIds": [],
+                        "summary": "",
+                    }
+                )
+            rows.extend(index_rows[:4])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            failures.append({"url": index, "reason": str(exc)[:180]})
+    status = (
+        "failed"
+        if queries and len(failures) == len(queries)
+        else ("ok" if rows else "empty")
+    )
+    return {
+        "status": status,
+        "posts": rows,
+        "pages": [],
+        "queries": queries,
+        "accessFailures": failures,
+        "note": "공개 임베드와 Hacker News에 남은 계정 게시물 링크. 과거 게시물도 발견될 수 있습니다.",
+        "timelineCoverage": coverage,
+    }
+
+
 def http_url(value):
     return isinstance(value, str) and safe_url(value) and not urlsplit(value).fragment
 
@@ -438,6 +587,7 @@ def discover(
     agent=open_search,
     fetch=fetch_source,
     roundup=search_roundups,
+    x_accounts=search_x_accounts,
 ):
     """Read-only discovery. Both modes leave GitHub writes and acknowledgement to the caller."""
     day = as_of or datetime.now(ZoneInfo("Asia/Seoul")).date()
@@ -447,18 +597,20 @@ def discover(
     groups = search_groups(day, data)
     now = datetime.now(timezone.utc).isoformat()
     outcomes, failures, diagnostics = [], [], []
-    if roundup:
-        groups.insert(0, {"name": "Linked Korean roundups"})
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        jobs = [
+    tasks = [(group, agent, (group,)) for group in groups]
+    if x_accounts:
+        tasks.insert(
+            0,
             (
-                g,
-                pool.submit(roundup, day)
-                if g["name"] == "Linked Korean roundups"
-                else pool.submit(agent, g),
-            )
-            for g in groups
-        ]
+                {"name": "Public X timelines and HN links"},
+                x_accounts,
+                (day, groups[0]["profiles"], data["seen"]),
+            ),
+        )
+    if roundup:
+        tasks.insert(0, ({"name": "Linked Korean roundups"}, roundup, (day,)))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = [(group, pool.submit(fn, *args)) for group, fn, args in tasks]
         for group, job in jobs:
             try:
                 outcome = job.result()
@@ -496,6 +648,8 @@ def discover(
                 "note": outcome["note"][:420],
                 "found": 0,
             }
+            if "timelineCoverage" in outcome:
+                group_report["timelineCoverage"] = outcome["timelineCoverage"]
             diagnostics.append(group_report)
             if status != "failed":
                 outcomes.append((group_report, outcome))
@@ -510,8 +664,9 @@ def discover(
 
     for report, outcome in outcomes:
         from_feed = report["name"] == "Linked Korean roundups"
-        access.extend(outcome.get("accessFailures", []) if from_feed else [])
-        rows = list(outcome["posts"][: 24 if from_feed else 6])
+        deterministic = from_feed or report["name"] == "Public X timelines and HN links"
+        access.extend(outcome.get("accessFailures", []) if deterministic else [])
+        rows = list(outcome["posts"][: 36 if deterministic else 6])
         # Linked articles furnish exact, inspectable post links even when native search misses them.
         for page in dict.fromkeys(outcome.get("pages", [])[:3]):
             if not http_url(page) or identity(page):
@@ -581,7 +736,7 @@ def discover(
                 )
             else:
                 body = row.get("anchorText", "") if from_feed and referring else ""
-            speakers = matching_people(body)
+            speakers = attributed_people(body)
             self_authored = OWN_X.get(author) if platform == "X" and direct else None
             if self_authored and not speakers:
                 speakers = [self_authored]
@@ -650,7 +805,7 @@ def discover(
         "failures": failures,
         "stats": {
             "groups": diagnostics,
-            "allFailed": len(failures) == len(groups),
+            "allFailed": len(failures) == len(tasks),
             "partial": bool(failures or access),
             "found": len(leads),
             "rejected": dict(rejected),
