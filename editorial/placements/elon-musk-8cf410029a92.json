@@ -1,0 +1,54 @@
+{
+  "quoteId": "elon-musk-8cf410029a92",
+  "quoteDigest": "48e5cae35043c30527ae2430f96ff6715ee08e8cdb65036051dced5f335c146e",
+  "evidenceDigest": "3fd2ffc0b602c1924f36fabfcf66290e5a667ad9e6b99f7ae0478810829e4254",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:46:26.035265+00:00",
+  "familyId": "g23",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "초지능의 성향을 평가하자는 말이며, 세계를 재현하는 정확도나 환경에서 행동하고 그 결과를 내다보는 능력은 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "초지능이 이른바 ‘캐런’ 같은 성향을 얼마나 보이는지 측정하자고 한다. 측정 결과를 바탕으로 행동을 제지하거나 개발·공개 조건을 조정하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-9712670e04c2",
+    "quoteDigest": "68161a1203af55419fe241bd7234d8503bc0d7fb87619537905db65c1e23f15a",
+    "reason": "두 발언 모두 AI가 어떻게 행동하는지 살피는 데 관심을 둔다. 머스크는 특정 성향을 재는 평가를 제안하고, 하사비스는 여러 AI가 허용 범위 안에서 움직이도록 돕는 감독 AI를 제안한다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2126787897961648383",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126787897961648383&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:46:05.499948+00:00",
+    "sha256": "c01468911641bead2b747d6d58711529eccafd6d3f8e7cadb7dbf71fa6ec6704",
+    "reviewHash": "c01468911641bead2b747d6d58711529eccafd6d3f8e7cadb7dbf71fa6ec6704",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "265adaa0940c10887378170c08b7f8edfcfad6dd17ac673ea884cf0b1cef7a4e",
+      "outputHash": "45aaa8a247e782ff4d0a2d0cdd0c930a23310ff3b3663f67888c659a4453ad6f",
+      "decision": "proposed",
+      "reason": "발언은 초지능의 특정 성향을 측정할 평가를 만들자는 데 그친다."
+    },
+    "review": {
+      "inputHash": "e094d6fe06ad46fe6b12346ffe4e69d356b36257403a67972d8603ea0f1e3808",
+      "outputHash": "6f7a24c5048ed0d2242f7743237e83cdff5496cdd5d7f2791203dc8f831946d2",
+      "decision": "approved",
+      "reason": "초지능의 특정 성향을 측정하자는 제안이다. 세계 재현이나 환경에서의 행동 능력을 설명하지 않으며, 측정 결과를 바탕으로 행동을 제지하거나 개발·공개 조건을 조정하자는 말도 없다. 성향 평가와 허용 범위를 지키게 하는 감독의 차이를 정확히 짚었다."
+    }
+  },
+  "placementDigest": "deb8f7ac84506313734e9de2a46d1558abda697b6e0c38aca4fdb76fc0856bc8"
+}

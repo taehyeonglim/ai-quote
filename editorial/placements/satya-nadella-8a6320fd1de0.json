@@ -1,0 +1,54 @@
+{
+  "quoteId": "satya-nadella-8a6320fd1de0",
+  "quoteDigest": "d6d7912d3edb3164325d017d6acfd1858e6b75ec4978882734f049b67ca59fcf",
+  "evidenceDigest": "802caaafa7bee03ff8b71e704f070c32032c793e6e57d979f51e7d194c7a9c4a",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:48:35.593862+00:00",
+  "familyId": "g39",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "효율과 접근성이 높아지면 사람들이 AI를 더 많이 쓸 것이라는 전망이다. 모델의 재현이나 환경과의 상호작용 능력은 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "접근성 향상을 이용 증가의 전제로 삼으며, 공개 조건을 조정하거나 AI 행동을 감독하는 조치는 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "the-price-of-intelligence",
+    "quoteDigest": "0d15d4d24cce877c36f537973d2df8aa773bfa10b09976269dd60df54652aa9d",
+    "reason": "두 발언은 AI를 쓰기 쉬워지는 추세를 다룬다. 나델라는 효율과 접근성 향상으로 이용이 급증할 것이라고 봤고, 알트먼은 같은 수준의 AI를 쓰는 비용이 얼마나 빠르게 떨어지는지 수치로 제시했다."
+  },
+  "source": {
+    "url": "https://x.com/satyanadella/status/1883753899255046301",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1883753899255046301&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:48:17.791099+00:00",
+    "sha256": "4f1ced28364d50a3d2925fab2a4ed7682f637e17c40a3b2fc09645866f43319d",
+    "reviewHash": "4f1ced28364d50a3d2925fab2a4ed7682f637e17c40a3b2fc09645866f43319d",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "18f256ab69199b837e3365400243fca657731877564f449ccdd0558401ef5608",
+      "outputHash": "c005c1104570da99ed46442b548f1977546864edded19fcff9cbddedcd76a0b8",
+      "decision": "proposed",
+      "reason": "효율과 접근성 향상이 AI 수요를 크게 늘릴 것이라는 전망이다."
+    },
+    "review": {
+      "inputHash": "ed0e60b79cf915f9db26392336e8e26252ca5e44992e30e1fdc5f30f8a977599",
+      "outputHash": "ab564f7420635a2e8468828f168a6241553efcfa011f5bff4f8690b100fdd550",
+      "decision": "approved",
+      "reason": "효율과 접근성이 높아지면 AI 이용이 늘어난다는 전망이다. 재현이나 상호작용 능력, 공개 조건이나 행동에 대한 개입은 다루지 않으며, 이용 증가 전망과 알트먼의 비용 하락 추정도 정확히 구분했다."
+    }
+  },
+  "placementDigest": "be70842cb57a7e9b4fe11efaefcd76cf70a5dc8738cb13a9de3e774ba53a902d"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "revise",
+        "reject"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "rivalReading": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "reason",
+    "rivalReading"
+  ],
+  "additionalProperties": false
+}

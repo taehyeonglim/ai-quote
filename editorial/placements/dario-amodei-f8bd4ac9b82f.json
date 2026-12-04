@@ -1,0 +1,64 @@
+{
+  "quoteId": "dario-amodei-f8bd4ac9b82f",
+  "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+  "evidenceDigest": "58ebcd0f5a5ca6e190053a8844d9d54b948a5a86f63b1bce828585dd2c4720e7",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:57.811053+00:00",
+  "familyId": "g30",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "모델의 능력 향상 속도를 언급하지만, 모델이 세계를 얼마나 정확히 재현하는지나 환경에서 행동하고 그 결과를 예측할 수 있는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -2,
+      "rationale": "AI 모델의 능력을 높이는 속도를 반드시 늦춰야 한다고 말한다. 개발 속도를 직접 조정하자는 요구다.",
+      "excerpt": "We must slow the pace at which we improve the capabilities of AI models.",
+      "sourceUrl": "https://darioamodei.com/post/we-must-pace-the-frontier",
+      "locator": "article text"
+    }
+  },
+  "comparison": {
+    "quoteId": "andrew-ng-ff1fda2d3fff",
+    "quoteDigest": "567096981bb4bf1c1449792ce63c6f1bcf57612eaae0f47dff4407479bb5c266",
+    "reason": "두 발언은 모두 AI 개발 속도를 다룬다. 아모데이는 모델의 능력 향상 속도를 늦추자고 요구하고, 앤드루 응은 GPT-4를 넘어서는 개발을 6개월간 멈추자는 구체적인 제안에 반대한다."
+  },
+  "source": {
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+    "fetchedUrl": "https://darioamodei.com/post/we-must-pace-the-frontier",
+    "checkedAt": "2026-12-04T15:45:49.602099+00:00",
+    "sha256": "939b94f5b98bd04afac8893a62ee8aa9918cde650edee3d0369bb8c5bedf27bb",
+    "reviewHash": "939b94f5b98bd04afac8893a62ee8aa9918cde650edee3d0369bb8c5bedf27bb",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "article text",
+        "excerptHash": "bfd7831b9c445d3325ce1364ba2131cf4e2869e3c23d23a15b10797c7abfb453",
+        "offset": 0,
+        "speakerId": "dario-amodei",
+        "checkedAt": "2026-12-04T15:45:49.602099+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "dc84e5f322e747d92b10c59be56bf0cca57841c11c8d01d4ed11497566078eb7",
+      "outputHash": "b3a6a4dfa7f38c1f8e0fc74be074f410e31bb3d7c421d7436d8cfc2a246b1859",
+      "decision": "proposed",
+      "reason": "발언의 핵심은 모델의 능력을 높이는 속도를 늦추자는 요구다. 감속이 필요한 이유는 인용문에 나오지 않는다."
+    },
+    "review": {
+      "inputHash": "1aa452900436cf4262182402487f726ec5083bbe8494929e6c25a3865dee6ead",
+      "outputHash": "615343673c8a58072b096945074e09452e7ae36d6ea05854dd6c7eaf4e802759",
+      "decision": "approved",
+      "reason": "원문은 모델의 능력 향상 속도를 늦추라고 직접 요구한다. 감속 이유나 세계를 재현하고 환경에 작용하는 능력은 언급하지 않는다. 인용은 원문에 연속해서 나오며, 앤드루 응이 GPT-4를 넘어서는 개발을 6개월간 멈추자는 제안에 반대했다는 비교도 정확하다."
+    }
+  },
+  "placementDigest": "cd3b42d64f8c47310083b73c8cd39ca37d8610f6c47167ec3f8cfad75e1eba14"
+}

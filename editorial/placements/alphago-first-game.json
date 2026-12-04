@@ -1,0 +1,54 @@
+{
+  "quoteId": "alphago-first-game",
+  "quoteDigest": "a23af092952b45ee773c597f3ca7d6d5a9bf5eaa94a262a40c7e2d432472485e",
+  "evidenceDigest": "3cc4b644787dc20e3ed18a814d1df37554ba56e3ff9f52093d80feafa92c9a16",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:33.852984+00:00",
+  "familyId": "g29",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "알파고가 첫 대국에서 이겼다고 알린다. 어떤 행동의 결과를 내다봤는지, 목표에 맞춰 수순을 어떻게 계획했는지, 세계를 얼마나 정확히 재현했는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "대국 결과를 전하는 발언에는 개발이나 공개를 조정하자는 제안이나 AI의 행동을 감시·제지하는 방안이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-52b4e5608290",
+    "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+    "reason": "두 발언은 AI가 목표를 달성하는 문제와 관련된다. 이 발언은 알파고가 첫 대국에서 거둔 승리를 전하고, 비교 발언은 세계 모델을 이용해 목표에 맞는 행동 순서를 계획할 수 있다고 설명한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/866909712305995776",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=866909712305995776&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:45:14.646222+00:00",
+    "sha256": "03673ab7f989612e12d80b39ffa5a404368081dad3da0df9ca3c01d3a8fddeb3",
+    "reviewHash": "03673ab7f989612e12d80b39ffa5a404368081dad3da0df9ca3c01d3a8fddeb3",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e257f5d8fc117d2fc078530b65b203f9650102b30814a346578893e5de1189c2",
+      "outputHash": "f9d5f2a02a992d65e31918ebeb7873c99c7150439a2fe681a434ba68e1df496b",
+      "decision": "proposed",
+      "reason": "확인할 수 있는 주장은 알파고의 첫 대국 승리다. 승리 소식만으로는 구체적인 재현·상호작용 능력이나 통제 조치를 판단할 수 없다."
+    },
+    "review": {
+      "inputHash": "327d341372e6b9db4896c2f9ee034eb6105d85d435d1f937a692a9acc993944c",
+      "outputHash": "e5e0f9b5ff204d88fefcfa424b8e3b622c4a445c2d81e53f6b5f9d3a7f4e4c09",
+      "decision": "approved",
+      "reason": "첫 대국의 승리를 전하며, 세계를 재현하는 능력이나 수를 예측하고 계획하는 방식, AI 통제 방안은 설명하지 않는다. 비교 발언은 목표에 맞는 행동 순서를 계획하는 능력을 구체적으로 다룬다."
+    }
+  },
+  "placementDigest": "6a47f038d91c2b82567199b59a54e83d49b3b38f39672bf41dd1f4b784cbc995"
+}

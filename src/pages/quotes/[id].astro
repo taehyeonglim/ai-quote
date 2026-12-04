@@ -4,13 +4,14 @@ import Icon from "../../components/Icon.astro";
 import { dateLabel } from "../../data/date-label.mjs";
 import { quotePreviewPath } from "../../data/social-preview.mjs";
 import { cardIds } from "../../data/card-records";
-import { analysisRecords } from "../../data/analysis-records";
+import { analysisEdition, analysisRecords } from "../../data/analysis-records";
 import {
   allQuotes,
   profile,
   pendingReviewIssue,
   path,
   displayDate,
+  editionDate,
   timecode,
 } from "../../data/archive";
 export function getStaticPaths() {
@@ -110,9 +111,9 @@ const reviewedDay = reviewedAt?.slice(0, 10);
             <section>
               <h2>발언의 맥락</h2>
               <p>{q.context}</p>
-              {hasAnalysis && (
-                <a class="textlink" href={path("analysis/#quote-" + q.id)}>
-                  분석 지도에서 이 발언 보기 <Icon name="right" size={14} />
+              {hasAnalysis && analysisEdition && (
+                <a class="textlink" href={path("analysis/#quote-" + q.id)} data-analysis-edition={analysisEdition.id}>
+                  {editionDate(analysisEdition.createdAt)} 판본에서 이 발언 보기 <Icon name="right" size={14} />
                 </a>
               )}
             </section>

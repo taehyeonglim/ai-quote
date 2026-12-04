@@ -1,30 +1,19 @@
 ---
 import { dateLabel } from "../data/date-label.mjs";
 import { displayDate, path, profile } from "../data/archive";
-import type { analysisRecords } from "../data/analysis-records";
+import { edition, analysisRecords } from "../data/analysis-records";
 import Icon from "./Icon.astro";
-
 const { entry } = Astro.props as { entry: (typeof analysisRecords)[number] };
 const { quote: q, analysis } = entry;
 const person = profile(q.person);
-const axes = [
-  {
-    name: "개발·공개·사용",
-    key: "openness",
-    labels: ["강한 통제", "통제", "균형", "개방", "강한 개방"],
-  },
-  {
-    name: "인간·사회 전망",
-    key: "outlook",
-    labels: ["강한 비관", "비관", "균형", "낙관", "강한 낙관"],
-  },
-] as const;
-const scoreLabel = (labels: readonly string[], score: number) =>
-  labels[score + 2] + " (" + (score > 0 ? "+" : "") + score + ")";
-const scored = axes.flatMap(({ key, labels }) => {
-  const score = analysis.axes[key].score;
-  return score === null ? [] : [scoreLabel(labels, score)];
-});
+const axes = edition?.axes ?? [];
+const offMap = axes.every((axis) => analysis.axes[axis.id].score === null);
+const comparison =
+  analysis.comparison &&
+  analysisRecords.find(
+    (other) => other.quote.id === analysis.comparison!.quoteId,
+  );
+const signed = (n: number) => (n > 0 ? "+" + n : String(n));
 ---
 
 <details
@@ -32,6 +21,7 @@ const scored = axes.flatMap(({ key, labels }) => {
   id={"quote-" + q.id}
   data-analysis-id={q.id}
   data-person={q.person}
+  data-edition-id={analysis.editionId}
   open
 >
   <summary>
@@ -48,7 +38,7 @@ const scored = axes.flatMap(({ key, labels }) => {
         {dateLabel(q.dateKind)}{" "}
         <time datetime={q.date}>{displayDate(q.date)}</time>
       </span>
-      {scored.length === 1 && <span class="single-score">{scored[0]}</span>}
+      {offMap && q.topic && <span class="entry-topic">{q.topic}</span>}
       <span class="analysis-chevron">
         <Icon name="right" size={15} />
       </span>
@@ -59,32 +49,56 @@ const scored = axes.flatMap(({ key, labels }) => {
     <blockquote class="analysis-original" lang="en">
       {q.en}
     </blockquote>
-    {axes.map(({ name, key, labels }) => {
-      const a = analysis.axes[key];
-      const score = a.score;
+    {axes.map((axis) => {
+      const a = analysis.axes[axis.id],
+        score = a.score;
+      const passages = a.excerpt ? [a, ...(a.also ? [a.also] : [])] : [];
       return (
         <section
           class="axis-evidence"
-          data-axis={key}
+          data-axis={axis.id}
           data-score={score ?? "unknown"}
         >
           <h4>
-            {name}{" "}
+            {axis.title}{" "}
             <span>
-              {score === null ? "판단 근거 부족" : scoreLabel(labels, score)}
+              {typeof score === "number"
+                ? (score < 0 ? axis.low : score > 0 ? axis.high : "중간·복합") +
+                  " (" +
+                  signed(score) +
+                  ")"
+                : "판단 근거 부족"}
             </span>
           </h4>
           <p>{a.rationale}</p>
-          {a.excerpt && <blockquote lang="en">{a.excerpt}</blockquote>}
-          {a.sourceUrl && (
-            <a class="axis-source" href={a.sourceUrl}>
-              근거 원문 <Icon name="outside" size={12} />
-            </a>
-          )}
-          {a.locator && <small class="analysis-locator">{a.locator}</small>}
+          {passages.map((part, index) => (
+            <div
+              class="passage"
+              data-evidence-part={index === 0 ? "primary" : "also"}
+            >
+              {index > 0 && (
+                <small class="passage-label">같은 화자의 추가 근거</small>
+              )}
+              <blockquote lang="en">{part.excerpt}</blockquote>
+              <a class="axis-source" href={part.sourceUrl}>
+                근거 원문 <Icon name="outside" size={12} />
+              </a>
+              <small class="analysis-locator">{part.locator}</small>
+            </div>
+          ))}
         </section>
       );
     })}
+    {comparison && (
+      <section class="comparison" data-comparison={comparison.quote.id}>
+        <h4>비교해 읽을 발언</h4>
+        <a href={"#quote-" + comparison.quote.id}>
+          <strong>{profile(comparison.quote.person).name}</strong>{" "}
+          {comparison.quote.ko}
+        </a>
+        <p>{analysis.comparison!.reason}</p>
+      </section>
+    )}
     <div class="analysis-record-links">
       <a href={path("quotes/" + q.id + "/")}>
         발언·출처 보기 <Icon name="arrow" size={15} />

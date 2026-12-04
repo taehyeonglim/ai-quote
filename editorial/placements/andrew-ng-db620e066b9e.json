@@ -1,0 +1,54 @@
+{
+  "quoteId": "andrew-ng-db620e066b9e",
+  "quoteDigest": "a6a2a1483bab1bf19d8f55fb408f9f9857d09a9081ad1575d9020a87bd06dc27",
+  "evidenceDigest": "b98640e99910f6694d2b1f4d2f39692fc8d606e1b3dec2ecfde1bc9672ce8b0b",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:38.532703+00:00",
+  "familyId": "g36",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "학습 데이터를 체계적으로 설계하는 분야를 정의한다. AI가 세계를 얼마나 정확하게 재현하거나 환경과 어떻게 상호작용하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI를 만드는 데 필요한 데이터에 관한 정의로, 개발 속도나 공개 조건을 조정하거나 AI의 행동과 동기에 개입하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-9fa7351486be",
+    "quoteDigest": "58e482793f92f87772b169b012b2e2a1869aa85c9efa647c652268c8b0eb8623",
+    "reason": "두 발언 모두 AI 개발에 필요한 요소를 다룬다. 응은 학습 데이터를 체계적으로 설계하는 분야를 정의하고, 아모데이는 신경망의 용량을 늘리면 더 드물고 복잡한 패턴을 포착한다고 설명한다."
+  },
+  "source": {
+    "url": "https://spectrum.ieee.org/andrew-ng-data-centric-ai",
+    "fetchedUrl": "https://spectrum.ieee.org/andrew-ng-data-centric-ai",
+    "checkedAt": "2026-12-04T15:45:12.099552+00:00",
+    "sha256": "1504997a6f0c3e1894268b32bc3326f89a4500f86c55e48726e7986decd5b3e3",
+    "reviewHash": "0d60dfa03b8f3ed2ebf26f67aecfbd47b6b4827381ef1a9a465db3fe28ab12d2",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "7728afe0cb808952c3eb4a3478019336c3b6bfa06d0f0694a05dc5e2a0e12b98",
+      "outputHash": "4dc7603c6a06e1a7fc159b648c264546825b328b1e5939670cfcffdcf426526a",
+      "decision": "proposed",
+      "reason": "발언의 초점은 AI 구축에 필요한 학습 데이터를 체계적으로 설계하는 일이다."
+    },
+    "review": {
+      "inputHash": "1b8b0cf67c624e5c1c823c8a61d005429bdadd2ddcac5d112f98b0b0fcc63e80",
+      "outputHash": "3c95cf59af8d72a5cc8fa2c3d0239e5ff0a78014fa167e1475e39d8d261ae563",
+      "decision": "approved",
+      "reason": "학습 데이터 설계 분야를 정의하는 발언이어서 세계를 재현하거나 환경과 상호작용하는 능력, 개발 조건이나 행동에 대한 개입은 판단할 근거가 없다. 신경망 용량에 관한 비교도 정확하다."
+    }
+  },
+  "placementDigest": "40c91fcb443f143401c6e43348fe24d0ee193b8acfe9dc788529c5b6b1112f25"
+}

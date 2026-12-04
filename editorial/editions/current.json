@@ -1,0 +1,216 @@
+{
+  "id": "corpus-e2aab8f9e384",
+  "createdAt": "2026-12-04T15:42:49.014027+00:00",
+  "corpusDigest": "c8007bca2c623c5daf3b32ade8629fe09bf95d054a9c54d1415aa3571c05392f",
+  "quoteCount": 46,
+  "snapshot": {
+    "a-prediction-for-2025": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6",
+    "open-source-diversity": "96f86b5f642e122e039af633727b2b322a64e04d0705cbe1903a758c566328e3",
+    "grounded-intelligence": "5522a990a133dfb2be4d59f61446cc8fbdd147c990d50b9a054597a42e4dc15b",
+    "generation-and-prediction": "daaeb23a4dea631d923636c1e7054626f32f85c8269cdb8ea3318de549e727c6",
+    "estimating-risk": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984",
+    "research-on-control": "a0d01684a0165dcd0266f3da1bcdb6c39adfde90ae9805d072cbb6a70f0276e6",
+    "the-intelligence-age": "df3cb633311867498b2f1ca9ee5c32b9c4009fa88794c96cd3c2d48452ca0f6f",
+    "the-price-of-intelligence": "0d15d4d24cce877c36f537973d2df8aa773bfa10b09976269dd60df54652aa9d",
+    "worlds-from-a-photo": "e017c86c0f9d8bbcc7f1e403a11d0608bbb94e8c55bb579c9446c17a2447c1df",
+    "spatial-north-star": "1af8c567f735b2f1c37e24b7e58000ff86626593e9495c7ba84c6ce2e9db6036",
+    "the-world-and-words": "4225afb212e448b6f0dfe61bedcd95b32508088163dada95103e7ab5e5c65998",
+    "alphago-first-game": "a23af092952b45ee773c597f3ca7d6d5a9bf5eaa94a262a40c7e2d432472485e",
+    "open-alphafold": "f18fe4fbba45141ce17b957bb136c2eaf2cfabcff02fddc77f83b70b85f22f2b",
+    "measuring-ai-risk": "a3c7699edd7f928da128e08471ed32f4552829aff140b15af51a86600749cf0b",
+    "sam-altman-b68bf73e6380": "4054e05867c9cdd1247d27860fca6abf0acf50c8c9919dc2c7b0976ea77020e6",
+    "demis-hassabis-42c47260caff": "bd00ccd90ba295e614a7f0dba22773090da1ae2a3f15d2549cf8f7328234f4ca",
+    "sam-altman-2b718102a227": "171e65a36cbc85b6a0aa3d310e187482fd369df67b3c9281e897c3c69714da0b",
+    "demis-hassabis-9712670e04c2": "68161a1203af55419fe241bd7234d8503bc0d7fb87619537905db65c1e23f15a",
+    "demis-hassabis-76e54a7e79f3": "7478fd2216ad1fbe9160d1845ac045e9f0359209b9002409cbf6d1d1c1a05c85",
+    "demis-hassabis-8ca9ed5612f3": "66546c975219ce43c0e130980a677f49518d749becda62d98c93375dc039e16a",
+    "elon-musk-8cf410029a92": "48e5cae35043c30527ae2430f96ff6715ee08e8cdb65036051dced5f335c146e",
+    "sam-altman-28a4fde8dec4": "7fcee8e8fb001f0741cdf8b77952f48a21df273f7b66d22e3e76cb66170125b3",
+    "yann-lecun-200016634064": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+    "andrej-karpathy-d87aaf23688e": "4b6088c367654e0b9a5896119c8645ff1202c52a141b643516d107da07313fa8",
+    "andrew-ng-ff1fda2d3fff": "567096981bb4bf1c1449792ce63c6f1bcf57612eaae0f47dff4407479bb5c266",
+    "dario-amodei-9fa7351486be": "58e482793f92f87772b169b012b2e2a1869aa85c9efa647c652268c8b0eb8623",
+    "jensen-huang-801f656a4614": "2c9b78daff592bc00a1fefc9f46902a069c7147ab4dbab2cae32d4c722917124",
+    "jensen-huang-cb75b9e9690b": "810984a0227fe0fe70d78b2c636f1795785d0d72e5affba8563a987682b70795",
+    "joy-buolamwini-d83ba58fb2eb": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763",
+    "satya-nadella-8a6320fd1de0": "d6d7912d3edb3164325d017d6acfd1858e6b75ec4978882734f049b67ca59fcf",
+    "sundar-pichai-fc2f7bcfbcd1": "c7e20f40eb4efafb8c43d5439fe816c7cddeee3527036c2bc4b752fe0454a9b1",
+    "yoshua-bengio-1a2e7728438f": "a147a1df3a4f5932df786bd6395e83c838d953dddaf4a9ddecf131949696bb8d",
+    "andrej-karpathy-b8eb7d5c4a8e": "b854b478156dc09bd91adee4cd6be05b581e5c948634057c23d5288bdc6f1ea1",
+    "andrew-ng-db620e066b9e": "a6a2a1483bab1bf19d8f55fb408f9f9857d09a9081ad1575d9020a87bd06dc27",
+    "dario-amodei-f8bd4ac9b82f": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "demis-hassabis-9403a7d4b20b": "da0d72cdfe2283a2735bbc92d40e6d892b5813b52109e96b07de246ef8c2e1c0",
+    "elon-musk-f7b875a5e6a9": "7a585f17f62df9579f443a0c5024b9d0a6f607f2b4587df2fa9fa6eb27d18d26",
+    "fei-fei-li-a99e1c116fd2": "5b7c4f3163af8c79a7e1eeb622fbb8ad1e582415a7048c2cb12151059e6e941a",
+    "geoffrey-hinton-440f6f5683a3": "6f4b9ac7301490317c90a5ab052863a2dd70548a499b5500479af04bfbd486e8",
+    "jensen-huang-932251c83956": "ee3aa4ba408bd23364fc056e61a14cfc6b36212cf804c6832530dfa7158a432b",
+    "joy-buolamwini-03698c746389": "9b89de3813330b6fbef6795c25a85357579bf3c3507d11728b9ec1dcc6a993d3",
+    "sam-altman-ce6b6d2a51d3": "bcd985e6903d32c4ccb4e3004ffcd191b916cc0b601b799432a899189908849f",
+    "satya-nadella-3ca8918424fd": "2e0e37cdb8f49e32c1fcf3c1f4c94fbb8eefc9ce8d05bd3231db7b8a227bc535",
+    "sundar-pichai-3e686b9529ef": "03fc2f70d8bb7e094ff0810491598aecfd09c77d7dfd95e19b36e7031da53b3c",
+    "yann-lecun-52b4e5608290": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+    "yoshua-bengio-7f96c959b2de": "e0858f2f57004197df879cbca9addcd8dffac6a21183f50de59741811316512f"
+  },
+  "clusters": {
+    "elon-musk-f7b875a5e6a9": "g01",
+    "demis-hassabis-9403a7d4b20b": "g02",
+    "grounded-intelligence": "g03",
+    "yoshua-bengio-1a2e7728438f": "g04",
+    "research-on-control": "g05",
+    "worlds-from-a-photo": "g06",
+    "geoffrey-hinton-440f6f5683a3": "g07",
+    "joy-buolamwini-03698c746389": "g08",
+    "the-intelligence-age": "g09",
+    "joy-buolamwini-d83ba58fb2eb": "g10",
+    "a-prediction-for-2025": "g11",
+    "jensen-huang-cb75b9e9690b": "g12",
+    "the-world-and-words": "g13",
+    "demis-hassabis-76e54a7e79f3": "g14",
+    "open-alphafold": "g15",
+    "open-source-diversity": "g03",
+    "the-price-of-intelligence": "g16",
+    "demis-hassabis-42c47260caff": "g17",
+    "yann-lecun-52b4e5608290": "g18",
+    "sundar-pichai-3e686b9529ef": "g19",
+    "sam-altman-28a4fde8dec4": "g20",
+    "demis-hassabis-9712670e04c2": "g14",
+    "andrew-ng-ff1fda2d3fff": "g21",
+    "generation-and-prediction": "g22",
+    "elon-musk-8cf410029a92": "g23",
+    "andrej-karpathy-b8eb7d5c4a8e": "g24",
+    "estimating-risk": "g25",
+    "sam-altman-ce6b6d2a51d3": "g26",
+    "fei-fei-li-a99e1c116fd2": "g27",
+    "yann-lecun-200016634064": "g28",
+    "alphago-first-game": "g29",
+    "dario-amodei-f8bd4ac9b82f": "g30",
+    "jensen-huang-801f656a4614": "g31",
+    "spatial-north-star": "g32",
+    "satya-nadella-3ca8918424fd": "g33",
+    "andrej-karpathy-d87aaf23688e": "g34",
+    "sam-altman-b68bf73e6380": "g35",
+    "andrew-ng-db620e066b9e": "g36",
+    "dario-amodei-9fa7351486be": "g37",
+    "measuring-ai-risk": "g17",
+    "yoshua-bengio-7f96c959b2de": "g38",
+    "satya-nadella-8a6320fd1de0": "g39",
+    "demis-hassabis-8ca9ed5612f3": "g14",
+    "jensen-huang-932251c83956": "g40",
+    "sam-altman-2b718102a227": "g41",
+    "sundar-pichai-fc2f7bcfbcd1": "g42"
+  },
+  "axes": [
+    {
+      "title": "세계의 재현과 상호작용",
+      "question": "AI는 세계를 얼마나 잘 재현하며, 세계와 어떻게 상호작용하나요?",
+      "low": "세계의 재현",
+      "high": "세계와의 상호작용",
+      "lowRule": "AI가 내놓은 결과물이 세계의 구조나 현상을 얼마나 정확하게 또는 그럴듯하게 담는지에 초점을 두면 해당한다. 단백질 구조 예측은 실제 구조와의 일치도를, 생성 영상의 액체 묘사는 시각적 사실감을 기준으로 삼는다.",
+      "highRule": "AI가 환경에 작용하거나, 가능한 행동의 결과를 내다보거나, 그 예측을 바탕으로 행동을 계획하는 데 초점을 두면 해당한다. 목표에 맞는 행동 순서를 짜는 능력과 세계와의 상호작용을 공간 지능의 핵심으로 보는 설명이 여기에 든다.",
+      "boundary": "한 발언은 그럴듯한 영상 하나를 만드는 일과 특정 행동 뒤에 어떤 상황이 이어질지 예측하는 일을 직접 비교한다. 두 능력을 가르는 기준은 영상의 사실감과 행동에 따른 결과를 예측하는 능력이다.",
+      "exclusions": "학습 데이터를 체계적으로 설계하는 분야의 정의는 적용 범위 밖이다. 지능에 현실 기반이 필요하다는 주장이나 세계를 더 잘 이해하려는 설계 목표는 구체적인 재현이나 상호작용 능력을 다룰 때 포함한다.",
+      "representatives": {
+        "low": [
+          "demis-hassabis-9403a7d4b20b",
+          "demis-hassabis-42c47260caff"
+        ],
+        "high": [
+          "yann-lecun-52b4e5608290",
+          "fei-fei-li-a99e1c116fd2"
+        ],
+        "boundary": [
+          "generation-and-prediction"
+        ],
+        "counterexample": [
+          "andrew-ng-db620e066b9e"
+        ]
+      },
+      "id": "axis1"
+    },
+    {
+      "title": "AI 통제의 개입점",
+      "question": "개입은 AI의 개발·공개 조건을 겨냥하나요, AI의 행동과 동기를 겨냥하나요?",
+      "low": "개발·공개 조건 조정",
+      "high": "행동·동기 개입",
+      "lowRule": "개발 속도, 허용할 능력 수준, 공개 시점이나 조건을 조정하는 결정 또는 제안이면 해당한다. 성능을 높이는 속도를 늦추자는 요구와 추가 안전 검토를 위해 가중치 공개를 미룬 결정이 여기에 든다. 감속의 이유는 발언에 명시된 경우에만 기록한다.",
+      "highRule": "특정 행동을 유발하는 동기를 예방하거나 AI의 행동을 감시·제지하는 방안을 제시하면 해당한다. 통제권을 잡으려는 동기의 형성을 막자는 연구와 다른 에이전트가 안전 범위 안에서 움직이는지 살피는 감독 AI가 여기에 든다.",
+      "boundary": "인간의 통제권을 유지하려고 인간 대비 AI 지능에 상한을 두자는 발언은 감시 가능성과 정렬도 개발 진전의 조건으로 든다. AI 행동을 살피고 의도에 맞게 이끌 수 있는지가 개발 한도를 정하는 기준이 되는 사례다.",
+      "exclusions": "강한 규제가 없을 때의 멸종 확률 추정, 위험 징후 보고, 특정 유예안에 대한 반대만으로는 어느 쪽 조치를 제안하는지 판단할 수 없다. 여러 AI가 악의적 행위자를 저지할 것이라는 전망은 구체적인 개입 방안을 제시할 때 포함한다.",
+      "representatives": {
+        "low": [
+          "dario-amodei-f8bd4ac9b82f",
+          "sam-altman-ce6b6d2a51d3"
+        ],
+        "high": [
+          "research-on-control",
+          "demis-hassabis-76e54a7e79f3"
+        ],
+        "boundary": [
+          "sam-altman-2b718102a227"
+        ],
+        "counterexample": [
+          "estimating-risk"
+        ]
+      },
+      "id": "axis2"
+    }
+  ],
+  "method": {
+    "version": "1",
+    "algorithmDigest": "0a9396068e7e7ddaa86d497e422c2d987d39cff74e045334c3d77f514d488c74",
+    "dependenceGroups": 42,
+    "stages": {
+      "coderA": {
+        "inputHash": "fa949e975f1b42b3723748e95eb2360057df8827251f8ac7e3f1262dca48c3ff",
+        "outputHash": "e27b5c2a498091472cd12891cab8ca7b3b2ae91d5d23784f9575985e82b4e81f",
+        "decision": "coded"
+      },
+      "coderB": {
+        "inputHash": "d7d03536262ddbe5ea7d8dc06ded1e7a483dc6f6b676992b8ee360a587d8c0f5",
+        "outputHash": "38b9f8b717d2377c9ef0fa5c4c5c5c831750432a98f13dc7a9a3110a69dbdd0f",
+        "decision": "coded"
+      },
+      "synthesis": {
+        "inputHash": "87de834b20c0c6d41b7bc2b7dca5575034080f94e8105e12e57b414a74af7a52",
+        "outputHash": "463a559116e624d2fe2d649c1bee1ad9aab850025d4fbe4e18a0da2403a8afdf",
+        "decision": "proposed"
+      },
+      "critique": {
+        "inputHash": "9a2fa75e807e7a45a9528598397afbd43e870c65db0e4b97f7a12345f8d6f612",
+        "outputHash": "df3dcb76adbfff699f8e45a8cee3742b990322a20a6f0593152a85a2f24527e9",
+        "decision": "approved"
+      }
+    },
+    "history": [
+      {
+        "synthesis": {
+          "inputHash": "bfd9545bc66fd854029918353632ce37cefcbb252f00082d88e02cc68110b665",
+          "outputHash": "dcbc6b57e019805ba4923d9f9821352801d630de3c7e07af4d578cd6d82d9507",
+          "decision": "proposed"
+        },
+        "critique": {
+          "inputHash": "2543c205dd189ac48b1be99f11637247c31c2c196003946b0585a7e9a19f72b1",
+          "outputHash": "2d9824d6dd4a1d9064e81d9cd5bd5720fdf35004d81a68cf7092172569464d89",
+          "decision": "revise"
+        }
+      },
+      {
+        "synthesis": {
+          "inputHash": "5595682c301a0189446f11e56b8912404ef4c637a074ad29aa4bb90b067339e4",
+          "outputHash": "f8abb79ebfcbef1094bca8570b580650e15eda151ff21718fafec7aecf5e10d9",
+          "decision": "proposed"
+        },
+        "critique": {
+          "inputHash": "3990881f5e66de3b84a93deecd44613f6dd7f32136815bc59290fb9207544872",
+          "outputHash": "eeb88c12c17cd413ddfd4936e665f0064e789519af0fff3d2d0de00ae67caefb",
+          "decision": "approved"
+        }
+      }
+    ],
+    "summary": "두 코딩의 전체 묶음을 원문과 주변 맥락에 대조했다. 첫 질문은 결과물의 정확도나 사실감과 행동에 따른 결과를 다루는 능력을 구분한다. 둘째 질문은 개발·공개 결정과 에이전트 감독에 걸쳐 개입이 직접 겨냥하는 대상을 짚는다. 각 끝의 대표 사례 두 건은 서로 다른 출처 묶음에서 골랐고, 반복된 감독 제안은 한 묶음으로 셌다. 규모와 속도를 묻는 질문은 연산량·비용·이용량까지 포괄하지만 비교 단위가 달랐다. 발언의 기능을 묻는 질문은 출시와 경기 소식까지 포괄하는 대신 기술적 차이를 흐렸고, 개방의 효익을 따로 묻는 질문은 공개 결정과 일부 겹쳤다. 데이터 이용과 직무 변화까지 포괄하기보다 원문에서 각 초점을 구체적으로 식별할 수 있는 두 질문을 택했다.",
+    "changeSummary": "검증된 발언 46건으로 구성한 첫 판입니다.",
+    "limitations": "두 질문은 짧고, 하나는 AI가 하는 일을, 다른 하나는 사람이 어디에 개입하는지를 묻습니다. 첫 질문은 단백질 구조 예측·영상 속 액체 묘사와 행동 계획·공간과의 상호작용을, 둘째는 개발 감속·공개 연기와 통제권을 잡으려는 동기 예방·감독 AI를 적절히 나누며, 각 쪽의 두 사례는 서로 다른 출처 묶음에서 나왔습니다. 영상 생성과 행동 결과 예측의 비교, 감시 가능성을 고려한 지능 상한은 경계를 보여 주고, 학습 데이터 설계의 정의와 멸종 확률 추정은 각각 범위 밖에 놓입니다.",
+    "rivalReading": "그럴듯한 액체 영상은 물리 법칙을 익혔다는 단서로 읽힐 수 있지만, 특정 행동의 결과를 예측할 수 있는지는 별개의 문제입니다. 지능 상한과 행동 감시는 모두 인간의 통제권을 지키는 데 쓰일 수 있고, 한 발언에서 함께 제시될 수도 있습니다. 특정 유예안에 반대하거나 위험 징후를 보고한 발언만으로는 어떤 개입을 지지하는지 알 수 없습니다."
+  },
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618"
+}

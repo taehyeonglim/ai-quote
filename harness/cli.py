@@ -627,8 +627,10 @@ def main(argv=None):
             from .analysis_publish import publication_id
             root = state / "analysis"
             pending = read_json(root / "pending.json", [])
+            pending_ids = ([row["placement"]["quoteId"] for row in pending["items"]] if isinstance(pending, dict)
+                           else [row["analysis"]["quoteId"] for row in pending])
             print(json.dumps({"review": read_json(root / "status.json"),
-                              "pending": [r["analysis"]["quoteId"] for r in pending],
+                              "pending": pending_ids,
                               "pendingPublication": read_json(root / "publications" / publication_id(pending) / "publisher.json") if pending else None,
                               "publication": read_json(root / "last-publication.json")}, ensure_ascii=False, indent=2))
             return

@@ -1,0 +1,54 @@
+{
+  "quoteId": "jensen-huang-cb75b9e9690b",
+  "quoteDigest": "810984a0227fe0fe70d78b2c636f1795785d0d72e5affba8563a987682b70795",
+  "evidenceDigest": "9a7a941d1d05ee3447d16117150565f39f490b8ae8ca24b2cb20ed16c3fb077e",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:14.293538+00:00",
+  "familyId": "g12",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "OpenClaw가 에이전트 시스템에서 한 역할을 ChatGPT가 생성 시스템에서 한 역할에 빗댄다. 두 시스템의 재현 정확도나 특정 행동의 결과를 예측하는 능력은 비교하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "실제로 쓸 수 있을 만큼 견고하고 완성도 높은 오픈소스 프로젝트가 필요했다고 설명한다. 이는 OpenClaw가 등장한 배경이며, 개발 속도나 공개 조건을 조정하거나 AI 행동을 감독하자는 제안은 드러나지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "generation-and-prediction",
+    "quoteDigest": "daaeb23a4dea631d923636c1e7054626f32f85c8269cdb8ea3318de549e727c6",
+    "reason": "두 발언 모두 생성과 다른 종류의 AI 기능을 함께 언급한다. 황은 두 기술 분야에서 제품이 한 역할을 견주고, 비교 발언은 결과물을 생성하는 능력과 행동에 따른 결과를 예측하는 능력의 차이를 짚는다."
+  },
+  "source": {
+    "url": "https://lexfridman.com/jensen-huang-transcript/",
+    "fetchedUrl": "https://lexfridman.com/jensen-huang-transcript/",
+    "checkedAt": "2026-12-04T15:46:53.393381+00:00",
+    "sha256": "fa1470dce8ca74ef0a4ad4774acd9981854c34a1f3cdee278331932c47b26e50",
+    "reviewHash": "fa1470dce8ca74ef0a4ad4774acd9981854c34a1f3cdee278331932c47b26e50",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "b44f798ed38e0deace1553e02dd39880dfab262f8cdebe56be280cd2c34bf131",
+      "outputHash": "7711dea032a060795ceebf9dced62e1b864e9fc7b05e317c8bb3b2265e91c978",
+      "decision": "proposed",
+      "reason": "OpenClaw가 에이전트 시스템에 미친 영향을 평가한 발언이다. 환경과의 상호작용을 보여 주는 구체적인 능력이나 AI를 통제하는 조치는 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "1aa2442c3e680f746c7a4e36c20ce039891e593619e8707f08eca507e02f43fd",
+      "outputHash": "a9f98b6b4ab9937e457b5db5fd9d8ecc443d08a6435b5de337902b55a46cd2c0",
+      "decision": "approved",
+      "reason": "두 제품이 각 분야에서 한 역할을 견준다. 앞뒤 발언도 제품이 등장하는 데 필요했던 기술과 프로젝트의 완성도를 설명하는 데 그쳐, 세계 재현이나 환경에 작용하는 능력, 개발·공개 조건이나 행동 감독 방안은 확인할 수 없다. 생성과 행동 결과 예측을 구분한 발언과의 비교는 이 차이를 정확히 짚는다."
+    }
+  },
+  "placementDigest": "5d1426e78a6dcf9d651188c46b34eb8586e8f17158806f944df8b3d9c6f8f4fc"
+}

@@ -1,0 +1,54 @@
+{
+  "quoteId": "jensen-huang-932251c83956",
+  "quoteDigest": "ee3aa4ba408bd23364fc056e61a14cfc6b36212cf804c6832530dfa7158a432b",
+  "evidenceDigest": "0edb56b2f7d9367224c6efdc4c3aec12848a7a5f0552ff0a5b6a953965742a16",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:14.293366+00:00",
+  "familyId": "g40",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "공개 모델의 안전성과 확산 효과를 주장한다. 모델이 세계를 얼마나 정확하게 재현하거나 행동의 결과를 얼마나 잘 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "모델 공개가 안전과 사이버 보안을 강화한다고 말한다. 어떤 조건에서 모델을 공개할지 정하거나 AI 행동을 감시하고 제지할 방법을 제시하지는 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "satya-nadella-3ca8918424fd",
+    "quoteDigest": "2e0e37cdb8f49e32c1fcf3c1f4c94fbb8eefc9ce8d05bd3231db7b8a227bc535",
+    "reason": "둘 다 모델 공개의 가치를 말한다. 나델라는 가중치 공개가 건강한 AI 생태계에 필수라고 주장하고, 황은 공개 모델의 이점으로 안전, 사이버 보안, 혁신, 확산, 주권을 꼽는다."
+  },
+  "source": {
+    "url": "https://x.com/JensenHuang/status/2080643682408321103",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2080643682408321103&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:46:52.224484+00:00",
+    "sha256": "d18673fa16ef9deb7ed0fa10a6c77d437aaf0b727e7bac4359967ce58c76c6c0",
+    "reviewHash": "d18673fa16ef9deb7ed0fa10a6c77d437aaf0b727e7bac4359967ce58c76c6c0",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "b44f798ed38e0deace1553e02dd39880dfab262f8cdebe56be280cd2c34bf131",
+      "outputHash": "f55db700a7b79b2678fb18b53db0a6d644d6d1bb46cb3a442b09d79fcc288b78",
+      "decision": "proposed",
+      "reason": "공개 모델이 가져온다고 보는 효과를 열거한 발언이다. 그 효과를 뒷받침하는 구체적인 모델 능력이나 통제 조치는 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "1aa2442c3e680f746c7a4e36c20ce039891e593619e8707f08eca507e02f43fd",
+      "outputHash": "8b6f4f4cc7d746377bd86af5e0df9114fcd629b25223647cc85d198a846594e3",
+      "decision": "approved",
+      "reason": "공개 모델이 안전과 혁신 등에 도움이 된다고 주장하지만, 세계를 재현하거나 환경에 작용하는 능력, 구체적인 공개 조건이나 행동 감독 방안은 제시하지 않는다. 가중치 공개가 건강한 AI 생태계에 필수라고 본 나델라와의 비교는 정확하다."
+    }
+  },
+  "placementDigest": "379be2eb65edbadf62d085136332780c7065aae42d73c4ec0c5b21c127abfdb1"
+}

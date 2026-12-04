@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-28a4fde8dec4",
+  "quoteDigest": "7fcee8e8fb001f0741cdf8b77952f48a21df273f7b66d22e3e76cb66170125b3",
+  "evidenceDigest": "3943958d0c02ab155ed21b3bfa27fb518e1b66468620aaef57b9cc16eda4256a",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:48:06.132397+00:00",
+  "familyId": "g20",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "Dots 제공과 앱 디자인 변경 소식에는 세계를 재현하거나 환경에 작용하는 AI 능력에 관한 설명이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "Dots가 제공되는 대상과 시점을 알리는 제품 공지로, AI의 개발 속도나 능력 한도, 모델 공개 조건을 조정하는 판단은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "elon-musk-f7b875a5e6a9",
+    "quoteDigest": "7a585f17f62df9579f443a0c5024b9d0a6f607f2b4587df2fa9fa6eb27d18d26",
+    "reason": "두 발언 모두 AI 제품과 관련해 무언가를 언제 제공하는지 알린다. 이 발언은 당일 Dots 제공과 앱 디자인 변경을 알리고, 비교 발언은 그 주에 Grok을 오픈소스로 공개하겠다고 예고한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2128248766792618217",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2128248766792618217&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:47:46.005587+00:00",
+    "sha256": "bfe591a98364268e309ef62d18b08a8b7fbec5a1cfd603c2499622323876adea",
+    "reviewHash": "bfe591a98364268e309ef62d18b08a8b7fbec5a1cfd603c2499622323876adea",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "f1764b1832a56ca71e9916111bb0318f482863ca19add051c4659f6ebceadfee",
+      "outputHash": "1145a196fd725c34d9204c8dac07f181e110ff68426b88918ae2dd657319aae7",
+      "decision": "proposed",
+      "reason": "Dots 제공 소식과 새 앱 디자인이 더 마음에 든다는 평가에 그친다."
+    },
+    "review": {
+      "inputHash": "9af87bf5311b6622c77e8aee9bac2d27f8c9a9d20c478f6d5453c86c0fabff5a",
+      "outputHash": "05754b88242064623f6591d544e6cc7fd7ca6f35008b7a44ae4700da1a799800",
+      "decision": "approved",
+      "reason": "Dots 제공과 앱 개편 소식에는 세계를 재현하거나 환경에 작용하는 능력, 개발 속도나 모델 공개 조건을 조정하는 판단, AI 행동에 개입하는 방안이 제시되지 않는다. Grok의 오픈소스 공개 예고와의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "09eaf1a5b7f334b815ee32513bed1cc87bbc4dea1a914c9caea0b6258eac9fdf"
+}

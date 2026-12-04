@@ -1,0 +1,54 @@
+{
+  "quoteId": "joy-buolamwini-d83ba58fb2eb",
+  "quoteDigest": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763",
+  "evidenceDigest": "4d5c0475b8db674a5194d812fc96db72f0ee42d9117e7602676abac188a0d5af",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:43.891015+00:00",
+  "familyId": "g10",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "기업이 학습에 사용하는 개인정보를 다룬 발언으로, 모델이 세계를 얼마나 정확히 재현하거나 환경에 어떻게 작용하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "링크드인 이용자가 자신의 정보를 학습에 쓰지 못하게 설정하는 방법을 안내한다. 모델의 개발 속도나 능력 수준, 공개 조건을 조정하거나 모델의 행동과 동기에 개입하자는 제안은 나오지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "andrew-ng-db620e066b9e",
+    "quoteDigest": "a6a2a1483bab1bf19d8f55fb408f9f9857d09a9081ad1575d9020a87bd06dc27",
+    "reason": "두 발언 모두 AI 학습에 쓰이는 데이터를 다룬다. 응은 시스템을 만들기 위해 데이터를 체계적으로 설계하는 분야를 정의하고, 불람위니는 기업이 개인의 데이터를 학습에 사용하는 문제를 제기하며 사용을 거부할 방법을 안내한다."
+  },
+  "source": {
+    "url": "https://x.com/jovialjoy/status/1836901138412769517",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1836901138412769517&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:47:21.422633+00:00",
+    "sha256": "de57e5c5c0e1e00bfa188e4fb7607639832dee61fd6bd07654867ce734be1ca6",
+    "reviewHash": "de57e5c5c0e1e00bfa188e4fb7607639832dee61fd6bd07654867ce734be1ca6",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "21c81558e33bc0400b6b25655b14832f75e5149f3c0cd837b919234d0773b662",
+      "outputHash": "20b14b76817fea20e736cbce1886b58c7afd2c38ecac48502d427c6457a26c0c",
+      "decision": "proposed",
+      "reason": "기업의 AI 학습에 개인정보가 쓰이는 문제에 관한 발언이다. 이용자가 자신의 데이터 사용을 거부할 수 있다는 점이 핵심이다."
+    },
+    "review": {
+      "inputHash": "de92cda926f48c81825c566db0032c583bbcf4881b95f5a19e48b73fcd977402",
+      "outputHash": "865d6c90a6f3d11886caaf57ba073d189eaca1540a9b08bcab4df4bd4bf52efd",
+      "decision": "approved",
+      "reason": "링크드인 이용자에게 개인정보의 학습 사용을 거부하는 방법을 안내한다. 세계를 재현하거나 환경과 상호작용하는 능력, 개발 속도나 공개 조건, AI 행동과 동기를 다루는 조치는 언급하지 않는다. 학습 데이터를 체계적으로 설계하는 분야를 정의한 발언과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "6737d46f92168e96fd368938822ce142a06524dbffbb29d0c454c580f38ccee2"
+}

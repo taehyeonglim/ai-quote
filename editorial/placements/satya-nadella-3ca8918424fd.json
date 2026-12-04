@@ -1,0 +1,54 @@
+{
+  "quoteId": "satya-nadella-3ca8918424fd",
+  "quoteDigest": "2e0e37cdb8f49e32c1fcf3c1f4c94fbb8eefc9ce8d05bd3231db7b8a227bc535",
+  "evidenceDigest": "05fe730668f87686bca6af4e71e47b5aee372b614b6ac564d15717ae765b65c3",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:48:35.593711+00:00",
+  "familyId": "g33",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "가중치 공개가 AI 생태계에 중요하다는 주장으로, 모델이 세계를 얼마나 충실히 재현하거나 환경과 어떻게 상호작용하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "국가 안보를 보호한다는 목표는 제시하지만, 이를 위해 어떤 공개 조건을 적용하거나 모델의 행동에 어떻게 개입할지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "jensen-huang-932251c83956",
+    "quoteDigest": "ee3aa4ba408bd23364fc056e61a14cfc6b36212cf804c6832530dfa7158a432b",
+    "reason": "두 발언은 공개 모델이 가져올 이점을 강조한다. 나델라는 가중치 공개가 건전한 AI 생태계에 필수라고 보고, 황은 공개 모델이 안전과 사이버 보안을 강화하고 혁신과 확산을 앞당긴다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/satyanadella/status/2080646162483417097",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2080646162483417097&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:48:17.200093+00:00",
+    "sha256": "c2f302c2ec569b941cf6d9a0091839bd6c1de91c2745e341ce66855a86d105d2",
+    "reviewHash": "c2f302c2ec569b941cf6d9a0091839bd6c1de91c2745e341ce66855a86d105d2",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "18f256ab69199b837e3365400243fca657731877564f449ccdd0558401ef5608",
+      "outputHash": "5865c668198e1b0a5cf5b1f14423068fb1edb98af4f6d2147238c284580ca9e0",
+      "decision": "proposed",
+      "reason": "가중치 공개의 생태계 가치를 강조하고 경쟁력, 경제적 기회, 국가 안보라는 목표를 제시한다."
+    },
+    "review": {
+      "inputHash": "ed0e60b79cf915f9db26392336e8e26252ca5e44992e30e1fdc5f30f8a977599",
+      "outputHash": "30408a6e30047a26a9938e88aab8fcd70d973d7fec9349adb130829c4e7efcd1",
+      "decision": "approved",
+      "reason": "가중치 공개의 이점과 국가 안보라는 목표를 제시하지만, 모델의 재현이나 상호작용 능력, 구체적인 공개 조건이나 행동 감독 방안은 밝히지 않는다. 공개 모델의 이점을 강조한 황의 발언과 비교한 설명도 정확하다."
+    }
+  },
+  "placementDigest": "0545059ef3220adafee8e7d5de59d337b409f6715aa34b3fbad8f7038acb8bca"
+}

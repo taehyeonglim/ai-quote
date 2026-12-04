@@ -1,0 +1,54 @@
+{
+  "quoteId": "the-price-of-intelligence",
+  "quoteDigest": "0d15d4d24cce877c36f537973d2df8aa773bfa10b09976269dd60df54652aa9d",
+  "evidenceDigest": "54ab187afcda692a10c66d93e79137c3988501a9ac22d134991ad901cdbd0887",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:48:41.402313+00:00",
+  "familyId": "g16",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "일정한 수준의 AI를 쓰는 데 드는 비용의 하락 폭을 설명한다. 그 성능 수준에서 세계를 얼마나 충실히 재현하거나 행동 결과를 얼마나 잘 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "가격이 낮아지면 이용이 늘어난다는 설명에는 개발 속도나 공개 조건을 조정하거나 AI 행동을 감시하자는 제안이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "satya-nadella-8a6320fd1de0",
+    "quoteDigest": "d6d7912d3edb3164325d017d6acfd1858e6b75ec4978882734f049b67ca59fcf",
+    "reason": "두 발언 모두 AI를 더 쉽게 쓸 수 있게 되면 이용이 늘어난다고 본다. 하나는 같은 성능을 이용하는 비용이 해마다 약 10분의 1로 떨어진다고 추정하고, 다른 하나는 효율과 접근성이 높아져 AI가 널리 쓰이는 범용재가 될 것이라고 전망한다."
+  },
+  "source": {
+    "url": "https://blog.samaltman.com/three-observations",
+    "fetchedUrl": "https://blog.samaltman.com/three-observations",
+    "checkedAt": "2026-12-04T15:48:22.752381+00:00",
+    "sha256": "d59bb8c8bafe175ec583a907c0ac35695190b46e2614c65661f442fdcf760798",
+    "reviewHash": "d59bb8c8bafe175ec583a907c0ac35695190b46e2614c65661f442fdcf760798",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "61df28eeb57bbb73b6703d60f30a59d7272d9c12e700f868f6151f0506c38bfa",
+      "outputHash": "b7fa220be228e45c053a0f6e08de748b0fa69c37752e453b467ae38ba3a234f3",
+      "decision": "proposed",
+      "reason": "일정한 성능을 이용하는 비용과 사용량의 관계를 설명하는 경제적 주장이다. 세계를 다루는 능력이나 AI에 개입하는 방식을 특정하지 않는다."
+    },
+    "review": {
+      "inputHash": "3e34561e0ce6e8c7660ee8d24929631549871c193b42cb41ce2364453c7cccab",
+      "outputHash": "04263a30945693e9fbb108816a35197030e2ca98b202c649c587563a9ed371be",
+      "decision": "approved",
+      "reason": "같은 성능의 AI를 쓰는 비용이 낮아져 이용이 늘어난다는 설명에는 재현이나 상호작용 능력, 개발·공개 조건이나 행동 감독 방안이 제시되지 않는다. 비용 하락에 관한 추정과 효율·접근성 향상에 따른 보급 전망을 비교한 설명도 정확하다."
+    }
+  },
+  "placementDigest": "6e9e7c2038b47ffc15d4aae6e4a9e1a46440f56dc58eafe8094c6d4cc9f8d38f"
+}

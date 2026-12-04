@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-42e9395b7cb7",
+  "quoteDigest": "fa34963001390c3fd5a9552706fd33170035d04f358af4c255ce7e33b32d277e",
+  "evidenceDigest": "9beaf51938b0f357129350eae7fabc783c6334c0a7177b85198b15b47541595c",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:54:57.660326+00:00",
+  "familyId": "family-ed81f3c6b41df674",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "질병이 전례 없는 속도로 치료될 것이라 전망하지만, AI가 무엇을 재현하거나 어떤 행동의 결과를 예측하고 계획할지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "치료 속도에 대한 기대를 말하며, 개발·공개 조건을 조정하거나 AI의 행동·동기에 개입할 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "the-intelligence-age",
+    "quoteDigest": "df3cb633311867498b2f1ca9ee5c32b9c4009fa88794c96cd3c2d48452ca0f6f",
+    "reason": "두 발언은 기술 발전이 가능하게 할 미래를 전망한다. 하나는 질병 치료 속도가 빨라질 것이라고 구체적으로 말하고, 다른 하나는 수십 년 안에 이전 세대가 마법처럼 여겼을 일이 가능해질 것이라고 폭넓게 말한다."
+  },
+  "source": {
+    "url": "https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm",
+    "fetchedUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm",
+    "checkedAt": "2026-12-04T15:54:45.250602+00:00",
+    "sha256": "efc3c975cf6991e65dda6d269c4bb3e56738cdfd2fedf0f131fd97546be0041d",
+    "reviewHash": "efc3c975cf6991e65dda6d269c4bb3e56738cdfd2fedf0f131fd97546be0041d",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "87d4b7f0af0642344af03344373a99d55f257d482a038905f090b0c856dbeeee",
+      "outputHash": "b3150d306e46fcd73c3c4ea24a0987532955f7259fca62f933496ea2eeb3b805",
+      "decision": "proposed",
+      "reason": "AI 발전이 가져올 의료 성과에 대한 전망이다. 모델이 입증한 능력이나 AI 통제 방안은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "9757407f86285d668f4020d2ec8e3c078f234222a48fb59b6d4101b1bae3fe27",
+      "outputHash": "ea8eb5a17eac08a45bcf949df80953b3fd67203de751492e4d4e5617cfbb4cfa",
+      "decision": "approved",
+      "reason": "질병이 전례 없는 속도로 치료될 것이라는 전망에는 AI가 세계를 재현하거나 세계와 상호작용하는 구체적 능력도, AI를 통제할 방안도 제시되지 않는다. 비교 발언은 치료에 관한 구체적 기대와 수십 년 뒤 가능해질 일에 관한 폭넓은 전망의 차이를 정확히 짚는다."
+    }
+  },
+  "placementDigest": "6350d061ff726426cc995bf0fc5cb9efc1602eaaa7bc71ad892a96e228023a76"
+}

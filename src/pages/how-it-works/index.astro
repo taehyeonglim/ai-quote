@@ -3,7 +3,7 @@ import Layout from "../../components/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import { path, displayDate } from "../../data/archive";
 import { cardQuotes } from "../../data/card-records";
-import { analysisRecords } from "../../data/analysis-records";
+import { analysisEdition, analysisRecords } from "../../data/analysis-records";
 import { workflow } from "../../data/workflow";
 import "../../styles/workflow.css";
 
@@ -41,6 +41,9 @@ if (example) {
     release: [detail, ["공유 카드 PNG", path("cards/" + slug + ".png")]],
   });
 }
+if (analysisEdition) {
+  stageCases.induction = [["이 판본의 축 도출 근거", path("analysis/#reading")]];
+}
 if (analysis) {
   const trace: CaseLink = ["이 발언의 분석 지도", analysisHref];
   stageCases.analysis = [trace];
@@ -57,8 +60,8 @@ const lanes = [
   { title: "발언 공개", style: "pair", ids: ["pull-request", "release"] },
   {
     title: "공개 후 분석",
-    style: "pair analysis-lane",
-    ids: ["analysis", "analysis-review"],
+    style: "sequence analysis-lane",
+    ids: ["induction", "analysis", "analysis-review"],
   },
 ];
 const steps = new Map(workflow.map((step) => [step.id, step]));
@@ -214,11 +217,10 @@ const formatScore = (score: number | null) =>
         </li>
         <li>
           <a href={repo + "/pull/44"}>
-            분석 PR #44 <Icon name="outside" size={14} />
+            최초 분석 PR #44 <Icon name="outside" size={14} />
           </a>
           <p>
-            독립 감수를 거쳐 개방성에 대한 주장과 사회적 효용을 뒷받침하는
-            문장을 각각 연결했습니다.
+            이 발언을 처음 분석했을 때의 검토 기록입니다. 현재 판본의 축과 배치 근거는 아래 관점 지도에서 확인할 수 있습니다.
           </p>
         </li>
       </ol>
@@ -228,12 +230,11 @@ const formatScore = (score: number | null) =>
             발언·출처 보기 <Icon name="arrow" size={15} />
           </a>
         )}
-        {analysis && (
-          <a href={analysisHref}>
+        {analysis && analysisEdition && (
+          <a href={analysisHref} data-analysis-edition={analysisEdition.id}>
             분석 지도 보기{" "}
             <span>
-              개방성 {formatScore(analysis.axes.openness.score)} · 사회 전망{" "}
-              {formatScore(analysis.axes.outlook.score)}
+              {analysisEdition.axes.map(axis => axis.title + " " + formatScore(analysis.axes[axis.id].score)).join(" · ")}
             </span>{" "}
             <Icon name="arrow" size={15} />
           </a>

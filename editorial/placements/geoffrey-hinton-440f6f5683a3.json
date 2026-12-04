@@ -1,0 +1,54 @@
+{
+  "quoteId": "geoffrey-hinton-440f6f5683a3",
+  "quoteDigest": "6f4b9ac7301490317c90a5ab052863a2dd70548a499b5500479af04bfbd486e8",
+  "evidenceDigest": "e0c1604460b99ff67ff8a9bd75d9e25a46fd1c0822a09d308c9ba444a77350b4",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:46:57.178147+00:00",
+  "familyId": "g07",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "훈련에 투입할 연산량을 전하며, 모델이 세계를 얼마나 정확히 재현하거나 환경과 어떻게 상호작용할지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "규제가 거의 없다고 지적하지만, 개발·공개 조건을 바꾸거나 AI의 행동·동기에 개입할 구체적인 조치는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-f8bd4ac9b82f",
+    "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "reason": "둘 다 AI 개발의 진행을 다룬다. 힌턴은 기업이 18개월 안에 훈련 연산량을 100배로 늘릴 계획이라고 전하고, 아모데이는 모델의 능력을 향상시키는 속도를 늦추자고 요구한다."
+  },
+  "source": {
+    "url": "https://x.com/geoffreyhinton/status/1717967329202491707",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1717967329202491707&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:46:33.601097+00:00",
+    "sha256": "d18c2547e1b5a66e73cc68451247ac1032883be7e8eec3c2a4f5994481feff47",
+    "reviewHash": "d18c2547e1b5a66e73cc68451247ac1032883be7e8eec3c2a4f5994481feff47",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "280cc0a452b99afbe299b4fb0f39fdc6f0755bdfaf6b1de8aec86f0c97989a03",
+      "outputHash": "bdcc3267c4b29ad0cd77ecd3c6327b322ef6b7feb1e87a371dc58f7a5ebbf9df",
+      "decision": "proposed",
+      "reason": "기업의 훈련 확대 계획을 전하면서, 그렇게 훈련한 모델이 얼마나 강력할지는 알 수 없다고 말한다."
+    },
+    "review": {
+      "inputHash": "6376e3c0bedf90f87cfa8153e6730a60a05ccbd7b1ea89a4b1378bf69549f5d3",
+      "outputHash": "966656fb81c72f6eebfc4fb3d65a20d96216a3b8949d57d4b7edd40e0b0dfc11",
+      "decision": "approved",
+      "reason": "훈련 연산량을 늘릴 계획을 전하지만, 모델이 세계를 어떻게 재현하거나 환경과 어떻게 상호작용할지는 밝히지 않는다. 규제가 거의 없다는 지적에도 구체적인 통제 방안은 없다. 아모데이의 능력 향상 감속 요구와 정확히 구분했다."
+    }
+  },
+  "placementDigest": "ed57d7ee8393ebdd24224afbb37aed55d50ec9f521acec6cdd19b74b59a7c40b"
+}

@@ -236,12 +236,19 @@ def workflow_passed(gh, name, sha, event, branch, required_job, retry_failed=Non
     return True
 
 
-def get_public(path, merge):
+def get_public(path, merge, *, digest_only=False):
     url = SITE + path + "?revision=" + merge
     try:
         with urlopen(Request(url, headers={"User-Agent": "AI-Quote-Release-Check/1.0"}), timeout=15) as response:
             if response.status != 200 or not response.geturl().startswith(SITE):
                 raise PublishPending("Unexpected Pages response")
+            if digest_only:
+                hashed = hashlib.sha256()
+                while chunk := response.read(1024 * 1024):
+                    hashed.update(chunk)
+                return hashed.hexdigest()
+            if path == "editorial-release.json":
+                return response.read()
             return response.read(4_000_000)
     except (URLError, TimeoutError) as exc:
         raise PublishPending("Public Pages address is not yet readable") from exc

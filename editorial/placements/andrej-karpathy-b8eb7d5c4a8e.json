@@ -1,0 +1,54 @@
+{
+  "quoteId": "andrej-karpathy-b8eb7d5c4a8e",
+  "quoteDigest": "b854b478156dc09bd91adee4cd6be05b581e5c948634057c23d5288bdc6f1ea1",
+  "evidenceDigest": "9b43bf06c572c5d7e058e92a68b5aab16ff60254f2bf416b4dca488cc52ef61c",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:33.853159+00:00",
+  "familyId": "g24",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "새로운 코딩 방식에 이름을 붙인다. 인용문에는 AI가 무엇을 재현하는지, 환경에서 어떤 행동을 하거나 그 결과를 예측하는지에 대한 설명이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "코딩 방식을 소개하는 문장으로, AI 개발·공개 조건을 조정하거나 AI의 행동과 동기에 개입하자는 내용은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "andrej-karpathy-d87aaf23688e",
+    "quoteDigest": "4b6088c367654e0b9a5896119c8645ff1202c52a141b643516d107da07313fa8",
+    "reason": "두 발언 모두 프로그래밍 방식의 변화를 다룬다. 이 발언은 새 코딩 방식에 ‘바이브 코딩’이라는 이름을 붙이고, 비교 발언은 프로그래머가 직접 기여하는 부분이 줄면서 직업 자체가 크게 바뀌고 있다고 말한다."
+  },
+  "source": {
+    "url": "https://x.com/karpathy/status/1886192184808149383",
+    "fetchedUrl": "https://x.com/karpathy/status/1886192184808149383",
+    "checkedAt": "2026-12-04T15:45:15.216442+00:00",
+    "sha256": "91a2e129d3a6dd93dc8a566d1fa75a5da96402a1c05344c391252d2a1064335a",
+    "reviewHash": "ff41c7662b5cceba4ccb015cbd64f60b9779252bc309728dfa09d9840670fe01",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e257f5d8fc117d2fc078530b65b203f9650102b30814a346578893e5de1189c2",
+      "outputHash": "ea01629e69bb76d70142f1ed3b5cb3974711c837f0ed94aedd5f640457594269",
+      "decision": "proposed",
+      "reason": "‘바이브 코딩’이라는 이름을 소개하는 데 그쳐, 세계 재현이나 상호작용 능력 또는 AI 통제 방안을 판단할 근거가 없다."
+    },
+    "review": {
+      "inputHash": "327d341372e6b9db4896c2f9ee034eb6105d85d435d1f937a692a9acc993944c",
+      "outputHash": "22b405655c6d5b5ef04a398c276a03d36da185ff8b141a893eb14924a7ab6805",
+      "decision": "approved",
+      "reason": "새 코딩 방식의 이름을 소개하며, 세계 재현이나 상호작용 능력과 AI 통제 방안은 설명하지 않는다. 비교 발언은 프로그래머의 직접 기여가 줄면서 직업 전반이 바뀐다고 진단한다."
+    }
+  },
+  "placementDigest": "b43aba44ecfb541ceae774e8dd31c7b3b68f21ebf67607e1dff8d64c1b747208"
+}

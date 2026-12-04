@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quoteId": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "revise",
+              "hold"
+            ]
+          },
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "axis1": {
+                "type": "string",
+                "enum": [
+                  "-2",
+                  "-1",
+                  "0",
+                  "1",
+                  "2",
+                  "unknown"
+                ]
+              },
+              "axis2": {
+                "type": "string",
+                "enum": [
+                  "-2",
+                  "-1",
+                  "0",
+                  "1",
+                  "2",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "axis1",
+              "axis2"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "binding": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quoteId",
+          "decision",
+          "scores",
+          "reason",
+          "binding"
+        ]
+      }
+    }
+  },
+  "required": [
+    "items"
+  ]
+}

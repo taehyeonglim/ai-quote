@@ -1,0 +1,54 @@
+{
+  "quoteId": "yoshua-bengio-7f96c959b2de",
+  "quoteDigest": "e0858f2f57004197df879cbca9addcd8dffac6a21183f50de59741811316512f",
+  "evidenceDigest": "869263ebdad9948ae6814e060b7ccc9945aab167f533f53823a3a37c1eb6fddf",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:49:13.584377+00:00",
+  "familyId": "g38",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "세계를 더 종합적으로 이해한다는 설계 목표를 밝힌다. 어떤 현상을 얼마나 잘 재현하는지, 또는 행동의 결과를 어떻게 예측하거나 활용하는지는 구체화하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "Scientist AI의 바탕이 될 모델을 설명하며, 개발이나 공개에 적용할 제한 또는 AI의 행동이나 동기를 통제할 방법은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-52b4e5608290",
+    "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+    "reason": "두 발언은 AI가 세계에 관한 모델을 활용하는 방식을 다룬다. 이 발언은 세계를 더 종합적으로 이해한다는 설계 목표를 제시하고, 비교 발언은 세계 모델을 써서 목표 달성에 필요한 행동의 순서를 계획할 수 있다고 설명한다."
+  },
+  "source": {
+    "url": "https://time.com/7283507/safer-ai-development/",
+    "fetchedUrl": "https://time.com/7283507/safer-ai-development/",
+    "checkedAt": "2026-12-04T15:49:01.680695+00:00",
+    "sha256": "730788a2205dd26095edd053d5f14fcc6c1e2677672bd899b94aa629fe1b2448",
+    "reviewHash": "730788a2205dd26095edd053d5f14fcc6c1e2677672bd899b94aa629fe1b2448",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "8bbf54e4d607ff4fc129b4b9cb2c859403d8965654abf660d36431ba30581bf1",
+      "outputHash": "a3b032b4f1ace7aa8e4175856cdca44f35b7e2cbae216f7a018f8813c9725b31",
+      "decision": "proposed",
+      "reason": "Scientist AI의 설계 방향을 밝힌 발언이다. 그 설계로 구현할 구체적인 능력이나 AI에 대한 통제 방안은 언급하지 않는다."
+    },
+    "review": {
+      "inputHash": "981e8932923d2f40c17bddb6e7925447bb0ed6025678b6103f9e2c4c07077879",
+      "outputHash": "cc641aff0851be1a8ee62aa98ff670dad399c3c3de65fe4563338e2a5b6143c9",
+      "decision": "approved",
+      "reason": "세계를 더 종합적으로 이해한다는 설계 목표만 밝힌다. 무엇을 얼마나 잘 재현하는지, 행동의 결과를 어떻게 예측하거나 활용하는지, 개발·공개 조건이나 행동·동기에 어떻게 개입할지는 제시하지 않는다. 비교 발언이 세계 모델로 목표 달성에 필요한 행동 순서를 계획하는 능력을 설명한다는 점을 정확히 짚었다."
+    }
+  },
+  "placementDigest": "e9b7ce87d4bac0a464b0a87d28aa7749809017806dd1982a55806ef64d3ba470"
+}

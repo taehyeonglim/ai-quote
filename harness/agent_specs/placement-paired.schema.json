@@ -1,0 +1,158 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quoteId": {
+            "type": "string"
+          },
+          "axes": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "axis1": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "score": {
+                    "type": "string",
+                    "enum": [
+                      "-2",
+                      "-1",
+                      "0",
+                      "1",
+                      "2",
+                      "unknown"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "passageId": {
+                    "type": "string"
+                  },
+                  "also": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "excerpt": {
+                        "type": "string"
+                      },
+                      "passageId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "excerpt",
+                      "passageId"
+                    ]
+                  }
+                },
+                "required": [
+                  "score",
+                  "rationale",
+                  "excerpt",
+                  "passageId",
+                  "also"
+                ]
+              },
+              "axis2": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "score": {
+                    "type": "string",
+                    "enum": [
+                      "-2",
+                      "-1",
+                      "0",
+                      "1",
+                      "2",
+                      "unknown"
+                    ]
+                  },
+                  "rationale": {
+                    "type": "string"
+                  },
+                  "excerpt": {
+                    "type": "string"
+                  },
+                  "passageId": {
+                    "type": "string"
+                  },
+                  "also": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "excerpt": {
+                        "type": "string"
+                      },
+                      "passageId": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "excerpt",
+                      "passageId"
+                    ]
+                  }
+                },
+                "required": [
+                  "score",
+                  "rationale",
+                  "excerpt",
+                  "passageId",
+                  "also"
+                ]
+              }
+            },
+            "required": [
+              "axis1",
+              "axis2"
+            ]
+          },
+          "comparison": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "quoteId": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quoteId",
+              "reason"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "requestedByReview": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quoteId",
+          "axes",
+          "comparison",
+          "reason",
+          "requestedByReview"
+        ]
+      }
+    }
+  },
+  "required": [
+    "items"
+  ]
+}

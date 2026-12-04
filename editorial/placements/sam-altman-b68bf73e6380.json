@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-b68bf73e6380",
+  "quoteDigest": "4054e05867c9cdd1247d27860fca6abf0acf50c8c9919dc2c7b0976ea77020e6",
+  "evidenceDigest": "f178565ae586ab9b913f1829e88d89c8578ac75f98db20c56f3d7b528aac0e89",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:48:06.132596+00:00",
+  "familyId": "g35",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "여러 AI가 악의적 행위자를 저지할 것이라는 전망에는 AI가 환경에 어떻게 작용하거나 행동의 결과를 어떻게 예측하는지에 관한 설명이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "악의적 행위자를 저지하는 쪽이 더 가능성이 높다고 보지만, AI의 행동을 감시하거나 제지할 구체적인 방안을 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-76e54a7e79f3",
+    "quoteDigest": "7478fd2216ad1fbe9160d1845ac045e9f0359209b9002409cbf6d1d1c1a05c85",
+    "reason": "두 발언 모두 AI가 해로운 행동을 막는 데 기여할 가능성을 다룬다. 이 발언은 많은 AI가 간헐적으로 등장하는 악의적 행위자를 저지하리라고 전망하고, 비교 발언은 감독 AI가 다른 에이전트들을 살피고 안전 범위를 지키도록 돕는 역할을 제안한다."
+  },
+  "source": {
+    "url": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+    "fetchedUrl": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+    "checkedAt": "2026-12-04T15:47:47.736747+00:00",
+    "sha256": "57435f1fd121824f393e435b1373e901803be5fd2a24aad4aab8dc4d8d820a11",
+    "reviewHash": "0b229a6e99ab17a46223e40ac28287d54a71e5813a6b710cf823300ef3bc6f95",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "f1764b1832a56ca71e9916111bb0318f482863ca19add051c4659f6ebceadfee",
+      "outputHash": "3ea7f39e82e6b36b7e1208b0ad99559f56352fb6c57d1450ad0f452570372afd",
+      "decision": "proposed",
+      "reason": "여러 AI가 악의적 행위자를 저지할 가능성에 관한 전망이며, 저지가 이루어지는 방식은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "9af87bf5311b6622c77e8aee9bac2d27f8c9a9d20c478f6d5453c86c0fabff5a",
+      "outputHash": "c0f9f3e7ed5b63d9613acca0037c8f54f72516df670228187ad518554e435fd1",
+      "decision": "approved",
+      "reason": "여러 AI가 악의적 행위자를 막으리라는 전망에는 환경에 작용하는 방식이나 행동 결과를 예측하는 능력, 구체적인 감시·제지 방안이 제시되지 않는다. 다른 에이전트를 살피는 감독 AI 제안과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "e422b1054c11a4b194829bea6d92baa7347aa63819d7dda0f98fb7bad6e258a3"
+}

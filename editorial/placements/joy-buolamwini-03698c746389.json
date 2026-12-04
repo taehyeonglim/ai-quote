@@ -1,0 +1,54 @@
+{
+  "quoteId": "joy-buolamwini-03698c746389",
+  "quoteDigest": "9b89de3813330b6fbef6795c25a85357579bf3c3507d11728b9ec1dcc6a993d3",
+  "evidenceDigest": "d55af8f71ad038784831e98e403f10d6cabfce5a848a6605c28354b2e017f980",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:14.293675+00:00",
+  "familyId": "g08",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "학습시킨 기계에 사회의 한계가 드러난다는 뜻에서 거울에 비유한다. 그 비유로 모델 출력이 실제 세계와 얼마나 일치하는지 평가하거나 환경에 작용하는 능력을 설명하지는 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "기계를 학습시킬 때 사회의 한계가 반영된다고 지적한다. 개발이나 공개 조건을 바꾸거나 AI의 행동과 동기에 개입하는 조치는 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-200016634064",
+    "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+    "reason": "둘 다 AI에 인간 사회의 무엇이 반영되는지를 다룬다. 불람위니는 학습시킨 기계가 사회의 한계를 드러낸다고 말하고, 르쿤은 인간의 지식과 문화 전반을 담으려면 개방성이 필요하다고 주장한다."
+  },
+  "source": {
+    "url": "https://www.allure.com/story/joy-buolamwini-coded-bias-interview",
+    "fetchedUrl": "https://www.allure.com/story/joy-buolamwini-coded-bias-interview",
+    "checkedAt": "2026-12-04T15:46:54.949331+00:00",
+    "sha256": "d00da34206f2269fbc791c0d0b866094e076db3ceb0074df99746a3cb7849a6b",
+    "reviewHash": "d00da34206f2269fbc791c0d0b866094e076db3ceb0074df99746a3cb7849a6b",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "b44f798ed38e0deace1553e02dd39880dfab262f8cdebe56be280cd2c34bf131",
+      "outputHash": "bb9b3c4d2362ce8846295451af2ddc635c02f8a42d4ff9d10e912afc19a0ea75",
+      "decision": "proposed",
+      "reason": "기계 학습에 사회의 한계가 반영된다는 관찰이다. 재현의 정확도를 판단할 기준이나 그 한계에 대응할 통제 방안까지 제시하지는 않는다."
+    },
+    "review": {
+      "inputHash": "1aa2442c3e680f746c7a4e36c20ce039891e593619e8707f08eca507e02f43fd",
+      "outputHash": "975ffa023b7cbc15cf40864525e258473752e86413e0b1bd3f97108bb6d6254d",
+      "decision": "approved",
+      "reason": "거울 비유는 학습시킨 기계에 사회의 한계가 드러난다는 뜻이다. 재현의 정확도나 환경에 작용하는 능력을 평가하지 않고, 개발·공개 조건이나 행동을 바꾸는 조치도 제안하지 않는다. 개방성을 통해 인간의 지식과 문화를 폭넓게 담자는 르쿤의 발언과 비교한 설명은 정확하다."
+    }
+  },
+  "placementDigest": "fc75099c87d0d01599e86b6465699e57341a759bbf9c4d9064783df42a4c4100"
+}

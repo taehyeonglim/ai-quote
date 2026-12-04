@@ -1,0 +1,64 @@
+{
+  "quoteId": "dario-amodei-bcdc50fffce3",
+  "quoteDigest": "44d074412834ae57746a51137254cb4c6c9851f8739fe52852d3529791d8cd82",
+  "evidenceDigest": "ce06ef0fb46e1db6013a7d860e14d1749fb54b7ac6533e7467379f966ffe1bb3",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:54:57.660081+00:00",
+  "familyId": "family-bf160134a21b1edc",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "사전학습 일정에 관한 발언으로, 모델이 현실을 얼마나 정확히 재현하는지나 행동의 결과를 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -2,
+      "rationale": "차기 모델의 사전학습을 11월에서 1월로 최소 6주 미뤘다고 밝혀, 실제로 개발 일정을 조정한 결정에 해당한다.",
+      "excerpt": "delayed the pretraining of our next model",
+      "sourceUrl": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "locator": "article text"
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-f8bd4ac9b82f",
+    "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "reason": "두 발언은 AI 개발 속도를 다룬다. 하나는 차기 모델의 사전학습을 실제로 미룬 일을 보고하고, 다른 하나는 모델의 능력을 높이는 속도를 전반적으로 늦추자고 요구한다."
+  },
+  "source": {
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "fetchedUrl": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "checkedAt": "2026-12-04T15:54:44.999192+00:00",
+    "sha256": "93e77c18d23d89701b0948b5b99da308773a3f144b9c4f88ea8600241b8c7cc1",
+    "reviewHash": "93e77c18d23d89701b0948b5b99da308773a3f144b9c4f88ea8600241b8c7cc1",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "article text",
+        "excerptHash": "a1cac1b1cc3fa09312e7809a356d701d0f2d38b455291b4f9789cd20126bfa6a",
+        "offset": 13,
+        "speakerId": "dario-amodei",
+        "checkedAt": "2026-12-04T15:54:44.999192+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "87d4b7f0af0642344af03344373a99d55f257d482a038905f090b0c856dbeeee",
+      "outputHash": "6dfbb3ff9d3161a6d117560a19610acd2b09758f44a0f81e09cef36a18d8b55a",
+      "decision": "proposed",
+      "reason": "구체적인 사전학습 연기 결정이며, 인용문에는 연기 이유가 제시되지 않는다."
+    },
+    "review": {
+      "inputHash": "9757407f86285d668f4020d2ec8e3c078f234222a48fb59b6d4101b1bae3fe27",
+      "outputHash": "67add4337f0d8757dc34592bac7f94356bc939a7e68e4d4b3598cbb71331a301",
+      "decision": "approved",
+      "reason": "원문은 차기 모델의 사전학습을 최소 6주 미뤘다고 밝힌다. 연기 이유나 모델의 세계 재현·상호작용 능력은 언급하지 않는다. 비교 발언은 이미 이뤄진 일정 조정과 모델 성능 향상 속도를 늦추자는 요구의 차이를 정확히 짚는다."
+    }
+  },
+  "placementDigest": "9ca89c3d4d516ca8af6675fa49d4e13c676ccba8c41cc4e6e3db8a52626fcefa"
+}

@@ -1,0 +1,54 @@
+{
+  "quoteId": "the-world-and-words",
+  "quoteDigest": "4225afb212e448b6f0dfe61bedcd95b32508088163dada95103e7ab5e5c65998",
+  "evidenceDigest": "8f9e78ef80ac76d5ab159b9299f110625216c2fc33228a7962d0fb271c0324c0",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:49:31.652720+00:00",
+  "familyId": "g13",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "세계가 말로 이루어져 있지 않다는 진술만으로는 AI가 세계를 얼마나 충실하게 재현하거나 행동의 결과를 얼마나 잘 예측하는지 판단할 수 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "세계와 언어에 관한 이 진술에는 AI의 개발이나 공개 조건을 조정하거나 행동에 개입하자는 제안이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "fei-fei-li-a99e1c116fd2",
+    "quoteDigest": "5b7c4f3163af8c79a7e1eeb622fbb8ad1e582415a7048c2cb12151059e6e941a",
+    "reason": "두 발언 모두 세계를 말에 한정할 수 없다는 생각을 담고 있다. 비교 발언은 한 걸음 더 나아가 세계와의 상호작용을 공간 지능의 핵심으로 꼽는다."
+  },
+  "source": {
+    "url": "https://x.com/drfeifei/status/2062247238143996275",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2062247238143996275&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:49:09.080205+00:00",
+    "sha256": "78932d0636f29d8284493629f0938a16e98a8f9cde9aef9c601fe8e885f72281",
+    "reviewHash": "78932d0636f29d8284493629f0938a16e98a8f9cde9aef9c601fe8e885f72281",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "2149306870885d2bf9ca0f94efb936ea5eb628b599b7f00ba7d7d8d99a18bc01",
+      "outputHash": "5683bf9a75efcecabb4cbedca4cdaeccc28bc1b10281a2a88268dc2d9c0abfd1",
+      "decision": "proposed",
+      "reason": "세계와 언어의 관계에 관한 짧은 진술이다. AI의 구체적인 능력이나 통제 방안은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "de7dabb8ede4332f6fd23d15b78ff35d9617d96e4e86dc7389831ed273ff317c",
+      "outputHash": "25d1e46f0ebdcd3efd8cb13899252f154e4e928156062851100710acb5214054",
+      "decision": "approved",
+      "reason": "세계가 말로 이루어져 있지 않다는 진술만으로는 AI가 세계를 어떻게 재현하거나 세계와 상호작용하는지, AI를 어떻게 통제해야 하는지 판단할 수 없다. 비교는 이 진술과 상호작용을 공간 지능의 핵심으로 보는 설명을 정확히 연결한다."
+    }
+  },
+  "placementDigest": "eb4df9eca2eee996d5c00e5304596c7e9eaeb7296e4462bdeb20372718ee3165"
+}

@@ -1,0 +1,64 @@
+{
+  "quoteId": "elon-musk-f7b875a5e6a9",
+  "quoteDigest": "7a585f17f62df9579f443a0c5024b9d0a6f607f2b4587df2fa9fa6eb27d18d26",
+  "evidenceDigest": "2d6e9e3768f05353f6092f33f65615be82d1138af272e3918307078584535282",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:46:26.035530+00:00",
+  "familyId": "g01",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "그록의 공개 일정을 알리는 발언으로, 그록이 세계를 재현하거나 환경과 상호작용하는 능력에 관한 설명은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -2,
+      "rationale": "그록을 이번 주에 오픈소스로 공개하겠다고 발표해 공개 시점과 방식을 명시한다.",
+      "excerpt": "This week, @xAI will open source Grok",
+      "sourceUrl": "https://x.com/elonmusk/status/1767108624038449405",
+      "locator": "X status 1767108624038449405"
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-ce6b6d2a51d3",
+    "quoteDigest": "bcd985e6903d32c4ccb4e3004ffcd191b916cc0b601b799432a899189908849f",
+    "reason": "두 발언 모두 모델 공개를 다룬다. 머스크는 특정 모델을 언제 어떤 방식으로 공개할지 발표하고, 올트먼은 일단 공개한 가중치는 회수할 수 없다는 점을 짚는다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/1767108624038449405",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1767108624038449405&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:46:06.072218+00:00",
+    "sha256": "410a50d31dacaacaebbcd3d0a211801163c4c5e3e29daca2adab44092b19ab28",
+    "reviewHash": "410a50d31dacaacaebbcd3d0a211801163c4c5e3e29daca2adab44092b19ab28",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "X status 1767108624038449405",
+        "excerptHash": "041ee3601aaae040706f03897e0750ddcf51ed8d4466952b62bb81e69ef90b9b",
+        "offset": 0,
+        "speakerId": "elon-musk",
+        "checkedAt": "2026-12-04T15:46:06.072218+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "265adaa0940c10887378170c08b7f8edfcfad6dd17ac673ea884cf0b1cef7a4e",
+      "outputHash": "09811df2eaf2032216c47443cd247e93b8239b4c6fe4ab1778f97a029aedb5bd",
+      "decision": "proposed",
+      "reason": "특정 모델의 오픈소스 공개를 예고하면서 이번 주라는 일정을 제시한다."
+    },
+    "review": {
+      "inputHash": "e094d6fe06ad46fe6b12346ffe4e69d356b36257403a67972d8603ea0f1e3808",
+      "outputHash": "de9261b31a23fa0bd65824bbc9971511da654ee4ebbd903b4571c2bf0a634f9f",
+      "decision": "approved",
+      "reason": "인용문은 그록을 이번 주에 오픈소스로 공개한다는 일정과 방식을 명시한다. 그록의 세계 재현이나 환경과의 상호작용 능력은 언급하지 않는다. 공개 일정을 알리는 발언과 공개한 가중치의 회수 불가능성을 짚는 발언을 정확히 비교했다."
+    }
+  },
+  "placementDigest": "edf1d511683818e14c594f4b1f4f6e42b74d54223279992f5ba49d8f620562cd"
+}

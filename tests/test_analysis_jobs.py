@@ -1,138 +1,252 @@
-import hashlib
+from hashlib import sha256
 import json
-import plistlib
+from io import BytesIO
 from pathlib import Path
+import plistlib
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from harness import cli
-from harness import analysis_jobs as jobs
-from harness import analysis_publish as publisher
+from harness import analysis_jobs as jobs, analysis_publish as publisher, cli, induction, placement
 from harness import publish as pub
+
+
+def edition(name, snapshot):
+    return {"id": name, "editionDigest": pub.digest(name), "snapshot": snapshot, "method": {"changeSummary": "새 개정판"}}
 
 
 class JobsTest(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
-        self.state = self.root / "state"
-        self.q = {"id": "speaker-interview", "status": "published", "en": "One observation"}
-        self.ev = {"quoteId": self.q["id"], "decision": "verified", "quoteDigest": pub.digest(self.q)}
-        self.record = {"quoteId": self.q["id"], "quoteDigest": pub.digest(self.q), "rubricVersion": "v1"}
-        pub.save(self.root / "src/data/quotes.json", [self.q])
-        pub.save(self.root / jobs.EVIDENCE / "speaker-interview.json", self.ev)
-        self.snapshot = jobs.Snapshot(self.root)
-        self.approved = {"status": "approved", "reason": "Confirmed", "analysis": self.record}
-        self.agent = Mock(return_value=self.approved)
-        patcher = patch.object(jobs, "validate_records")
-        self.validate = patcher.start()
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.state = self.root / "spool"
+        self.quotes = [{"id": f"quote-{i}", "en": str(i)} for i in range(20)]
+        self.prior = edition("first", jobs.membership({q["id"]: q for q in self.quotes[:8]}))
+        self.store()
+        self.generate = self.mock(placement, "place_quotes", self.place)
+        self.mock(placement, "placement_current", self.is_current)
+        self.gate = self.mock(jobs, "validate_bundle", lambda *a: None)
+        self.induce = self.mock(induction, "discover_edition", self.discover)
+        self.holds = set()
+
+    def mock(self, module, name, function):
+        patcher = patch.object(module, name, side_effect=function)
         self.addCleanup(patcher.stop)
+        return patcher.start()
 
-    def prepare(self, *, live=None, retry=False):
-        return jobs._prepare(self.q, self.snapshot, self.state, "v1", live, retry, self.agent)
+    def store(self):
+        pub.save(self.root / "src/data/quotes.json", self.quotes)
+        pub.save(self.root / jobs.EDITION, self.prior)
+        for q in self.quotes:
+            pub.save(self.root / jobs.EVIDENCE / (q["id"] + ".json"),
+                     dict(quoteId=q["id"], decision="verified", quoteDigest=pub.digest(q)))
 
-    def test_only_published_verified_inputs_and_live_release_are_eligible(self):
-        self.assertFalse(jobs.eligible(self.q, dict(self.ev, quoteDigest="old")))
-        self.assertFalse(jobs.eligible(dict(self.q, status="rechecking"), self.ev))
-        for page in ({}, {"record": pub.digest(self.q), "png": None}):
-            self.assertEqual(self.prepare(live={"quotes": {self.q["id"]: page}})["state"], "awaiting-pages")
-        self.agent.assert_not_called()
-        live = {"quotes": {self.q["id"]: {"record": pub.digest(self.q), "png": "a" * 64}}}
-        self.assertEqual(self.prepare(live=live)["state"], "approved")
+    def place(self, active, quotes, evidence, workdir, *, target_ids, **kw):
+        result = {}
+        for key in target_ids:
+            if (key, active["id"]) in self.holds:
+                result[key] = dict(status="held", reason="need source", record=None)
+            else:
+                row = dict(quoteId=key, editionId=active["id"], quoteDigest=evidence[key]["quoteDigest"])
+                result[key] = dict(status="approved", reason="", record=row)
+        return result
 
-    def test_current_records_skip_roles_cached_approvals_reused(self):
-        result = self.prepare()
-        self.assertEqual(self.prepare(), result)
-        self.agent.assert_called_once()
-        item = result["item"]
-        self.assertEqual(item["baseDigest"], pub.digest(None))
-        self.assertEqual(item["evidenceDigest"], pub.digest(self.ev))
-        pub.save(self.root / jobs.ANALYSES / "speaker-interview.json", self.record)
-        self.assertEqual(self.prepare(), {"state": "current"})
-        self.agent.assert_called_once()
+    def is_current(self, row, active, quote, evidence, catalog):
+        return bool(row and row["editionId"] == active["id"] and row["quoteDigest"] == pub.digest(quote))
 
-    def test_review_hold_waits_and_explicit_retry_reopens_a_fresh_attempt(self):
-        self.agent.side_effect = [{"status": "held", "reason": "missing context"}, self.approved]
-        self.assertEqual(self.prepare()["state"], "held")
-        self.assertEqual(self.prepare()["state"], "held")
-        self.assertEqual(self.prepare(retry=True)["state"], "approved")
-        attempts = [call.args[1].name for call in self.agent.call_args_list]
-        self.assertEqual(attempts, ["attempt-1", "attempt-2"])
+    def discover(self, quotes, *args, previous):
+        self.assertEqual(previous, self.prior)
+        return edition("second", {q["id"]: pub.digest(q) for q in quotes})
 
-    def test_transport_error_reuses_same_checkpoints(self):
-        self.agent.side_effect = [RuntimeError("timeout"), self.approved]
-        with self.assertRaises(RuntimeError):
-            self.prepare()
-        self.assertEqual(self.prepare()["state"], "approved")
-        self.assertEqual(self.agent.call_args_list[0].args[1], self.agent.call_args_list[1].args[1])
+    def plan(self, **kw):
+        return jobs.plan(jobs.Snapshot(self.root), self.state, workers=2, **kw)
 
-    def test_publication_pending_survives_failure_and_stale_inputs_are_archived(self):
-        items = [self.prepare()["item"]]
+    def apply(self, batch):
+        for name, record in jobs.expected_files(jobs.Snapshot(self.root), batch).items():
+            pub.save(self.root / name, record)
+
+    def test_twelve_distinct_changes_trigger_atomic_transition_once(self):
+        status, batches = self.plan()
+        self.assertEqual(len(status["changed"]), 12)
+        self.assertEqual(status["transition"], "ready")
+        self.assertEqual(len(batches), 1)
+        self.assertTrue(batches[0]["newEdition"])
+        self.assertEqual(len(batches[0]["items"]), 20)
+        with self.assertRaises(ValueError):
+            jobs.expected_files(jobs.Snapshot(self.root), dict(batches[0], items=batches[0]["items"][:-1]))
+        self.plan()
+        self.induce.assert_called_once()
+        self.generate.assert_called_once()
+        self.apply(batches[0])
+        status, batches = self.plan()
+        self.assertFalse(status["changed"])
+        self.assertEqual(batches, [])
+        self.induce.assert_called_once()
+        self.generate.assert_called_once()
+
+    def test_eleven_additions_and_updates_use_existing_axes_and_do_not_count_removed_quotes(self):
+        self.quotes.pop()  # eleven newly added
+        self.quotes.pop(0)  # one withdrawn
+        self.store()
+        status, batches = self.plan()
+        self.assertEqual(len(status["changed"]), 11)
+        self.assertFalse(batches[0]["newEdition"])
+        self.apply(batches[0])
+        self.plan()
+        self.induce.assert_not_called()
+        self.quotes[0]["en"] += " correction"
+        self.store()
+        status, batches = self.plan()
+        self.assertEqual(len(status["changed"]), 12)
+        self.assertTrue(batches[0]["newEdition"])
+
+    def test_held_transition_preserves_old_edition_and_incremental_publication(self):
+        self.holds.add(("quote-19", "second"))
+        status, batches = self.plan()
+        self.assertEqual(status["transition"], "held")
+        self.assertEqual(status["heldPlacements"]["quote-19"]["state"], "held")
+        self.assertEqual(len(batches), 1)
+        self.assertFalse(batches[0]["newEdition"])
+        self.assertFalse((self.root / jobs.PLACEMENTS).exists())
+        self.plan()
+        self.assertEqual(self.generate.call_count, 2)
+        self.induce.assert_called_once()
+        self.holds.clear()
+        status, batches = self.plan(retry_held=True)
+        self.assertTrue(batches[0]["newEdition"])
+        self.assertEqual(self.generate.call_count, 3)
+
+    def test_induction_failure_and_public_pages_lag_do_not_change_the_edition(self):
+        self.induce.side_effect = induction.InductionError("unresolved tension")
+        status, batches = self.plan()
+        self.assertEqual(status["transition"], "held")
+        self.assertFalse(batches[0]["newEdition"])
+        self.plan()
+        self.induce.assert_called_once()
+        live = {"quotes": {q["id"]: {"record": pub.digest(q), "png": "c" * 64} for q in self.quotes[:-1]}}
+        status, batches = self.plan(live=live)
+        self.assertEqual(status["quotes"]["quote-19"]["state"], "awaiting-pages")
+        self.assertFalse(batches[0]["newEdition"])
+        self.induce.assert_called_once()
+
+    def test_changed_inputs_and_external_edits_block_stale_publication(self):
+        _, batches = self.plan(target="quote-4")
+        batch = batches[0]
+        pub.save(self.root / jobs.PLACEMENTS / "quote-4.json", {"edited": True})
+        with self.assertRaises(jobs.InputsChanged):
+            self.apply(batch)
+        (self.root / jobs.PLACEMENTS / "quote-4.json").unlink()
+        self.quotes[4]["en"] += " correction"
+        self.store()
+        with self.assertRaises(jobs.InputsChanged):
+            self.apply(batch)
+        self.assertFalse((self.root / "queue.db").exists())
+
+    def test_pending_publication_is_preserved_until_deployment_or_supersession(self):
+        _, batches = self.plan(target="quote-4")
+        batch = batches[0]
         pending = self.state / "pending.json"
-        pub.save(pending, items)
-        with patch.object(publisher, "publish_analysis", side_effect=pub.PublishPending("CI pending")):
+        pub.save(pending, batch)
+        with patch.object(publisher, "publish_analysis", side_effect=pub.PublishPending("awaiting Pages")):
             with self.assertRaises(pub.PublishPending):
-                jobs.deliver(items, self.state, pending)
-        self.assertTrue(pending.is_file())
-        with patch.object(publisher, "publish_analysis", side_effect=publisher.InputsChanged("new version")):
-            jobs.deliver(items, self.state, pending)
+                jobs.deliver(batch, self.state, pending)
+        self.assertTrue(pending.exists())
+        with patch.object(publisher, "publish_analysis", side_effect=jobs.InputsChanged("new edition")):
+            jobs.deliver(batch, self.state, pending)
         self.assertFalse(pending.exists())
-        self.assertEqual(jobs.read_json(self.state / "superseded" / (pub.digest(items) + ".json"))["items"], items)
+        self.assertTrue((self.state / "superseded" / (pub.digest(batch) + ".json")).is_file())
 
-    def test_revision_accepts_only_reviewed_base_evidence_and_records(self):
-        item = self.prepare()["item"]
-        gh = Mock()
-        records = {pub.QUOTE_FILE: [self.q], f"{jobs.EVIDENCE}/speaker-interview.json": self.ev}
-        gh.file.side_effect = lambda name, sha, **kwargs: records.get(name)
-        with patch.object(publisher, "validate_records") as check:
-            files = publisher.contents(gh, "base", [item])
-            self.assertEqual(set(files), {f"{jobs.ANALYSES}/speaker-interview.json"})
-            check.assert_called_once_with([self.q], {self.q["id"]: self.ev}, [self.record])
-            records[f"{jobs.ANALYSES}/speaker-interview.json"] = {"manually": "edited"}
-            with self.assertRaises(publisher.InputsChanged):
-                publisher.contents(gh, "base", [item])
-            del records[f"{jobs.ANALYSES}/speaker-interview.json"]
-            records[f"{jobs.EVIDENCE}/speaker-interview.json"] = dict(self.ev, decision="withdrawn")
-            with self.assertRaises(publisher.InputsChanged):
-                publisher.contents(gh, "base", [item])
+    def test_deployment_checks_edition_placement_and_both_rendered_pages(self):
+        _, batches = self.plan(target="quote-4")
+        batch = batches[0]
+        sha = "a" * 40
+        record = batch["items"][0]["placement"]
+        pages = {"analysis/": b"analysis", "quotes/quote-4/": b"detail"}
+        manifest = {"commit": sha, "analysisEdition": self.prior["id"], "analysisEditionDigest": self.prior["editionDigest"],
+                    "analyses": {"quote-4": pub.digest(record)}, "analysisHtml": sha256(pages["analysis/"]).hexdigest(),
+                    "quotes": {"quote-4": {"record": record["quoteDigest"], "html": sha256(pages["quotes/quote-4/"]).hexdigest()}}}
+        def public(path, commit, *, digest_only=False):
+            data = json.dumps(manifest).encode() if path == "editorial-release.json" else pages[path]
+            return sha256(data).hexdigest() if digest_only else data
 
-    def test_analysis_service_is_hourly_and_does_not_trigger_editorial_review(self):
+        with patch.object(publisher, "get_public", side_effect=public):
+            self.assertEqual(publisher.is_live(Mock(), sha, batch), sha)
+            manifest["analysisEdition"] = "old"
+            self.assertIsNone(publisher.is_live(Mock(), sha, batch))
+            manifest["analysisEdition"] = self.prior["id"]
+            pages["quotes/quote-4/"] = b"stale detail"
+            self.assertIsNone(publisher.is_live(Mock(), sha, batch))
+            pages["analysis/"] = b"stale map"
+            self.assertIsNone(publisher.is_live(Mock(), sha, batch))
+
+    def test_matching_definition_on_an_older_release_does_not_authorize_new_main(self):
+        with patch.object(cli, "checkout", return_value=self.root), patch.object(cli, "command", return_value="b" * 40), \
+             patch.object(jobs, "get_public", return_value=json.dumps({"commit": "a" * 40,
+                              "analysisEditionDigest": self.prior["editionDigest"]}).encode()):
+            with self.assertRaises(pub.PublishPending):
+                jobs.published_snapshot(self.state)
+
+    def test_publisher_can_resume_mixed_review_methods_without_reclassifying(self):
+        def record(key, axes, version):
+            return {"placement": {"quoteId": key, "axes": axes, "methodVersion": version}}
+        single = record("single", {"axis1": {"excerpt": "first"}}, placement.method_version())
+        paired = record("paired", {"axis1": {"excerpt": "first", "also": {"excerpt": "second"}}}, placement.paired_version())
+        batch = {"edition": self.prior, "newEdition": False, "items": [single, paired]}
+        with patch.object(cli, "checkout", return_value=self.root), patch.object(publisher, "publish_checked", return_value="ok") as send:
+            self.assertEqual(publisher.publish_analysis(batch, self.state), "ok")
+            paired["placement"]["methodVersion"] = placement.method_version()
+            with self.assertRaises(jobs.InputsChanged):
+                publisher.publish_analysis(batch, self.state)
+            send.assert_called_once()
+
+    def test_public_snapshot_checks_the_supplemental_method_separately(self):
+        revision = "a" * 40
+        published = json.loads(subprocess.check_output(
+            ["node", "--input-type=module", "-e",
+             "import {methods} from './scripts/check-analysis.mjs'; process.stdout.write(JSON.stringify(methods()));"],
+            cwd=jobs.ROOT))
+        release = {"commit": revision, "analysisEditionDigest": self.prior["editionDigest"],
+                   "analysisPlacementMethod": published["placement"], "analysisPairedPlacementMethod": published["paired"],
+                   "analysisInductionMethod": published["induction"]}
+        snap = jobs.Snapshot(self.root)
+        with patch.object(cli, "checkout", return_value=self.root), patch.object(cli, "command", return_value=revision), \
+             patch.object(jobs, "Snapshot", return_value=snap), patch.object(jobs, "get_public", side_effect=lambda p, r: json.dumps(release)):
+            self.assertEqual(jobs.published_snapshot(self.state), (snap, release))
+            release["analysisPairedPlacementMethod"] = "stale"
+            with self.assertRaisesRegex(RuntimeError, "analysis methods differ"):
+                jobs.published_snapshot(self.state)
+
+    def test_full_html_digest_is_verified_beyond_four_megabytes(self):
+        data = b"test" * 1_200_000
+        response = BytesIO(data)
+        response.status = 200
+        response.geturl = lambda: pub.SITE + "analysis/"
+        with patch.object(pub, "urlopen", return_value=response):
+            self.assertEqual(pub.get_public("analysis/", "a" * 40, digest_only=True), sha256(data).hexdigest())
+
+    def test_local_journal_can_finish_a_half_written_worktree_without_remote_mutations(self):
+        _, batches = self.plan()
+        batch = batches[0]
+        pending = self.state / "local-pending.json"
+        pub.save(pending, batch)
+        item = batch["items"][0]["placement"]
+        pub.save(self.root / jobs.PLACEMENTS / (item["quoteId"] + ".json"), item)
+        with patch.object(jobs, "ROOT", self.root), patch.object(publisher, "publish_analysis", side_effect=AssertionError):
+            jobs.deliver(batch, self.state, pending, local=True)
+        self.assertEqual(jobs.Snapshot(self.root).edition, batch["edition"])
+        self.assertFalse(pending.exists())
+
+    def test_service_stays_independent_of_editorial_queue(self):
         runtime = self.state / "runtime"
         (runtime / "harness").mkdir(parents=True)
         (runtime / "harness/analysis_jobs.py").touch()
         with patch.object(Path, "home", return_value=self.root), patch.object(cli, "checkout", return_value=runtime), \
-             patch.object(cli, "command", return_value="") as command:
+             patch.object(cli, "command", return_value=""):
             cli.service(self.state, True, analysis_only=True)
             plist = self.root / "Library/LaunchAgents" / (cli.LABEL + ".analysis.plist")
             service = plistlib.loads(plist.read_bytes())
             self.assertEqual(service["ProgramArguments"][-1], "analyze")
             self.assertFalse(service["RunAtLoad"])
             self.assertEqual(service["StartInterval"], 3600)
-            self.assertFalse(plist.with_name(cli.LABEL + ".plist").exists())
-            self.assertEqual(command.call_args.args[0][-1], str(plist))
-
-    def test_local_generation_does_not_publish_or_consume_editorial_quota(self):
-        with patch("harness.analysis.analyze_quote", self.agent), patch("harness.analysis.rubric_version", return_value="v1"), \
-             patch.object(publisher, "publish_analysis", side_effect=AssertionError("unexpected remote mutation")):
-            statuses, _ = jobs.generate(self.snapshot, self.state, workers=2, local=True)
-        self.assertEqual(statuses[self.q["id"]]["state"], "approved")
-        self.assertEqual(jobs.read_json(self.root / jobs.ANALYSES / "speaker-interview.json"), self.record)
-        self.assertFalse(list(self.root.rglob("queue.db")))
-
-    def test_deployment_requires_live_analysis_and_detail_html_bytes(self):
-        item = self.prepare()["item"]
-        sha = "a" * 40
-        pages = {"analysis/": b"analysis", "quotes/speaker-interview/": b"detail"}
-        digest = lambda data: hashlib.sha256(data).hexdigest()
-        manifest = {"commit": sha, "analyses": {self.q["id"]: pub.digest(self.record)},
-                    "analysisHtml": digest(pages["analysis/"]),
-                    "quotes": {self.q["id"]: {"record": pub.digest(self.q), "html": digest(pages["quotes/speaker-interview/"])}}}
-        pages["editorial-release.json"] = json.dumps(manifest).encode()
-        with patch.object(publisher, "get_public", side_effect=lambda path, merge: pages[path]):
-            self.assertEqual(publisher.is_live(Mock(), sha, [item]), sha)
-            pages["quotes/speaker-interview/"] = b"stale detail"
-            self.assertIsNone(publisher.is_live(Mock(), sha, [item]))
-            pages["analysis/"] = b"stale dashboard"
-            self.assertIsNone(publisher.is_live(Mock(), sha, [item]))

@@ -1,0 +1,54 @@
+{
+  "quoteId": "yann-lecun-3dae0b8b318c",
+  "quoteDigest": "b1fcb1b83d8761bd632654b3295ae49578949cb915422c69104a6aba8ba6fd09",
+  "evidenceDigest": "95a27a9f2e77ce6a5c3b6633cfe3506408b90b0ad450f85ef86b6784f72fc33e",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:54:48.202785+00:00",
+  "familyId": "family-5da2a7f2b9197da0",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "연구 성과의 공개 관행을 비교하는 발언으로, AI가 현실을 얼마나 충실하게 재현하거나 행동의 결과를 어떻게 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "앤스로픽의 연구 공개 관행을 비판하지만, AI의 개발 속도나 모델 공개 조건을 조정하자거나 AI의 행동과 동기에 개입하자는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-200016634064",
+    "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+    "reason": "두 발언 모두 AI 연구와 기술의 개방성을 다룬다. 이 발언은 벨 연구소와 앤스로픽의 연구 공개 관행을 비교하고, 비교 발언은 AI 플랫폼에 인류의 지식과 문화를 폭넓게 반영하려면 개방성이 필수라고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2126662347158618213",
+    "fetchedUrl": "https://x.com/ylecun/status/2126662347158618213",
+    "checkedAt": "2026-12-04T15:54:38.858991+00:00",
+    "sha256": "7712bd017cba11e86fb0dcb961f4ab41e965da39cf39e4b427eaba42f7a1e08f",
+    "reviewHash": "dcb5cb1ce216f2d04ae855a461aee65d56cc3709084b691c56c1f24f82566fa7",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "1f34884fee088deb9072b86d310bb1a43513d82271cbacadbaac6ca7d74899be",
+      "outputHash": "679b9d2ab409630dab4e5fbd4d142b6af244cfa8319d3d8baa58050fba156a47",
+      "decision": "proposed",
+      "reason": "르쿤은 연구를 발표했던 벨 연구소와 대비해 앤스로픽이 연구 정보를 공개하는 데 폐쇄적이라고 비판한다. 이 비교에서 AI의 세계 재현·상호작용 능력이나 AI를 통제하기 위한 구체적인 개입은 확인할 수 없다."
+    },
+    "review": {
+      "inputHash": "f615141fd48485b7183adf32c539c01bdc3674a7138676a0ff60657b8a727302",
+      "outputHash": "6f3032b1513cc21eb1f2302a8904f8c57c8aac4ed368de4371beaeeb5df7572d",
+      "decision": "approved",
+      "reason": "르쿤은 벨 연구소와 앤스로픽의 연구 공개 관행을 대비한다. AI가 현실을 얼마나 충실히 재현하거나 행동의 결과를 예측하는지는 다루지 않으며, 개발 속도나 모델 공개 조건을 바꾸거나 AI의 행동을 통제할 방안도 제안하지 않는다. 비교 발언은 AI 플랫폼에 인류의 지식과 문화를 반영하려면 개방성이 필요하다고 주장한다는 차이를 정확히 짚었다."
+    }
+  },
+  "placementDigest": "2596f00cec3231b1b04eac60d243685ba677c82d374b7fe1a5fecf509346dfff"
+}

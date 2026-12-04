@@ -65,6 +65,7 @@ test("workflow map exposes every linked step in static HTML and connects the pub
     "review",
     "pull-request",
     "release",
+    "induction",
     "analysis",
     "analysis-review",
   ]);
@@ -101,6 +102,10 @@ test("workflow map exposes every linked step in static HTML and connects the pub
     );
   }
   if (html.includes("분석 지도 보기")) {
+    const edition = JSON.parse(await readFile(path.join(dir, "editorial/editions/current.json"), "utf8"));
+    assert.ok(html.includes('data-analysis-edition="' + edition.id + '"'));
+    for (const axis of edition.axes) assert.ok(html.includes(axis.title));
+    assert.ok(sectionHtml("induction").includes("/ai-quote/analysis/#reading"));
     for (const role of ["analysis", "analysis-review"]) {
       assert.ok(
         sectionHtml(role).includes(

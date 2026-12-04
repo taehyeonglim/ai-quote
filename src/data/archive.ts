@@ -26,6 +26,10 @@ export const path = (suffix = "") =>
 export const profile = (id: string) =>
   people.find((person) => person.id === id)!;
 export const displayDate = (date: string) => date.replaceAll("-", ".");
+const seoulDay = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+});
+export const editionDate = (timestamp: string) => displayDate(seoulDay.format(new Date(timestamp)));
 export const latest = (items: Quote[]) =>
   [...items].sort((a, b) => b.date.localeCompare(a.date));
 export const timecode = (seconds: number) =>

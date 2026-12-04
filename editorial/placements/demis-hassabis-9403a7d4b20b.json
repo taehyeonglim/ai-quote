@@ -1,0 +1,64 @@
+{
+  "quoteId": "demis-hassabis-9403a7d4b20b",
+  "quoteDigest": "da0d72cdfe2283a2735bbc92d40e6d892b5813b52109e96b07de246ef8c2e1c0",
+  "evidenceDigest": "00967786799e3ee79c6ea6237f3fff3440a2723584c0263eafcf6edc534a01c8",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:46:17.736958+00:00",
+  "familyId": "g02",
+  "axes": {
+    "axis1": {
+      "score": -2,
+      "rationale": "하사비스는 이미 발표한 AlphaFold v2가 단백질의 실제 3차원 구조를 원자 수준의 정확도로 예측한다고 설명했다.",
+      "excerpt": "3D structures of proteins down to atomic accuracy.",
+      "sourceUrl": "https://x.com/demishassabis/status/1415736975395631111",
+      "locator": "X status 1415736975395631111"
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "이어지는 글에서 연구 방법과 코드를 공개한다고 알렸지만, 모델의 개발 속도나 공개 시점·조건을 조정했다는 결정이나 AI의 행동·동기에 개입하는 방안은 제시하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-42c47260caff",
+    "quoteDigest": "bd00ccd90ba295e614a7f0dba22773090da1ae2a3f15d2549cf8f7328234f4ca",
+    "reason": "두 발언 모두 모델의 결과물이 물리적 세계를 얼마나 잘 재현하는지 다룬다. AlphaFold v2 발언은 단백질 구조 예측의 정확도를 원자 수준으로 설명하고, Veo 발언은 생성 영상에서 액체가 얼마나 그럴듯하게 묘사되는지를 평가한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/1415736975395631111",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1415736975395631111&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:46:08.980477+00:00",
+    "sha256": "2fe8aeb448e9fa479c1b5933b66c6e19aa8f2cb3f41a8035d21f4a3c1e05d46d",
+    "reviewHash": "2fe8aeb448e9fa479c1b5933b66c6e19aa8f2cb3f41a8035d21f4a3c1e05d46d",
+    "anchors": [
+      {
+        "axis": "axis1",
+        "kind": "quote",
+        "locator": "X status 1415736975395631111",
+        "excerptHash": "ad9f71233b4a6267eb6ff8e861af5ddb89d119ad97f95488f234797fabee7056",
+        "offset": 52,
+        "speakerId": "demis-hassabis",
+        "checkedAt": "2026-12-04T15:46:08.980477+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "20b60da1c27de30ea0f3bcdc189953ee2aa4249af53637e6222e2222440e3ff0",
+      "outputHash": "043dadb2bcade73c0d94efda8a6d83a972ce85e3a6abd09c551dc836ae4a4dcf",
+      "decision": "proposed",
+      "reason": "발언의 핵심은 단백질 구조 예측의 정밀도다. 함께 언급한 연구 방법과 코드 공개 소식만으로는 AI를 통제하기 위해 어디에 개입하는지 판단할 수 없다."
+    },
+    "review": {
+      "inputHash": "b60b4ab2fe494686b21134d05a1e0abddbda4de6d4c75eab26452954b629d90c",
+      "outputHash": "e799976b0b8141edb05cee48cf4f77c25d8a0f2e4c11e0382100e4e5202b7a81",
+      "decision": "approved",
+      "reason": "인용문은 단백질의 3차원 구조를 원자 수준의 정확도로 예측한다는 설명을 뒷받침한다. 연구 방법과 코드 공개 소식만으로는 개발·공개 조건을 조정하거나 AI의 행동에 개입하는 방안을 확인할 수 없다. Veo와의 비교도 구조 예측의 정확도와 생성 영상 속 액체 묘사의 사실감을 정확히 구분한다."
+    }
+  },
+  "placementDigest": "b344a9730bbbba6a261ee4bdd499823f39f665d529cd207ac2845a0d7e70b9f6"
+}

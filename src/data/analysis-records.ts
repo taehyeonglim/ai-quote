@@ -1,18 +1,22 @@
-import { allQuotes, latest } from "./archive";
-import { currentAnalysis, publicAnalysis, rubricVersion, validateAnalysis } from "./analysis.mjs";
+import { allQuotes, latest, type Quote } from "./archive";
+import { projectAnalysis } from "./analysis.mjs";
 
-export type Axis = {score: number | null; rationale: string; excerpt: string; sourceUrl: string; locator: string};
-export type PublicAnalysis = {quoteId: string; analyzedAt: string; axes: {openness: Axis; outlook: Axis}};
+export type Passage = {excerpt:string; sourceUrl:string; locator:string};
+export type Axis = Passage & {score:number | null; rationale:string; also?:Passage};
+export type Comparison = {quoteId: string; quoteDigest: string; reason: string};
+export type PublicAnalysis = {quoteId: string; analyzedAt: string; axes: Record<string,Axis>; familyId: string; editionId: string; comparison: Comparison | null};
+export type EditionAxis = {id:string; title:string; question:string; low:string; high:string; lowRule:string; highRule:string; boundary:string; exclusions:string;
+  representatives:Record<"low"|"high"|"boundary"|"counterexample",string[]>};
+export type Edition = {id:string; createdAt:string; quoteCount:number; corpusDigest:string; editionDigest:string; axes:EditionAxis[];
+  method:{version:string; dependenceGroups:number; summary:string; changeSummary:string; limitations:string; rivalReading:string}};
 
-const records = import.meta.glob("../../editorial/analysis/*.json", {eager: true, import: "default"});
-const evidence = import.meta.glob("../../editorial/evidence/*.json", {eager: true, import: "default"});
-const specs = import.meta.glob<string>("../../harness/agent_specs/quote-analysis*", {eager: true, query: "?raw", import: "default"});
-const version = Object.keys(records).length ? rubricVersion((name: string) => specs["../../harness/agent_specs/" + name]) : "";
-
-export const analysisRecords = latest(allQuotes).flatMap(quote => {
-  const record = records["../../editorial/analysis/" + quote.id + ".json"];
-  const receipt = evidence["../../editorial/evidence/" + quote.id + ".json"];
-  if (!currentAnalysis(quote, receipt, record, version)) return [];
-  validateAnalysis(quote, receipt, record, version);
-  return [{quote, analysis: publicAnalysis(record) as PublicAnalysis}];
-});
+const definition = import.meta.glob("../../editorial/editions/current.json", {eager:true, import:"default"});
+const placements = import.meta.glob("../../editorial/placements/*.json", {eager:true, import:"default"});
+const evidence = import.meta.glob("../../editorial/evidence/*.json", {eager:true, import:"default"});
+const indexed = (files:Record<string, unknown>) => Object.fromEntries(Object.entries(files).map(([path, row]) =>
+  [path.split("/").pop()!.replace(/\.json$/, ""), row]));
+const view = projectAnalysis(latest(allQuotes), indexed(evidence), Object.values(definition)[0], indexed(placements));
+export const edition = view.edition as Edition | null;
+export const analysisEdition = edition;
+export const analysisRecords = view.analysisRecords as {quote:Quote; analysis:PublicAnalysis}[];
+export const pendingQuotes = view.pendingQuotes as Quote[];

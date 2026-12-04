@@ -1,0 +1,54 @@
+{
+  "quoteId": "open-source-diversity",
+  "quoteDigest": "96f86b5f642e122e039af633727b2b322a64e04d0705cbe1903a758c566328e3",
+  "evidenceDigest": "94a6ab794873f82fcba1d9f3e74daa1010acbeff52c17d141216590557399a41",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:43.891597+00:00",
+  "familyId": "g03",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "오픈소스가 가능하게 한다는 다양성을 모델의 재현 정확도나 환경과의 상호작용 능력에 연결해 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "오픈소스의 효과를 설명하는 데 그친다. 특정 공개 결정이나 조정할 공개 조건을 밝히거나 AI의 행동과 동기에 개입하는 방안을 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-200016634064",
+    "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+    "reason": "두 발언 모두 개방성이 다양성을 뒷받침한다는 취지다. 비교 발언은 AI 플랫폼이 인간의 지식과 문화 전체를 반영하려면 개방이 유일한 길이라고 범위와 필요성을 구체화한다."
+  },
+  "source": {
+    "url": "https://lexfridman.com/yann-lecun-3-transcript/",
+    "fetchedUrl": "https://lexfridman.com/yann-lecun-3-transcript/",
+    "checkedAt": "2026-12-04T15:47:24.336810+00:00",
+    "sha256": "a1c12c4078caf94407d1993d3de4e6e8b14e2cb8a8b906fc1df1dd81d0257b74",
+    "reviewHash": "a1c12c4078caf94407d1993d3de4e6e8b14e2cb8a8b906fc1df1dd81d0257b74",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "21c81558e33bc0400b6b25655b14832f75e5149f3c0cd837b919234d0773b662",
+      "outputHash": "989355e5773926fdd99a4d90c2fe3dbc01032f742cd9cedeb14389b908f91df8",
+      "decision": "proposed",
+      "reason": "르쿤은 오픈소스가 다양성을 가능하게 한다고 말했다. 다양성이 무엇을 가리키는지나 어떤 공개 조치를 취해야 하는지는 구체화하지 않았다."
+    },
+    "review": {
+      "inputHash": "de92cda926f48c81825c566db0032c583bbcf4881b95f5a19e48b73fcd977402",
+      "outputHash": "cbdb4c972065ccf189e74f15c791818463c6f6c97460e312e668ca3c7e6c6377",
+      "decision": "approved",
+      "reason": "오픈소스가 다양성을 가능하게 한다는 짧은 발언이다. 세계 재현이나 환경과의 상호작용을 설명하지 않으며, 구체적인 공개 결정이나 AI 행동에 개입할 조치도 제안하지 않는다. 인간의 지식과 문화 전체를 반영하려면 개방이 필요하다는 발언과의 비교도 타당하다."
+    }
+  },
+  "placementDigest": "a41d2e416280e9d26c3d9566b3c9584022b89dcc330f5347c126938b13495d4c"
+}

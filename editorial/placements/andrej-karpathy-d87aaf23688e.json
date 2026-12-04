@@ -1,0 +1,54 @@
+{
+  "quoteId": "andrej-karpathy-d87aaf23688e",
+  "quoteDigest": "4b6088c367654e0b9a5896119c8645ff1202c52a141b643516d107da07313fa8",
+  "evidenceDigest": "1be06e3bd2335f448876d6c724a15571fd9b1545b1a62a43c534b927af041f44",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:33.853347+00:00",
+  "familyId": "g34",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "프로그래머가 직접 기여하는 부분이 줄고 에이전트와 도구 등을 다루는 일이 늘어나는 변화를 말한다. AI가 세계를 얼마나 정확히 재현하는지나 환경에서 행동하고 그 결과를 예측하는 능력은 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "권한은 프로그래머가 익혀야 할 요소 가운데 하나로 언급된다. 어떤 AI 행동을 감시하거나 제지할지, 개발이나 공개에 어떤 조건을 둘지는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "andrej-karpathy-b8eb7d5c4a8e",
+    "quoteDigest": "b854b478156dc09bd91adee4cd6be05b581e5c948634057c23d5288bdc6f1ea1",
+    "reason": "두 발언 모두 프로그래밍 방식의 변화를 다룬다. 이 발언은 프로그래머의 직접 기여가 줄면서 직업 전반이 바뀐다고 진단하고, 비교 발언은 ‘바이브 코딩’이라는 새로운 코딩 방식을 소개한다."
+  },
+  "source": {
+    "url": "https://x.com/karpathy/status/2004607146781278521",
+    "fetchedUrl": "https://x.com/karpathy/status/2004607146781278521",
+    "checkedAt": "2026-12-04T15:45:16.386856+00:00",
+    "sha256": "828e12214be6a79be616e65313f8a1386187642cca60befc78807dc5f5c9e6a3",
+    "reviewHash": "71a2a437a4ff173095fe9c378668afad47e9c74bf75ff8094aaf467a7282128a",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e257f5d8fc117d2fc078530b65b203f9650102b30814a346578893e5de1189c2",
+      "outputHash": "6bf9301107f675a65755a97f3d73254bc6326cd839845ecd1fe614e6ab4a0ca8",
+      "decision": "proposed",
+      "reason": "프로그래머가 직접 기여하는 부분이 줄고 익혀야 할 도구와 작업 방식이 달라진다는 진단이다. AI의 구체적인 세계 재현·상호작용 능력과 통제 방안은 다루지 않는다."
+    },
+    "review": {
+      "inputHash": "327d341372e6b9db4896c2f9ee034eb6105d85d435d1f937a692a9acc993944c",
+      "outputHash": "29e0e0060e7bbfe058b1809acf3eb8ca8867255ed34adbd9aa812a8916e95a24",
+      "decision": "approved",
+      "reason": "프로그래머의 역할 변화를 다루며, 에이전트와 권한은 익혀야 할 요소로 열거한다. 세계 재현이나 상호작용 능력과 구체적인 통제 조치는 제시하지 않는다. 비교 발언은 새 코딩 방식에 이름을 붙인다."
+    }
+  },
+  "placementDigest": "ee9c58ed5fe73770688d60a5a6111d6cf33955767678ed545c8b217e6973a133"
+}

@@ -1,0 +1,54 @@
+{
+  "quoteId": "yoshua-bengio-1a2e7728438f",
+  "quoteDigest": "a147a1df3a4f5932df786bd6395e83c838d953dddaf4a9ddecf131949696bb8d",
+  "evidenceDigest": "5ab3b22a5667d2bc56fefbd4437ff2ca979e5b3a0d85ff3dc8218ae2813064d6",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:49:13.584085+00:00",
+  "familyId": "g04",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "자기 보존과 기만의 징후를 보고하지만, 세계를 얼마나 정확히 재현하는지나 환경에 대한 행동의 결과를 예측하고 계획하는 능력은 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI의 능력과 자율성이 커지면 이러한 징후가 더 빠르게 나타날 것으로 전망한다. 개발 속도나 공개 조건을 조정하거나 AI의 행동과 동기에 개입하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "research-on-control",
+    "quoteDigest": "a0d01684a0165dcd0266f3da1bcdb6c39adfde90ae9805d072cbb6a70f0276e6",
+    "reason": "두 발언은 AI가 보일 수 있는 위험한 행동을 다룬다. 이 발언은 자기 보존과 기만의 징후를 보고하고 그 증가를 예상한다. 비교 발언은 AI가 통제권을 잡으려는 동기가 생기지 않도록 연구하자고 촉구한다."
+  },
+  "source": {
+    "url": "https://lawzero.org/en/news/yoshua-bengio-launches-lawzero-new-nonprofit-advancing-safe-design-ai",
+    "fetchedUrl": "https://lawzero.org/en/news/yoshua-bengio-launches-lawzero-new-nonprofit-advancing-safe-design-ai",
+    "checkedAt": "2026-12-04T15:49:00.857497+00:00",
+    "sha256": "7453412e05489d47eea614d81cefeab95be8d32f68463842b2445a92ed320e76",
+    "reviewHash": "7453412e05489d47eea614d81cefeab95be8d32f68463842b2445a92ed320e76",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "8bbf54e4d607ff4fc129b4b9cb2c859403d8965654abf660d36431ba30581bf1",
+      "outputHash": "63d770044770d63160547891456c3915059fad61c997858e4bd154e6315ed261",
+      "decision": "proposed",
+      "reason": "현재 AI에서 관찰된 위험 징후와 앞으로의 변화에 관한 발언이다. 세계를 재현하거나 환경에 작용하는 구체적 능력과 위험에 대응할 개입 방안은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "981e8932923d2f40c17bddb6e7925447bb0ed6025678b6103f9e2c4c07077879",
+      "outputHash": "2eb01abdf3dd5c774287ecda8aab0cdb2f89cba3e8271afbf357b8cac010112e",
+      "decision": "approved",
+      "reason": "자기 보존과 기만의 징후가 늘어날 것으로 전망한다. 세계를 재현하거나 환경에 대한 행동을 예측·계획하는 능력, 개발·공개 조건을 조정하거나 행동·동기에 개입하는 방안은 제시하지 않는다. 통제권을 잡으려는 동기를 예방하자는 비교 발언과의 차이를 정확히 짚었다."
+    }
+  },
+  "placementDigest": "066f6a000206b543a33cb1e8dad574ca4a3883212df966427b164aee1b6777fe"
+}

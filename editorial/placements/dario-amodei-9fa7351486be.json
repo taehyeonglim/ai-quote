@@ -1,0 +1,54 @@
+{
+  "quoteId": "dario-amodei-9fa7351486be",
+  "quoteDigest": "58e482793f92f87772b169b012b2e2a1869aa85c9efa647c652268c8b0eb8623",
+  "evidenceDigest": "afc7c750162129e97acf6f8f576019de1c9ffd9f98010e18c85199a6fb9ea638",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:38.533025+00:00",
+  "familyId": "g37",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "신경망의 용량을 늘리면 문장과 문단에서 더 복잡한 패턴을 포착한다고 설명한다. 그 패턴이 실제 세계를 얼마나 정확히 담는지나 모델이 행동의 결과를 예측할 수 있는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "신경망의 용량을 늘렸을 때 나타나는 변화를 설명한다. 개발 속도나 능력에 제한을 두거나 AI의 행동을 감시하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "geoffrey-hinton-440f6f5683a3",
+    "quoteDigest": "6f4b9ac7301490317c90a5ab052863a2dd70548a499b5500479af04bfbd486e8",
+    "reason": "두 발언 모두 AI 모델의 규모 확대와 관련된다. 아모데이는 신경망의 용량을 늘렸을 때 포착하는 언어 패턴이 어떻게 달라지는지 설명하고, 힌턴은 기업들이 훈련에 투입할 연산량과 그 일정을 전한다."
+  },
+  "source": {
+    "url": "https://lexfridman.com/dario-amodei-transcript/",
+    "fetchedUrl": "https://lexfridman.com/dario-amodei-transcript/",
+    "checkedAt": "2026-12-04T15:45:12.813966+00:00",
+    "sha256": "c90795c1b529a8718b95e9696a09092f5807cf8f0a5e79b711bba08a4fc93093",
+    "reviewHash": "c90795c1b529a8718b95e9696a09092f5807cf8f0a5e79b711bba08a4fc93093",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "7728afe0cb808952c3eb4a3478019336c3b6bfa06d0f0694a05dc5e2a0e12b98",
+      "outputHash": "5c7d22ced1bea8b6bcd6418bbcb48876bed2a7cb044ba41f743f33883718abb8",
+      "decision": "proposed",
+      "reason": "아모데이는 신경망의 용량과 모델이 포착하는 언어 패턴의 복잡성 사이의 관계를 설명한다."
+    },
+    "review": {
+      "inputHash": "1b8b0cf67c624e5c1c823c8a61d005429bdadd2ddcac5d112f98b0b0fcc63e80",
+      "outputHash": "705ae1a9d2743d67f5fee9d6d20c0ddc1429c4d7f449944c23c5f5321b2f9628",
+      "decision": "approved",
+      "reason": "신경망의 용량이 커지면 더 복잡한 언어 패턴을 포착한다는 설명에는 세계 재현의 정확도, 환경과의 상호작용, 통제 조치를 판단할 근거가 없다. 힌턴이 전한 기업들의 훈련 연산량 확대 계획과의 비교는 정확하다."
+    }
+  },
+  "placementDigest": "b2d067a93a894183e5578d6de3f360e05ec9a5884728f88d6adb8df99f43e26e"
+}

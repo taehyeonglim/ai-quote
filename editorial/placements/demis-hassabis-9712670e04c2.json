@@ -1,0 +1,64 @@
+{
+  "quoteId": "demis-hassabis-9712670e04c2",
+  "quoteDigest": "68161a1203af55419fe241bd7234d8503bc0d7fb87619537905db65c1e23f15a",
+  "evidenceDigest": "296e543d5b890d102ea367ae3b82111e6762ecc1ec3d794e762e7623a60f1e46",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:46:47.025124+00:00",
+  "familyId": "g14",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "여러 AI의 행동을 감독하자는 제안으로, 세계를 얼마나 정확하게 재현하는지나 환경에서의 행동을 어떻게 계획하고 그 결과를 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": 2,
+      "rationale": "여러 AI의 행동을 살피고 허용 범위 안에 머물도록 돕는 역할을 별도의 감독 AI에 맡기자고 제안한다.",
+      "excerpt": "keep track of an AI/SI swarm and to ensure it stays within bounds.",
+      "sourceUrl": "https://x.com/demishassabis/status/2126802664591958209",
+      "locator": "X status 2126802664591958209"
+    }
+  },
+  "comparison": {
+    "quoteId": "research-on-control",
+    "quoteDigest": "a0d01684a0165dcd0266f3da1bcdb6c39adfde90ae9805d072cbb6a70f0276e6",
+    "reason": "두 발언 모두 AI의 행동을 통제하는 방안을 다룬다. 이 발언은 감독 AI가 여러 AI의 행동을 살펴 허용 범위 안에 두도록 돕자고 제안하고, 비교 발언은 AI가 통제권을 잡으려는 동기가 생기지 않도록 연구하자고 촉구한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2126802664591958209",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126802664591958209&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:46:37.826772+00:00",
+    "sha256": "744837d547d8e2ced6114883af05cd13ae083cf1b764a8c7feef187f3ffeef01",
+    "reviewHash": "744837d547d8e2ced6114883af05cd13ae083cf1b764a8c7feef187f3ffeef01",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "X status 2126802664591958209",
+        "excerptHash": "b49d59c306fc79ec27abfc38b1d0a79d46b62ad7ced533ffd4b041751ab1d031",
+        "offset": 63,
+        "speakerId": "demis-hassabis",
+        "checkedAt": "2026-12-04T15:46:37.826772+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "d2bbee8e96ebce416642385e8a6a9f92a156b7581931814d5170177133781b19",
+      "outputHash": "a2e49edeb0eed84e7e7d850ea9a2cd0f1f9be691070295acf444348955b7f42c",
+      "decision": "proposed",
+      "reason": "감독 AI를 두자는 제안으로, 개입의 대상은 여러 AI가 작동하는 동안 보이는 행동이다."
+    },
+    "review": {
+      "inputHash": "c33e31acbe1f1fa8765822f02fa9c8a95d7a7bef351809d06e78a710fda1fbb6",
+      "outputHash": "6f45215606d3d748327b067440d80c9c5c1e57886184f78800fa59d760f27e8d",
+      "decision": "approved",
+      "reason": "원문은 감독 AI가 여러 AI의 행동을 살피고 허용 범위 안에 머물도록 돕는다고 명시한다. 세계를 얼마나 정확하게 재현하는지, 환경에서 어떤 행동을 계획하거나 그 결과를 예측하는지는 다루지 않는다. 비교 발언은 AI가 통제권을 잡으려는 동기 자체를 예방하자는 제안으로, 작동 중인 AI의 행동을 감독하자는 제안과 개입 지점이 다르다."
+    }
+  },
+  "placementDigest": "eaa0bb78e9e32bbeb5c16619cbc2b46eb7d25c90fd74312996c1f918e4990fbc"
+}

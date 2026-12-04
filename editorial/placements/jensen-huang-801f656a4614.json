@@ -1,0 +1,54 @@
+{
+  "quoteId": "jensen-huang-801f656a4614",
+  "quoteDigest": "2c9b78daff592bc00a1fefc9f46902a069c7147ab4dbab2cae32d4c722917124",
+  "evidenceDigest": "5c7a8f513667e60e7b85d48d2f32579ce3503075b69780f2743413ec5f5bfbb7",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:14.293162+00:00",
+  "familyId": "g31",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "여러 AI를 한 팀으로 꾸릴 가능성이 높다고 전망한다. 그 팀이 세계를 어떻게 재현하거나 환경에 어떻게 작용할지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "팀을 구성한다는 전망만으로는 개발이나 공개에 조건을 두는지, 팀 안에서 AI의 행동을 감시하거나 제지하는지 알 수 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-76e54a7e79f3",
+    "quoteDigest": "7478fd2216ad1fbe9160d1845ac045e9f0359209b9002409cbf6d1d1c1a05c85",
+    "reason": "두 발언 모두 여러 AI가 함께 작동하는 구성을 다룬다. 황은 팀을 꾸릴 가능성을 말하고, 허사비스는 다른 에이전트가 안전 범위 안에서 움직이는지 살피는 감독 AI의 역할을 제안한다."
+  },
+  "source": {
+    "url": "https://blogs.nvidia.com/blog/2024-gtc-keynote/",
+    "fetchedUrl": "https://blogs.nvidia.com/blog/2024-gtc-keynote/",
+    "checkedAt": "2026-12-04T15:46:51.867854+00:00",
+    "sha256": "923ac3fc303724e8754d8a52325a30660ca3f291b20a383dfadb5c45d57b0a2f",
+    "reviewHash": "923ac3fc303724e8754d8a52325a30660ca3f291b20a383dfadb5c45d57b0a2f",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "b44f798ed38e0deace1553e02dd39880dfab262f8cdebe56be280cd2c34bf131",
+      "outputHash": "903b9dcd995885f3c4722c1da2fbe4f1ea4ba2f58f9cb9c97f06ec3212eb1d1b",
+      "decision": "proposed",
+      "reason": "여러 AI를 팀으로 구성하리라는 전망이며, 그 팀이 수행할 행동이나 팀을 통제할 방식은 구체화하지 않는다."
+    },
+    "review": {
+      "inputHash": "1aa2442c3e680f746c7a4e36c20ce039891e593619e8707f08eca507e02f43fd",
+      "outputHash": "9d3af676578ff6d25e61d1b4b0e51accdfcf7df371c3aecdf44f1288744e168b",
+      "decision": "approved",
+      "reason": "여러 AI를 한 팀으로 꾸릴 가능성을 말할 뿐, 세계를 재현하거나 환경에 작용하는 능력, 개발·공개 조건, 행동 감독 방식은 밝히지 않는다. 같은 팀 구성에서 감독 AI의 역할을 구체적으로 제안한 허사비스와의 비교는 적절하다."
+    }
+  },
+  "placementDigest": "fdf1a0208b7cf320206cae581ee0ae8002eaea51258d69758ec446ea1152e349"
+}

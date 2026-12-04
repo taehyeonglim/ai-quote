@@ -1,0 +1,54 @@
+{
+  "quoteId": "sundar-pichai-fc2f7bcfbcd1",
+  "quoteDigest": "c7e20f40eb4efafb8c43d5439fe816c7cddeee3527036c2bc4b752fe0454a9b1",
+  "evidenceDigest": "b4ed6227e5b34fbb654322174a9cec66f881a6950fc8cf31fce61ba8f32fc630",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:48:41.402212+00:00",
+  "familyId": "g42",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "범용성과 멀티모달 설계를 강조하지만, 어떤 세계 현상을 얼마나 충실히 재현하는지 또는 어떤 행동의 결과를 내다볼 수 있는지는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "모델을 소개하고 세 가지 크기로 최적화했다고 설명한다. 허용할 능력의 상한이나 공개 조건을 정하거나 모델의 행동과 동기에 개입한다는 내용은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sundar-pichai-3e686b9529ef",
+    "quoteDigest": "03fc2f70d8bb7e094ff0810491598aecfd09c77d7dfd95e19b36e7031da53b3c",
+    "reason": "두 발언 모두 자사의 새 모델을 소개한다. 제미나이 1.0은 여러 용도에 쓸 수 있다는 점을 강조하고, 메드젬마 2는 의료라는 적용 분야를 명시한다."
+  },
+  "source": {
+    "url": "https://x.com/sundarpichai/status/1732414873139589372",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1732414873139589372&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:48:21.419426+00:00",
+    "sha256": "8d60bb4e04937164d16b7132780d65ce5b4287c08da500876b5e33974515c834",
+    "reviewHash": "8d60bb4e04937164d16b7132780d65ce5b4287c08da500876b5e33974515c834",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "61df28eeb57bbb73b6703d60f30a59d7272d9c12e700f868f6151f0506c38bfa",
+      "outputHash": "6798768160a26a3d9f63631d7e3059b23b28f4f5ebd51d7a44aa7a8ad72e2ab0",
+      "decision": "proposed",
+      "reason": "모델의 성능과 범용성을 내세운 소개만으로는 세계 재현이나 상호작용 능력의 구체적인 내용, 또는 통제의 개입점을 판단하기 어렵다."
+    },
+    "review": {
+      "inputHash": "3e34561e0ce6e8c7660ee8d24929631549871c193b42cb41ce2364453c7cccab",
+      "outputHash": "c131511c1e87815818a7069a9ed07bd5154494c145dcf218f50b4e9ec40a7af9",
+      "decision": "approved",
+      "reason": "범용성과 멀티모달 설계, 세 가지 모델 크기를 소개한다. 재현의 정확도나 행동의 예측·계획 능력, 개발·공개 제한이나 행동 감독은 구체적으로 다루지 않는다. 메드젬마의 의료 용도와 제미나이의 범용성을 비교한 설명도 정확하다."
+    }
+  },
+  "placementDigest": "68da70cfb060e9427ef1f895ac693a75a44ab6f1965f4d6a2e590e5693f80593"
+}

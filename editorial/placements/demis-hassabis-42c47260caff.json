@@ -1,0 +1,64 @@
+{
+  "quoteId": "demis-hassabis-42c47260caff",
+  "quoteDigest": "bd00ccd90ba295e614a7f0dba22773090da1ae2a3f15d2549cf8f7328234f4ca",
+  "evidenceDigest": "7549973534f783df3fbe539f1ff781ef91c2431020f48b787dbf06a8f78546f0",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:57.271310+00:00",
+  "familyId": "g17",
+  "axes": {
+    "axis1": {
+      "score": -2,
+      "rationale": "하사비스는 Veo가 생성 영상에서 액체의 모습과 움직임을 놀라울 만큼 그럴듯하게 묘사한다고 평가했다.",
+      "excerpt": "our video generation model, it can model liquids quite well, surprisingly well.",
+      "sourceUrl": "https://lexfridman.com/demis-hassabis-2-transcript/",
+      "locator": "Demis Hassabis · 27초 발화"
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "액체 묘사의 사실감을 평가하는 발언으로, 개발·공개 조건이나 AI의 행동에 개입하는 방안은 제시하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "generation-and-prediction",
+    "quoteDigest": "daaeb23a4dea631d923636c1e7054626f32f85c8269cdb8ea3318de549e727c6",
+    "reason": "두 발언은 세계의 모습을 생성하는 능력을 다룬다. 하사비스는 생성 영상 속 액체의 사실감을 평가하고, 비교 발언은 장면을 생성하는 일과 특정 행동의 결과를 예측하는 일을 구분한다."
+  },
+  "source": {
+    "url": "https://lexfridman.com/demis-hassabis-2-transcript/",
+    "fetchedUrl": "https://lexfridman.com/demis-hassabis-2-transcript/",
+    "checkedAt": "2026-12-04T15:45:36.745048+00:00",
+    "sha256": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+    "reviewHash": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+    "anchors": [
+      {
+        "axis": "axis1",
+        "kind": "quote",
+        "locator": "Demis Hassabis · 27초 발화",
+        "excerptHash": "21e4aee445d857e19a40050d28febac94864cb616edcbd775f0ad7af3d32e689",
+        "offset": 46,
+        "speakerId": "demis-hassabis",
+        "checkedAt": "2026-12-04T15:45:36.745048+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "6ee4e990312c91965c994fe709e8b8c2acb03ce7722583970d42ce6bdbdfad0c",
+      "outputHash": "35cb18049d5f9923e14d9ed6128c68751040a9b156e97ad8783c04e86355870a",
+      "decision": "proposed",
+      "reason": "하사비스는 Veo가 만들어 낸 영상에서 액체가 얼마나 실제처럼 보이는지에 초점을 뒀다."
+    },
+    "review": {
+      "inputHash": "5e658aca1623c2eaa194ea172dd36289323fb1dcde99baa2d9910584bbc26cc8",
+      "outputHash": "270f417c93399dadff4fc6a75bc2eca27c5d2e656ba3f5fe1b640910c164d870",
+      "decision": "approved",
+      "reason": "생성 영상에서 액체가 얼마나 그럴듯하게 보이는지 직접 평가한다. 개발·공개 조건을 조정하거나 AI 행동에 개입하는 방안은 언급하지 않는다. 장면 생성과 행동 결과 예측을 구분한 발언과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "6aae36602fe5f0d0702e8e0a284e86b2c61d283e98c26c0c5d5ff51f1f74f515"
+}

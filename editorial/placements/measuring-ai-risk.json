@@ -1,0 +1,54 @@
+{
+  "quoteId": "measuring-ai-risk",
+  "quoteDigest": "a3c7699edd7f928da128e08471ed32f4552829aff140b15af51a86600749cf0b",
+  "evidenceDigest": "ec3715546b8f64a387bc12f285e33b6204e99806559c957ac8666067200d9d87",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:43.891253+00:00",
+  "familyId": "g17",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "위험의 크기를 수치로 나타내기 어렵다는 설명에는 모델의 재현 정확도나 행동에 따른 결과를 예측하고 계획하는 능력에 관한 주장이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "위험을 더 정확히 파악하고 대응할 연구를 늘리자고 했지만, 개발이나 공개를 어떻게 조정할지, 어떤 행동을 감시하거나 어떤 동기를 막을지는 제시하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "estimating-risk",
+    "quoteDigest": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984",
+    "reason": "두 발언 모두 AI 위험을 수치로 평가하는 문제를 다룬다. 비교 발언은 현재 추정치를 하나 제시하고, 하사비스는 알려진 위험도 아직 정확히 수치화하기 어렵다고 말한다."
+  },
+  "source": {
+    "url": "https://lexfridman.com/demis-hassabis-2-transcript/",
+    "fetchedUrl": "https://lexfridman.com/demis-hassabis-2-transcript/",
+    "checkedAt": "2026-12-04T15:47:22.020952+00:00",
+    "sha256": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+    "reviewHash": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "21c81558e33bc0400b6b25655b14832f75e5149f3c0cd837b919234d0773b662",
+      "outputHash": "606ad65513c97cad549e04df9198b42c8f8b9d300fc6dfd410c0c31dfa73fdec",
+      "decision": "proposed",
+      "reason": "하사비스는 위험을 더 정확히 파악하고 대응하기 위한 연구 확대를 요구했다. 구체적인 통제 수단은 제시하지 않았다."
+    },
+    "review": {
+      "inputHash": "de92cda926f48c81825c566db0032c583bbcf4881b95f5a19e48b73fcd977402",
+      "outputHash": "ba1729f63fe6c822607a3079a6192f2f8b8d2eec01d9d6e1c89eacc59925e06b",
+      "decision": "approved",
+      "reason": "알려진 위험을 더 정확히 파악하고 대응할 연구를 늘리자고 한다. 세계를 재현하거나 행동의 결과를 예측하는 능력은 다루지 않으며, 개발·공개 조건을 조정하거나 AI 행동을 통제할 구체적 조치도 제시하지 않는다. 위험 추정치를 제시한 발언과의 비교는 이 차이를 정확히 짚는다."
+    }
+  },
+  "placementDigest": "08c1e3f3d21571314485809afbca4344ce1ff9669cb9caeed1751e059ee6c176"
+}

@@ -1,0 +1,54 @@
+{
+  "quoteId": "estimating-risk",
+  "quoteDigest": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984",
+  "evidenceDigest": "bd53da5fa2750eaa2ef14bbf82ba2528aeea5eb2a8785d83a09772d36e3a7490",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:46:26.035735+00:00",
+  "familyId": "g25",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "인류 멸종 가능성에 대한 화자의 추정이다. AI의 세계 재현 능력이나 행동 결과를 예측하는 능력은 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "강한 규제가 없다는 조건을 두고 위험을 추정한다. 어떤 개발·공개 조건을 정하거나 AI의 행동과 동기에 어떻게 개입할지는 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yoshua-bengio-1a2e7728438f",
+    "quoteDigest": "a147a1df3a4f5932df786bd6395e83c838d953dddaf4a9ddecf131949696bb8d",
+    "reason": "두 발언 모두 AI가 초래할 위험을 다룬다. 한쪽은 강한 규제가 없을 때 인류가 멸종할 확률을 추정하고, 다른 쪽은 현재 AI에서 자기 보존과 기만의 징후가 이미 나타나며 능력과 자율성이 커질수록 그런 행동이 늘어날 것으로 본다."
+  },
+  "source": {
+    "url": "https://x.com/geoffreyhinton/status/1719447980753719543",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1719447980753719543&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:46:06.635505+00:00",
+    "sha256": "d01a047627e361a794d7d6ff8ab14f5be8cac0155370ec23d1cb5fec053866b3",
+    "reviewHash": "d01a047627e361a794d7d6ff8ab14f5be8cac0155370ec23d1cb5fec053866b3",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "265adaa0940c10887378170c08b7f8edfcfad6dd17ac673ea884cf0b1cef7a4e",
+      "outputHash": "ef6e700c875ef7cdd1128006f1d460a52771893d1888fdec06cd646b70afa80f",
+      "decision": "proposed",
+      "reason": "화자는 강한 규제가 없을 경우 AI로 인해 향후 30년 안에 인류가 멸종할 확률을 10%로 추정한다."
+    },
+    "review": {
+      "inputHash": "e094d6fe06ad46fe6b12346ffe4e69d356b36257403a67972d8603ea0f1e3808",
+      "outputHash": "781346dad5025cbd9c20bc561c50b5568d2df6e06a0f7659fe5635f158351eb2",
+      "decision": "approved",
+      "reason": "같은 글에서 화자가 강한 규제가 없을 때의 인류 멸종 확률을 추정했음이 확인된다. AI의 세계 재현이나 환경과의 상호작용 능력을 설명하지 않으며, 구체적인 개입 방안도 제시하지 않는다. 멸종 확률 추정과 자기 보존·기만 징후 보고의 차이를 정확히 짚었다."
+    }
+  },
+  "placementDigest": "d88c56d6bf8fb29dfb75101b2c6902d0af1ebc9d5d0e9ad501b677f918b0ec90"
+}

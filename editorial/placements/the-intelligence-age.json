@@ -1,0 +1,54 @@
+{
+  "quoteId": "the-intelligence-age",
+  "quoteDigest": "df3cb633311867498b2f1ca9ee5c32b9c4009fa88794c96cd3c2d48452ca0f6f",
+  "evidenceDigest": "0b86cdbffd66264b0f72df03d7cf118abd67872ab18bb85a33f02d9b390e3c33",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:48:41.402269+00:00",
+  "familyId": "g09",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "앞으로 수십 년 동안 사람들이 할 수 있는 일이 늘어날 것이라고 전망한다. AI가 무엇을 얼마나 정확하게 재현하거나 환경에서 어떤 행동을 계획할 수 있는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "사람들이 할 수 있는 일이 늘어나는 추세가 빨라질 것이라는 전망에는 AI 개발이나 공개에 조건을 두거나 AI의 행동을 감독하자는 제안이 담겨 있지 않다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "a-prediction-for-2025",
+    "quoteDigest": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6",
+    "reason": "두 발언은 미래에 무엇이 가능해질지 전망한다. 하나는 향후 수십 년 동안 사람들이 조부모 세대가 상상하기 어려웠던 일을 하게 된다고 말하고, 다른 하나는 이듬해 AI가 어느 개인보다 똑똑해질 가능성을 말한다."
+  },
+  "source": {
+    "url": "https://ia.samaltman.com/",
+    "fetchedUrl": "https://ia.samaltman.com/",
+    "checkedAt": "2026-12-04T15:48:22.684756+00:00",
+    "sha256": "8ccb6729196c174c792d6c7c8f5c00b6c2a49ffaeaf16fbeb42370a2cc7f5ad6",
+    "reviewHash": "8ccb6729196c174c792d6c7c8f5c00b6c2a49ffaeaf16fbeb42370a2cc7f5ad6",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "61df28eeb57bbb73b6703d60f30a59d7272d9c12e700f868f6151f0506c38bfa",
+      "outputHash": "df97c57b40a0aea287ff7681b1411e21458d655780288fe2271748bffdf0b6a3",
+      "decision": "proposed",
+      "reason": "인간이 앞으로 해낼 수 있는 일에 관한 장기 전망으로, AI의 구체적인 재현·상호작용 능력이나 통제 방안은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "3e34561e0ce6e8c7660ee8d24929631549871c193b42cb41ce2364453c7cccab",
+      "outputHash": "8879665e4c9c39e5e8447bd1d6dcbbda400bacd4dbb077c36064684cf5c5e857",
+      "decision": "approved",
+      "reason": "사람들이 앞으로 해낼 수 있는 일이 늘어난다는 전망에는 AI의 구체적인 재현·상호작용 능력이나 개발·공개 제한, 행동 감독이 제시되지 않는다. 이듬해 AI가 어느 개인보다 똑똑해질 수 있다는 별도 전망과 비교해 대상과 시기의 차이를 정확히 짚었다."
+    }
+  },
+  "placementDigest": "7f838bcfdb39183c4b7242e30d37a7ebfccff5cf28e68bdd18f3dd60b637d284"
+}

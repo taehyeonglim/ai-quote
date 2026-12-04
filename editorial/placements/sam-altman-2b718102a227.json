@@ -1,0 +1,64 @@
+{
+  "quoteId": "sam-altman-2b718102a227",
+  "quoteDigest": "171e65a36cbc85b6a0aa3d310e187482fd369df67b3c9281e897c3c69714da0b",
+  "evidenceDigest": "caf2d69c9991a1b339446a072cb61746819d7cc9e2170023f41920534d909c9a",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:50:20.157096+00:00",
+  "familyId": "g41",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "인간 대비 초지능의 지능에 상한을 두자는 제안이다. AI가 세계를 얼마나 충실히 재현하는지, 환경에 어떻게 작용하거나 행동의 결과를 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": 0,
+      "rationale": "인간의 통제권을 유지하기 위해 초지능의 지능에 상한을 두자고 제안한다. 당장은 AI의 행동을 감시할 수 있는지, 그 행동을 사람의 의도에 맞게 이끌 수 있는지가 개발 진전의 한계를 정한다고 말한다.",
+      "excerpt": "In the immediate term, the limiters on progress will be around monitorability and alignment,",
+      "sourceUrl": "https://x.com/sama/status/2127475421830852976",
+      "locator": "X full note 2127475421830852976 · 같은 저자의 인접 본문"
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-f8bd4ac9b82f",
+    "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "reason": "두 사람 모두 AI 능력 향상에 제약을 두자고 한다. 올트먼은 초지능이 인간에 비해 얼마나 똑똑해질 수 있는지에 상한을 두자고 하고, 아모데이는 모델의 능력이 향상되는 속도를 늦추자고 한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2127475421830852976",
+    "fetchedUrl": "https://x.com/sama/status/2127475421830852976",
+    "checkedAt": "2026-12-04T15:50:03.107477+00:00",
+    "sha256": "5ae8491b9101a06891b772e4919a486a76e4efd21fcd885039b4a44fac35479e",
+    "reviewHash": "1dd8255d10fc99c2ca14ad1a394fa8075e00dd44a50f43d4123a7670b24accb1",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "context",
+        "locator": "X full note 2127475421830852976 · 같은 저자의 인접 본문",
+        "excerptHash": "7c14d722407b81043140ef12c68b426380d83b5b8d1ca5bc7a04c635db1d21dc",
+        "offset": 341,
+        "speakerId": "sam-altman",
+        "checkedAt": "2026-12-04T15:50:03.107477+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "9d469cf8b46863bb3b1edecd92f7946a183e9f531ebf0e2fad3fe758844a064e",
+      "outputHash": "5c37a3a5f312e856988e1db5e5c8c563cce4902490c8a52d28de06cd874da2bc",
+      "decision": "proposed",
+      "reason": "사람이 AI의 행동을 감시하고 의도에 맞게 이끌 수 있는지를 기준으로 초지능 개발의 한도를 정하자는 발언이다."
+    },
+    "review": {
+      "inputHash": "c82b34ffd6caea60456075f429f45f4d5d585cb15d1e1f0497425df0e51bb353",
+      "outputHash": "dcf3a4b79b9ebe50da69ec8c157a70cd97279e41b0f186400273e16a8243693d",
+      "decision": "approved",
+      "reason": "세계 재현의 정확도나 AI가 환경에 작용하는 방식은 이 발언에서 판단할 수 없다. 인용문은 AI를 감시하고 사람의 의도에 맞게 이끌 수 있는지가 개발 진전의 한도를 정하는 기준임을 보여 준다. 인간 대비 지능에 상한을 두자는 올트먼의 제안과 능력 향상 속도를 늦추자는 아모데이의 제안도 정확히 구분했다."
+    }
+  },
+  "placementDigest": "f6ef157a8ae20f3013f789c392535f47794913691ad7b579cfb162219448aff1"
+}

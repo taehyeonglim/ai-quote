@@ -1,0 +1,64 @@
+{
+  "quoteId": "open-alphafold",
+  "quoteDigest": "f18fe4fbba45141ce17b957bb136c2eaf2cfabcff02fddc77f83b70b85f22f2b",
+  "evidenceDigest": "d1885f741d5125c5077d2d807659c8527c35131ee611e6441b40fb6f09707ed9",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:47:43.891405+00:00",
+  "familyId": "g15",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "알파폴드에 대한 접근 계획을 밝힌 발언이다. 예측한 구조가 실제 단백질 구조와 얼마나 일치하는지, 모델이 환경과 어떻게 상호작용하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -2,
+      "rationale": "과학계가 알파폴드를 폭넓게 무료로 이용할 수 있도록 준비 중이라고 밝혔다. 공개 대상과 비용 조건이 모두 구체적이다.",
+      "excerpt": "providing broad free access to AlphaFold for the scientific community",
+      "sourceUrl": "https://x.com/demishassabis/status/1405922961710854144",
+      "locator": "X status 1405922961710854144"
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-9403a7d4b20b",
+    "quoteDigest": "da0d72cdfe2283a2735bbc92d40e6d892b5813b52109e96b07de246ef8c2e1c0",
+    "reason": "두 발언 모두 알파폴드를 다룬다. 비교 발언은 단백질의 3차원 구조를 원자 수준의 정확도로 예측한다는 성능 설명이고, 이 발언은 과학계에 폭넓은 무료 접근을 제공하겠다는 계획이다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/1405922961710854144",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1405922961710854144&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:47:23.744208+00:00",
+    "sha256": "4974120b9914efdf0fca81f7f437e09b44e7f8d3cfb83ab5b2d7e491b352bce7",
+    "reviewHash": "4974120b9914efdf0fca81f7f437e09b44e7f8d3cfb83ab5b2d7e491b352bce7",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "X status 1405922961710854144",
+        "excerptHash": "c9194ef6c569ed013387267686f0ecedcbfbbebe5f828ecffbfa57c7f2651172",
+        "offset": 0,
+        "speakerId": "demis-hassabis",
+        "checkedAt": "2026-12-04T15:47:23.744208+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "21c81558e33bc0400b6b25655b14832f75e5149f3c0cd837b919234d0773b662",
+      "outputHash": "2d0852ad4318d6dab4e906897566c43bb36e0a3951bab31ef6b1e7cc667d3b05",
+      "decision": "proposed",
+      "reason": "과학계에 알파폴드를 폭넓게 무료로 제공하기 위해 준비 중이라는 발표로, 공개 조건을 구체적으로 밝힌다."
+    },
+    "review": {
+      "inputHash": "de92cda926f48c81825c566db0032c583bbcf4881b95f5a19e48b73fcd977402",
+      "outputHash": "26bd347e15068822ae0edd5669c2c99d00246973a276e6744fc23a7231f55410",
+      "decision": "approved",
+      "reason": "인용문은 과학계에 알파폴드를 폭넓게 무료로 제공한다는 조건을 직접 밝힌다. 단백질 구조 예측의 정확도와 환경과의 상호작용은 언급하지 않는다. 예측 성능을 설명한 별도 발언과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "bdda2c51995136736f1f734aab5e709517d9d79f66147351c5af53dc3d68ce77"
+}

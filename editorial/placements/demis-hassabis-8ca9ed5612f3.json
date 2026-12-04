@@ -1,0 +1,64 @@
+{
+  "quoteId": "demis-hassabis-8ca9ed5612f3",
+  "quoteDigest": "66546c975219ce43c0e130980a677f49518d749becda62d98c93375dc039e16a",
+  "evidenceDigest": "c7b486b75149703bc3494eeba519ff83e2796c743a78905d4dd5f9d36b3327c0",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:10.712330+00:00",
+  "familyId": "g14",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "에이전트 집단을 지켜보는 역할을 설명했으며, 세계를 묘사하거나 환경에서 취할 행동의 결과를 예측하는 능력은 언급하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": 2,
+      "rationale": "에이전트 집단에 감독 AI를 두어 집단이 의도한 방향에서 벗어나지 않도록 살피는 방안을 제시했다.",
+      "excerpt": "keep an eye on an AI/SI swarm and to ensure it stays on track.",
+      "sourceUrl": "https://x.com/demishassabis/status/2126801707661160914",
+      "locator": "X status 2126801707661160914 · 같은 저자의 인접 본문"
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-b68bf73e6380",
+    "quoteDigest": "4054e05867c9cdd1247d27860fca6abf0acf50c8c9919dc2c7b0976ea77020e6",
+    "reason": "두 발언 모두 AI에 안전을 위한 역할을 맡기는 구상을 담고 있다. 하사비스는 감독 AI가 에이전트 집단의 행동을 살피는 역할을 제안하고, 비교 발언은 다수의 AI가 악의적 행위자를 저지할 것으로 내다본다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2126801707661160914",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126801707661160914&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:44:44.944271+00:00",
+    "sha256": "3b3e39e73c22a80bef1520a59c0d62aaeffafe1a4f2c91c52e0794225a056889",
+    "reviewHash": "3b3e39e73c22a80bef1520a59c0d62aaeffafe1a4f2c91c52e0794225a056889",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "context",
+        "locator": "X status 2126801707661160914 · 같은 저자의 인접 본문",
+        "excerptHash": "dc3059e878560dc6feac22b11b46dc2e05f9e9a05812b4654dd86cd73b917539",
+        "offset": 74,
+        "speakerId": "demis-hassabis",
+        "checkedAt": "2026-12-04T15:44:44.944271+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "85bef152ef8a0d20bb5ccc5a726c8f358d0235866a681279c81aa8c236bdadff",
+      "outputHash": "6f8302a31fe5c2a6de26cd4e5adc5858b9452ec4be70ab7132c9112c461ad021",
+      "decision": "proposed",
+      "reason": "하사비스는 에이전트 집단에 행동을 지켜보는 AI를 포함하면 유용하다고 보았다."
+    },
+    "review": {
+      "inputHash": "1e1a03667ab54c1b81c7e0fe3188ad5f3f523fe4fa865d4082c0fb6dd4b93324",
+      "outputHash": "4047c5e9d2a4cd300d0244a626c239ff6f35408340e12a2c49b7c12005947591",
+      "decision": "approved",
+      "reason": "영어 인용은 에이전트 집단을 지켜보고 의도한 방향을 벗어나지 않게 하는 역할을 직접 보여 준다. 세계 재현이나 환경에서의 행동 결과 예측은 다루지 않았다. 전담 감독 역할과 다수의 AI가 악의적 행위자를 저지하리라는 전망을 정확히 구분했다."
+    }
+  },
+  "placementDigest": "e049af356ce5dd9379b13543b45631fac0fcb8203f605542168ada8c91151e6e"
+}

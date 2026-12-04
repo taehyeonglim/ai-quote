@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { digest } from "../src/data/editorial-evidence.mjs";
-import { currentAnalysis, publicAnalysis, rubricVersion, validateAnalysis } from "../src/data/analysis.mjs";
-import { checkAnalysisHtml, validateBundle } from "../scripts/check-analysis.mjs";
+import { projectAnalysis, snapshotDigest, validateEdition, validatePlacement } from "../src/data/analysis.mjs";
+import { checkAnalysisHtml, methods, validateBundle } from "../scripts/check-analysis.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const rubric = rubricVersion(file => readFileSync(path.join(root, "harness/agent_specs", file), "utf8"));
+const versions = methods();
 const q = {id:"analysis-test", person:"yann-lecun", date:"2026-01-01", dateKind:"발언일", topic:"접근",
   en:"Opening access permits more approaches.", ko:"접근을 개방하면 더 많은 접근법이 가능해진다.",
   context:"회귀 검사용 발언", source:"테스트 발언록", url:"https://example.org/interview",
@@ -22,61 +22,185 @@ const proof = {quoteId:q.id, quoteDigest:digest(q), decision:"verified", checked
   stages:{research:stage("found","research"), verify:{...stage("pass","verify"),
     checks:{wording:"pass",speaker:"pass",date:"pass",sharing:"pass",timestamp:"not_applicable"}},
     edit:stage("draft","edit"), review:stage("pass","review")}};
-function sign(record) {
-  const {analysisDigest, ...payload} = record;
-  return {...payload, analysisDigest:digest(payload)};
+function sign(record, key) {
+  const result = {...record};
+  delete result[key];
+  result[key] = digest(result);
+  return result;
 }
-function fixture() {
-  const reason = "개방성 근거를 독립 확인했다.";
-  const excerpt = "Opening access";
-  return sign({quoteId:q.id, quoteDigest:digest(q), rubricVersion:rubric, analyzedAt:now,
-    axes:{
-      openness:{score:1,rationale:"접근 개방을 지지한다.",excerpt,sourceUrl:q.url,locator:"Paragraph 2"},
-      outlook:{score:null,rationale:"인간과 사회에 대한 효과는 언급하지 않는다.",excerpt:"",sourceUrl:"",locator:""}},
-    source:{url:q.url,fetchedUrl:q.url,checkedAt:now,sha256:digest("body"),reviewHash:digest("body"),anchors:[
-      {axis:"openness",kind:"quote",excerptHash:digest(excerpt),offset:0,locator:"Paragraph 2",checkedAt:now,speakerId:q.person}]},
-    stages:{analysis:stage("proposed","analysis"),review:{...stage("approved","review"),reason,
-      outputHash:digest({decision:"approved",scores:{openness:"1",outlook:"unknown"},reason})}}});
+function fixture(size=6) {
+  const quotes = Array.from({length:size}, (_,i) => ({...q, id:"example-" + i, url:q.url + i, en:q.en + " Case " + i + ".", ko:q.ko + " (사례 " + i + ")"}));
+  const evidence = Object.fromEntries(quotes.map(quote => [quote.id, {...proof,quoteId:quote.id,quoteDigest:digest(quote),
+    sources:proof.sources.map((s,i) => i ? s : {...s,url:quote.url,excerpt:quote.en})}]));
+  const snapshot = Object.fromEntries(quotes.map(quote => [quote.id,digest(quote)]));
+  const clusters = Object.fromEntries(quotes.map((quote,i) => [quote.id,"g0" + i]));
+  const ids = quotes.map(quote => quote.id);
+  const axis = {id:"axis1",title:"접근 범위",question:"누가 접근할 수 있는가?",low:"제한",high:"확장",
+    lowRule:"제한된 접근", highRule:"넓은 접근", boundary:"경계의 근거",exclusions:"제외하는 경우",
+    representatives:{low:ids.slice(0,2), high:ids.slice(2,4), boundary:ids.slice(4,5), counterexample:ids.slice(5)}};
+  const stages = Object.fromEntries(Object.entries({coderA:"coded",coderB:"coded",synthesis:"proposed",critique:"approved"})
+    .map(([role,decision]) => [role,{decision,inputHash:digest(role),outputHash:digest([role,decision])}]));
+  const method = {version:"1",algorithmDigest:versions.induction,dependenceGroups:size,stages,history:[],
+    summary:"자료의 차이를 비교했다.",changeSummary:"첫 공개 판본이다.",limitations:"발언이 제한적이다.",rivalReading:"다른 해석도 가능하다."};
+  const corpusDigest = snapshotDigest(snapshot);
+  const axes = [axis];
+  const refs = new Map(ids.map(id=>[digest([corpusDigest,id]),id]).sort().map(([,id],i)=>[id,"u"+String(i+1).padStart(3,"0")]));
+  const {id,representatives,...rawAxis}=axis;
+  const blind = {...rawAxis,representatives:Object.fromEntries(Object.entries(representatives).map(([k,v])=>[k,v.map(ref=>refs.get(ref))]))};
+  stages.synthesis.outputHash=digest({axes:[blind],overview:method.summary});
+  stages.critique.outputHash=digest({decision:"approved",reason:method.limitations,rivalReading:method.rivalReading});
+  const edition = sign({id:"corpus-"+digest({corpusDigest,axes,method}).slice(0,12),createdAt:now,
+    quoteCount:size,snapshot,clusters,corpusDigest,axes,method},"editionDigest");
+  const placements = quotes.map((quote,i) => {
+    const score = [-2,-1,1,2,0,null][i%6];
+    const other = quotes[(i+1)%quotes.length];
+    const excerpt = score === null ? "" : "Opening access";
+    const decision = "approved", reason = "이 발언의 원문을 다시 검토했다.";
+    const review = {quoteId:quote.id,decision,reason,scores:{axis1:score === null ? "unknown" : String(score)}};
+    const record = {quoteId:quote.id,quoteDigest:digest(quote),evidenceDigest:digest(evidence[quote.id]),
+      editionId:edition.id,editionDigest:edition.editionDigest,methodVersion:versions.placement,
+      analyzedAt:now,familyId:clusters[quote.id],comparison:{quoteId:other.id,quoteDigest:digest(other),reason:"두 발언에서 접근 범위가 다르다."},
+      axes:{axis1:{score,rationale:"해당 발언에서 접근의 범위를 검토했다.",excerpt,sourceUrl:excerpt?quote.url:"",locator:excerpt?"Paragraph 2":""}},
+      source:{url:quote.url,fetchedUrl:quote.url,checkedAt:now,sha256:digest("body"),reviewHash:digest("body"),
+        anchors:excerpt?[{axis:"axis1",kind:"quote",locator:"Paragraph 2",offset:0,excerptHash:digest(excerpt),checkedAt:now,speakerId:quote.person}]:[]},
+      stages:{placement:stage("proposed","placement"),review:{...stage(decision,"review"),reason}}};
+    if (i === 4) {
+      const otherExcerpt="more approaches";
+      record.methodVersion=versions.paired;
+      record.axes.axis1.also={excerpt:otherExcerpt,sourceUrl:quote.url,locator:"Paragraph 2"};
+      record.source.anchors.push({...record.source.anchors[0],part:"also",offset:quote.en.indexOf(otherExcerpt),excerptHash:digest(otherExcerpt)});
+    }
+    const {quoteId,quoteDigest,evidenceDigest,editionDigest,familyId,axes,comparison}=record;
+    const binding=digest({quoteId,quoteDigest,evidenceDigest,editionDigest,familyId,axes,comparison,anchors:record.source.anchors});
+    record.stages.review.outputHash=digest({...review,binding});
+    return sign(record,"placementDigest");
+  });
+  return {quotes,evidence,edition,placements,newEdition:true};
 }
 
-test("only independently reviewed analyses for the current quote and rubric are public", () => {
-  const record = fixture();
-  validateAnalysis(q, proof, record, rubric);
-  assert.deepEqual(Object.keys(publicAnalysis(record)).sort(), ["analyzedAt","axes","quoteId"]);
-  for (const candidate of [{...q, ko:"수정됨"}, {...q,status:"rechecking"}, {...q,status:"withdrawn"}]) {
-    assert(!currentAnalysis(candidate, proof, record, rubric));
+test("a corpus switch binds all placements to one complete, independent edition", () => {
+  const data=fixture();
+  validateBundle(data);
+  validateBundle(fixture(80));
+  assert.throws(() => validateBundle({...data,placements:data.placements.slice(1)}), /full set/);
+  assert.throws(() => validateBundle({...data,newEdition:false,placements:[data.placements[0],data.placements[0]]}),/repeated/);
+  const modified = structuredClone(data.edition);
+  modified.axes[0].title += "수정";
+  assert.throws(() => validateEdition(sign(modified,"editionDigest")),/induction draft/);
+  const opaque=structuredClone(data.edition);
+  opaque.method.limitations += " U012의 차이";
+  assert.throws(() => validateEdition(sign(opaque,"editionDigest")),/private coding identifier/);
+  for (const edit of [
+    r => {r.axes.axis1.score = 0;}, r => {r.source.url=q.sharedUrl;}, r => {r.source.anchors[0].speakerId="other";},
+    r => {r.source.anchors[0].offset++;}, r => {r.source.anchors=[];}, r => {r.stages.review.decision="hold";},
+    r => {r.privateNotes="private";}, r => {r.editionDigest=digest("old");},
+  ]) {
+    const r=structuredClone(data.placements[0]); edit(r);
+    assert.throws(()=>validatePlacement(data.quotes[0],data.evidence[r.quoteId],sign(r,"placementDigest"),data.edition));
   }
-  assert(!currentAnalysis(q, null, record, rubric));
-  assert(!currentAnalysis(q, {...proof,decision:"rechecking"}, record, rubric));
-  assert(!currentAnalysis(q, proof, record, digest("old rubric")));
-  assert.throws(() => validateBundle({quotes:[q],evidence:{[q.id]:proof},analyses:[record,record]}, rubric), /Duplicate/);
-  const edits = [
-    r=>{r.axes.openness.score=0;}, r=>{r.source.url=q.sharedUrl;}, r=>{r.source.anchors[0].speakerId="unknown";},
-    r=>{r.axes.openness.locator="other";}, r=>{r.source.anchors[0].offset++;}, r=>{r.source.anchors=[];},
-    r=>{r.stages.review.decision="revise";}, r=>{r.rawTranscript=q.en;}, r=>{r.axes.outlook.excerpt=q.en;},
-    r=>{r.axes.openness.rationale="English only";}, r=>{r.source.checkedAt="2100-01-01T00:00:00Z";},
-  ];
-  for (const edit of edits) {
-    const r=fixture();
-    edit(r);
-    assert.throws(() => validateAnalysis(q,proof,sign(r),rubric));
-  }
+  const wrongRef=structuredClone(data.placements[0]); wrongRef.comparison.quoteDigest=digest("superseded");
+  assert.throws(()=>validateBundle({...data,newEdition:false,placements:[sign(wrongRef,"placementDigest")]}),/placement or comparison/);
 });
 
-test("release gates match rendered axis scores, context, archive links and counts", () => {
-  const record=fixture(), {openness,outlook}=record.axes;
-  const page = [
-    '<b data-total>1</b><b data-paired-total>0</b><b data-single-count>1</b>',
-    `<details id="quote-${q.id}" data-analysis-id="${q.id}">${q.ko}<a href="/ai-quote/quotes/${q.id}/">발언</a>`,
-    `<section data-axis="openness" data-score="1"><p>${openness.rationale}</p><a href="${q.url}">${openness.excerpt}</a>${openness.locator}</section>`,
-    `<section data-axis="outlook" data-score="unknown">${outlook.rationale}</section></details>`,
-  ].join("");
-  const items=[{quote:q,analysis:record}];
-  checkAnalysisHtml(page,items);
-  for (const [from,to] of [["data-total>1","data-total>2"], ['data-score="1"','data-score="0"'], [openness.excerpt,"wrong"]]) {
-    assert.throws(()=>checkAnalysisHtml(page.replace(from,to),items));
+test("paired evidence binds two distinct original spans under the total 25-word budget", () => {
+  const data=fixture();
+  const row=data.placements[4], q=data.quotes[4], e=data.evidence[q.id];
+  assert.equal(row.axes.axis1.score,0);
+  validateBundle({...data,placements:[row],newEdition:false});
+  for (const [edit,pattern] of [
+    [r=>{r.source.anchors.pop();}, /own anchor/],
+    [r=>{r.axes.axis1.also.sourceUrl=q.sharedUrl;}, /source differs/],
+    [r=>{r.axes.axis1.score=null;}, /unscored/],
+    [r=>{r.axes.axis1.also.excerpt="access permits"; r.source.anchors[1].offset=q.en.indexOf("access permits");
+      r.source.anchors[1].excerptHash=digest("access permits");}, /overlap/],
+    [r=>{r.source.anchors[1].speakerId="other-person";}, /different person/],
+    [r=>{const part=r.axes.axis1.also, anchor=r.source.anchors[1];
+      part.excerpt=Array.from({length:24},(_,i)=>"word"+i).join(" ");
+      Object.assign(anchor,{kind:"context",excerptHash:digest(part.excerpt),offset:0});
+    }, /exceed 25 words/],
+  ]) {
+    const r=structuredClone(row); edit(r);
+    assert.throws(()=>validatePlacement(q,e,sign(r,"placementDigest"),data.edition),pattern);
   }
-  assert.throws(()=>checkAnalysisHtml(page,[]));
+  const r=structuredClone(row); r.methodVersion=versions.placement;
+  assert.throws(()=>validateBundle({...data,placements:[sign(r,"placementDigest")],newEdition:false}),/different installed method/);
+});
+
+test("withdrawals, late additions and edited cases do not block other quotations or leak old references", () => {
+  const {quotes,evidence,edition,placements}=fixture();
+  const index=Object.fromEntries(placements.map(p=>[p.quoteId,p]));
+  for (const change of [{status:"withdrawn"},{status:"rechecking"},{ko:"달라진 번역"}]) {
+    const changed=quotes.map((item,i)=>i===2?{...item,...change}:item);
+    const view=projectAnalysis(changed,evidence,edition,index);
+    assert.equal(view.analysisRecords.length,5);
+    assert(!view.edition.axes[0].representatives.high.includes(quotes[2].id));
+    assert.equal(view.analysisRecords.find(row=>row.quote.id===quotes[1].id).analysis.comparison,null);
+  }
+  const late = {...quotes[4],id:"newly-published"};
+  const freshEvidence = {...evidence,[late.id]:{...evidence[quotes[4].id],quoteId:late.id,quoteDigest:digest(late)}};
+  const view=projectAnalysis([...quotes,late],freshEvidence,edition,index);
+  assert.deepEqual(view.pendingQuotes.map(item=>item.id),[late.id]);
+  const partial = {...index};
+  delete partial[quotes[4].id];
+  assert.equal(projectAnalysis(quotes,evidence,edition,partial).edition,null);
+  assert(!JSON.stringify(view).includes('inputHash'));
+  const noEdition=projectAnalysis(quotes,evidence,null,index);
+  assert.equal(noEdition.analysisRecords.length,0);
+  assert.equal(noEdition.pendingQuotes.length,6);
+  checkAnalysisHtml("<b data-total>0</b>",noEdition);
+  assert.throws(()=>checkAnalysisHtml("<b data-total>5</b>",view),/rows/);
+});
+
+test("normal Pages release binds a complete edition and still deploys a corrected quote while it awaits placement", t => {
+  const dir = mkdtempSync(path.join(tmpdir(),"aiquote-edition-pages-"));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  for (const file of ["src","public","scripts","harness/agent_specs","package.json","astro.config.mjs"]) {
+    const dest = path.join(dir,file);
+    mkdirSync(path.dirname(dest), {recursive:true});
+    cpSync(path.join(root,file),dest,{recursive:true});
+  }
+  symlinkSync(path.join(root,"node_modules"),path.join(dir,"node_modules"),"dir");
+  function write(file, value) {
+    const dest = path.join(dir,file);
+    mkdirSync(path.dirname(dest),{recursive:true});
+    writeFileSync(dest,JSON.stringify(value));
+  }
+  const data = fixture();
+  write("editorial/pending-at-migration.json",{});
+  write("editorial/editions/current.json",data.edition);
+  write("src/data/quotes.json",data.quotes);
+  for (const record of data.placements) {
+    write("editorial/evidence/"+record.quoteId+".json",data.evidence[record.quoteId]);
+    write("editorial/placements/"+record.quoteId+".json",record);
+  }
+  const env = {...process.env,GITHUB_SHA:"1".repeat(40)};
+  const releaseArgs = ["scripts/check-editorial.mjs","--release"];
+  function buildAndRelease() {
+    for (const args of [[path.join(root,"node_modules/astro/bin/astro.mjs"),"build"],releaseArgs]) {
+      const run = spawnSync(process.execPath,args,{cwd:dir,env,encoding:"utf8"});
+      assert.equal(run.status,0, run.stdout + run.stderr);
+    }
+    return JSON.parse(readFileSync(path.join(dir,"dist/editorial-release.json"),"utf8"));
+  }
+  const first = buildAndRelease();
+  assert.equal(first.analysisEditionDigest,data.edition.editionDigest);
+  assert.equal(Object.keys(first.analyses).length, data.quotes.length);
+  const target = data.quotes[1];
+  target.ko = "수정된 번역을 다음 배치 검토까지 먼저 공개한다.";
+  data.evidence[target.id].quoteDigest = digest(target);
+  write("src/data/quotes.json",data.quotes);
+  write("editorial/evidence/"+target.id+".json",data.evidence[target.id]);
+  const corrected = buildAndRelease();
+  assert.equal(corrected.quotes[target.id].record,digest(target));
+  assert(!Object.hasOwn(corrected.analyses,target.id));
+  assert.equal(corrected.analysisEditionDigest,first.analysisEditionDigest);
+  const page = readFileSync(path.join(dir,"dist/analysis/index.html"),"utf8");
+  assert(!page.includes('data-comparison="'+target.id+'"'));
+  assert(!page.includes('href="#quote-'+target.id+'"'));
+  rmSync(path.join(dir,"editorial/placements/"+data.quotes[0].id+".json"));
+  const partial = spawnSync(process.execPath,releaseArgs,{cwd:dir,env,encoding:"utf8"});
+  assert.notEqual(partial.status,0);
+  assert.match(partial.stderr,/Incomplete edition pack/);
 });
 
 test("base-branch analysis path gate rejects mixed code, links and deletion", t=>{
@@ -86,7 +210,7 @@ test("base-branch analysis path gate rejects mixed code, links and deletion", t=
   const commit=()=>{git("add","-A");git("commit","-qm","fixture");return git("rev-parse","HEAD");};
   git("init","-q"); git("config","user.email","fixture@example.org");git("config","user.name","Fixture");
   writeFileSync(path.join(cwd,"README"),"fixture"); const base=commit();
-  const dir=path.join(cwd,"editorial/analysis");
+  const dir=path.join(cwd,"editorial/placements");
   mkdirSync(dir,{recursive:true});
   const file=path.join(dir,"valid.json");writeFileSync(file,"{}");const good=commit();
   const check=(a,b)=>spawnSync(process.execPath,[path.join(root,"scripts/check-analysis.mjs"),"--paths",a,b],{cwd,encoding:"utf8"});

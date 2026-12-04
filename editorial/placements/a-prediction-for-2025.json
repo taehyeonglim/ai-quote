@@ -1,0 +1,54 @@
+{
+  "quoteId": "a-prediction-for-2025",
+  "quoteDigest": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6",
+  "evidenceDigest": "8d274ee8daabbe0a07a49acac359d786ca481760d91f4fd74b784f5a47607c7f",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:45:33.852718+00:00",
+  "familyId": "g11",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "개별 인간과 AI의 지능을 비교하는 전망으로, 세계를 얼마나 정확히 재현하는지나 행동의 결과를 예측할 수 있는지는 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI가 인간의 지능을 앞설 가능성을 내다보며, 개발 한도나 공개 조건, AI 행동에 대한 개입 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-2b718102a227",
+    "quoteDigest": "171e65a36cbc85b6a0aa3d310e187482fd369df67b3c9281e897c3c69714da0b",
+    "reason": "두 발언 모두 인간을 기준으로 AI의 지능을 가늠한다. 이 발언은 AI가 내년에 어느 개인보다 똑똑해질 가능성을 내다보고, 비교 발언은 초지능이 인간보다 얼마나 똑똑해질 수 있는지에 상한을 두자고 제안한다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/1767738797276451090",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1767738797276451090&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:45:14.064372+00:00",
+    "sha256": "b44c63efbcbc5b372121ef14054579a7ff65f9d3f521ba3bf1f3bc9ee1d977e8",
+    "reviewHash": "b44c63efbcbc5b372121ef14054579a7ff65f9d3f521ba3bf1f3bc9ee1d977e8",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e257f5d8fc117d2fc078530b65b203f9650102b30814a346578893e5de1189c2",
+      "outputHash": "6a08b11b0d982614dc58940d54b8072c1fce7801a5f529dae89501f306e4df3a",
+      "decision": "proposed",
+      "reason": "발언의 핵심은 AI가 개별 인간의 지능을 앞설 시점에 대한 전망이다. 세계를 재현하거나 세계에 작용하는 구체적 능력과 AI 통제 방안은 다루지 않는다."
+    },
+    "review": {
+      "inputHash": "327d341372e6b9db4896c2f9ee034eb6105d85d435d1f937a692a9acc993944c",
+      "outputHash": "e121dab8cb7cf47d3b1509f36675b3119ad0a7ea4fc5bb3a6d5d8ba0e31139f1",
+      "decision": "approved",
+      "reason": "AI가 개인의 지능을 앞설 시점을 전망하며, 세계를 재현하거나 세계에서 행동하는 능력과 통제 방안은 설명하지 않는다. 비교 발언은 같은 인간 기준을 초지능의 상한을 정하는 데 쓴다."
+    }
+  },
+  "placementDigest": "b351e02f95e04c5fb9853f63791140e9226a2c3281428bf8012e4c3ce7075476"
+}

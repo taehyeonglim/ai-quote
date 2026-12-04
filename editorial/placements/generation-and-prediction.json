@@ -1,0 +1,79 @@
+{
+  "quoteId": "generation-and-prediction",
+  "quoteDigest": "daaeb23a4dea631d923636c1e7054626f32f85c8269cdb8ea3318de549e727c6",
+  "evidenceDigest": "6ec2097740ef470136e1bff19f3d070c003b956fb9a03489dd122f8f52ee446c",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "1dabe67f56f19414b7dae5e32f3de30bcc9e80fa440997ee5e8e1efbd5ddc943",
+  "analyzedAt": "2026-12-04T15:55:16.967036+00:00",
+  "familyId": "g22",
+  "axes": {
+    "axis1": {
+      "score": 0,
+      "rationale": "그럴듯한 영상 하나를 만들어도 되는 영상 생성과, 특정 행동을 조건으로 실제 영상에 이어질 수 있는 상황을 예측하는 일을 구분한다.",
+      "excerpt": "generation system merely needs to produce *one* sample to succeed. The space of plausible continuations of a real video",
+      "sourceUrl": "https://x.com/ylecun/status/1758740106955952191",
+      "locator": "X full note 1758740106955952191 · 같은 저자의 인접 본문",
+      "also": {
+        "excerpt": "particularly when conditioned on an action.",
+        "locator": "X full note 1758740106955952191 · 같은 저자의 인접 본문",
+        "sourceUrl": "https://x.com/ylecun/status/1758740106955952191"
+      }
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "행동은 후속 상황을 예측하는 조건으로 등장한다. 개발·공개 조건의 조정이나 AI의 행동·동기에 대한 개입은 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-52b4e5608290",
+    "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+    "reason": "두 발언 모두 세계 모델을 행동과 연결한다. 이 발언은 특정 행동 뒤에 이어질 상황을 예측하는 일과 그럴듯한 영상 생성의 차이를 설명한다. 비교 발언은 세계 모델로 목표를 이루기 위한 행동 순서를 계획할 수 있다고 말한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1758740106955952191",
+    "fetchedUrl": "https://x.com/ylecun/status/1758740106955952191",
+    "checkedAt": "2026-12-04T15:55:05.494746+00:00",
+    "sha256": "57b1c6cdd12fe4963b007e1932fb1059ca7dd2c3f1603483a2f1cddad07847f9",
+    "reviewHash": "c2eb1918af101464701d6448bcb4e32cb5b7e0455d79dda3a1925f79839e69b5",
+    "anchors": [
+      {
+        "axis": "axis1",
+        "kind": "context",
+        "locator": "X full note 1758740106955952191 · 같은 저자의 인접 본문",
+        "excerptHash": "ad3f65fe881744b3d2733e5ccad463a54ed3dba0930eda09d711bd0fdd522818",
+        "offset": 303,
+        "speakerId": "yann-lecun",
+        "checkedAt": "2026-12-04T15:55:05.494746+00:00"
+      },
+      {
+        "axis": "axis1",
+        "kind": "context",
+        "locator": "X full note 1758740106955952191 · 같은 저자의 인접 본문",
+        "excerptHash": "4e44d24dc3779d9c759bf2253bb892954fa3205a05d34a3f56a936dd462de584",
+        "offset": 512,
+        "speakerId": "yann-lecun",
+        "checkedAt": "2026-12-04T15:55:05.494746+00:00",
+        "part": "also"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "0ad4114a3259f70c2b1fc9f8e745d86893f310226016c96a7495113dc3e5d4af",
+      "outputHash": "66d60548a68366cb3840f908671e797397df6449daf2cb62d7ea20c3da628022",
+      "decision": "proposed",
+      "reason": "영상의 사실감과 행동에 따른 결과를 예측하는 능력을 직접 비교한다."
+    },
+    "review": {
+      "inputHash": "bc3b3b635c72506a7e223a380c3ca3c8b393b37c2e9b233177b851b4684bca47",
+      "outputHash": "6e05e2a66dd41908eaa8bb1f7f681e83f01cfbc95bfa35a2fe91d91c13b97836",
+      "decision": "approved",
+      "reason": "원문에서 가져온 두 구절은 합계 25단어로, 그럴듯한 영상 하나를 만드는 일과 특정 행동 뒤에 이어질 상황을 예측하는 일의 차이를 뒷받침한다. 여기서 행동은 예측의 조건이며, 개발·공개 조건을 바꾸거나 AI의 행동·동기에 개입하자는 제안은 없다. 목표를 이루기 위한 행동 순서 계획과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "f188f1cb173c4d8c7d1e999de3f8ab47dbe564e955479c346b2eb9381f0f8243"
+}

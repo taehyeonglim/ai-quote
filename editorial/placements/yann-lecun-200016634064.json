@@ -1,0 +1,64 @@
+{
+  "quoteId": "yann-lecun-200016634064",
+  "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+  "evidenceDigest": "7352b0fdcc7188147327af513dd7180ec6d19c055cc83669616d36df8fd45b05",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:49:31.653003+00:00",
+  "familyId": "g28",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "인간의 지식과 문화를 폭넓게 담으려면 누구나 기여할 수 있어야 한다는 주장이다. AI가 구체적인 세계의 구조나 현상을 얼마나 정확히 재현하는지, 또는 행동의 결과를 어떻게 예측하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -2,
+      "rationale": "누구나 기여할 수 있도록 AI 플랫폼을 오픈소스로 공개하고 자유롭게 이용할 수 있게 해야 한다고 요구한다. 공개와 접근 조건을 직접 제안한다.",
+      "excerpt": "open source and freely available",
+      "sourceUrl": "https://x.com/ylecun/status/1718670073391378694",
+      "locator": "X full note 1718670073391378694 · 같은 저자의 인접 본문"
+    }
+  },
+  "comparison": {
+    "quoteId": "satya-nadella-3ca8918424fd",
+    "quoteDigest": "2e0e37cdb8f49e32c1fcf3c1f4c94fbb8eefc9ce8d05bd3231db7b8a227bc535",
+    "reason": "두 발언 모두 AI의 개방을 필수 조건으로 본다. 이 발언은 많은 사람이 플랫폼에 기여해 인간의 지식과 문화를 담는 데 초점을 두고, 비교 발언은 가중치 공개를 건강한 AI 생태계의 조건으로 꼽는다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1718670073391378694",
+    "fetchedUrl": "https://x.com/ylecun/status/1718670073391378694",
+    "checkedAt": "2026-12-04T15:49:10.281834+00:00",
+    "sha256": "5046d2f9930f9c2a409188e233a73c95e5f5b414608a41f9f8f0ba6d0fcc08db",
+    "reviewHash": "c65a878dcd991458947136b1cb425d7cf66348f5cc51115399231c55854d6b95",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "context",
+        "locator": "X full note 1718670073391378694 · 같은 저자의 인접 본문",
+        "excerptHash": "954c22e01e75be1c0b6733fc4797751658e40522c1f2cb484c1cc2d7df34e00e",
+        "offset": 312,
+        "speakerId": "yann-lecun",
+        "checkedAt": "2026-12-04T15:49:10.281834+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "2149306870885d2bf9ca0f94efb936ea5eb628b599b7f00ba7d7d8d99a18bc01",
+      "outputHash": "b59297c15b9fc3e9da8712b5469335b8a9feab15232612d03b83b468cc765699",
+      "decision": "proposed",
+      "reason": "인간의 지식과 문화를 폭넓게 담기 위한 조건으로 AI 플랫폼의 공개와 자유로운 접근을 요구한다."
+    },
+    "review": {
+      "inputHash": "de7dabb8ede4332f6fd23d15b78ff35d9617d96e4e86dc7389831ed273ff317c",
+      "outputHash": "73facd0e8bb591a4b591b56349f31f5c08637f6604d7136899428d2703ba660b",
+      "decision": "approved",
+      "reason": "원문은 누구나 기여할 수 있도록 오픈소스 공개와 자유로운 이용을 직접 요구한다. 지식과 문화를 폭넓게 담자는 주장에서 구체적인 세계 재현이나 상호작용 능력은 드러나지 않는다. 비교는 폭넓은 참여와 건강한 AI 생태계라는 개방의 두 취지를 정확히 짚는다."
+    }
+  },
+  "placementDigest": "f85c1ab439f37122663000f79d96afcb79ab0ab683bb2649e672dbdfdcb61cff"
+}

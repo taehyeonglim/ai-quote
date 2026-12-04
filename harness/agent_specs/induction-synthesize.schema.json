@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "properties": {
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "low": {
+            "type": "string"
+          },
+          "high": {
+            "type": "string"
+          },
+          "lowRule": {
+            "type": "string"
+          },
+          "highRule": {
+            "type": "string"
+          },
+          "boundary": {
+            "type": "string"
+          },
+          "exclusions": {
+            "type": "string"
+          },
+          "representatives": {
+            "type": "object",
+            "properties": {
+              "low": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "high": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "boundary": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "counterexample": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "low",
+              "high",
+              "boundary",
+              "counterexample"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "question",
+          "low",
+          "high",
+          "lowRule",
+          "highRule",
+          "boundary",
+          "exclusions",
+          "representatives"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overview": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "axes",
+    "overview"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,64 @@
+{
+  "quoteId": "yann-lecun-52b4e5608290",
+  "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+  "evidenceDigest": "ce0c99ca8fdfa000babda6b58ac9a54f21ef2013180f175a2dbc180f1c56ba07",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T15:49:31.653135+00:00",
+  "familyId": "g18",
+  "axes": {
+    "axis1": {
+      "score": 2,
+      "rationale": "세계 모델로 행동의 결과를 예측하면 목표를 달성할 행동 순서를 계획할 수 있다고 설명한다. 그런 세계 모델을 구축하고 학습시키는 방법은 여전히 대부분 풀리지 않은 문제라고 덧붙인다.",
+      "excerpt": "plan a sequence of action",
+      "sourceUrl": "https://x.com/ylecun/status/1728867136049709208",
+      "locator": "X full note 1728867136049709208"
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "목표에 맞춰 행동을 계획하는 원리를 설명한다. 개발이나 공개에 제한을 두거나 AI의 행동과 동기에 개입하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "generation-and-prediction",
+    "quoteDigest": "daaeb23a4dea631d923636c1e7054626f32f85c8269cdb8ea3318de549e727c6",
+    "reason": "두 발언 모두 세계 모델이 행동의 결과를 예측하는 능력을 다룬다. 비교 발언은 인과적 예측을 생성과 구분하고, 이 발언은 그 예측을 목표 달성을 위한 행동 계획에 어떻게 활용할 수 있는지 설명한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1728867136049709208",
+    "fetchedUrl": "https://x.com/ylecun/status/1728867136049709208",
+    "checkedAt": "2026-12-04T15:49:11.541883+00:00",
+    "sha256": "690aa1ad1285b2b8d1cc6bc2a6d20c3a111b0b32c202c75c984b04744d03071d",
+    "reviewHash": "c1fd25c6c8ef0a7e17526e5c81d24c40afe801f9eb44908e55956a3de2c8bf20",
+    "anchors": [
+      {
+        "axis": "axis1",
+        "kind": "quote",
+        "locator": "X full note 1728867136049709208",
+        "excerptHash": "f5384740dbd6dd4a34e4bd27911983ff3682ced85e473c596eecef1194303e81",
+        "offset": 33,
+        "speakerId": "yann-lecun",
+        "checkedAt": "2026-12-04T15:49:11.541883+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "2149306870885d2bf9ca0f94efb936ea5eb628b599b7f00ba7d7d8d99a18bc01",
+      "outputHash": "b586b4364bdc88c04e28d3360053ef9295dbe464f486eae54081a590d151c6a8",
+      "decision": "proposed",
+      "reason": "세계 모델이 행동 결과를 예측해 목표에 맞는 행동 순서를 짤 수 있다는 설명이다. 실제 시스템이 그 능력을 입증했다고 보고하지는 않는다."
+    },
+    "review": {
+      "inputHash": "de7dabb8ede4332f6fd23d15b78ff35d9617d96e4e86dc7389831ed273ff317c",
+      "outputHash": "952fbf448b43cba09f7ab14e7c0a40dab522e2eb3b296c433034f5fa3309573a",
+      "decision": "approved",
+      "reason": "원문은 세계 모델로 행동의 결과를 예측하고 목표를 달성할 행동 순서를 계획할 수 있다고 설명한다. 개발·공개 조건이나 행동 통제 방안은 제시하지 않는다. 비교는 생성과 인과적 예측을 구분하는 설명을, 그 예측을 행동 계획에 쓰는 설명과 정확히 연결한다."
+    }
+  },
+  "placementDigest": "9745bd76a591a27524501eed0673d3179051a8883d4c48c6c361d7929ccc050f"
+}

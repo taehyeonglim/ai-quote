@@ -1,24 +1,27 @@
-"""Incremental commentary runs. Editorial publication and its quota use separate state."""
-from concurrent.futures import ThreadPoolExecutor, as_completed
+"""Incremental placement and atomic corpus-edition publication, outside the quote queue."""
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 
-from .publish import SLUG, canonical, digest, get_public, save
+from .publish import PublishPending, SHA, SLUG, canonical, digest, get_public, save
 
 ROOT = Path(__file__).resolve().parents[1]
-ANALYSES = "editorial/analysis"
+EDITION = "editorial/editions/current.json"
+PLACEMENTS = "editorial/placements"
 EVIDENCE = "editorial/evidence"
+EDITION_THRESHOLD = 12
 
 
-def validate_records(quotes, evidence, records):
-    bundle = {"quotes": quotes, "evidence": evidence, "analyses": records}
+def validate_bundle(quotes, evidence, edition, placements, new_edition):
+    bundle = {"quotes": list(quotes.values()), "evidence": evidence, "edition": edition,
+              "placements": placements, "newEdition": new_edition}
     proc = subprocess.run(["node", str(ROOT / "scripts/check-analysis.mjs"), "--bundle"],
-                          input=canonical(bundle), capture_output=True, text=True, timeout=45)
+                          input=canonical(bundle), capture_output=True, text=True, timeout=90)
     if proc.returncode:
-        raise ValueError("Analysis evidence gate: " + proc.stderr[-1300:])
+        raise ValueError("Edition or placement evidence gate: " + proc.stderr[-1500:])
 
 
 def read_json(path, default=None):
@@ -26,165 +29,317 @@ def read_json(path, default=None):
 
 
 class Snapshot:
+    """Read JSON only from the working tree or a pinned commit in the private checkout."""
+
     def __init__(self, directory, revision=None):
         self.directory = Path(directory)
         self.revision = revision
         self.quotes = {q["id"]: q for q in self.read("src/data/quotes.json")}
+        if any(not SLUG.fullmatch(key) for key in self.quotes):
+            raise ValueError("Invalid quote identifier")
+        self.edition = self.read(EDITION)
 
     def read(self, path):
         if self.revision is None:
             return read_json(self.directory / path)
         result = subprocess.run(["git", "-C", str(self.directory), "show", self.revision + ":" + path],
-                                capture_output=True)
+                                capture_output=True, env={**os.environ, "LC_ALL": "C"})
         if result.returncode:
             if b"does not exist" in result.stderr or b"exists on disk, but not in" in result.stderr:
                 return None
             raise RuntimeError("Cannot read pinned analysis inputs: " + path)
         return json.loads(result.stdout)
 
-
-def eligible(quote, evidence):
-    return (quote.get("status", "published") == "published" and isinstance(evidence, dict)
-            and evidence.get("decision") == "verified" and evidence.get("quoteId") == quote["id"]
-            and evidence.get("quoteDigest") == digest(quote))
-
-
-def _prepare(quote, snapshot, state, version, live, retry_held, run_agent):
-    identifier = quote["id"]
-    if not SLUG.fullmatch(identifier):
-        raise ValueError("Invalid quote ID")
-    evidence = snapshot.read(f"{EVIDENCE}/{identifier}.json")
-    if not eligible(quote, evidence):
-        return {"state": "ineligible"}
-    quote_hash = digest(quote)
-    if live is not None:
-        page = live.get("quotes", {}).get(identifier, {})
-        if page.get("record") != quote_hash or not re.fullmatch(r"[a-f0-9]{64}", page.get("png") or ""):
-            return {"state": "awaiting-pages"}
-    filename = f"{ANALYSES}/{identifier}.json"
-    before = snapshot.read(filename)
-    if (before and before.get("quoteDigest") == quote_hash and before.get("rubricVersion") == version):
-        try:
-            validate_records([quote], {identifier: evidence}, [before])
-            return {"state": "current"}
-        except ValueError:
-            # Stale or malformed tracked records are repaired only by a freshly reviewed result.
-            pass
-    inputs = {"quote": quote_hash, "evidence": digest(evidence), "rubric": version}
-    if before is not None:
-        inputs["trackedAnalysis"] = digest(before)
-    key = digest(inputs)
-    workdir = state / "jobs" / identifier / key
-    workdir.mkdir(parents=True, exist_ok=True)
-    result_file = workdir / "result.json"
-    cached = read_json(result_file, {})
-    if cached.get("status") == "held":
-        checked = datetime.fromisoformat(cached["checkedAt"])
-        if not retry_held and datetime.now(timezone.utc) - checked < timedelta(days=1):
-            return {"state": "held", "reason": cached["reason"]}
-    if cached.get("status") != "approved":
-        # A transport failure leaves a partial stage directory for the same attempt.
-        # Retrying an editorial hold opens a fresh set of sources and model stages.
-        attempt = int(cached.get("attempt", 0)) + 1
-        attempt_dir = workdir / f"attempt-{attempt}"
-        attempt_dir.mkdir(parents=True, exist_ok=True)
-        result = run_agent(quote, attempt_dir, evidence=evidence)
-        if result.get("status") not in {"approved", "held"}:
-            raise ValueError("Unrecognized analysis result")
-        cached = dict(result, attempt=attempt, checkedAt=datetime.now(timezone.utc).isoformat())
-        if cached["status"] == "approved":
-            validate_records([quote], {identifier: evidence}, [cached["analysis"]])
-        save(result_file, cached)
-    if cached["status"] == "held":
-        return {"state": "held", "reason": cached["reason"]}
-    record = cached["analysis"]
-    if record["quoteId"] != identifier or record["quoteDigest"] != quote_hash or record["rubricVersion"] != version:
-        raise ValueError("Analysis result belongs to another quote or rubric revision")
-    validate_records([quote], {identifier: evidence}, [record])
-    return {"state": "approved", "item": {"analysis": record, "baseDigest": digest(before),
-                                          "evidenceDigest": digest(evidence)}}
+    def eligible(self):
+        quotes, evidence = {}, {}
+        for key, quote in self.quotes.items():
+            if quote.get("status", "published") != "published":
+                continue
+            receipt = self.read(f"{EVIDENCE}/{key}.json")
+            if (isinstance(receipt, dict) and receipt.get("decision") == "verified"
+                    and receipt.get("quoteId") == key and receipt.get("quoteDigest") == digest(quote)):
+                quotes[key], evidence[key] = quote, receipt
+        return quotes, evidence
 
 
-def generate(snapshot, state, *, workers, target=None, live=None, retry_held=False, local=False):
-    from .analysis import analyze_quote, rubric_version
-    version = rubric_version()
-    outcomes, items = {}, []
-    previous = read_json(state / "status.json", {})
-    completed = dict(previous.get("quotes", {})) if previous.get("rubricVersion") == version else {}
-    completed = {key: value for key, value in completed.items() if key in snapshot.quotes}
+def membership(quotes):
+    return {key: digest(q) for key, q in quotes.items()}
+
+
+def changed_members(current, edition):
+    baseline = edition["snapshot"] if edition else {}
+    return sorted(key for key, fingerprint in current.items() if baseline.get(key) != fingerprint)
+
+
+def checked_on_pages(quote, release):
+    if release is None:
+        return True
+    page = release.get("quotes", {}).get(quote["id"], {})
+    return page.get("record") == digest(quote) and bool(re.fullmatch(r"[a-f0-9]{64}", page.get("png") or ""))
+
+
+def cooling(receipt, retry):
+    return bool(receipt and not retry and receipt["status"] == "held"
+                and datetime.now(timezone.utc) - datetime.fromisoformat(receipt["checkedAt"]) < timedelta(days=1))
+
+
+def stamp():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def propose(previous, quotes, evidence, state, retry):
+    from .induction import algorithm_digest, discover_edition, InductionError
+    key = digest({"base": (previous or {}).get("editionDigest"), "method": algorithm_digest(), "snapshot": membership(quotes),
+                  "evidence": {key: digest(value) for key, value in evidence.items()}})
+    folder = state / "induction" / key
+    cached = read_json(folder / "result.json", {})
+    if cached.get("status") == "approved":
+        return cached
+    if cooling(cached, retry):
+        return cached
+    attempt = cached.get("attempt", 0) + 1
+    work = folder / f"attempt-{attempt}"
+    work.mkdir(parents=True, exist_ok=True)
+    try:
+        edition = discover_edition(list(quotes.values()), evidence, work, previous=previous)
+        if edition["snapshot"] != membership(quotes):
+            raise ValueError("Induced edition refers to a different verified corpus")
+        result = {"status": "approved", "edition": edition}
+    except InductionError as error:
+        result = {"status": "held", "reason": str(error)}
+    result.update(attempt=attempt, checkedAt=stamp(), cacheKey=key)
+    save(folder / "result.json", result)
+    return result
+
+
+def placements_for(snapshot, quotes, evidence, edition, targets, state, workers, retry):
+    from .placement import method_version, paired_version, placement_current, place_quotes
+    review_methods = [method_version(), paired_version()]
+    targets = list(targets)
+    existing = {key: snapshot.read(f"{PLACEMENTS}/{key}.json") for key in targets}
+    outcomes, approved, fresh, held = {}, {}, [], {}
+    folder = state / "placement" / edition["editionDigest"]
+    # The role runner also binds its checkpoints to each selected comparative source.
+    for key in targets:
+        q, ev = quotes[key], evidence[key]
+        old = existing[key]
+        if old and placement_current(old, edition, q, ev, quotes):
+            outcomes[key] = {"state": "current"}
+            approved[key] = old
+            continue
+        job = folder / key / digest([digest(q), digest(ev), digest(old)])
+        cached = read_json(job / "result.json", {})
+        if cached.get("record") and placement_current(cached["record"], edition, q, ev, quotes):
+            outcomes[key] = {"state": "approved"}
+            approved[key] = cached["record"]
+        elif cooling(cached, retry) and cached.get("reviewMethods") == review_methods:
+            outcomes[key] = {"state": "held", "reason": cached["reason"]}
+        else:
+            held[key] = (job, cached.get("attempt", 0) + 1)
+            fresh.append(key)
+    if fresh:
+        # Changing the retry generation discards a completed negative model decision.
+        # A transport failure does not advance attempts and resumes the same stage cache.
+        attempts = {key: held[key][1] for key in fresh}
+        groups = {}
+        for key, attempt in attempts.items():
+            groups.setdefault(attempt, []).append(key)
+        for attempt, group in groups.items():
+            work = folder / "stages" / f"attempt-{attempt}"
+            work.mkdir(parents=True, exist_ok=True)
+            try:
+                results = place_quotes(edition, list(quotes.values()), evidence, work,
+                                       target_ids=sorted(group), existing=existing, workers=workers, batch_size=4)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+                outcomes.update({key: {"state": "error", "reason": str(error)[:1200]} for key in group})
+                continue
+            for key in group:
+                if key not in results:
+                    outcomes[key] = {"state": "error", "reason": "Placement runner did not return this quote."}
+                    continue
+                result = results[key]
+                q, ev = quotes[key], evidence[key]
+                status = result["status"]
+                if status == "approved":
+                    record = result["record"]
+                    try:
+                        if not placement_current(record, edition, q, ev, quotes):
+                            raise ValueError("Placement result belongs to different inputs: " + key)
+                        validate_bundle(quotes, evidence, edition, [record], False)
+                        approved[key] = record
+                    except ValueError as error:
+                        status = "held"
+                        result = {"status": status, "record": None, "reason": str(error)[:1200]}
+                elif status != "held":
+                    raise RuntimeError("Unexpected placement status for " + key)
+                cached = dict(result, checkedAt=stamp(), attempt=attempt, reviewMethods=review_methods)
+                save(held[key][0] / "result.json", cached)
+                outcomes[key] = {"state": status, "reason": result.get("reason", "")}
+    items = [{"placement": approved[key], "baseDigest": digest(existing[key]), "evidenceDigest": digest(evidence[key])}
+             for key in sorted(approved) if approved[key] != existing[key]]
+    return outcomes, items
+
+
+def plan(snapshot, state, *, workers, target=None, live=None, retry_held=False):
+    quotes, evidence = snapshot.eligible()
     if target and target not in snapshot.quotes:
         raise ValueError("Unknown quote: " + target)
-    quotes = [snapshot.quotes[target]] if target else list(snapshot.quotes.values())
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        tasks = {pool.submit(_prepare, q, snapshot, state, version, live, retry_held, analyze_quote): q for q in quotes}
-        for finished in as_completed(tasks):
-            quote = tasks[finished]
-            qid = quote["id"]
-            try:
-                outcome = finished.result()
-                if outcome["state"] == "approved":
-                    item = outcome.pop("item")
-                    if local:
-                        current = Snapshot(snapshot.directory)
-                        before = current.read(f"{ANALYSES}/{qid}.json")
-                        if (current.quotes.get(qid) != quote or digest(before) != item["baseDigest"]
-                                or digest(current.read(f"{EVIDENCE}/{qid}.json")) != item["evidenceDigest"]):
-                            raise ValueError("Local inputs changed during review. Run again against the current record.")
-                        save(snapshot.directory / ANALYSES / (qid + ".json"), item["analysis"])
-                    items.append(item)
-            except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
-                outcome = {"state": "error", "reason": str(error)[:1400]}
-            outcomes[qid] = outcome
-            print(qid, outcome["state"], outcome.get("reason", "")[:200], flush=True)
-            completed[qid] = outcome
-            save(state / "status.json", {"rubricVersion": version, "updatedAt": datetime.now(timezone.utc).isoformat(),
-                                         "quotes": completed})
-    return outcomes, sorted(items, key=lambda r: r["analysis"]["quoteId"])
+    current = snapshot.edition
+    changed = changed_members(membership(quotes), current)
+    visible = {key for key, q in quotes.items() if checked_on_pages(q, live)}
+    outcomes = {key: {"state": "ineligible"} for key in snapshot.quotes if key not in quotes}
+    outcomes.update({key: {"state": "awaiting-pages"} for key in quotes if key not in visible})
+    status = {"updatedAt": stamp(), "edition": (current or {}).get("id"), "threshold": EDITION_THRESHOLD,
+              "changed": changed, "eligible": len(quotes), "quotes": outcomes}
+    # A complete induction snapshot includes every eligible quote. Wait for the
+    # newest quote deployment before launching a proposal from that snapshot.
+    if not target and len(changed) >= EDITION_THRESHOLD and len(visible) == len(quotes):
+        try:
+            proposal = propose(current, quotes, evidence, state, retry_held)
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
+            proposal = {"status": "error", "reason": str(error)[:1200]}
+        if proposal["status"] == "approved":
+            next_edition = proposal["edition"]
+            statuses, items = placements_for(snapshot, quotes, evidence, next_edition, quotes.keys(),
+                                             state, workers, retry_held)
+            missing = {key: value for key, value in statuses.items() if value["state"] not in {"current", "approved"}}
+            if missing:
+                status.update(candidateEdition=next_edition["id"], transition="held", heldPlacements=missing)
+            else:
+                try:
+                    validate_bundle(quotes, evidence, next_edition, [row["placement"] for row in items], True)
+                except ValueError as error:
+                    # An axis without grounded placements on both sides is not a publishable edition.
+                    # Retry induction, not the same rejected definition, after the daily cooldown.
+                    reason = str(error)[:1200]
+                    rejected = {"status": "held", "reason": reason, "attempt": proposal["attempt"],
+                                "checkedAt": stamp(), "cacheKey": proposal["cacheKey"]}
+                    save(state / "induction" / proposal["cacheKey"] / "result.json", rejected)
+                    status.update(candidateEdition=next_edition["id"], transition="held", reason=reason)
+                else:
+                    outcomes.update(statuses)
+                    status.update(candidateEdition=next_edition["id"], transition="ready",
+                                  changeSummary=next_edition["method"]["changeSummary"])
+                    batch = {"format": 2, "newEdition": True, "edition": next_edition,
+                             "baseEditionDigest": digest(current), "items": items}
+                    return status, [batch]
+            if current is None:
+                outcomes.update(statuses)
+        else:
+            status.update(transition=proposal["status"], reason=proposal["reason"])
+    if current is None:
+        status.setdefault("transition", "awaiting-corpus")
+        return status, []
+    targets = sorted(visible.intersection([target])) if target else sorted(visible)
+    placed, items = placements_for(snapshot, quotes, evidence, current, targets, state, workers, retry_held)
+    outcomes.update(placed)
+    return status, [{"format": 2, "newEdition": False, "edition": current,
+                     "baseEditionDigest": digest(current), "items": items[offset:offset + 64]}
+                    for offset in range(0, len(items), 64)]
 
 
-def deliver(items, state, pending):
-    from .analysis_publish import InputsChanged, publish_analysis
-    try:
-        receipt = publish_analysis(items, state)
-        save(state / "last-publication.json", receipt)
-    except InputsChanged as error:
-        save(state / "superseded" / (digest(items) + ".json"), {"items": items, "reason": str(error)})
-    pending.unlink()
+class InputsChanged(RuntimeError):
+    """The reviewed inputs changed. Plan again from main without touching the previous edition."""
+
+
+def expected_files(snapshot, batch, *, resume_local=False):
+    from .placement import placement_current
+    new_edition, edition, items = batch["newEdition"], batch["edition"], batch["items"]
+    if digest(snapshot.edition) != batch["baseEditionDigest"] and not (resume_local and snapshot.edition == edition):
+        raise InputsChanged("The active edition changed during review")
+    if not new_edition and snapshot.edition != edition:
+        raise InputsChanged("Incremental placements must use the active edition")
+    quotes, evidence = snapshot.eligible()
+    if new_edition:
+        corpus = membership(quotes)
+        if edition["snapshot"] != corpus:
+            raise InputsChanged("The verified induction corpus changed during review")
+        if not (resume_local and snapshot.edition == edition) and len(changed_members(corpus, snapshot.edition)) < EDITION_THRESHOLD:
+            raise ValueError("The edition revision threshold has not been reached")
+    ids = [row["placement"]["quoteId"] for row in items]
+    if (not ids or len(ids) != len(set(ids)) or any(not SLUG.fullmatch(key) for key in ids)
+            or (new_edition and set(ids) != set(quotes))):
+        raise ValueError("Incomplete edition transition, empty batch or invalid placement IDs")
+    files = {}
+    for row, key in zip(items, ids):
+        record = row["placement"]
+        path = f"{PLACEMENTS}/{key}.json"
+        before = snapshot.read(path)
+        if (key not in quotes or record["quoteDigest"] != digest(quotes[key])
+                or row["evidenceDigest"] != digest(evidence[key])
+                or not placement_current(record, edition, quotes[key], evidence[key], quotes)
+                or (row["baseDigest"] != digest(before) and not (resume_local and before == record))):
+            raise InputsChanged("A reviewed quote, receipt or placement changed: " + key)
+        files[path] = record
+    validate_bundle(quotes, evidence, edition, list(files.values()), new_edition)
+    if new_edition:
+        # Write the local current-edition definition last, after its placements have been validated.
+        files[EDITION] = edition
+    return files
 
 
 def published_snapshot(state):
-    from .analysis import rubric_version
     from .cli import checkout, command
+    from .induction import algorithm_digest
+    from .placement import method_version, paired_version
     archive = checkout(state, refresh=True)
     revision = command(["git", "-C", str(archive), "rev-parse", "origin/main"]).strip()
     release = json.loads(get_public("editorial-release.json", revision))
-    if release.get("analysisRubric") != rubric_version():
-        raise RuntimeError("Deployed and installed analysis versions differ. After Pages finishes, run "
-                           "python3 -m harness.cli install --analysis-only from the updated checkout.")
-    return Snapshot(archive, revision), release
+    if not SHA.fullmatch(revision) or release.get("commit") != revision:
+        raise PublishPending("The public Pages commit does not match the fetched main revision")
+    snap = Snapshot(archive, revision)
+    expected = (snap.edition or {}).get("editionDigest")
+    if "analysisEditionDigest" not in release or release["analysisEditionDigest"] != expected:
+        raise PublishPending("The latest edition is awaiting its Pages deployment")
+    if (release.get("analysisPlacementMethod") != method_version()
+            or release.get("analysisPairedPlacementMethod") != paired_version()
+            or release.get("analysisInductionMethod") != algorithm_digest()):
+        raise RuntimeError("Installed and deployed analysis methods differ. Update with "
+                           "python3 -m harness.cli install --analysis-only.")
+    return snap, release
+
+
+def deliver(batch, state, pending, *, local=False):
+    from .analysis_publish import publish_analysis
+    try:
+        if local:
+            files = expected_files(Snapshot(ROOT), batch, resume_local=True)
+            for path, value in files.items():
+                save(ROOT / path, value)
+        else:
+            receipt = publish_analysis(batch, state)
+            save(state / "last-publication.json", dict(receipt, edition=batch["edition"]["id"],
+                                                      changeSummary=batch["edition"]["method"]["changeSummary"]))
+    except InputsChanged as error:
+        save(state / "superseded" / (digest(batch) + ".json"), {"batch": batch, "reason": str(error)})
+    pending.unlink()
 
 
 def run(args):
     from .cli import lock
     state = args.state_dir.expanduser().resolve() / "analysis"
     with lock(state):
-        if args.local:
-            outcomes, _ = generate(Snapshot(ROOT), state, workers=args.workers, target=args.quote,
-                                   retry_held=args.retry_held, local=True)
-        else:
-            pending = state / "pending.json"
-            snapshot, release = published_snapshot(state)
-            queued = read_json(pending)
-            if queued:
-                deliver(queued, state, pending)
-                # A resumed merge may have changed main and Pages during this invocation.
-                snapshot, release = published_snapshot(state)
-            outcomes, items = generate(snapshot, state, workers=args.workers,
-                                       target=args.quote, live=release, retry_held=args.retry_held)
-            # The CI path allowlist accepts at most 64 analysis records per PR.
-            for start in range(0, len(items), 64):
-                batch = items[start:start + 64]
-                save(pending, batch)
-                deliver(batch, state, pending)
-        if any(result["state"] == "error" for result in outcomes.values()):
-            raise RuntimeError("One or more analyses failed; see " + str(state / "status.json"))
+        pending = state / ("local-pending.json" if args.local else "pending.json")
+        queued = read_json(pending)
+        if isinstance(queued, list):
+            # Preserve the old fixed-rubric journal, whose workflow no longer accepts those paths.
+            save(state / "superseded" / (digest(queued) + ".json"), {"legacy": queued, "reason": "edition migration"})
+            pending.unlink()
+        elif queued:
+            deliver(queued, state, pending, local=args.local)
+        try:
+            snapshot, release = (Snapshot(ROOT), None) if args.local else published_snapshot(state)
+        except PublishPending as error:
+            previous = read_json(state / "status.json", {})
+            save(state / "status.json", dict(previous, updatedAt=stamp(), transition="awaiting-pages", reason=str(error)))
+            raise
+        status, batches = plan(snapshot, state, workers=args.workers, target=args.quote, live=release,
+                               retry_held=args.retry_held)
+        save(state / "status.json", status)
+        print("Edition", status["edition"] or "-", "changed quotes", len(status["changed"]),
+              "transition", status.get("transition", "-"), flush=True)
+        for batch in batches:
+            save(pending, batch)
+            deliver(batch, state, pending, local=args.local)
+        if status.get("transition") == "error" or any(row["state"] == "error" for row in status["quotes"].values()):
+            raise RuntimeError("Analysis stages encountered an error; see " + str(state / "status.json"))

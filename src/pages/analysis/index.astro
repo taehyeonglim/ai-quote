@@ -1,249 +1,495 @@
 ---
 import Layout from "../../components/Layout.astro";
 import AnalysisEntry from "../../components/AnalysisEntry.astro";
-import { people } from "../../data/archive";
-import { analysisRecords } from "../../data/analysis-records";
+import { people, profile, editionDate, path } from "../../data/archive";
+import {
+  edition,
+  analysisRecords,
+  pendingQuotes,
+} from "../../data/analysis-records";
 import "../../styles/analysis.css";
 
-const groups = new Map<
-  string,
-  { x: number; y: number; items: typeof analysisRecords }
->();
-const openOnly: typeof analysisRecords = [],
-  outlookOnly: typeof analysisRecords = [],
-  insufficient: typeof analysisRecords = [];
-for (const entry of analysisRecords) {
-  const x = entry.analysis.axes.openness.score,
-    y = entry.analysis.axes.outlook.score;
-  if (x !== null && y !== null) {
-    const key = x + "," + y;
-    if (!groups.has(key)) groups.set(key, { x, y, items: [] });
-    groups.get(key)!.items.push(entry);
-  } else if (x !== null) openOnly.push(entry);
-  else if (y !== null) outlookOnly.push(entry);
-  else insufficient.push(entry);
-}
-const coordinates = [...groups.values()];
-const plotted = coordinates.reduce((sum, g) => sum + g.items.length, 0);
-const pointId = (x: number, y: number) => "point-" + x + "_" + y;
+const axes = edition?.axes ?? [];
+const [xAxis, yAxis] = axes;
 const signed = (n: number) => (n > 0 ? "+" + n : String(n));
-const levels = [-2, -1, 0, 1, 2];
 const pos = (n: number) => 50 + n * 18 + "%";
-const readers = people.filter((p) =>
-  analysisRecords.some(({ quote }) => quote.person === p.id),
+const levels = [-2, -1, 0, 1, 2];
+type Group = {
+  id: string;
+  x: number | null;
+  y: number | null;
+  partial: boolean;
+  items: typeof analysisRecords;
+};
+const groups = new Map<string, Group>();
+const unknown: typeof analysisRecords = [];
+for (const entry of analysisRecords) {
+  const x = entry.analysis.axes[xAxis.id].score,
+    y = yAxis ? entry.analysis.axes[yAxis.id].score : null;
+  if (x === null && y === null) {
+    unknown.push(entry);
+    continue;
+  }
+  const partial = Boolean(yAxis) && (x === null || y === null);
+  const id = partial
+    ? x === null
+      ? "only-y-" + y
+      : "only-x-" + x
+    : "point-" + x + (y !== null ? "_" + y : "");
+  if (!groups.has(id)) groups.set(id, { id, x, y, partial, items: [] });
+  groups.get(id)!.items.push(entry);
+}
+const fullGroups = [...groups.values()].filter((g) => !g.partial);
+const partialGroups = [...groups.values()].filter((g) => g.partial);
+const displayGroups = [...fullGroups, ...partialGroups];
+const plotted = fullGroups.reduce((total, g) => total + g.items.length, 0);
+const singleCount = partialGroups.reduce(
+  (total, g) => total + g.items.length,
+  0,
 );
-const buckets = [
-  { key: "openness", title: "개발·공개·사용만 판단 가능", items: openOnly },
-  { key: "outlook", title: "인간·사회 전망만 판단 가능", items: outlookOnly },
-];
+const rails = yAxis
+  ? axes
+      .map((axis, index) => ({
+        axis,
+        letter: index === 0 ? "X" : "Y",
+        slots: levels.map((score) =>
+          groups.get("only-" + (index === 0 ? "x-" : "y-") + score),
+        ),
+      }))
+      .filter((rail) => rail.slots.some(Boolean))
+  : [];
+const readers = people.filter((p) =>
+  analysisRecords.some((e) => e.quote.person === p.id),
+);
+const live = new Map(analysisRecords.map((e) => [e.quote.id, e.quote]));
+const roleLabels = {
+  low: "낮은 쪽 대표",
+  high: "높은 쪽 대표",
+  boundary: "경계 사례",
+  counterexample: "반례",
+} as const;
+const repRoles = Object.keys(roleLabels) as (keyof typeof roleLabels)[];
 ---
 
 <Layout
   title="발언 분석 · AI Quote"
-  description="AI 발언을 개발·공개·사용에 대한 입장과 인간·사회 전망으로 읽고, 각 판단의 근거를 원문에서 확인하세요."
   active="analysis"
+  description="검증된 발언에서 반복되는 차이를 찾아 만든 좌표 지도입니다. 대표 발언과 비교 사례, 각 위치의 원문 근거를 읽을 수 있습니다."
 >
-  <div class="analysis-page">
+  <article
+    class="analysis-page"
+    data-edition={edition?.id}
+    data-analysis-edition={edition?.id}
+    data-dimensions={axes.length}
+  >
     <header class="analysis-head">
       <div>
         <h1>발언 분석</h1>
         <p>
-          AI를 얼마나 개방해야 하는지, 사람과 사회에 어떤 영향을 줄지에 관해 각
-          발언이 드러내는 관점을 읽습니다.
+          검증된 발언이 어떤 점에서 갈라지는지 살펴보세요. 지도의 축은 원문을
+          비교해 찾아낸 차이에서 정합니다.
         </p>
       </div>
-      <a class="analysis-method-link" href="#reading">
-        분석 기준 ↓
-      </a>
+      {edition && <a href="#reading">축을 정한 근거 ↓</a>}
     </header>
-    <div class="analysis-filters">
-      <fieldset class="speaker-filter" hidden>
-        <legend class="sr">분석할 발언자의 이름</legend>
-        <label>
-          <input type="radio" class="sr" name="speaker" value="" checked />
-          <span>전체</span>
-        </label>
-        {readers.map((p) => (
-          <label>
-            <input type="radio" class="sr" name="speaker" value={p.id} />
-            <span>{p.name}</span>
-          </label>
-        ))}
-      </fieldset>
-      <span class="analysis-total" role="status">
-        분석한 발언 <b data-total>{analysisRecords.length}</b>건
-      </span>
-    </div>
-    <section class="analysis-top" aria-label="두 축에서 읽는 발언">
-      <figure class="analysis-plot">
-        <figcaption>
-          <h2>관점 좌표</h2>
-          <span>
-            발언 <b data-paired-total>{plotted}</b>건
-          </span>
-        </figcaption>
-        <div
-          class="matrix-chart"
-          aria-label="가로축은 통제에서 개방, 세로축은 비관에서 낙관으로 향합니다."
-        >
-          <div class="matrix-plane">
-            {levels.map((n) => (
-              <>
-                <span
-                  class:list={["grid-x", n === 0 && "zero"]}
-                  style={"left:" + pos(n)}
-                  aria-hidden="true"
-                ></span>
-                <span
-                  class:list={["grid-y", n === 0 && "zero"]}
-                  style={"top:" + pos(-n)}
-                  aria-hidden="true"
-                ></span>
-                <span
-                  class="tick-x"
-                  style={"left:" + pos(n)}
-                  aria-hidden="true"
-                >
-                  {signed(n)}
-                </span>
-                <span
-                  class="tick-y"
-                  style={"top:" + pos(-n)}
-                  aria-hidden="true"
-                >
-                  {signed(n)}
-                </span>
-              </>
+    {edition && xAxis && (
+      <>
+        <div class="analysis-filters">
+          <fieldset class="speaker-filter" hidden>
+            <legend class="sr">강조할 발언자</legend>
+            <label>
+              <input type="radio" name="speaker" class="sr" value="" checked />
+              <span>전체</span>
+            </label>
+            {readers.map((p) => (
+              <label>
+                <input class="sr" type="radio" name="speaker" value={p.id} />
+                <span>{p.name}</span>
+              </label>
             ))}
-            <span class="quadrant upper west">통제 · 낙관</span>
-            <span class="quadrant upper east">개방 · 낙관</span>
-            <span class="quadrant lower west">통제 · 비관</span>
-            <span class="quadrant lower east">개방 · 비관</span>
-            {coordinates.map((g) => (
-              <a
-                class="matrix-point"
-                data-point={pointId(g.x, g.y)}
-                data-x={g.x}
-                data-y={g.y}
-                href={"#" + pointId(g.x, g.y)}
-                style={"left:" + pos(g.x) + ";top:" + pos(-g.y)}
-                aria-label={`개방성 ${signed(g.x)}, 사회 전망 ${signed(g.y)}의 발언 ${g.items.length}건 보기`}
-              >
-                <span>{g.items.length}</span>
+          </fieldset>
+          <span class="analysis-total">
+            분석한 발언 <b data-total>{analysisRecords.length}</b>건
+            {unknown.length > 0 && (
+              <a class="unplotted-link" href="#unplotted">
+                어느 축에도 놓이지 않은 발언 {unknown.length}건 ↓
               </a>
-            ))}
-          </div>
-          <div class="matrix-y-plus" aria-hidden="true">
-            낙관 ↑
-          </div>
-          <div class="matrix-y-minus" aria-hidden="true">
-            비관 ↓
-          </div>
-          <div class="matrix-y-name" aria-hidden="true">
-            인간·사회 전망
-          </div>
-          <div class="matrix-x-name">
-            <span>← 통제</span>
-            <b>개발·공개·사용</b>
-            <span>개방 →</span>
-          </div>
-        </div>
-        <p class="plot-legend">
-          <i></i>점 안의 숫자는 같은 좌표에 놓인 발언 수입니다.
-        </p>
-      </figure>
-      <section class="analysis-panel" aria-labelledby="selection">
-        <div class="analysis-panel-heading">
-          <h2 id="selection">좌표별 발언</h2>
-          <span class="interactive-hint" hidden>
-            점을 선택해 보기
+            )}
           </span>
+          <span
+            class="highlight-status"
+            data-highlight-status
+            role="status"
+          ></span>
         </div>
-        {coordinates.map((g) => (
-          <section class="point-group" id={pointId(g.x, g.y)} data-group>
-            <h3 tabindex="-1">
-              개방성 <b>{signed(g.x)}</b> <i></i> 사회 전망 <b>{signed(g.y)}</b>
+        <section class="analysis-top" aria-label="관점 지도와 선택한 발언">
+          <figure class="analysis-plot">
+            <figcaption>
+              <h2>관점 지도</h2>
               <span>
-                <b data-group-count>{g.items.length}</b>건
+                {yAxis ? "두 축으로 읽은 발언" : "지도에 놓인 발언"}{" "}
+                <b data-paired-total>{plotted}</b>건
               </span>
-            </h3>
-            {g.items.map((entry) => (
-              <AnalysisEntry entry={entry} />
+            </figcaption>
+            <div class="axis-keys">
+              {axes.map((a, i) => (
+                <a href={"#criterion-" + a.id}>
+                  <b>{i === 0 ? "X" : "Y"}</b>
+                  <span>{a.title}</span>
+                </a>
+              ))}
+            </div>
+            {plotted > 0 && (
+              <div
+                class:list={[
+                  "atlas-chart",
+                  !yAxis && "one-dimensional",
+                  yAxis && singleCount > plotted && "sparse-plane",
+                ]}
+                aria-label={axes
+                  .map((a, i) => (i ? "세로축 " : "가로축 ") + a.title)
+                  .join(", ")}
+                role="group"
+              >
+                {yAxis && (
+                  <div class="vertical-poles">
+                    <span>
+                      <b>Y +2 ↑</b> {yAxis.high}
+                    </span>
+                  </div>
+                )}
+                <div class="matrix-plane">
+                  {levels.map((n) => (
+                    <>
+                      <span
+                        class:list={["grid-x", n === 0 && "zero"]}
+                        style={"left:" + pos(n)}
+                        aria-hidden="true"
+                      ></span>
+                      <span
+                        class="tick-x"
+                        style={"left:" + pos(n)}
+                        aria-hidden="true"
+                      >
+                        {signed(n)}
+                      </span>
+                      {yAxis && (
+                        <>
+                          <span
+                            class:list={["grid-y", n === 0 && "zero"]}
+                            style={"top:" + pos(-n)}
+                            aria-hidden="true"
+                          ></span>
+                          <span
+                            class="tick-y"
+                            style={"top:" + pos(-n)}
+                            aria-hidden="true"
+                          >
+                            {signed(n)}
+                          </span>
+                        </>
+                      )}
+                    </>
+                  ))}
+                  {fullGroups.map((g) => (
+                    <a
+                      class="matrix-point"
+                      data-point={g.id}
+                      data-x={g.x}
+                      data-y={g.y ?? undefined}
+                      href={"#" + g.id}
+                      style={"left:" + pos(g.x!) + ";top:" + pos(-(g.y ?? 0))}
+                      aria-label={
+                        xAxis.title +
+                        " " +
+                        signed(g.x!) +
+                        (yAxis ? ", " + yAxis.title + " " + signed(g.y!) : "") +
+                        "의 발언 " +
+                        g.items.length +
+                        "건 보기"
+                      }
+                    >
+                      <span>{g.items.length}</span>
+                    </a>
+                  ))}
+                </div>
+                {yAxis && (
+                  <div class="vertical-poles lower-pole">
+                    <span>
+                      <b>Y −2 ↓</b> {yAxis.low}
+                    </span>
+                  </div>
+                )}
+                <div class="horizontal-poles">
+                  <span>
+                    <b>← X −2</b> {xAxis.low}
+                  </span>
+                  <span>
+                    {xAxis.high} <b>X +2 →</b>
+                  </span>
+                </div>
+              </div>
+            )}
+            {singleCount > 0 && (
+              <section
+                class="marginal-scales"
+                data-bucket="partial"
+                aria-labelledby="marginal-title"
+              >
+                <header>
+                  <h3 id="marginal-title">한 축만 판단한 발언</h3>
+                  <span>
+                    <b data-single-count>{singleCount}</b>건
+                  </span>
+                </header>
+                {rails.map((rail) => (
+                  <div class="marginal-rail" data-rail={rail.axis.id}>
+                    <h4>
+                      <b>{rail.letter}</b> {rail.axis.title}
+                    </h4>
+                    <ol aria-label={rail.axis.title + " 점수별 발언"}>
+                      {rail.slots.map((g, index) => (
+                        <li>
+                          {g ? (
+                            <a
+                              class="matrix-point rail-point"
+                              data-point={g.id}
+                              data-score={levels[index]}
+                              href={"#" + g.id}
+                              aria-label={
+                                rail.axis.title +
+                                " " +
+                                signed(levels[index]) +
+                                "의 발언 " +
+                                g.items.length +
+                                "건 보기"
+                              }
+                            >
+                              <span>{g.items.length}</span>
+                            </a>
+                          ) : (
+                            <i aria-hidden="true"></i>
+                          )}
+                          <small aria-hidden="true">
+                            {signed(levels[index])}
+                          </small>
+                        </li>
+                      ))}
+                    </ol>
+                    <div class="rail-poles">
+                      <span>← {rail.axis.low}</span>
+                      <span>{rail.axis.high} →</span>
+                    </div>
+                  </div>
+                ))}
+              </section>
+            )}
+            <div class="chart-examples" aria-label="축의 양쪽을 대표하는 발언">
+              {axes.map(
+                (axis, i) =>
+                  (axis.representatives.low.length > 0 ||
+                    axis.representatives.high.length > 0) && (
+                    <div>
+                      <b>{i === 0 ? "X" : "Y"}축 대표 발언</b>
+                      {(["low", "high"] as const).map((side) => {
+                        const q = live.get(axis.representatives[side][0]);
+                        return (
+                          q && (
+                            <a
+                              href={"#quote-" + q.id}
+                              data-pole-example={side}
+                              title={q.ko}
+                              aria-label={
+                                axis.title +
+                                " · " +
+                                (side === "low" ? axis.low : axis.high) +
+                                " 대표 발언 · " +
+                                profile(q.person).name +
+                                " · " +
+                                q.ko
+                              }
+                            >
+                              <span>{side === "low" ? "−" : "+"}</span>
+                              {profile(q.person).name}
+                            </a>
+                          )
+                        );
+                      })}
+                    </div>
+                  ),
+              )}
+            </div>
+            {displayGroups.length > 0 && (
+              <p class="plot-legend">
+                <i></i>점 안의 숫자는 같은 위치의 발언 수입니다. 인물을 선택하면
+                해당 발언이 강조됩니다.
+              </p>
+            )}
+          </figure>
+          <section class="analysis-panel" aria-labelledby="selection">
+            <div class="analysis-panel-heading">
+              <h2 id="selection">좌표별 발언</h2>
+            </div>
+            {displayGroups.map((g) => (
+              <section class="point-group" id={g.id} data-group>
+                <h3 tabindex="-1">
+                  {g.x !== null && (
+                    <>
+                      X {g.partial ? xAxis.title : ""} <b>{signed(g.x)}</b>
+                    </>
+                  )}
+                  {g.y !== null && (
+                    <>
+                      {g.x !== null && <i></i>}Y {g.partial ? yAxis.title : ""}{" "}
+                      <b>{signed(g.y)}</b>
+                    </>
+                  )}
+                  <span>{g.items.length}건</span>
+                </h3>
+                {g.items.map((entry) => (
+                  <AnalysisEntry entry={entry} />
+                ))}
+              </section>
             ))}
+            {!displayGroups.length && (
+              <p class="analysis-empty">
+                지금 지도에 놓을 수 있는 발언이 없습니다.{" "}
+                <a href="#unplotted">좌표 밖 발언 보기 ↓</a>
+              </p>
+            )}
           </section>
-        ))}
-        <p class="analysis-empty" data-chart-empty hidden={plotted > 0}>
-          두 축을 모두 판단할 수 있는 발언이 없습니다.
-          <a href="#unplotted">좌표 밖 발언 보기 ↓</a>
-        </p>
-      </section>
-    </section>
-    <section class="analysis-section" id="unplotted">
-      <header>
-        <h2>한 축만 판단한 발언</h2>
-        <span>
-          <b data-single-count>{openOnly.length + outlookOnly.length}</b>건
-        </span>
-      </header>
-      <div class="single-grid">
-        {buckets.map((b) => (
-          <section class="analysis-bucket" data-bucket={b.key}>
-            <h3>
-              {b.title}
-              <span>
-                <b data-bucket-count>{b.items.length}</b>건
-              </span>
-            </h3>
-            {b.items.map((entry) => (
-              <AnalysisEntry entry={entry} />
+        </section>
+        <section class="analysis-method axis-method" id="reading">
+          <header>
+            <h2>축을 정한 근거</h2>
+            <span>
+              <time datetime={edition.createdAt}>
+                {editionDate(edition.createdAt)}
+              </time>{" "}
+              · 기준 발언 {edition.quoteCount}건
+            </span>
+          </header>
+          <p class="method-intro">{edition.method.summary}</p>
+          <details class="method-notes">
+            <summary>선정 과정과 다른 해석</summary>
+            <dl>
+              <dt>축을 찾는 과정</dt>
+              <dd>
+                AI 에이전트들이 원문을 독립적으로 읽고 발언에 나타나는 주제와
+                차이를 기록합니다. 이를 비교해 축을 제안하고, 별도 에이전트가
+                경계 사례와 반례로 그 구분을 검토합니다.
+              </dd>
+              <dt>기준 판본</dt>
+              <dd>{edition.id}</dd>
+              <dt>서로 다른 근거 묶음</dt>
+              <dd>{edition.method.dependenceGroups}개</dd>
+              <dt>이전 판본과의 차이</dt>
+              <dd>{edition.method.changeSummary}</dd>
+              <dt>다른 해석</dt>
+              <dd>{edition.method.rivalReading}</dd>
+              <dt>해석 범위</dt>
+              <dd>{edition.method.limitations}</dd>
+              <dt>점수 읽기</dt>
+              <dd>
+                각 축은 −2에서 +2까지입니다. 0은 원문에 양쪽 근거가 함께 있거나
+                발언이 이 판본에서 정한 중간 기준을 충족할 때 부여합니다. 판단할
+                근거가 부족한 축은 비워 둡니다.
+              </dd>
+            </dl>
+          </details>
+          <div class="criteria-grid">
+            {axes.map((a, i) => (
+              <details class="criterion" id={"criterion-" + a.id} open>
+                <summary>
+                  <span class="axis-letter">{i === 0 ? "X" : "Y"}</span>
+                  <strong>{a.title}</strong>
+                  <span class="criterion-chevron" aria-hidden="true">
+                    ⌄
+                  </span>
+                </summary>
+                <div class="criterion-body">
+                  <p class="axis-question">{a.question}</p>
+                  <dl>
+                    <dt>−2 · {a.low}</dt>
+                    <dd>{a.lowRule}</dd>
+                    <dt>+2 · {a.high}</dt>
+                    <dd>{a.highRule}</dd>
+                    <dt>판단 경계</dt>
+                    <dd>{a.boundary}</dd>
+                    <dt>제외 기준</dt>
+                    <dd>{a.exclusions}</dd>
+                  </dl>
+                  <div class="representatives">
+                    {repRoles.map((role) => {
+                      const reps = a.representatives[role].flatMap(
+                        (id) => live.get(id) ?? [],
+                      );
+                      return (
+                        reps.length > 0 && (
+                          <div data-representative-role={role}>
+                            <h4>{roleLabels[role]}</h4>
+                            <ul>
+                              {reps.map((q) => (
+                                <li>
+                                  <a href={"#quote-" + q.id}>
+                                    <b>{profile(q.person).name}</b> {q.ko}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )
+                      );
+                    })}
+                  </div>
+                </div>
+              </details>
             ))}
-            <p class="analysis-empty" hidden={b.items.length > 0}>
-              해당 발언이 없습니다.
-            </p>
-          </section>
-        ))}
-      </div>
-    </section>
-    <section class="analysis-section analysis-neither" data-bucket="neither">
-      <header>
-        <h2>두 축 모두 근거가 부족한 발언</h2>
-        <span>
-          <b data-bucket-count>{insufficient.length}</b>건
-        </span>
-      </header>
-      {insufficient.map((entry) => (
-        <AnalysisEntry entry={entry} />
-      ))}
-      <p class="analysis-empty" hidden={insufficient.length > 0}>
-        해당 발언이 없습니다.
+          </div>
+        </section>
+        <section
+          class="analysis-section analysis-neither"
+          id="unplotted"
+          data-bucket="unknown"
+        >
+          <header>
+            <h2>축을 판단할 근거가 부족한 발언</h2>
+            <span>{unknown.length}건</span>
+          </header>
+          {unknown.map((entry) => (
+            <AnalysisEntry entry={entry} />
+          ))}
+          {!unknown.length && (
+            <p class="analysis-empty">해당 발언이 없습니다.</p>
+          )}
+        </section>
+      </>
+    )}
+    {!edition && (
+      <p class="analysis-empty">
+        공개할 분석 축을 검토하고 있습니다. 현재 공개된 분석 <b data-total>0</b>
+        건
       </p>
-    </section>
-    <section class="analysis-method" id="reading">
-      <h2>분석 기준</h2>
-      <dl>
-        <dt>가로축</dt>
-        <dd>
-          AI 개발, 공개, 접근·사용에 더 강한 통제를 지지할수록 −2, 더 넓은
-          개방을 지지할수록 +2에 가깝습니다.
-        </dd>
-        <dt>세로축</dt>
-        <dd>
-          AI가 인간과 사회에 미칠 영향을 비관적으로 볼수록 −2, 낙관적으로 볼수록
-          +2에 가깝습니다.
-        </dd>
-        <dt>0과 근거 부족</dt>
-        <dd>
-          0은 발언에서 양쪽 입장을 명시적으로 저울질한 경우입니다. 한쪽 축의
-          근거가 부족하면 그 축의 점수를 비워 두고 좌표도 밖에 표시합니다.
-        </dd>
-        <dt>판단 단위</dt>
-        <dd>
-          인용문과 당시 맥락을 기준으로 발언마다 판단합니다. 같은 사람도 발언
-          시점과 주제에 따라 다른 위치에 놓일 수 있습니다.
-        </dd>
-      </dl>
-    </section>
-  </div>
+    )}
+    {pendingQuotes.length > 0 && (
+      <section class="analysis-section pending-section">
+        <header>
+          <h2>분석 대기 중인 발언</h2>
+          <span>{pendingQuotes.length}건</span>
+        </header>
+        <ul>
+          {pendingQuotes.map((q) => (
+            <li id={"quote-" + q.id}>
+              <a href={path("quotes/" + q.id + "/")}>
+                <b>{profile(q.person).name}</b> {q.ko}{" "}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
 </Layout>
 <script>
   import { initAnalysis } from "../../lib/analysis-ui";
