@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-9e026196b8b5",
+  "quoteDigest": "7090eedc670d6b1d20a85acaea81d52c998fa648a01347d781fb78319f8d8e7c",
+  "evidenceDigest": "46b3e889598ec595ad94f2d779739872f49bf71e846026a1af775fdc804cef1f",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T18:01:06.311018+00:00",
+  "familyId": "family-2c747aabd793006f",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "이미 확정된 직원 지분에 관한 발언이어서 AI가 세계를 얼마나 정확히 재현하는지, 환경에 어떤 행동을 하거나 그 결과를 예측할 수 있는지는 판단할 근거가 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "퇴직 합의서에 서명하지 않아도 회사가 이미 확정된 지분을 회수하지 않겠다는 말이다. 합의서 서명 여부는 직원 지분에 관한 사안이며, AI 개발·공개 조건이나 AI의 행동·동기에 대한 개입은 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "joy-buolamwini-d83ba58fb2eb",
+    "quoteDigest": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763",
+    "reason": "두 발언 모두 AI 기업이 개인의 권리를 어떻게 다뤄야 하는지에 관한 것이다. 올트먼은 퇴직자의 확정 지분을 회수하지 않겠다는 회사 방침을 밝혔고, 부올람위니는 기업이 개인 데이터를 AI 학습에 무상으로 이용해서는 안 된다고 주장했다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/1791936857594581428",
+    "fetchedUrl": "https://x.com/sama/status/1791936857594581428",
+    "checkedAt": "2026-12-04T18:00:55.905550+00:00",
+    "sha256": "f417e48ddf4f435b16fffd9b408db80af79c6feaee943b3653bc1278fc80415c",
+    "reviewHash": "6b92ba7497b84052e1beb95831ea31f5395b044cd2074e8502a7208bd45a57c1",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "1cc013b3df5254ec0f35ba3fd50e62844da6aae4c22f24388fdbb37c13cc04ef",
+      "outputHash": "4edb2fee49152ad80eda40fbeadf45886a6791d1ca3830e5a3bfde0d82fb111c",
+      "decision": "proposed",
+      "reason": "올트먼은 퇴직자의 확정 지분에 관한 회사 방침을 밝혔다. 이 발언으로는 AI가 세계를 재현하거나 세계와 상호작용하는 능력, 또는 AI를 통제하는 방식에 대한 입장을 판단할 수 없다."
+    },
+    "review": {
+      "inputHash": "ca5ad504b5c85d260013ecdc1afc87ac86b76bc2e83268b4793340dc15f4b564",
+      "outputHash": "aeb4c874e80ea7e1fdb58c788de2237d0f227d39ffd866e2edad48ef80b4b4e5",
+      "decision": "approved",
+      "reason": "퇴직 합의서에 서명하지 않아도 확정된 지분을 회수하지 않겠다는 발언이다. AI의 세계 재현이나 환경과의 상호작용, 개발·공개 조건이나 행동·동기에 대한 개입을 판단할 근거는 없다. 부올람위니의 발언과는 AI 기업이 개인의 권리를 어떻게 다루는지라는 공통점이 있으며, 확정 지분과 학습용 개인 데이터라는 차이도 정확히 짚었다."
+    }
+  },
+  "placementDigest": "1092a303e3fa62048659e775593e476b33cbe1c267677c73cddee776139eda22"
+}

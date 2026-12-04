@@ -1,0 +1,64 @@
+{
+  "quoteId": "sam-altman-2aa50be4e80a",
+  "quoteDigest": "9f36216b5e9077556cfe3a6c16797d881592b3ab22a273cd404bbe25714ff7c8",
+  "evidenceDigest": "2631f4b4a78bba482cf01e8841e236fc4a23080eb41077b8cca8b94a3a99072f",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-04T18:00:05.655752+00:00",
+  "familyId": "g41",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "챗GPT 출시 이후 AI가 크게 발전했다고 평가했지만, 세계를 얼마나 충실하게 재현하거나 환경과 어떻게 상호작용하는지는 설명하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -1,
+      "rationale": "인간이 통제권을 유지하도록 한도를 두고 개발을 계속하자고 했다. 어떤 능력에 상한을 둘지, 개발 속도나 공개 조건을 어떻게 정할지는 밝히지 않았다.",
+      "excerpt": "proceed with some limits that ensure people remain in control.",
+      "sourceUrl": "https://x.com/sama/status/2127481816756216165",
+      "locator": "X status 2127481816756216165"
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-f8bd4ac9b82f",
+    "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "reason": "두 발언 모두 AI 개발이 진행되는 방식에 제약을 두자고 한다. 올트먼은 인간의 통제권 유지라는 목적을 밝히고, 아모데이는 모델의 능력을 높이는 속도를 늦추라는 구체적인 조치를 요구한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2127481816756216165",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2127481816756216165&token=1&lang=en",
+    "checkedAt": "2026-12-04T17:59:46.365203+00:00",
+    "sha256": "cf8774c0abcb1b41cb39005543c8119fd09a9069a47dafb039f5a7244fdc2737",
+    "reviewHash": "cf8774c0abcb1b41cb39005543c8119fd09a9069a47dafb039f5a7244fdc2737",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "X status 2127481816756216165",
+        "excerptHash": "8c086728f4c6080d225d9a75d5a65f239ef268e1762ba42c4e7034ba5ee02e68",
+        "offset": 8,
+        "speakerId": "sam-altman",
+        "checkedAt": "2026-12-04T17:59:46.365203+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "1f5694d52d2f7e24faa5b4f0243ed7564365f9ea55523f0df2ee0bdaf34bf894",
+      "outputHash": "02667eb1e30a208dc9ce750cc1c81b85794a97827acb4142818615565dcc763d",
+      "decision": "proposed",
+      "reason": "인간이 통제권을 유지할 수 있는 범위에서 개발을 이어가자는 제안이며, 그 한도의 구체적인 내용은 제시하지 않았다."
+    },
+    "review": {
+      "inputHash": "4b807e47c4e672dee5ad8b129fae6d878f94622fb296a52bd7173a53890eed93",
+      "outputHash": "f34aab5c9ed28a9d0934682be986db48ecb95cda217b620c919306edf59916a7",
+      "decision": "approved",
+      "reason": "원문은 인간이 통제권을 유지할 수 있도록 한도를 두고 AI 개발을 이어가자고 한다. 한도의 내용과 세계를 다루는 능력은 밝히지 않았다. 모델의 능력을 높이는 속도를 늦추자는 아모데이의 제안과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "5784a854b146fd970d254bdb9139c01f1cd35fd6d4502167f702062f4e048557"
+}
