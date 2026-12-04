@@ -302,5 +302,22 @@
     "ko": "우리는 아주 많은 AI가 간혹 나타나는 악의적 행위자들을 막기 위해 움직일 가능성이 훨씬 더 크다고 봅니다.",
     "context": "2016년 4월 27일 와이어드가 보도한 오픈AI 창립 취재 기사에서 샘 올트먼은 AI 기술을 누구나 쓸 수 있다면 악의적인 초지능이 등장하더라도 그 위협이 줄어들 것이라는 전망을 설명했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "But again, if you look at something like Veo, our video generation model, it can model liquids quite well, surprisingly well.",
+    "date": "2025-07-23",
+    "dateKind": "publication",
+    "url": "https://lexfridman.com/demis-hassabis-2-transcript/",
+    "source": "렉스 프리드먼 팟캐스트 475회 공식 전사",
+    "sharedUrl": "https://x.com/lexfridman/status/1948097403057320093",
+    "sharedDate": "2025-07-23",
+    "sharedLabel": "진행자 렉스 프리드먼의 X 공유 게시물",
+    "video": "https://youtube.com/watch?v=-HzgcbRXUK8&t=27",
+    "seconds": 27,
+    "id": "demis-hassabis-42c47260caff",
+    "ko": "하지만 다시 말해, 저희 영상 생성 모델인 Veo 같은 걸 보면 액체를 꽤 잘 모델링할 수 있습니다. 놀라울 정도로 잘요.",
+    "context": "2025년 7월 23일 공개된 렉스 프리드먼 팟캐스트 475회에서 구글 딥마인드 CEO 데미스 허사비스는 유체 역학 계산이 어렵다는 이야기를 하던 중 Veo를 예로 들었다. 그는 투명한 액체가 유압 프레스에 눌려 빠져나오는 생성 영상 장면을 언급했다.",
+    "topic": "세계 모델"
   }
 ]
