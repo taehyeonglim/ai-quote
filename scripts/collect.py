@@ -55,8 +55,22 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         href = dict(attrs).get('href') or ''
-        if tag == 'a' and (urlsplit(href).hostname or '').removeprefix('www.') in SOCIAL:
+        if tag == 'a' and is_social_post(href):
             self.urls.append(href)
+
+
+def is_social_post(url):
+    parsed = urlsplit(url)
+    host = (parsed.hostname or '').removeprefix('www.')
+    if host not in SOCIAL:
+        return False
+    if host == 'redd.it':
+        return bool(re.fullmatch(r'/[a-zA-Z0-9]+/?', parsed.path))
+    if host == 'reddit.com':
+        return '/comments/' in parsed.path
+    if host.startswith('threads.'):
+        return '/post/' in parsed.path or parsed.path.startswith('/t/')
+    return bool(re.search(r'/status/\d+(?:/|$)', parsed.path))
 
 
 def feed(name, url):
@@ -64,7 +78,10 @@ def feed(name, url):
     for item in ElementTree.fromstring(read(url)).findall('./channel/item')[:50]:
         title, url = item.findtext('title', ''), item.findtext('link', '')
         body = ' '.join((item.findtext('description', ''), item.findtext('{http://purl.org/rss/1.0/modules/content/}encoded', '')))
-        found = [p['name'] for p in PEOPLE if p['english'].casefold() in unescape(title + ' ' + body).casefold()]
+        # Guest names appear in the episode title. Its extensive show notes often
+        # mention other researchers who did not participate in the interview.
+        attribution = title if name == 'Lex Fridman' else unescape(title + ' ' + body)
+        found = [p['name'] for p in PEOPLE if p['english'].casefold() in attribution.casefold()]
         if found and normalized(url) and AI_TERMS.search(title + " " + body):
             links = Links()
             links.feed(body)
@@ -129,21 +146,19 @@ def main():
                 failures.append(name)
     if len(failures) == len(jobs):
         raise SystemExit('All sources failed')
-    published = json.loads((ROOT / 'src/data/quotes.json').read_text())
-    reviewed = {normalized(q[field]) for q in published for field in ('url', 'sharedUrl')}
-    known = {} if args.dry_run else known_issues()
+    # One interview can contain multiple distinct statements. The editor
+    # deduplicates utterances; the collector deduplicates discovery issues.
+    known = known_issues()
     created = updated = 0
     for key, item in candidates.items():
-        if key in reviewed:
-            continue
         existing = known.get(key)
         if existing:
-            if existing['state'] == 'closed':
-                continue
             missing = [s for s in sorted(item['sources']) if s not in existing['body']]
             if missing:
                 body = existing['body'] + '\n\n추가 발견 경로\n' + '\n'.join('- ' + s for s in missing)
-                gh('--method', 'PATCH', 'repos/' + REPO + '/issues/' + str(existing['number']), data={'body': body})
+                if not args.dry_run:
+                    endpoint = 'repos/' + REPO + '/issues/' + str(existing['number'])
+                    gh('--method', 'PATCH', endpoint, data={'body': body, 'state': 'open'})
                 updated += 1
         elif created < 12:
             body = (f'<!-- candidate: {key} -->\n### 게시물 URL\n\n{item["url"]}\n\n### 인물\n\n'

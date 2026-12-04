@@ -766,6 +766,31 @@ select option {
   letter-spacing: -0.065em;
   max-width: 950px;
 }
+.review-label,
+.review-links {
+  color: #f1d79e;
+  font-size: 13px;
+}
+.review-notice {
+  border-left: 3px solid #e3b665;
+  background: #211d15;
+  margin: 20px 0;
+  padding: 16px 20px;
+}
+.review-notice h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.review-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .detailmeta {
   gap: 20px;
   margin: 22px 0 35px;

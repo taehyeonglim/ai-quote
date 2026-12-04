@@ -1,0 +1,38 @@
+name: Editorial check
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: editorial-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Verify editorial records
+    if: startsWith(github.head_ref, 'editorial/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check changed paths using the base branch program
+        run: |
+          git cat-file -e "$HEAD^{commit}"
+          node scripts/check-editorial.mjs --paths "$BASE" "$HEAD"
+          git checkout --detach "$HEAD"
+      - run: npm ci
+      - run: npm run build
+      - name: Check evidence, rendered quotations and sharing metadata
+        run: node scripts/check-editorial.mjs --pr "$BASE" "$HEAD"

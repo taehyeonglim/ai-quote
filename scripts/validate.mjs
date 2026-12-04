@@ -37,7 +37,15 @@ for (const q of quotes) {
     assert.match(q[key], /^\d{4}-\d\d-\d\d$/);
     assert.equal(new Date(q[key]).toISOString().slice(0, 10), q[key]);
   }
-  for (const url of [q.url, q.sharedUrl, q.video].filter(Boolean))
+  if (q.status !== undefined)
+    assert(
+      ["published", "rechecking", "withdrawn"].includes(q.status),
+      q.id + " status",
+    );
+  if (q.status === "rechecking" || q.status === "withdrawn") {
+    assert(q.reviewNote?.trim() && q.reviewUrl?.trim(), q.id + " review");
+  }
+  for (const url of [q.url, q.sharedUrl, q.video, q.reviewUrl].filter(Boolean))
     assert.equal(new URL(url).protocol, "https:");
   if (q.seconds !== undefined)
     assert.equal(new URL(q.video).searchParams.get("t"), q.seconds + "s");

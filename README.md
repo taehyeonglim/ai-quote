@@ -1,13 +1,41 @@
 # AI Quote
 
-[인공지능 발언 아카이브](https://taehyeonglim.github.io/ai-quote/). AI 연구자와 기업가의 발언을 한국어 번역, 원문, 원본 영상, 소셜 공유 기록으로 읽을 수 있습니다.
+[AI Quote](https://taehyeonglim.github.io/ai-quote/)는 AI 연구자와 기업가의 발언을 한국어 번역, 영어 원문, 당시 상황, 원자료와 실제 공유 게시물로 소개합니다. 데이터와 편집 이력은 이 저장소에서 관리합니다.
 
-## 실행과 배포
+## 편집 과정
 
-Node.js 24와 npm을 사용합니다. `npm ci` 후 `npm run dev`로 개발 서버를 실행합니다. `npm run build`는 자료를 검증하고 Pages 하위 경로에 맞춰 정적 페이지를 생성합니다. main에 병합하면 GitHub Actions가 배포합니다.
+1. GitHub Actions가 매일 오전 6시 23분(한국 시간)에 Lex Fridman·BBC·Guardian 피드와 Hacker News 검색에서 [후보 이슈](https://github.com/taehyeonglim/ai-quote/issues?q=label%3Acandidate)를 모읍니다. [제보 양식](https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml)으로 X·Threads·Reddit 등의 게시물도 추가할 수 있습니다.
+2. Mac의 조사 에이전트가 실제 화자와 인용할 영어 문구, 당시의 날짜와 공유 날짜, 원자료 위치를 찾습니다. 독립 검증 에이전트는 출처를 다시 열어 화자·문구·날짜·공유 경로·영상 시점을 각각 판정합니다. 당사자 게시물은 원문과 공유 기록 두 역할을 할 수 있습니다.
+3. 한국어 편집 에이전트가 번역과 맥락을 작성합니다. 최종 감수 에이전트가 원문과 대조해 조건, 부정, 수치와 상대 날짜를 확인합니다. 감수에서 수정을 요청하면 한 번 고쳐 다시 검토합니다.
+4. 통과한 발언의 변경안은 [편집 PR](https://github.com/taehyeonglim/ai-quote/pulls?q=is%3Apr+%22%5B편집%5D%22)에 올라갑니다. PR 검사는 변경 파일 범위, 자료 구조, 발언과 증거 기록의 해시, 실제 렌더링을 검사합니다. 로컬 게시 프로세스는 검사된 커밋을 병합하고 Pages의 배포 커밋과 상세 페이지 내용을 확인합니다.
 
-## 편집
+원문에 접근할 수 없는 신규 후보는 보류합니다. 기존 발언은 출처 재확인 상태로 표시할 수 있습니다. 적극적인 반증으로 오인용이 확인되면 기존 주소에 정정 안내를 게시합니다. 접근 실패만으로 발언을 철회하지 않습니다.
 
-후보는 [GitHub Issues](https://github.com/taehyeonglim/ai-quote/issues?q=label%3Acandidate)에서 검토합니다. 글이나 영상을 직접 확인하고 발언 원문, 번역, 맥락, 날짜의 성격, 실제 공유 링크를 `src/data/quotes.json`에 추가하세요. 영상에서 해당 문장이나 답변의 시작 시점을 확인했으면 초 단위 값과 같은 시점의 URL을 넣습니다. 병합한 변경에 해당 후보 이슈를 연결해 닫습니다. 사진별 저작자와 라이선스는 사이트 안내 페이지에 있습니다.
+## Mac 운영
 
-매일 한국 시간 오전 6시 23분에 공개 RSS와 최근 7일간 Hacker News 검색을 조회합니다. 새 검토 이슈는 실행당 최대 12건을 만들고 기존 URL은 재사용합니다. X·Threads·Reddit 링크는 공개 자료에 포함된 주소나 제보를 통해 수집합니다. 로컬 점검은 `python3 scripts/collect.py --dry-run`으로 실행합니다.
+Python 3.12 이상, Node.js 24 이상, Git, GitHub CLI와 Codex CLI를 사용합니다. 편집 세션은 로그인한 로컬 Codex로 실행합니다. GitHub 인증은 오케스트레이터가 PR 작성·병합과 배포 확인에 사용합니다.
+
+| 명령 | 용도 |
+|---|---|
+| `python3 -m harness.cli doctor` | 무인 실행에 필요한 프로그램, 인증, 저장소 접근 점검 |
+| `python3 -m harness.cli run --dry-run` | 후보 처리 결과 미리보기 |
+| `python3 -m harness.cli run --issue 6` | 지정한 이슈 처리 |
+| `python3 -m harness.cli audit --all` | 기존 발언 전체 점검 |
+| `python3 -m harness.cli status --json` | 작업별 판정과 게시 기록 확인 |
+| `python3 -m harness.cli retry KEY` | 상태 목록의 작업 키로 재시도 |
+| `python3 -m harness.cli install` | 로그인·시간별 실행 설치 |
+| `python3 -m harness.cli uninstall` | 시간별 실행 해제 |
+
+대기열과 작업 기록은 `~/Library/Application Support/ai-quote-harness`에 보관합니다. 후보 조사 한도는 한국 날짜 기준 하루 6건입니다. Mac을 켜고 로그인하면 대기 중인 작업을 이어갑니다. 이미 끝난 전수 점검을 새 근거로 다시 실행하려면 `audit --all --refresh`, 한 건만 새로 조사하려면 `retry KEY --fresh`를 사용하세요. 하네스 프로그램을 업데이트한 뒤에는 `install`을 다시 실행해 예약 작업의 독립 체크아웃을 갱신합니다. 이슈나 PR이 대기 중일 때는 해당 이슈의 보류 사유와 `status`의 최근 오류를 함께 확인하세요.
+
+## 사이트와 테스트
+
+`npm ci` 후 `npm run dev`로 개발 서버를 시작합니다. `npm run build`는 데이터를 검사하고 GitHub Pages의 `/ai-quote/` 경로에 맞춰 사이트를 생성합니다.
+
+```sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+npm run build
+node --test tests/*.test.mjs
+```
+
+공개 데이터는 `src/data/quotes.json`, 발언별 검증 기록은 `editorial/evidence/`에 있습니다. 검증 기록에서 출처 URL, 조회 시각, 위치와 판정 근거를 확인할 수 있습니다. 사진 저작자와 라이선스는 [사이트 안내](https://taehyeonglim.github.io/ai-quote/about/)에 표시합니다.

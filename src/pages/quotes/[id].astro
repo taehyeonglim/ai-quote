@@ -2,99 +2,148 @@
 import Layout from "../../components/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import {
-  quotes,
+  allQuotes,
   profile,
   path,
   displayDate,
   timecode,
 } from "../../data/archive";
 export function getStaticPaths() {
-  return quotes.map((q) => ({ params: { id: q.id }, props: { q } }));
+  return allQuotes.map((q) => ({ params: { id: q.id }, props: { q } }));
 }
 const { q } = Astro.props;
 const p = profile(q.person);
+const withdrawn = q.status === "withdrawn";
+const rechecking = q.status === "rechecking";
+const notice = withdrawn ? "발언 정정 안내" : "출처 재확인 중";
+const title = withdrawn
+  ? p.name + " 발언 정정 안내"
+  : (rechecking ? "출처 재확인 중 · " : "") + p.name + " “" + q.ko + "”";
+const evidence = import.meta.glob<{ checkedAt?: string }>(
+  "../../../editorial/evidence/*.json",
+  { import: "default", eager: true },
+);
+const reviewedAt =
+  evidence["../../../editorial/evidence/" + q.id + ".json"]?.checkedAt;
+const reviewedDay = reviewedAt?.slice(0, 10);
 ---
 
 <Layout
-  title={p.name + " “" + q.ko + "” · AI Quote"}
-  description={q.context}
+  title={title + " · AI Quote"}
+  description={
+    withdrawn || rechecking ? notice + " · " + q.reviewNote : q.context
+  }
   photo={p.id}
   active="archive"
 >
   <a class="crumb" href={path("archive/")}>
     ← 발언 아카이브
   </a>
-  <article class="detail">
+  <article class="detail" data-status={q.status || "published"}>
     <div class="kicker">
       <i></i> QUOTE RECORD <span class="slash">/</span> {q.topic}
     </div>
-    <div class="bigmark" aria-hidden="true">
-      “
-    </div>
-    <h1>{q.ko}</h1>
-    <div class="detailmeta">
-      <a class="personchip" href={path("people/" + p.id + "/")}>
-        <img src={path("portraits/" + p.id + ".webp")} alt="" />
-        <strong>{p.name}</strong>
-        <Icon name="right" size={13} />
-      </a>
-      <span>
-        {q.dateKind} <time datetime={q.date}>{displayDate(q.date)}</time>
-      </span>
-    </div>
-    <div class="detailgrid">
-      <div>
-        <section>
-          <h2>영어 원문</h2>
-          <blockquote lang="en">{q.en}</blockquote>
-        </section>
-        <section>
-          <h2>발언의 맥락</h2>
-          <p>{q.context}</p>
-        </section>
-      </div>
-      <aside>
-        <h2>근거 자료</h2>
-        {q.video && (
-          <a class="source" href={q.video}>
-            <Icon name="play" />
-            <span>
-              <b>원본 영상 보기</b>
-              <small>
-                {typeof q.seconds === "number"
-                  ? timecode(q.seconds) + "부터 재생"
-                  : "전체 연설"}
-              </small>
-            </span>
-            <Icon name="outside" size={15} />
+    {withdrawn && <h1>{notice}</h1>}
+    {(withdrawn || rechecking) && (
+      <section aria-label={notice} class="review-notice">
+        {rechecking && <h2>{notice}</h2>}
+        <p>{q.reviewNote}</p>
+        <div class="review-links">
+          <a href={q.reviewUrl}>
+            {withdrawn ? "정정 근거" : "재확인 대상 자료"} ↗
           </a>
-        )}
-        <a class="source" href={q.url}>
-          <Icon name="file" />
-          <span>
-            <b>{q.url === q.sharedUrl ? "당사자 원문 보기" : "원문 읽기"}</b>
-            <small>{q.source}</small>
-          </span>
-          <Icon name="outside" size={15} />
-        </a>
-        <div class="shareinfo">
-          <h3>소셜 게시 기록</h3>
-          <a class="source" href={q.sharedUrl}>
-            <Icon name="link" />
+          {reviewedDay && (
             <span>
-              <b>{q.sharedLabel}</b>
-              <small>게시일 {displayDate(q.sharedDate)}</small>
+              검토일{" "}
+              <time datetime={reviewedDay}>{displayDate(reviewedDay)}</time>
             </span>
-            <Icon name="outside" size={15} />
-          </a>
+          )}
         </div>
-        <button class="copy" type="button">
-          <Icon name="copy" size={15} />
-          <span aria-live="polite">발언 링크 복사</span>
-        </button>
-        <input class="copyurl" hidden readonly aria-label="복사할 발언 주소" />
-      </aside>
-    </div>
+      </section>
+    )}
+    {withdrawn && (
+      <a class="personchip" href={path("people/" + p.id + "/")}>
+        {p.name}의 발언 보기 <Icon name="right" size={13} />
+      </a>
+    )}
+    {!withdrawn && (
+      <>
+        <div class="bigmark" aria-hidden="true">
+          “
+        </div>
+        <h1>{q.ko}</h1>
+        <div class="detailmeta">
+          <a class="personchip" href={path("people/" + p.id + "/")}>
+            <img src={path("portraits/" + p.id + ".webp")} alt="" />
+            <strong>{p.name}</strong>
+            <Icon name="right" size={13} />
+          </a>
+          <span>
+            {q.dateKind} <time datetime={q.date}>{displayDate(q.date)}</time>
+          </span>
+        </div>
+        <div class="detailgrid">
+          <div>
+            <section>
+              <h2>영어 원문</h2>
+              <blockquote lang="en">{q.en}</blockquote>
+            </section>
+            <section>
+              <h2>발언의 맥락</h2>
+              <p>{q.context}</p>
+            </section>
+          </div>
+          <aside>
+            <h2>근거 자료</h2>
+            {q.video && (
+              <a class="source" href={q.video}>
+                <Icon name="play" />
+                <span>
+                  <b>원본 영상 보기</b>
+                  <small>
+                    {typeof q.seconds === "number"
+                      ? timecode(q.seconds) + "부터 재생"
+                      : "전체 연설"}
+                  </small>
+                </span>
+                <Icon name="outside" size={15} />
+              </a>
+            )}
+            <a class="source" href={q.url}>
+              <Icon name="file" />
+              <span>
+                <b>
+                  {q.url === q.sharedUrl ? "당사자 원문 보기" : "원문 읽기"}
+                </b>
+                <small>{q.source}</small>
+              </span>
+              <Icon name="outside" size={15} />
+            </a>
+            <div class="shareinfo">
+              <h3>소셜 게시 기록</h3>
+              <a class="source" href={q.sharedUrl}>
+                <Icon name="link" />
+                <span>
+                  <b>{q.sharedLabel}</b>
+                  <small>게시일 {displayDate(q.sharedDate)}</small>
+                </span>
+                <Icon name="outside" size={15} />
+              </a>
+            </div>
+            <button class="copy" type="button">
+              <Icon name="copy" size={15} />
+              <span aria-live="polite">발언 링크 복사</span>
+            </button>
+            <input
+              class="copyurl"
+              hidden
+              readonly
+              aria-label="복사할 발언 주소"
+            />
+          </aside>
+        </div>
+      </>
+    )}
   </article>
 </Layout>
 <script>

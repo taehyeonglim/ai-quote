@@ -1,7 +1,13 @@
 import people from "./people.json";
-import quotes from "./quotes.json";
-export { people, quotes };
-export type Quote = (typeof quotes)[number];
+import records from "./quotes.json";
+export { people };
+export type Quote = Omit<(typeof records)[number], "status"> & {
+  status?: "published" | "rechecking" | "withdrawn";
+  reviewNote?: string;
+  reviewUrl?: string;
+};
+export const allQuotes = records as Quote[];
+export const quotes = allQuotes.filter((q) => q.status !== "withdrawn");
 export type Person = (typeof people)[number];
 export const path = (suffix = "") =>
   import.meta.env.BASE_URL.replace(/\/$/, "") + "/" + suffix;

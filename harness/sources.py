@@ -1,0 +1,780 @@
+"""Read public, attributable evidence. The model never controls a browser or shell."""
+
+from __future__ import annotations
+
+import hashlib
+import http.client
+import ipaddress
+import json
+import re
+import socket
+import ssl
+import time
+import zlib
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from html import unescape
+from html.parser import HTMLParser
+from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit, urlunsplit
+
+MAX_BYTES = 4 * 1024 * 1024
+MAX_TEXT = 11000
+UA = "AIQuoteArchive/1.0 (+https://github.com/taehyeonglim/ai-quote)"
+TLS = ssl.create_default_context()
+VOID = set(
+    "area base br col embed hr img input link meta param source track wbr".split()
+)
+BLOCK = set("article div h1 h2 h3 li p section time tr".split())
+SKIP = set("aside nav footer script noscript style svg template".split())
+
+
+class Unavailable(ValueError):
+    """No attributable content could be retrieved."""
+
+
+def _destination(url):
+    if len(url) > 3000 or re.search(r"[\s\\\x00-\x1f\x7f]", url):
+        raise Unavailable("Invalid public URL")
+    parsed = urlsplit(url)
+    if (
+        parsed.scheme not in {"https", "http"}
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+    ):
+        raise Unavailable("Only public web addresses are supported")
+    port = 443 if parsed.scheme == "https" else 80
+    if parsed.port not in (None, port):
+        raise Unavailable("Nonstandard web port")
+    host = parsed.hostname.encode("idna").decode("ascii")
+    if host.lower().rstrip(".") == "localhost" or "%" in host:
+        raise Unavailable("Non-public hostname")
+    addresses = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    if not addresses:
+        raise Unavailable("No public address")
+    for info in addresses:
+        ip = ipaddress.ip_address(info[4][0])
+        if (
+            not ip.is_global
+            or ip.is_multicast
+            or (ip.version == 6 and (ip.sixtofour or ip.teredo))
+        ):
+            raise Unavailable("Non-public destination")
+    return parsed, host, port, addresses
+
+
+def _get(start):
+    """Pin a validated IP while preserving TLS hostname verification on each hop."""
+    url = start
+    deadline = time.monotonic() + 18
+    for _ in range(5):
+        parsed, host, port, addresses = _destination(url)
+        conn = (
+            http.client.HTTPSConnection(host, port, timeout=6, context=TLS)
+            if parsed.scheme == "https"
+            else http.client.HTTPConnection(host, port, timeout=6)
+        )
+
+        def connect(_addr, timeout, source_address=None):
+            error = None
+            for family, kind, proto, _, addr in addresses:
+                sock = socket.socket(family, kind, proto)
+                try:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError("Source request timed out")
+                    sock.settimeout(min(timeout, remaining))
+                    sock.connect(addr)
+                    return sock
+                except OSError as exc:
+                    error = exc
+                    sock.close()
+            raise error or Unavailable("No reachable address")
+
+        conn._create_connection = connect
+        try:
+            path = urlunsplit(
+                (
+                    "",
+                    "",
+                    quote(parsed.path or "/", safe="/%:@!$&'()*+,;=-._~"),
+                    parsed.query,
+                    "",
+                )
+            )
+            conn.request(
+                "GET",
+                path,
+                headers={
+                    "User-Agent": UA,
+                    "Accept-Encoding": "identity",
+                    "Connection": "close",
+                },
+            )
+            response = conn.getresponse()
+            if response.status in (301, 302, 303, 307, 308):
+                location = response.getheader("Location")
+                if not location:
+                    raise Unavailable("Redirect omitted its destination")
+                url = urljoin(url, location)
+                continue
+            if response.status != 200:
+                raise Unavailable(f"HTTP {response.status}")
+            encoding = response.getheader("Content-Encoding", "identity").lower()
+            if encoding not in ("", "identity", "gzip"):
+                raise Unavailable("Unsupported content encoding")
+            mime = response.headers.get_content_type()
+            if not (
+                mime.startswith("text/")
+                or "json" in mime
+                or mime in ("application/xhtml+xml", "application/xml")
+            ):
+                raise Unavailable("Unsupported content type: " + mime)
+            if int(response.getheader("Content-Length") or 0) > MAX_BYTES:
+                raise Unavailable("Source exceeds size limit")
+            body = bytearray()
+            while len(body) <= MAX_BYTES:
+                if time.monotonic() > deadline:
+                    raise TimeoutError("Source request timed out")
+                chunk = response.read1(min(MAX_BYTES + 1 - len(body), 65536))
+                if not chunk:
+                    break
+                body.extend(chunk)
+            if len(body) > MAX_BYTES:
+                raise Unavailable("Source exceeds size limit")
+            if encoding == "gzip":
+                inflater = zlib.decompressobj(zlib.MAX_WBITS | 16)
+                body = inflater.decompress(body, MAX_BYTES + 1)
+                if not inflater.eof or len(body) > MAX_BYTES:
+                    raise Unavailable("Compressed source exceeds limit or is truncated")
+            return url, bytes(body), response.headers.get_content_charset() or "utf-8"
+        finally:
+            conn.close()
+    raise Unavailable("Redirect limit reached")
+
+
+def _tidy(text):
+    return " ".join(text.split())
+
+
+@dataclass
+class Node:
+    tag: str
+    attrs: dict = field(default_factory=dict)
+    children: list = field(default_factory=list)
+
+    def nodes(self):
+        yield self
+        for child in self.children:
+            if isinstance(child, Node):
+                yield from child.nodes()
+
+    def content(self, raw=False):
+        if not raw and (
+            self.tag in SKIP
+            or "hidden" in self.attrs
+            or self.attrs.get("aria-hidden") == "true"
+        ):
+            return ""
+        parts = []
+        for child in self.children:
+            if isinstance(child, str):
+                parts.append(child)
+            else:
+                value = child.content(raw)
+                parts.append(
+                    (" " + value + " ")
+                    if child.tag in BLOCK or child.tag == "br"
+                    else value
+                )
+        return "".join(parts)
+
+
+class Page(HTMLParser):
+    def __init__(self, body):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("document")
+        self.stack = [self.root]
+        self.feed(body)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        node = Node(tag, dict(attrs))
+        self.stack[-1].children.append(node)
+        if tag not in VOID:
+            if len(self.stack) > 170:
+                raise Unavailable("HTML nesting limit reached")
+            self.stack.append(node)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                break
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+def _url_links(links, base):
+    result = []
+    for value in links:
+        if not isinstance(value, str) or not value.strip() or value.startswith("#"):
+            continue
+        try:
+            href = urljoin(base, unescape(value))
+            parsed = urlsplit(href)
+            if (
+                parsed.scheme in ("http", "https")
+                and parsed.hostname
+                and parsed.username is None
+                and len(href) <= 3000
+                and href not in result
+            ):
+                result.append(href)
+        except ValueError:
+            continue
+    return result
+
+
+def _focus(text, needle):
+    text = _tidy(text)
+    if len(text) <= MAX_TEXT:
+        return text
+    pos = text.casefold().find(_tidy(needle).casefold()) if needle else -1
+    if pos >= MAX_TEXT // 2:
+        start = max(0, pos - 3600)
+        return text[:700] + "\n[…]\n" + text[start : start + MAX_TEXT - 750]
+    return text[:MAX_TEXT]
+
+
+def _segments(nodes, host):
+    rows = []
+    if host == "lexfridman.com":
+        for node in nodes:
+            if "ts-segment" not in (node.attrs.get("class") or "").split():
+                continue
+            fields = {}
+            link = ""
+            for field_node in node.nodes():
+                for key in ("ts-text", "ts-name"):
+                    if key in (field_node.attrs.get("class") or "").split():
+                        fields[key] = _tidy(field_node.content())
+                if field_node.tag == "a":
+                    link = field_node.attrs.get("href") or ""
+            time_value = parse_qs(urlsplit(link).query).get("t", [""])[0].rstrip("s")
+            if time_value.isdigit() and fields.get("ts-text"):
+                rows.append(
+                    dict(
+                        seconds=int(time_value),
+                        speaker=fields.get("ts-name", ""),
+                        text=fields["ts-text"],
+                        video=link,
+                    )
+                )
+    if host == "elonmuskarchive.org":
+        for node in nodes:
+            if node.tag != "script":
+                continue
+            data = node.content(raw=True).strip()
+            if not (data.startswith("self.__next_f.push(") and "dialogue" in data):
+                continue
+            try:
+                payload = json.JSONDecoder().raw_decode(
+                    data[len("self.__next_f.push(") :]
+                )[0][1]
+                mark = '"dialogue":'
+                start = payload.index(mark) + len(mark)
+                dialogue = json.JSONDecoder().raw_decode(payload[start:])[0]
+            except (ValueError, KeyError, TypeError, IndexError):
+                continue
+            for turn in dialogue:
+                for para in turn.get("paras", []):
+                    words = para.get("words", [])
+                    if isinstance(para.get("t"), (int, float)) and isinstance(
+                        para.get("text"), str
+                    ):
+                        rows.append(
+                            dict(
+                                seconds=para["t"],
+                                speaker=turn.get("speaker", ""),
+                                text=para["text"],
+                                words=[
+                                    (w.get("w", ""), w.get("s"))
+                                    for w in words
+                                    if isinstance(w.get("s"), (int, float))
+                                ],
+                            )
+                        )
+    # Some Lex records omit the name on uninterrupted continuation paragraphs.
+    last = ""
+    for row in rows:
+        row["speaker"] = row["speaker"] or last
+        last = row["speaker"]
+    return rows
+
+
+def _select_segments(rows, needle, seconds):
+    if not rows:
+        return []
+    needle = _tidy(needle).casefold()
+    matches = [
+        i
+        for i, row in enumerate(rows)
+        if needle and needle in _tidy(row["text"]).casefold()
+    ]
+    if matches:
+        center = (
+            min(matches, key=lambda i: abs(rows[i]["seconds"] - seconds))
+            if seconds is not None
+            else matches[0]
+        )
+    elif seconds is not None:
+        center = min(range(len(rows)), key=lambda i: abs(rows[i]["seconds"] - seconds))
+    else:
+        center = 2
+    result = []
+    for row in rows[max(0, center - 2) : center + 4]:
+        seg = {k: v for k, v in row.items() if k != "words"}
+        # Word-level source timestamps can locate an excerpt inside a longer answer.
+        if needle and row.get("words"):
+            words = row["words"]
+            normalized = _tidy(" ".join(w for w, t in words)).casefold()
+            n = normalized.find(needle)
+            if n >= 0:
+                index = len(normalized[:n].split())
+                if index < len(words):
+                    seg["excerptSeconds"] = words[index][1]
+        result.append(seg)
+    return result
+
+
+def _html(body, url, needle, seconds):
+    doc = Page(body)
+    nodes = list(doc.root.nodes())
+    meta = {
+        n.attrs.get("property") or n.attrs.get("name"): n.attrs.get("content", "")
+        for n in nodes
+        if n.tag == "meta"
+    }
+
+    def first(tag):
+        return next((n for n in nodes if n.tag == tag), None)
+
+    title = (
+        meta.get("og:title") or _tidy(first("title").content())
+        if first("title")
+        else meta.get("og:title", "")
+    )
+    title = title or ""
+    article = first("article") or first("main") or first("body") or doc.root
+    content = _tidy(article.content())
+    wall = re.search(
+        r"just a moment|attention required|access denied|verify (?:you are|you.re) human|blocked by network security",
+        title,
+        re.I,
+    )
+    if wall or len(content) < 24:
+        raise Unavailable("Source returned an access screen or no readable article")
+    host = urlsplit(url).hostname.removeprefix("www.")
+    segments = _select_segments(_segments(nodes, host), needle, seconds)
+    date_node = next(
+        (
+            n
+            for n in article.nodes()
+            if n.tag == "time" and (n.attrs.get("datetime") or _tidy(n.content()))
+        ),
+        None,
+    )
+    published = (
+        (date_node.attrs.get("datetime") or _tidy(date_node.content()))
+        if date_node
+        else meta.get("article:published_time", "")
+    )
+    if not published:
+        stamp = next(
+            (
+                n.attrs.get("data-unix-time")
+                for n in nodes
+                if "posthaven-formatted-date" in (n.attrs.get("class") or "").split()
+            ),
+            None,
+        )
+        if stamp and re.fullmatch(r"\d{10}", stamp):
+            published = datetime.fromtimestamp(int(stamp), timezone.utc).isoformat()
+    links = _url_links(
+        (n.attrs.get("href") for n in article.nodes() if n.tag == "a"), url
+    )
+    header = [title, meta.get("author") or meta.get("article:author", ""), published]
+    snippet = _focus(content, needle)
+    if segments:
+        snippet = "\n".join(
+            f"[{r['seconds']}s] {r['speaker']}: {r['text']}" for r in segments
+        )
+    return dict(
+        title=title,
+        author=header[1],
+        publishedAt=published,
+        text="\n".join(filter(None, header + [snippet]))[:MAX_TEXT],
+        links=links[:120],
+        segments=segments,
+        locator="timestamped transcript" if segments else "article text",
+        intermediary=host == "elonmuskarchive.org",
+    )
+
+
+def _parse_json(raw):
+    obj = json.loads(raw)
+    if not isinstance(obj, dict):
+        raise Unavailable("Invalid structured document")
+    return obj
+
+
+def _x(raw, status_id):
+    item = _parse_json(raw)
+    if item.get("id_str") != status_id or not item.get("user", {}).get("screen_name"):
+        raise Unavailable("X returned no matching post")
+    user = item["user"]
+    note = item.get("note_tweet") or {}
+    body = unescape(note.get("text") or item.get("text", ""))
+    author = f"{user.get('name', '')} (@{user['screen_name']})"
+    article = item.get("article") or {}
+    title = article.get("title", "") or "X post by " + author
+    if article.get("preview_text"):
+        body += "\nArticle preview: " + unescape(article["preview_text"])
+    dates = item.get("created_at", "")
+    links = [
+        e.get("expanded_url") for e in (item.get("entities") or {}).get("urls", [])
+    ]
+    if note:
+        links.extend(
+            x.get("expanded_url") for x in (note.get("entities") or {}).get("urls", [])
+        )
+    if item.get("video"):
+        body += "\n[This post includes attached video.]"
+    return dict(
+        title=title,
+        author=author,
+        publishedAt=dates,
+        text="\n".join([title, author, dates, body]),
+        links=links,
+        locator="X status " + status_id,
+        segments=[],
+        intermediary=False,
+    )
+
+
+def _oembed(raw, url, provider):
+    item = _parse_json(raw)
+    if not item.get("html") or not item.get("author_name"):
+        raise Unavailable("Embed returned no attributable record")
+    nodes = list(Page(item["html"]).root.nodes())
+    body = next((n for n in nodes if n.tag == "blockquote"), None)
+    text = _tidy(body.content()) if body else ""
+    links = _url_links((n.attrs.get("href") for n in nodes if n.tag == "a"), url)
+    date = ""
+    if provider == "X":
+        for n in nodes:
+            if n.tag == "a" and re.fullmatch(
+                r"[A-Za-z]+ \d{1,2}, \d{4}", _tidy(n.content())
+            ):
+                date = (
+                    datetime.strptime(_tidy(n.content()), "%B %d, %Y")
+                    .date()
+                    .isoformat()
+                )
+    return dict(
+        title=unescape(item.get("title", "") or ""),
+        author=item["author_name"],
+        text=text,
+        publishedAt=date,
+        links=links,
+        locator=provider + " official embed",
+        segments=[],
+        intermediary=False,
+    )
+
+
+def _reddit_embed(raw, post_id):
+    page = Page(raw)
+    nodes = list(page.root.nodes())
+    title_node = next((n for n in nodes if n.attrs.get("id") == "embed-title"), None)
+    if title_node is None or f"/comments/{post_id}/" not in (
+        title_node.attrs.get("href") or ""
+    ):
+        raise Unavailable("Reddit embed has no matching submission")
+    title = _tidy(title_node.content())
+    author = next(
+        (
+            _tidy(n.content())
+            for n in nodes
+            if n.tag == "a" and "/user/" in (n.attrs.get("href") or "")
+        ),
+        "",
+    )
+    date = next(
+        (
+            n.attrs["ts"]
+            for n in nodes
+            if n.tag == "faceplate-timeago" and n.attrs.get("ts")
+        ),
+        "",
+    )
+    links = [n.attrs.get("href") for n in nodes if n.tag == "a"]
+    target = ""
+    for node in nodes:
+        encoded = node.attrs.get("data-faceplate-tracking-context")
+        if encoded:
+            post = json.loads(encoded).get("post", {})
+            if post.get("id") == "t3_" + post_id:
+                target = post.get("url") or ""
+                break
+    base = "https://www.reddit.com"
+    return dict(
+        title=title,
+        author=author,
+        publishedAt=date,
+        links=_url_links([target, *links], base),
+        text="\n".join(
+            filter(
+                None, [title, author, date, target, _tidy(page.root.content())[:5500]]
+            )
+        ),
+        locator="Reddit embedded submission " + post_id,
+        segments=[],
+        intermediary=False,
+    )
+
+
+def _reddit_json(raw, post_id):
+    parsed = json.loads(raw)
+    item = parsed[0]["data"]["children"][0]["data"]
+    if item.get("id") != post_id:
+        raise Unavailable("Reddit returned a different post")
+    date = datetime.fromtimestamp(item["created_utc"], timezone.utc).isoformat()
+    return dict(
+        title=item["title"],
+        author=item.get("author", ""),
+        publishedAt=date,
+        text="\n".join([item["title"], date, item.get("selftext", "")]),
+        links=[
+            item.get("url"),
+            *(re.findall(r"https?://[^\s<>\])]+", item.get("selftext", ""))),
+        ],
+        locator="Reddit submission " + post_id,
+        segments=[],
+        intermediary=False,
+    )
+
+
+def _hn(raw, post_id):
+    item = _parse_json(raw)
+    if str(item.get("id")) != post_id or item.get("deleted") or item.get("dead"):
+        raise Unavailable("HN returned no active matching item")
+    body = Page(item.get("text", "")).root
+    date = datetime.fromtimestamp(item["time"], timezone.utc).isoformat()
+    links = [
+        item.get("url"),
+        *(n.attrs.get("href") for n in body.nodes() if n.tag == "a"),
+    ]
+    return dict(
+        title=item.get("title", ""),
+        author=item.get("by", ""),
+        publishedAt=date,
+        text="\n".join(
+            filter(None, [item.get("title"), date, body.content(), item.get("url")])
+        ),
+        links=links,
+        locator="Hacker News item " + post_id,
+        segments=[],
+        intermediary=False,
+    )
+
+
+def _youtube_watch(raw, video_id):
+    # Restrict evidence to the video head and its own channel, never viewer comments.
+    head = raw.partition("</head>")[0]
+    nodes = list(Page(head).root.nodes())
+    meta = {
+        (
+            n.attrs.get("property") or n.attrs.get("itemprop") or n.attrs.get("name")
+        ): n.attrs.get("content", "")
+        for n in nodes
+        if n.tag == "meta"
+    }
+    canonical = next(
+        (
+            n.attrs.get("href", "")
+            for n in nodes
+            if n.tag == "link" and n.attrs.get("rel") == "canonical"
+        ),
+        "",
+    )
+    if (
+        parse_qs(urlsplit(canonical).query).get("v") != [video_id]
+        or not meta.get("og:title")
+        or not meta.get("datePublished")
+    ):
+        raise Unavailable("Watch page has no matching published video metadata")
+    match = re.search(r'"ownerChannelName":("(?:[^"\\]|\\.)*")', raw)
+    author = json.loads(match[1]) if match else ""
+    date = meta["datePublished"]
+    title = meta["og:title"]
+    return dict(
+        title=title,
+        author=author,
+        publishedAt=date,
+        text="\n".join(filter(None, [title, author, "Video published: " + date])),
+        links=[canonical],
+        locator="YouTube video metadata; no transcript or timestamp verification",
+        segments=[],
+        intermediary=False,
+    )
+
+
+def _youtube(raw):
+    item = _parse_json(raw)
+    if item.get("type") != "video" or not item.get("title"):
+        raise Unavailable("YouTube returned no video")
+    return dict(
+        title=item["title"],
+        author=item.get("author_name", ""),
+        publishedAt="",
+        text=item["title"] + "\nVideo channel: " + item.get("author_name", ""),
+        links=[item.get("author_url")],
+        locator="YouTube metadata only; no verified timestamp or transcript",
+        segments=[],
+        intermediary=False,
+    )
+
+
+def _requests(url, needle, seconds):
+    p = urlsplit(url)
+    host = (p.hostname or "").lower().removeprefix("www.")
+    if host in ("x.com", "twitter.com", "mobile.twitter.com") and (
+        m := re.fullmatch(r"/[A-Za-z0-9_]+/status/(\d+)(?:/.*)?", p.path)
+    ):
+        id = m[1]
+        yield (
+            "https://cdn.syndication.twimg.com/tweet-result?"
+            + urlencode(dict(id=id, token=1, lang="en")),
+            "X syndication",
+            lambda s, u: _x(s, id),
+        )
+        yield (
+            "https://publish.twitter.com/oembed?" + urlencode({"url": url}),
+            "X oEmbed",
+            lambda s, u: _oembed(s, url, "X"),
+        )
+        return
+    if (
+        host == "news.ycombinator.com"
+        and p.path == "/item"
+        and (id := parse_qs(p.query).get("id", [""])[0]).isdigit()
+    ):
+        yield (
+            "https://hacker-news.firebaseio.com/v0/item/" + id + ".json",
+            "HN Firebase",
+            lambda s, u: _hn(s, id),
+        )
+        return
+    if host == "reddit.com" and (
+        m := re.search(r"/comments/([a-z0-9]+)(?:/|$)", p.path)
+    ):
+        id = m[1]
+        yield (
+            "https://www.reddit.com/comments/" + id + ".json?limit=1&raw_json=1",
+            "Reddit JSON",
+            lambda s, u: _reddit_json(s, id),
+        )
+        yield (
+            "https://embed.reddit.com" + p.path,
+            "Reddit embedded post",
+            lambda s, u: _reddit_embed(s, id),
+        )
+        yield (
+            "https://www.reddit.com/oembed?" + urlencode({"url": url}),
+            "Reddit oEmbed",
+            lambda s, u: _oembed(s, url, "Reddit"),
+        )
+        return
+    if host in ("youtube.com", "youtu.be", "m.youtube.com"):
+        video = (
+            p.path.strip("/")
+            if host == "youtu.be"
+            else parse_qs(p.query).get("v", [""])[0]
+        )
+        if re.fullmatch(r"[a-zA-Z0-9_-]{11}", video):
+            yield (
+                "https://www.youtube.com/watch?" + urlencode({"v": video}),
+                "YouTube watch metadata",
+                lambda s, u: _youtube_watch(s, video),
+            )
+        yield (
+            "https://www.youtube.com/oembed?"
+            + urlencode({"url": url, "format": "json"}),
+            "YouTube oEmbed",
+            lambda s, u: _youtube(s),
+        )
+        return
+    yield url, "HTML", lambda s, u: _html(s, u, needle, seconds)
+
+
+def fetch_source(url, *, needle="", seconds=None):
+    """Return textual evidence separately from access outcomes; never synthesize source text."""
+    result = dict(
+        url=url,
+        retrievedUrl="",
+        via="",
+        status="inaccessible",
+        reason="",
+        title="",
+        author="",
+        publishedAt="",
+        text="",
+        links=[],
+        segments=[],
+        sha256="",
+        fetchedAt=datetime.now(timezone.utc).isoformat(),
+        intermediary=False,
+        locator="",
+    )
+    errors = []
+    try:
+        _destination(url)
+        for target, via, parse in _requests(url, needle, seconds):
+            result.update(via=via, retrievedUrl=target)
+            try:
+                final, body, charset = _get(target)
+                parsed = parse(body.decode(charset, errors="replace"), final)
+                parsed["links"] = _url_links(parsed["links"], url)[:120]
+                if not parsed["text"].strip():
+                    raise Unavailable("Empty source text")
+                result.update(
+                    parsed,
+                    retrievedUrl=final,
+                    status="ok",
+                    reason="",
+                    sha256=hashlib.sha256(body).hexdigest(),
+                )
+                return result
+            except (
+                ValueError,
+                TypeError,
+                KeyError,
+                IndexError,
+                OSError,
+                http.client.HTTPException,
+                LookupError,
+                zlib.error,
+            ) as err:
+                errors.append(via + ": " + str(err)[:200])
+    except (ValueError, OSError, TypeError) as err:
+        errors.append(str(err)[:200])
+    result["reason"] = "; ".join(errors) or "Unavailable source"
+    return result

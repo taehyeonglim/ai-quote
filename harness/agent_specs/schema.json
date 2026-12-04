@@ -1,0 +1,209 @@
+{
+  "research": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "found",
+          "hold",
+          "access_limited",
+          "misquoted"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      },
+      "person": {
+        "type": "string"
+      },
+      "en": {
+        "type": "string"
+      },
+      "date": {
+        "type": "string"
+      },
+      "dateKind": {
+        "type": "string"
+      },
+      "url": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "sharedUrl": {
+        "type": "string"
+      },
+      "sharedDate": {
+        "type": "string"
+      },
+      "sharedLabel": {
+        "type": "string"
+      },
+      "video": {
+        "type": "string"
+      },
+      "seconds": {
+        "type": "integer"
+      },
+      "corroboration": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "decision",
+      "reason",
+      "person",
+      "en",
+      "date",
+      "dateKind",
+      "url",
+      "source",
+      "sharedUrl",
+      "sharedDate",
+      "sharedLabel",
+      "video",
+      "seconds",
+      "corroboration"
+    ]
+  },
+  "verify": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "pass",
+          "conflict",
+          "hold",
+          "access_limited"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      },
+      "checks": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "wording": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "sharing": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          }
+        },
+        "required": [
+          "speaker",
+          "wording",
+          "date",
+          "sharing",
+          "timestamp"
+        ]
+      },
+      "location": {
+        "type": "string"
+      },
+      "proof": {
+        "type": "string"
+      },
+      "conflictProof": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision",
+      "reason",
+      "checks",
+      "location",
+      "proof",
+      "conflictProof"
+    ]
+  },
+  "edit": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ko": {
+        "type": "string"
+      },
+      "context": {
+        "type": "string"
+      },
+      "topic": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "ko",
+      "context",
+      "topic"
+    ]
+  },
+  "review": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "pass",
+          "revise",
+          "hold"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "decision",
+      "reason"
+    ]
+  }
+}

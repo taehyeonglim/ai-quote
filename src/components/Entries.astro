@@ -35,6 +35,9 @@ const { items } = Astro.props as { items: Quote[] };
             {profile(q.person).name}
             <i></i>
             {q.topic}
+            {q.status === "rechecking" && (
+              <span class="review-label">출처 재확인 중</span>
+            )}
           </div>
           <h3>{q.ko}</h3>
         </div>
