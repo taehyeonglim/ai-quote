@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-04T14:45:36.415978+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "얀 르쿤(@ylecun)은 2026-11-07에 자신의 2023-10-29 X 답글을 인용해 다시 공유했다. 두 날짜는 UTC 기준이다. 인용문은 원문에 그대로 나오며, ‘개방성은 AI 플랫폼이 인류의 모든 지식과 문화를 반영할 수 있게 하는 유일한 방법이다’로 옮길 수 있다. 바로 앞에서는 누구나 기여할 수 있도록 플랫폼을 오픈소스로 공개해야 한다고 주장하고, 바로 뒤에서는 위키백과처럼 여러 사람의 기여를 모아야 한다고 설명한다. X 페이지는 브라우징 도구에서 직접 열리지 않아 제공된 X 자료와 공개 미러에서 본문과 재공유 관계를 확인했다.",
+      "inputHash": "0cd86190d478be0cdc9be00ffb834dfe66fcb2e8a8c4fb467ff1c889c2cb2ae4",
+      "outputHash": "3b29c8164ba06b63e28c8447f5891225702f0a7df0583130c5a2539d17d796d1"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "얀 르쿤이 2023년 10월 29일(UTC) 맥스 테그마크에게 올린 X 답글에 인용문이 한 문장 그대로 나온다. 앞뒤 문장에서 르쿤은 누구나 기여할 수 있도록 AI 플랫폼을 오픈소스로 공개해야 한다고 설명한다. X 공식 신디케이션 데이터는 르쿤이 2026년 11월 7일(UTC) 올린 인용 게시물이 바로 그 답글을 가리킨다는 점을 확인해 준다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "e98024cb9a3c0a0ac018edd24fcfcbd3085de1320420c12580013f605666cde6",
+      "outputHash": "67ce5b61de5beacf6998afe00157c4da10760d45a9725135d7bebc0025ea7cb4"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "76b268b92ddae47fc3b45634fd6a45755eb4d9f57686261a22f9dd744426504a",
+      "outputHash": "e207809c2869df076301e3c9f446883706b8aa927abbe8a8df45f88efcda18cf"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 원문의 ‘유일한 방법’과 ‘인류의 지식과 문화 전체’라는 범위를 정확히 전달합니다. 문맥에 적힌 맥스 테그마크에게 보낸 답글, 위키백과에 빗댄 공개·기여 방식, 규제로 오픈소스 AI가 사라질 경우 소수 기업이 플랫폼을 장악하리라는 경고는 모두 제공 자료로 뒷받침됩니다. 두 게시일과 ‘3년 전’이라는 표현도 자료와 일치합니다.",
+      "inputHash": "a0f6be6e42d2d7ead908cf214c43a7a4f7110aec32bf2cd941248234756b70f4",
+      "outputHash": "dbe7eaeba5c640e15fe1e62da94aeee55f6b5cae6583fe6300c0e687b939c42f"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/1718670073391378694",
+      "fetchedUrl": "https://x.com/ylecun/status/1718670073391378694",
+      "checkedAt": "2026-12-04T14:45:04.832345+00:00",
+      "status": "ok",
+      "sha256": "620a1f7326efd2805e24b44f2cbb422f2bdf9351d8f6b2806c34d0f320275767",
+      "excerpt": "t everyone can contribute to them. Openness is the only way to make AI platforms reflect the entirety of human knowledge and culture. This requires that contributions t",
+      "locator": "원본 X 답글의 오픈소스 논의 문단(https://x.com/ylecun/status/1718670073391378694). 해당 답글을 공유한 X 인용 게시물(https://x.com/ylecun/status/2119184445987287449).",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Yann LeCun (@ylecun)",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2023-10-29T16:44:11.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/ylecun/status/2119184445987287449",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2119184445987287449&token=1&lang=en",
+      "checkedAt": "2026-12-04T14:45:04.832573+00:00",
+      "status": "ok",
+      "sha256": "b3912fe465585df08b5c83ca621d36fe8c4153c862b9344d52d9f0f1e7776612",
+      "excerpt": "X post by Yann LeCun (@ylecun) Yann LeCun (@ylecun) 2026-11-07T21:45:19.000Z Reminder from 3 years ago. X post by Yann LeCun (@ylecun)",
+      "locator": "X status 2119184445987287449",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Yann LeCun (@ylecun)",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2026-11-07T21:45:19.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.teapawt.org/ylecun/status/2119184445987287449",
+      "fetchedUrl": "https://www.teapawt.org/ylecun/status/2119184445987287449",
+      "checkedAt": "2026-12-04T14:45:04.832691+00:00",
+      "status": "ok",
+      "sha256": "8fa559909753bf66b48184c3510254c4b20d08db56224f3a7db6382c41fa7432",
+      "excerpt": "Yann LeCun (@ylecun) 2026-11-07T21:45:19Z Yann LeCun @ylecunNov 7 Reminder from 3 years ago. Yann LeCun @ylecun29 Oct 2023 Replying to @tegmark @RishiSunak @vonderleyen Altman, Hassabis, and Amodei are the ones doing mas",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Yann LeCun (@ylecun)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-11-07T21:45:19Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.teapawt.org/ylecun/status/1718670073391378694",
+      "fetchedUrl": "https://www.teapawt.org/ylecun/status/1718670073391378694",
+      "checkedAt": "2026-12-04T14:45:04.832807+00:00",
+      "status": "ok",
+      "sha256": "6d93e70c3fdd449054648dd90163a186b23dac5ddea4738015dd6b891c08613d",
+      "excerpt": "Yann LeCun (@ylecun) 2023-10-29T16:44:11Z Max Tegmark @tegmark29 Oct 2023 Yann, I'd love to hear you make arguments rather than acronyms. Thanks to @RishiSunak & @vonderleyen for realizing that AI xrisk arguments from Tu",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Yann LeCun (@ylecun)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2023-10-29T16:44:11Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-200016634064",
+  "decision": "verified",
+  "reason": "한국어 인용문은 원문의 ‘유일한 방법’과 ‘인류의 지식과 문화 전체’라는 범위를 정확히 전달합니다. 문맥에 적힌 맥스 테그마크에게 보낸 답글, 위키백과에 빗댄 공개·기여 방식, 규제로 오픈소스 AI가 사라질 경우 소수 기업이 플랫폼을 장악하리라는 경고는 모두 제공 자료로 뒷받침됩니다. 두 게시일과 ‘3년 전’이라는 표현도 자료와 일치합니다.",
+  "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4"
+}
