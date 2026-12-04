@@ -6,6 +6,7 @@ const {
   title = "AI Quote — 인공지능을 말한 사람들",
   description = "인공지능을 말한 사람들. 인터뷰, 연설, 소셜 게시물에서 발언의 원문과 맥락을 따라 읽는 아카이브.",
   photo = "elon-musk",
+  cardImage,
   active = "",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -31,9 +32,14 @@ const report =
     <meta property="og:url" content={canonical} />
     <meta
       property="og:image"
-      content={new URL(path("portraits/" + photo + ".webp"), Astro.site).href}
+      content={new URL(cardImage || path("portraits/" + photo + ".webp"), Astro.site).href}
     />
-    <meta name="twitter:card" content="summary" />
+    {cardImage && <>
+      <meta property="og:image:width" content="1080" />
+      <meta property="og:image:height" content="1350" />
+      <meta property="og:image:alt" content={title} />
+    </>}
+    <meta name="twitter:card" content={cardImage ? "summary_large_image" : "summary"} />
   </head>
   <body>
     <a class="skip" href="#main">

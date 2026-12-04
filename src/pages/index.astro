@@ -1,43 +1,84 @@
 ---
 import Layout from "../components/Layout.astro";
-import Hero from "../components/Hero.astro";
-import People from "../components/People.astro";
-import Entries from "../components/Entries.astro";
 import Icon from "../components/Icon.astro";
-import { quotes, people, latest, path } from "../data/archive";
+import ShareCard from "../components/ShareCard.astro";
+import { people } from "../data/archive";
+import { cardQuotes as cards } from "../data/card-records";
+const speakers = people.filter((p) => cards.some((q) => q.person === p.id));
 ---
 
 <Layout active="home">
-  <Hero />
-  <section class="homeblock">
-    <div class="sectionhead">
-      <div>
-        <div class="kicker">
-          <i></i> PEOPLE INDEX
-        </div>
-        <h2>
-          인물별 아카이브{" "}
-          <small>{String(people.length).padStart(2, "0")}</small>
-        </h2>
+  <header class="gallery-heading">
+    <h1>AI 발언 카드</h1>
+    <a href="https://taehyeonglim.github.io/cv/" class="gallery-credit">
+      제작 임태형 · 전주교육대학교 <Icon name="outside" size={13} />
+    </a>
+  </header>
+
+  {cards.length > 0 ? (
+    <>
+      <div class="gallery-toolbar">
+        <fieldset class="speaker-filter" hidden>
+          <legend class="sr">카드에 표시할 인물</legend>
+          <label>
+            <input type="radio" class="sr" name="speaker" value="" checked />
+            <span>전체</span>
+          </label>
+          {speakers.map((p) => (
+            <label>
+              <input type="radio" class="sr" name="speaker" value={p.id} />
+              <span>{p.name}</span>
+            </label>
+          ))}
+        </fieldset>
+        <p class="gallery-summary" role="status" aria-atomic="true">
+          <strong data-count>{cards.length}</strong>건 · 발언일 최신순
+        </p>
       </div>
-      <a class="textlink" href={path("people/")}>
-        전체 인물 <Icon name="arrow" size={16} />
-      </a>
-    </div>
-    <People />
-  </section>
-  <section class="homeblock">
-    <div class="sectionhead">
-      <div>
-        <div class="kicker">
-          <i></i> QUOTE ARCHIVE
-        </div>
-        <h2>최근 발언</h2>
-      </div>
-      <a class="textlink" href={path("archive/")}>
-        전체 {quotes.length}건 <Icon name="arrow" size={16} />
-      </a>
-    </div>
-    <Entries items={latest(quotes).slice(0, 5)} />
-  </section>
+      <section class="share-grid" aria-label="인물별 AI 발언 카드">
+        {cards.map((q, index) => (
+          <ShareCard q={q} eager={index < 3} />
+        ))}
+      </section>
+    </>
+  ) : (
+    <p class="gallery-empty">공개할 검증 카드가 아직 없습니다.</p>
+  )}
 </Layout>
+<script>
+  const filters =
+    document.querySelector<HTMLFieldSetElement>(".speaker-filter");
+  if (filters) {
+    const options = Array.from(
+      filters.querySelectorAll<HTMLInputElement>("input"),
+    );
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-speaker]"),
+    );
+    const count = document.querySelector<HTMLElement>("[data-count]")!;
+    const url = new URL(location.href);
+    const initial =
+      options.find(
+        (option) => option.value === url.searchParams.get("person"),
+      ) ?? options[0];
+    function apply(person: string) {
+      let total = 0;
+      for (const card of cards) {
+        card.hidden = !!person && card.dataset.speaker !== person;
+        if (!card.hidden) total++;
+      }
+      count.textContent = String(total);
+    }
+    initial.checked = true;
+    apply(initial.value);
+    filters.hidden = false;
+    filters.addEventListener("change", (event) => {
+      if (!(event.target instanceof HTMLInputElement)) return;
+      const person = event.target.value;
+      apply(person);
+      if (person) url.searchParams.set("person", person);
+      else url.searchParams.delete("person");
+      history.replaceState(null, "", url);
+    });
+  }
+</script>

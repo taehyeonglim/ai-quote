@@ -1,3 +1,5 @@
+import { checkCard, checkCardInventory } from "./check-card.mjs";
+import { digest, evidenceFor, normalized, status } from "../src/data/editorial-evidence.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -6,90 +8,9 @@ import { pathToFileURL } from "node:url";
 
 const evidenceDir = "editorial/evidence/";
 const quoteFile = "src/data/quotes.json";
-const digestPattern = /^[a-f0-9]{64}$/;
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const checks = ["speaker", "wording", "date", "sharing", "timestamp"];
-const siteKeys = new Set(["id", "person", "date", "dateKind", "topic", "ko", "en", "context",
-  "source", "url", "sharedUrl", "sharedDate", "sharedLabel", "video", "seconds",
-  "status", "reviewNote", "reviewUrl"]);
-const hash = (text) => createHash("sha256").update(text).digest("hex");
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
+const hash = (text) => createHash("sha256").update(text).digest("hex");
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 8_000_000 });
-const status = (q) => q.status ?? "published";
-const normalized = (s) => s.normalize("NFKC").replace(/[’‘]/g, "'")
-  .replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
-const stable = (v) => Array.isArray(v) ? v.map(stable) :
-  (v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, stable(v[k])])) : v);
-const digest = (q) => hash(JSON.stringify(stable(q)));
-
-function https(url) {
-  const u = new URL(url);
-  assert(u.protocol === "https:" && !u.username && !u.password, "HTTPS source URL required");
-}
-function short(s, message, limit = 2000) {
-  assert(typeof s === "string" && s.trim().length > 0 && s.length <= limit, message);
-}
-function evidenceFor(q, before, evidence) {
-  assert.equal(evidence.quoteId, q.id);
-  assert.equal(evidence.quoteDigest, digest(q), "Evidence belongs to a different quote revision");
-  assert.equal(evidence.decision, { published: "verified", rechecking: "rechecking", withdrawn: "withdrawn" }[status(q)]);
-  assert(Number.isFinite(Date.parse(evidence.checkedAt)), "Missing evidence timestamp");
-  short(evidence.reason, "Missing editorial reason");
-  assert(Array.isArray(evidence.sources) && evidence.sources.length > 0, "Missing sources");
-  const keys = new Set(Object.keys(q));
-  assert([...keys].every(k => siteKeys.has(k)), "Unexpected quote field");
-  for (const k of ["id","person","date","dateKind","topic","ko","en","context","source","url","sharedUrl","sharedDate","sharedLabel"])
-    short(q[k], "Missing field " + k);
-  assert(slugPattern.test(q.id));
-  https(q.url); https(q.sharedUrl); if (q.video) https(q.video);
-  const sources = evidence.sources;
-  for (const s of sources) {
-    https(s.url);
-    if (s.fetchedUrl) https(s.fetchedUrl);
-    assert(["ok", "unavailable"].includes(s.status), "Invalid source status");
-    assert(Number.isFinite(Date.parse(s.checkedAt)), "Missing source capture time");
-    if (s.status === "ok") {
-      assert(digestPattern.test(s.sha256), "Missing source capture hash");
-      short(s.locator, "Missing source locator");
-    }
-    if (s.excerpt) short(s.excerpt, "Evidence excerpt is too long", 2200);
-  }
-  const stages = evidence.stages;
-  assert(stages && typeof stages === "object" && Object.keys(stages).length, "Missing stage receipts");
-  for (const s of Object.values(stages)) {
-    short(s.reason, "Stage has no reason");
-    assert(digestPattern.test(s.inputHash) && digestPattern.test(s.outputHash), "Missing stage hashes");
-  }
-  if (evidence.decision === "verified") {
-    assert.equal(stages.research?.decision, "found");
-    assert.equal(stages.verify?.decision, "pass");
-    assert.equal(stages.edit?.decision, "draft");
-    assert.equal(stages.review?.decision, "pass");
-    for (const check of checks) {
-      const verdict = stages.verify.checks?.[check];
-      assert(verdict === "pass" || (check === "timestamp" && q.seconds === undefined && verdict === "not_applicable"), "Fact check failed: " + check);
-    }
-    assert(sources.some(s => s.status === "ok" && !s.intermediary && s.url === q.url && normalized(s.excerpt || "").includes(normalized(q.en))), "Primary source does not contain the approved excerpt");
-    assert(sources.some(s => s.status === "ok" && !s.intermediary && s.url === q.sharedUrl && s.excerpt?.trim()), "Missing sharing evidence");
-    return;
-  }
-  assert(before, "Unverified new candidates cannot enter the archive");
-  const content = ({status, reviewNote, reviewUrl, ...rest}) => rest;
-  assert.deepEqual(content(before), content(q), "Status notice may not replace quote content");
-  short(q.reviewNote, "Status notice must explain its evidence");
-  https(q.reviewUrl);
-  assert(sources.some(s => s.url === q.reviewUrl || s.fetchedUrl === q.reviewUrl), "Notice URL is missing from evidence");
-  if (evidence.decision === "rechecking") {
-    const accessIssue = sources.some(s => [q.url, q.sharedUrl, q.video].includes(s.url)
-      && (s.status === "unavailable" || s.intermediary));
-    assert(accessIssue || stages.verify?.decision === "access_limited", "Missing access-failure evidence");
-  } else {
-    assert.equal(stages.research?.decision, "misquoted");
-    assert.equal(stages.verify?.decision, "conflict");
-    assert(["speaker", "wording", "date"].some(c => stages.verify.checks?.[c] === "fail"));
-    assert(sources.some(s => s.status === "ok" && !s.intermediary && s.excerpt?.trim()), "Missing positive contradiction evidence");
-  }
-}
 
 export function validateBundle(base, next, records) {
   const before = new Map(base.map(q => [q.id, q]));
@@ -182,8 +103,11 @@ function run() {
       return record;
     });
     validateBundle(before, after, evidence);
-    for (const {quoteId} of evidence) {
+    const people = read("src/data/people.json");
+    for (const item of evidence) {
+      const quoteId = item.quoteId;
       const q = after.find(q => q.id === quoteId);
+      checkCard(q, item, people.find(p => p.id === q.person));
       checkRendered(q, readFileSync("dist/quotes/" + quoteId + "/index.html", "utf8"));
     }
   } else if (mode === "--release") {
@@ -191,13 +115,17 @@ function run() {
     assert(/^[a-f0-9]{40}$/.test(commit), "Missing release commit");
     const quotes = {};
     const pending = read("editorial/pending-at-migration.json");
+    const people = read("src/data/people.json");
     for (const q of read(quoteFile)) {
       const file = evidenceDir + q.id + ".json";
-      checkReleaseRecord(q, existsSync(file) ? read(file) : null, pending);
+      const evidence = existsSync(file) ? read(file) : null;
+      checkReleaseRecord(q, evidence, pending);
       const html = readFileSync("dist/quotes/" + q.id + "/index.html");
       checkRendered(q, html.toString("utf8"));
-      quotes[q.id] = {record: digest(q), html: hash(html)};
+      const png = checkCard(q, evidence, people.find(p => p.id === q.person));
+      quotes[q.id] = {record: digest(q), html: hash(html), png};
     }
+    checkCardInventory(quotes);
     writeFileSync("dist/editorial-release.json", JSON.stringify({commit, quotes}));
   } else {
     throw Error("Use --bundle, --paths BASE HEAD, --pr BASE HEAD, or --release");

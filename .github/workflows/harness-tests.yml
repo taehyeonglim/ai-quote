@@ -6,9 +6,9 @@ on:
       - 'harness/**'
       - 'scripts/**'
       - 'tests/**'
-      - 'src/components/**'
-      - 'src/pages/**'
-      - 'src/data/archive.ts'
+      - 'src/**'
+      - 'editorial/**'
+      - 'public/portraits/**'
       - 'package*.json'
       - '.github/workflows/*.yml'
   pull_request:

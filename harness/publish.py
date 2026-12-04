@@ -60,7 +60,10 @@ def bind(records):
         if evidence.get("quoteId") != q["id"]:
             raise PublishRejected("Evidence belongs to another quote")
         evidence["quoteDigest"] = digest(q)
-        bound.append(dict(quote=q, evidence=evidence, baseQuote=item.get("baseQuote")))
+        bound_record = dict(quote=q, evidence=evidence, baseQuote=item.get("baseQuote"))
+        if "baseEvidenceDigest" in item:
+            bound_record["baseEvidenceDigest"] = item["baseEvidenceDigest"]
+        bound.append(bound_record)
     return sorted(bound, key=lambda item: item["quote"]["id"])
 
 
@@ -110,8 +113,10 @@ class GitHub:
         value = self.api("git/ref/heads/" + name, missing=missing)
         return value["object"]["sha"] if value else None
 
-    def file(self, path, sha):
-        row = self.api("contents/" + path + "?" + urlencode({"ref": sha}))
+    def file(self, path, sha, *, missing=False):
+        row = self.api("contents/" + path + "?" + urlencode({"ref": sha}), missing=missing)
+        if row is None:
+            return None
         if row.get("encoding") == "none":
             row = self.api("git/blobs/" + row["sha"])
         return json.loads(base64.b64decode(row["content"], validate=False))
@@ -145,6 +150,12 @@ def pr_head_visible(gh, pr, head, branch, previous):
 
 def commit_revision(gh, base_sha, old_head, branch, records, receipt, path):
     previous = gh.file(QUOTE_FILE, base_sha)
+    for record in records:
+        if "baseEvidenceDigest" in record:
+            key = record["quote"]["id"]
+            prior = gh.file(f"{EVIDENCE}/{key}.json", base_sha, missing=True)
+            if digest(prior) != record["baseEvidenceDigest"]:
+                raise PublishRejected(f"{key}: review evidence changed; retry against the latest main")
     next_records = prepare(previous, records)
     contents = {f'{EVIDENCE}/{r["quote"]["id"]}.json': pretty(r["evidence"]) for r in records}
     if next_records != previous:
@@ -250,7 +261,20 @@ def live_revision(gh, merge, records):
         if row.get("record") != digest(q):
             return False
         data = get_public(f'quotes/{q["id"]}/', merge)
-        return hashlib.sha256(data).hexdigest() == row.get("html")
+        if hashlib.sha256(data).hexdigest() != row.get("html"):
+            return False
+        additional = item["evidence"].get("additionalShares", [])
+        if additional:
+            from .shares import page_has_shares
+            if not page_has_shares(data, [share["quote"]["sharedUrl"] for share in additional]):
+                return False
+        if item["evidence"]["decision"] == "verified":
+            expected = row.get("png")
+            if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+                return False
+            png = get_public(f'cards/{q["id"]}.png', merge)
+            return hashlib.sha256(png).hexdigest() == expected
+        return "png" in row and row["png"] is None
     try:
         with ThreadPoolExecutor(max_workers=5) as pool:
             if all(pool.map(check, records)):

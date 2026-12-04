@@ -13,11 +13,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { isCardEligible } from "../src/data/card.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (dir, file) => readFile(path.join(dir, file), "utf8");
 
-test("withdrawals keep their address and rechecks appear in every public listing", async (t) => {
+test("only verified quotes appear as share cards and other records retain their archive URLs", async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), "aiquote-pages-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   for (const name of ["src", "public", "astro.config.mjs", "package.json"]) {
@@ -28,7 +29,21 @@ test("withdrawals keep their address and rechecks appear in every public listing
     path.join(dir, "node_modules"),
     "dir",
   );
-  const template = JSON.parse(await read(dir, "src/data/quotes.json"))[0];
+  const records = JSON.parse(await read(dir, "src/data/quotes.json"));
+  const receipts = await Promise.all(
+    records.map(async (q) => {
+      try {
+        return JSON.parse(
+          await read(root, "editorial/evidence/" + q.id + ".json"),
+        );
+      } catch (error) {
+        if (error.code === "ENOENT") return null;
+        throw error;
+      }
+    }),
+  );
+  const template = records.find((q, i) => isCardEligible(q, receipts[i]));
+  assert.ok(template, "Missing verified card in archive fixture");
   const notice = {
     reviewNote: "원본 전사의 화자 표기를 확인했습니다.",
     reviewUrl: "https://example.org/transcript",
@@ -36,7 +51,7 @@ test("withdrawals keep their address and rechecks appear in every public listing
   const withdrawn = {
     ...template,
     ...notice,
-    id: "a-future-without-jobs",
+    id: "withdrawn-fixture",
     ko: "철회한 발언 테스트",
     en: "Withdrawn quote fixture",
     status: "withdrawn",
@@ -44,24 +59,28 @@ test("withdrawals keep their address and rechecks appear in every public listing
   const rechecking = {
     ...template,
     ...notice,
-    id: "open-source-diversity",
+    id: "rechecking-fixture",
     ko: "재확인 상태 발언",
     status: "rechecking",
   };
-  const published = {
-    ...template,
-    id: "the-world-and-words",
-    ko: "새로 확인한 번역입니다.",
-    status: "published",
-  };
+  const published = template;
+  const held = { ...published, id: "legacy-held", ko: "검토가 필요한 발언" };
   await writeFile(
     path.join(dir, "src/data/quotes.json"),
-    JSON.stringify([withdrawn, rechecking, published]),
+    JSON.stringify([withdrawn, rechecking, held, published]),
   );
   await mkdir(path.join(dir, "editorial/evidence"), { recursive: true });
   await writeFile(
+    path.join(dir, "editorial/pending-at-migration.json"),
+    JSON.stringify({ [held.id]: { reviewIssue: 7 } }),
+  );
+  await writeFile(
     path.join(dir, "editorial/evidence", withdrawn.id + ".json"),
     JSON.stringify({ checkedAt: "2026-12-04T09:12:18Z" }),
+  );
+  await cp(
+    path.join(root, "editorial/evidence", published.id + ".json"),
+    path.join(dir, "editorial/evidence", published.id + ".json"),
   );
   const built = spawnSync(
     process.execPath,
@@ -77,18 +96,23 @@ test("withdrawals keep their address and rechecks appear in every public listing
     "dist/people/" + template.person + "/index.html",
   );
   const detail = (q) => read(dir, "dist/quotes/" + q.id + "/index.html");
-  for (const html of [home, archive, profile]) {
+  for (const html of [archive, profile]) {
     assert.ok(!html.includes(withdrawn.ko));
     assert.ok(!html.includes("/quotes/" + withdrawn.id + "/"));
     assert.ok(html.includes(rechecking.ko));
     assert.ok(html.includes("출처 재확인 중"));
+    assert.ok(html.includes(held.ko));
   }
-  assert.match(home, /class="photocount">\s*02\s+QUOTES/);
-  assert.match(archive, /id="total">2<\/b>/);
-  const slide = home.match(/<article class="slide".*?<\/article>/s)?.[0];
-  assert.ok(slide);
-  assert.match(slide, /aria-label="새로 확인한 번역입니다. 상세 보기"/);
-  assert.ok(!home.includes("다음 선정 발언"));
+  for (const q of [withdrawn, rechecking, held]) {
+    assert.ok(!home.includes(q.ko));
+    assert.ok(!home.includes("/quotes/" + q.id + "/"));
+    assert.ok(!home.includes("/cards/" + q.id + ".png"));
+  }
+  assert.ok(home.includes("/cards/" + published.id + ".png"));
+  assert.ok(home.includes("/quotes/" + published.id + "/"));
+  assert.match(home, /data-count>1<\/strong>/);
+  assert.match(home, /href="https:\/\/taehyeonglim.github.io\/cv\/"/);
+  assert.match(archive, /id="total">3<\/b>/);
   const checkedPage = await detail(rechecking);
   assert.match(checkedPage, /data-status="rechecking"/);
   assert.match(checkedPage, /property="og:title" content="출처 재확인 중/);

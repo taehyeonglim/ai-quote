@@ -1,0 +1,103 @@
+---
+import Icon from "./Icon.astro";
+import { dateLabel } from "../data/date-label.mjs";
+import { path, profile, type Quote } from "../data/archive";
+const { q, eager } = Astro.props as { q: Quote; eager: boolean };
+const person = profile(q.person);
+const picture = path("cards/" + q.id + ".png");
+---
+
+<article
+  class="share-card"
+  data-speaker={q.person}
+  aria-labelledby={"card-" + q.id}
+>
+  <h2 class="sr" id={"card-" + q.id}>
+    {person.name} · {q.date}
+  </h2>
+  <figure>
+    <img
+      src={picture}
+      width="1080"
+      height="1350"
+      alt={q.ko}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+    <figcaption class="sr">
+      <span lang="en">{q.en}</span>
+      <span>
+        {dateLabel(q.dateKind)} <time datetime={q.date}>{q.date}</time> ·{" "}
+        {q.source}
+      </span>
+    </figcaption>
+  </figure>
+  <div class="card-actions">
+    <button class="card-save" type="button" hidden>
+      <Icon name="copy" size={16} />
+      이미지 복사
+    </button>
+    <a
+      class="card-download"
+      href={picture}
+      download={"ai-quote-" + q.id + ".png"}
+    >
+      <Icon name="download" size={16} />
+      이미지 다운로드
+    </a>
+    <a class="card-open" href={path("quotes/" + q.id + "/")}>
+      발언·출처 보기 <Icon name="arrow" size={16} />
+    </a>
+  </div>
+  <p class="share-feedback" role="status" aria-atomic="true"></p>
+</article>
+<script>
+  const canCopyImage =
+    window.isSecureContext &&
+    typeof navigator.clipboard?.write === "function" &&
+    typeof ClipboardItem !== "undefined" &&
+    (typeof ClipboardItem.supports !== "function" ||
+      ClipboardItem.supports("image/png"));
+  if (canCopyImage) {
+    for (const card of document.querySelectorAll<HTMLElement>(".share-card")) {
+      const button = card.querySelector<HTMLButtonElement>(".card-save")!;
+      const download = card.querySelector<HTMLAnchorElement>(".card-download")!;
+      const feedback = card.querySelector<HTMLElement>(".share-feedback")!;
+      button.hidden = false;
+      download.hidden = true;
+      let copying = false;
+      button.addEventListener("click", async () => {
+        if (copying) return;
+        copying = true;
+        feedback.textContent = "이미지를 복사하고 있습니다.";
+        try {
+          // Passing the blob promise preserves the click activation in WebKit.
+          const blob = fetch(download.href).then(async (response) => {
+            if (!response.ok) throw new Error("Image request failed");
+            const png = await response.blob();
+            if (png.type !== "image/png") throw new Error("Expected PNG");
+            return png;
+          });
+          // Browsers may deny permission before reading the image promise.
+          blob.catch(() => {});
+          await navigator.clipboard.write([
+            new ClipboardItem({ "image/png": blob }),
+          ]);
+          feedback.textContent = "이미지를 복사했습니다.";
+        } catch {
+          button.hidden = true;
+          download.hidden = false;
+          if (
+            card.contains(document.activeElement) ||
+            document.activeElement === document.body
+          )
+            download.focus();
+          feedback.textContent =
+            "복사할 수 없습니다. 이미지를 다운로드해 주세요.";
+        } finally {
+          copying = false;
+        }
+      });
+    }
+  }
+</script>

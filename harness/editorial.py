@@ -14,6 +14,7 @@ import tempfile
 import unicodedata
 from urllib.parse import parse_qs, urlsplit
 
+from scripts.collect import candidate_url, social_post_key
 from .sources import fetch_source
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,17 +62,18 @@ def validate_schema(value, spec):
             validate_schema(entry, spec["items"])
 
 
-def run_agent(role, payload):
+def run_agent(role, payload, *, schema=None, search=False):
     """Use CLI authentication only; external material goes on stdin, never into shell commands."""
     codex = shutil.which("codex")
     if not codex:
         raise RuntimeError("codex executable unavailable")
     environment = {k: os.environ[k] for k in ("HOME", "PATH", "LANG", "TMPDIR", "CODEX_HOME") if k in os.environ}
+    response_schema = schema if schema is not None else SCHEMAS[role]
     prompt = (SPECS / (role + ".md")).read_text() + "\n\nUNTRUSTED INPUT JSON\n" + json.dumps(payload, ensure_ascii=False)
     with tempfile.TemporaryDirectory(prefix="aiquote-role-") as private:
         directory = Path(private)
         schema = directory / "schema.json"
-        schema.write_text(json.dumps(SCHEMAS[role]))
+        schema.write_text(json.dumps(response_schema))
         answer = directory / "answer.json"
         cmd = [codex, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
                "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec",
@@ -80,7 +82,7 @@ def run_agent(role, payload):
                "--disable", "image_generation", "-c", "skills.include_instructions=false",
                "-c", "mcp_servers={}", "-c", 'shell_environment_policy.inherit="none"',
                "-c", 'approval_policy="never"', "-c", 'model_reasoning_effort="low"',
-               "-c", 'web_search="live"' if role == "research" and payload.get("discovery") else 'web_search="disabled"',
+               "-c", 'web_search="live"' if search or (role == "research" and payload.get("discovery")) else 'web_search="disabled"',
                "--output-schema", str(schema), "--output-last-message", str(answer), "--json", "-"]
         try:
             result = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=directory,
@@ -93,7 +95,7 @@ def run_agent(role, payload):
             raise RuntimeError(f"{role} Codex {detail} (exit {result.returncode})")
         try:
             value = json.loads(answer.read_text())
-            validate_schema(value, SCHEMAS[role])
+            validate_schema(value, response_schema)
         except (ValueError, OSError) as exc:
             raise RuntimeError(f"{role} Codex returned invalid JSON") from exc
         return value
@@ -273,6 +275,8 @@ def evaluate(job, workdir, *, agent=run_agent, fetch=fetch_source, archive=None)
     stages, checked_docs, factcheck = {}, [], {}
     existing = job.get("quote") if job.get("kind") == "audit" else None
     issue = job.get("issue", {})
+    seed = candidate_url(issue.get("body") or "")
+    share_key = social_post_key(seed) if seed else None
     people = {p["id"]: p["english"] for p in PEOPLE}
     source_urls = [existing[k] for k in ("url", "sharedUrl", "video") if existing.get(k)] if existing else seed_urls(issue)
     if archive is None:
@@ -308,7 +312,7 @@ def evaluate(job, workdir, *, agent=run_agent, fetch=fetch_source, archive=None)
                 "evidence": {"checkedAt": now, "stages": stages,
                              "sources": [summarize_source(doc, quote or existing or {}, factcheck) for doc in checked_docs]}}
 
-    context = {"people": people, "claim": existing,
+    context = {"people": people, "claim": existing, "requiredShare": seed if share_key else None,
                "issue": {key: str(issue.get(key, ""))[:11000] for key in ("number", "title", "body")} if issue else None,
                "existingExcerpts": [{k: q[k] for k in ("en", "person", "url", "sharedUrl")} for q in nearby],
                "documents": model_docs(checked_docs), "discovery": not existing or any(
@@ -320,6 +324,8 @@ def evaluate(job, workdir, *, agent=run_agent, fetch=fetch_source, archive=None)
     if (record.get("person") not in people or not record.get("en", "").strip()
             or not all(safe_url(record.get(k, "")) for k in ("url", "sharedUrl"))):
         return finish("hold", "발언자·원문·소셜 주소 중 확인 가능한 근거가 부족합니다.")
+    if share_key and social_post_key(record["sharedUrl"]) != share_key:
+        return finish("hold", "제보된 소셜 게시물과 조사 결과의 공유 게시물이 다릅니다. 처음 공유된 글과 발언의 연결을 확인해야 합니다.")
     urls = [record[k] for k in ("url", "sharedUrl", "video") if record.get(k)]
     urls += research["corroboration"][:3]
     if not existing:

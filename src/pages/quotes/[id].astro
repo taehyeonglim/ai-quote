@@ -1,9 +1,12 @@
 ---
 import Layout from "../../components/Layout.astro";
 import Icon from "../../components/Icon.astro";
+import { dateLabel } from "../../data/date-label.mjs";
+import { cardIds } from "../../data/card-records";
 import {
   allQuotes,
   profile,
+  pendingReviewIssue,
   path,
   displayDate,
   timecode,
@@ -15,16 +18,21 @@ const { q } = Astro.props;
 const p = profile(q.person);
 const withdrawn = q.status === "withdrawn";
 const rechecking = q.status === "rechecking";
+const pendingIssue = pendingReviewIssue(q.id);
 const notice = withdrawn ? "발언 정정 안내" : "출처 재확인 중";
 const title = withdrawn
   ? p.name + " 발언 정정 안내"
   : (rechecking ? "출처 재확인 중 · " : "") + p.name + " “" + q.ko + "”";
-const evidence = import.meta.glob<{ checkedAt?: string }>(
+const evidence = import.meta.glob<{
+  checkedAt?: string;
+  additionalShares?: { quote: { sharedUrl: string; sharedLabel: string; sharedDate: string } }[];
+}>(
   "../../../editorial/evidence/*.json",
   { import: "default", eager: true },
 );
-const reviewedAt =
-  evidence["../../../editorial/evidence/" + q.id + ".json"]?.checkedAt;
+const receipt = evidence["../../../editorial/evidence/" + q.id + ".json"];
+const reviewedAt = receipt?.checkedAt;
+const additionalShares = receipt?.additionalShares ?? [];
 const reviewedDay = reviewedAt?.slice(0, 10);
 ---
 
@@ -34,6 +42,7 @@ const reviewedDay = reviewedAt?.slice(0, 10);
     withdrawn || rechecking ? notice + " · " + q.reviewNote : q.context
   }
   photo={p.id}
+  cardImage={cardIds.has(q.id) ? path("cards/" + q.id + ".png") : undefined}
   active="archive"
 >
   <a class="crumb" href={path("archive/")}>
@@ -44,6 +53,13 @@ const reviewedDay = reviewedAt?.slice(0, 10);
       <i></i> QUOTE RECORD <span class="slash">/</span> {q.topic}
     </div>
     {withdrawn && <h1>{notice}</h1>}
+    {pendingIssue && (
+      <section aria-label="편집 검토 보류" class="review-notice">
+        <h2>편집 검토 보류</h2>
+        <p>이 발언은 추가 검토가 필요합니다. 검토가 끝나면 공유용 카드를 제공합니다.</p>
+        <a href={`https://github.com/taehyeonglim/ai-quote/issues/${pendingIssue}`}>보류 사유와 근거 보기 ↗</a>
+      </section>
+    )}
     {(withdrawn || rechecking) && (
       <section aria-label={notice} class="review-notice">
         {rechecking && <h2>{notice}</h2>}
@@ -79,7 +95,7 @@ const reviewedDay = reviewedAt?.slice(0, 10);
             <Icon name="right" size={13} />
           </a>
           <span>
-            {q.dateKind} <time datetime={q.date}>{displayDate(q.date)}</time>
+            {dateLabel(q.dateKind)} <time datetime={q.date}>{displayDate(q.date)}</time>
           </span>
         </div>
         <div class="detailgrid">
@@ -129,6 +145,16 @@ const reviewedDay = reviewedAt?.slice(0, 10);
                 </span>
                 <Icon name="outside" size={15} />
               </a>
+              {additionalShares.map(({ quote: share }) => (
+                <a class="source" href={share.sharedUrl}>
+                  <Icon name="link" />
+                  <span>
+                    <b>{share.sharedLabel}</b>
+                    <small>게시일 {displayDate(share.sharedDate)}</small>
+                  </span>
+                  <Icon name="outside" size={15} />
+                </a>
+              ))}
             </div>
             <button class="copy" type="button">
               <Icon name="copy" size={15} />

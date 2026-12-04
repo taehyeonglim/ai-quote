@@ -433,6 +433,149 @@ def _html(body, url, needle, seconds):
     )
 
 
+THREAD_HOSTS = {"threads.net", "threads.com"}
+# Prefer link targets over shortened display text. Bare domain mentions reveal only
+# a homepage; they do not identify a particular interview or article.
+SOCIAL_TEXT_URL = re.compile(r"""https?://[^\s<>"'…]+""", re.I | re.ASCII)
+BARE_DOMAIN = re.compile(
+    r"(?<![a-z0-9/@_.-])(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:ai|com|org|net|edu|io|gov)(?![a-z0-9_.-])",
+    re.I | re.ASCII,
+)
+
+
+def _post_links(hrefs, body, base):
+    result = list(hrefs)
+    result.extend(m.group().rstrip(".,:;!?)]}") for m in SOCIAL_TEXT_URL.finditer(body))
+    # Any manually written ASCII hostname is a lead only. Preserve sender's text.
+    result.extend(
+        "https://" + m.group().lower() + "/" for m in BARE_DOMAIN.finditer(body)
+    )
+    cleaned = []
+    for link in _url_links(result, base):
+        parsed = urlsplit(link)
+        if parsed.hostname in {
+            "l.threads.net",
+            "l.threads.com",
+            "l.instagram.com",
+            "l.facebook.com",
+        }:
+            destination = parse_qs(parsed.query).get("u", [""])[0]
+            if urlsplit(destination).scheme in ("https", "http"):
+                link = destination
+        cleaned.append(link)
+    return _url_links(cleaned, base)
+
+
+def _has_class(node, name):
+    return name in (node.attrs.get("class") or "").split()
+
+
+def _thread_identity(url):
+    parts = urlsplit(url)
+    if (parts.hostname or "").removeprefix("www.") in THREAD_HOSTS:
+        return re.fullmatch(r"/@([A-Za-z0-9_.]+)/post/([A-Za-z0-9_-]+)/?", parts.path)
+    return None
+
+
+def _thread_embed(raw, url, post_id):
+    page = Page(raw)
+    nodes = list(page.root.nodes())
+    author_node = next(
+        (n for n in nodes if n.tag == "a" and _has_class(n, "HeaderLink")), None
+    )
+    identity = next(
+        (
+            m
+            for n in nodes
+            if n.tag == "a"
+            and (m := _thread_identity(n.attrs.get("href") or ""))
+            and m[2] == post_id
+        ),
+        None,
+    )
+    if (
+        not identity
+        or not author_node
+        or _tidy(author_node.content()).lstrip("@").casefold() != identity[1].casefold()
+    ):
+        raise Unavailable("Threads embed returned no matching author and post")
+    body_node = next((n for n in nodes if _has_class(n, "BodyTextContainer")), None)
+    if not body_node or not (body := _tidy(body_node.content())):
+        raise Unavailable("No attributed caption in Threads embed")
+    stamp = next((_tidy(n.content()) for n in nodes if _has_class(n, "Timestamp")), "")
+    # The English public embed supplies a calendar day without a time zone.
+    # Do not invent an offset or promote the display time to UTC.
+    date = ""
+    for fmt in ("%b %d, %Y", "%B %d, %Y"):
+        try:
+            date = (
+                datetime.strptime(stamp.rsplit("·", 1)[-1].strip(), fmt)
+                .date()
+                .isoformat()
+            )
+            break
+        except ValueError:
+            pass
+    author = "@" + identity[1]
+    title = "Threads post by " + author
+    links = [n.attrs.get("href") for n in body_node.nodes() if n.tag == "a"]
+    return dict(
+        title=title,
+        author=author,
+        publishedAt=date,
+        text="\n".join(filter(None, [title, date, body]))[:MAX_TEXT],
+        links=_post_links(links, body, url),
+        segments=[],
+        locator="Threads official embed " + post_id,
+        intermediary=False,
+    )
+
+
+def _continuation_links(nodes, author, post_id):
+    """Expose same-author replies as discovery leads without folding their prose into the quote."""
+    found = []
+    for node in nodes:
+        if node.tag != "script" or node.attrs.get("type") != "application/json":
+            continue
+        raw = node.content(raw=True)
+        if '"thread_items"' not in raw or post_id not in raw:
+            continue
+        try:
+            stack = [json.loads(raw)]
+        except (ValueError, RecursionError):
+            continue
+        while stack:
+            current = stack.pop()
+            if isinstance(current, list):
+                stack.extend(current)
+            elif isinstance(current, dict):
+                stack.extend(current.values())
+                items = current.get("thread_items")
+                if not isinstance(items, list) or not items:
+                    continue
+                posts = [
+                    (item.get("post") or {}) for item in items if isinstance(item, dict)
+                ]
+                if not posts or posts[0].get("code") != post_id:
+                    continue
+                for post in posts[:20]:
+                    if (post.get("user") or {}).get(
+                        "username", ""
+                    ).casefold() != author.casefold():
+                        continue
+                    code = post.get("code") or ""
+                    if not re.fullmatch(r"[a-zA-Z0-9_-]+", code):
+                        continue
+                    permalink = f"https://www.threads.com/@{author}/post/{code}"
+                    app = post.get("text_post_app_info") or {}
+                    preview = app.get("link_preview_attachment") or {}
+                    caption = (post.get("caption") or {}).get("text", "")
+                    targets = _post_links([preview.get("url")], caption, permalink)
+                    if targets:
+                        found.extend([permalink, *targets])
+    return found
+
+
 def _threads(raw, url, post_id):
     page = Page(raw)
     nodes = list(page.root.nodes())
@@ -449,17 +592,32 @@ def _threads(raw, url, post_id):
         ),
         "",
     )
-    if (urlsplit(canonical).hostname or "").removeprefix("www.") not in (
-        "threads.net",
-        "threads.com",
-    ):
-        raise Unavailable("Threads did not return a canonical post")
-    match = re.fullmatch(r"/@([^/]+)/post/([a-zA-Z0-9_-]+)/?", urlsplit(canonical).path)
+    match = _thread_identity(canonical)
     if not match or match[2] != post_id:
         raise Unavailable("Threads returned a different post or a login page")
     description = meta.get("og:description", "")
-    article = next((n for n in nodes if n.tag == "article"), None)
-    text = _tidy(article.content()) if article else description
+    # Match the actual post before consulting article links or <time>. A reply
+    # rendered first in the DOM can belong to someone else.
+    article = next(
+        (
+            n
+            for n in nodes
+            if n.tag == "article"
+            and any(
+                anchor.tag == "a"
+                and (
+                    identity := _thread_identity(
+                        urljoin(canonical, anchor.attrs.get("href") or "")
+                    )
+                )
+                and identity.groups() == match.groups()
+                and anchor.attrs.get("href")
+                for anchor in n.nodes()
+            )
+        ),
+        None,
+    )
+    text = description or (_tidy(article.content()) if article else "")
     if not text or text.lower().startswith(
         ("log in to", "join threads", "see photos and videos")
     ):
@@ -468,22 +626,20 @@ def _threads(raw, url, post_id):
     date = meta.get("article:published_time") or next(
         (
             n.attrs.get("datetime")
-            for n in (article or page.root).nodes()
+            for n in (article.nodes() if article else ())
             if n.tag == "time" and n.attrs.get("datetime")
         ),
         "",
     )
-    links = _url_links(
-        [
-            canonical,
-            *(
-                n.attrs.get("href")
-                for n in (article or page.root).nodes()
-                if n.tag == "a"
-            ),
-        ],
-        url,
+    # Keep official post links scoped to the selected article. Navigation and
+    # unrelated timeline posts must never become an asserted primary source.
+    scoped = (
+        [n.attrs.get("href") for n in article.nodes() if n.tag == "a"]
+        if article
+        else []
     )
+    links = _post_links([canonical, *scoped], text, url)
+    links += _continuation_links(nodes, match[1], post_id)
     title = meta.get("og:title") or "Threads post by " + author
     return dict(
         title=title,
@@ -524,8 +680,40 @@ def _x(raw, status_id):
         links.extend(
             x.get("expanded_url") for x in (note.get("entities") or {}).get("urls", [])
         )
+    entities = item.get("entities") or {}
+    media_links = [entry.get("expanded_url") for entry in entities.get("media", [])]
+    links.extend(media_links)
     if item.get("video"):
         body += "\n[This post includes attached video.]"
+    for field in ("quoted_tweet", "parent"):
+        linked_post = item.get(field) or {}
+        linked_id = linked_post.get("id_str", "")
+        handle = (linked_post.get("user") or {}).get("screen_name", "")
+        if (
+            isinstance(linked_id, str)
+            and linked_id.isdigit()
+            and re.fullmatch(r"[A-Za-z0-9_]+", handle)
+        ):
+            links.append(f"https://x.com/{handle}/status/{linked_id}")
+    # t.co URLs in the caption may point back to the same media. Retain the
+    # platform's expanded addresses in preference to presentation shortcuts.
+    short_urls = {
+        entry.get("url")
+        for entries in (
+            entities.get("urls", []),
+            entities.get("media", []),
+            (note.get("entities") or {}).get("urls", []),
+        )
+        for entry in entries
+        if entry.get("expanded_url")
+    }
+    links = [
+        link
+        for link in _post_links(
+            links, body, f"https://x.com/{user['screen_name']}/status/{status_id}"
+        )
+        if link not in short_urls
+    ]
     return dict(
         title=title,
         author=author,
@@ -752,10 +940,15 @@ def _requests(url, needle, seconds):
             lambda s, u: _hn(s, id),
         )
         return
-    if host in ("threads.net", "threads.com") and (
-        m := re.fullmatch(r"/@[^/]+/post/([a-zA-Z0-9_-]+)/?", p.path)
+    if host in THREAD_HOSTS and (
+        m := re.fullmatch(r"/(?:@[^/]+/post|t)/([a-zA-Z0-9_-]+)/?", p.path)
     ):
-        yield url, "Threads post", lambda s, u: _threads(s, u, m[1])
+        post_id = m[1]
+        yield url, "Threads post", lambda s, u: _threads(s, u, post_id)
+        embed = urlunsplit(
+            ("https", "www.threads.com", p.path.rstrip("/") + "/embed", "", "")
+        )
+        yield embed, "Threads official embed", lambda s, u: _thread_embed(s, u, post_id)
         return
     if host == "reddit.com" and (
         m := re.search(r"/comments/([a-z0-9]+)(?:/|$)", p.path)
@@ -819,6 +1012,7 @@ def fetch_source(url, *, needle="", seconds=None):
         locator="",
     )
     errors = []
+    first_post = None
     try:
         _destination(url)
         for target, via, parse in _requests(url, needle, seconds):
@@ -836,6 +1030,19 @@ def fetch_source(url, *, needle="", seconds=None):
                     reason="",
                     sha256=hashlib.sha256(body).hexdigest(),
                 )
+                if via == "Threads post" and not result["publishedAt"]:
+                    # The full post may expose only OpenGraph text. The separate
+                    # official embed supplies its date; retain scope-bound links.
+                    first_post = dict(result)
+                    continue
+                if (
+                    via == "Threads official embed"
+                    and first_post
+                    and result["author"].casefold() == first_post["author"].casefold()
+                ):
+                    result["links"] = _url_links(
+                        result["links"] + first_post["links"], url
+                    )[:120]
                 return result
             except (
                 ValueError,
@@ -850,5 +1057,7 @@ def fetch_source(url, *, needle="", seconds=None):
                 errors.append(via + ": " + str(err)[:200])
     except (ValueError, OSError, TypeError) as err:
         errors.append(str(err)[:200])
+    if first_post:
+        return first_post
     result["reason"] = "; ".join(errors) or "Unavailable source"
     return result

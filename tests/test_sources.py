@@ -206,3 +206,102 @@ class SourcesTests(unittest.TestCase):
                 None,
             )
             self.assertTrue(meta["intermediary"])
+
+    def test_threads_embed_completes_date_and_scopes_links_to_author(self):
+        url = "https://www.threads.com/@abc/post/sample"
+        html = f'<meta property="og:url" content="{url}"><meta property="og:description" content="An article link https://publisher.org/full"><article><a href="/@b/post/other">Comment</a><time datetime="2000-01-01"></time><a href="https://wrong.com">wrong</a></article>'
+        embed = f'<a href="{url}?xmt=abc">Post</a><a class="HeaderLink" href="https://www.threads.com/@abc">abc</a><span class="Timestamp">1:00 AM · Nov 7, 2026</span><span class="BodyTextContainer">Report at Research.ai <a href="https://l.threads.net/?u=https%3A%2F%2Fpublisher.org%2Finterview">interview</a></span>'
+        with (
+            patch.object(socket, "getaddrinfo", side_effect=public_addresses),
+            patch.object(
+                sources,
+                "_get",
+                side_effect=[
+                    (url, html.encode(), "utf-8"),
+                    (url + "/embed", embed.encode(), "utf-8"),
+                ],
+            ),
+        ):
+            result = sources.fetch_source(url)
+        self.assertEqual(
+            (result["publishedAt"], result["author"], result["via"]),
+            ("2026-11-07", "@abc", "Threads official embed"),
+        )
+        self.assertIn("https://publisher.org/interview", result["links"])
+        self.assertIn("https://publisher.org/full", result["links"])
+        self.assertIn("https://research.ai/", result["links"])
+        self.assertNotIn("https://wrong.com", result["links"])
+
+    def test_threads_returns_accessible_original_when_embed_down(self):
+        url = "https://www.threads.com/@abc/post/sample"
+        html = f'<meta property="og:url" content="{url}"><meta property="og:description" content="Accessible caption.">'
+        with (
+            patch.object(socket, "getaddrinfo", side_effect=public_addresses),
+            patch.object(
+                sources,
+                "_get",
+                side_effect=[
+                    (url, html.encode(), "utf-8"),
+                    sources.Unavailable("HTTP 404"),
+                ],
+            ),
+        ):
+            result = sources.fetch_source(url)
+        self.assertEqual(
+            (result["status"], result["retrievedUrl"], result["publishedAt"]),
+            ("ok", url, ""),
+        )
+
+    def test_threads_discovers_same_author_continuation_without_misattribution(self):
+        def post(code, name, text):
+            return {
+                "post": {
+                    "code": code,
+                    "user": {"username": name},
+                    "caption": {"text": text},
+                }
+            }
+
+        data = {
+            "thread_items": [
+                post("main", "abc", "Intro"),
+                post("reply", "abc", "See https://publisher.org/full"),
+                post("other", "other", "See https://noise.com/x"),
+            ]
+        }
+        page = f'<meta property="og:url" content="https://www.threads.com/@abc/post/main"><meta property="og:description" content="First post."><script type="application/json">{json.dumps(data)}</script>'
+        result = sources._threads(
+            page, "https://www.threads.com/@abc/post/main", "main"
+        )
+        self.assertIn("https://www.threads.com/@abc/post/reply", result["links"])
+        self.assertIn("https://publisher.org/full", result["links"])
+        self.assertNotIn("https://noise.com/x", result["links"])
+        self.assertNotIn("publisher.org", result["text"])
+
+    def test_x_keeps_real_media_address_and_quoted_post_out_of_main_text(self):
+        raw = json.dumps(
+            {
+                "id_str": "123",
+                "user": {"name": "Sharer", "screen_name": "sharer"},
+                "text": "Watch https://t.co/vid",
+                "created_at": "2024-01-01T00:00:00Z",
+                "entities": {
+                    "media": [
+                        {
+                            "url": "https://t.co/vid",
+                            "expanded_url": "https://x.com/sharer/status/123/video/1",
+                        }
+                    ]
+                },
+                "quoted_tweet": {
+                    "id_str": "234",
+                    "user": {"screen_name": "guest"},
+                    "text": "Different sentence.",
+                },
+            }
+        )
+        result = sources._x(raw, "123")
+        self.assertIn("https://x.com/sharer/status/123/video/1", result["links"])
+        self.assertIn("https://x.com/guest/status/234", result["links"])
+        self.assertNotIn("https://t.co/vid", result["links"])
+        self.assertNotIn("Different sentence.", result["text"])

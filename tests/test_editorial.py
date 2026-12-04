@@ -267,6 +267,15 @@ class EditorialDecisions(unittest.TestCase):
         self.assertNotEqual("verified", result["status"])
         self.assertNotIn("review", self.agents.roles())
 
+    def test_curator_post_cannot_be_swapped_for_another_share(self):
+        seed = "https://www.threads.com/@aicu/post/Example123"
+        issue = {"number": 29, "title": "연구자의 대담 클립",
+                 "body": f"### 게시물 URL\n\n{seed}\n\n### 발견 경로\n\n{TRANSCRIPT}"}
+        result = self.evaluate({"kind": "candidate", "issue": issue})
+        self.assertEqual(result["status"], "hold")
+        self.assertEqual(self.agents.roles(), ["research"])
+        self.assertIn("공유 게시물", result["reason"])
+
     def test_translation_repair_preserves_modality_and_conditions(self):
         self.agents.output["edit"].insert(0, {
             "ko": "이 방법은 효과가 있습니다.", "context": CONTEXT, "topic": "세계 모델",

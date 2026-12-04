@@ -1,5 +1,6 @@
 import people from "./people.json";
 import records from "./quotes.json";
+import migrationReviews from "../../editorial/pending-at-migration.json";
 export { people };
 export type Quote = Omit<(typeof records)[number], "status"> & {
   status?: "published" | "rechecking" | "withdrawn";
@@ -7,6 +8,13 @@ export type Quote = Omit<(typeof records)[number], "status"> & {
   reviewUrl?: string;
 };
 export const allQuotes = records as Quote[];
+const reviewFiles = import.meta.glob("../../editorial/evidence/*.json");
+const migrationIssues: Record<string, { reviewIssue: number }> = migrationReviews;
+export function pendingReviewIssue(id: string) {
+  return reviewFiles["../../editorial/evidence/" + id + ".json"]
+    ? undefined
+    : migrationIssues[id]?.reviewIssue;
+}
 export const quotes = allQuotes.filter((q) => q.status !== "withdrawn");
 export type Person = (typeof people)[number];
 export const path = (suffix = "") =>

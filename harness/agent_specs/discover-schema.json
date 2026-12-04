@@ -1,0 +1,20 @@
+{
+  "type": "object", "additionalProperties": false,
+  "properties": {
+    "status": {"type":"string","enum":["ok","empty","failed"]},
+    "queries": {"type":"array","items":{"type":"string"}},
+    "note": {"type":"string"},
+    "posts": {"type":"array","items":{
+      "type":"object", "additionalProperties":false,
+      "properties":{
+        "postUrl":{"type":"string"}, "evidencePage":{"type":"string"},
+        "originUrls":{"type":"array","items":{"type":"string"}},
+        "speakerIds":{"type":"array","items":{"type":"string"}},
+        "summary":{"type":"string"}
+      },
+      "required":["postUrl","evidencePage","originUrls","speakerIds","summary"]
+    }},
+    "pages": {"type":"array","items":{"type":"string"}}
+  },
+  "required":["status","queries","note","posts","pages"]
+}

@@ -3,7 +3,10 @@ import hashlib
 import json
 import sqlite3
 from datetime import datetime, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from scripts.collect import candidate_url, social_post_key
 
 
 def stamp():
@@ -21,6 +24,7 @@ def seoul_day():
 
 class Queue:
     def __init__(self, path):
+        self.directory = Path(path).parent
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript("""
@@ -32,13 +36,30 @@ class Queue:
                 error TEXT, updated TEXT NOT NULL
             );
             CREATE TABLE IF NOT EXISTS starts (
-                issue INTEGER PRIMARY KEY, local_day TEXT NOT NULL
+                issue INTEGER PRIMARY KEY, local_day TEXT NOT NULL, social INTEGER NOT NULL DEFAULT 0
             );
+            CREATE TABLE IF NOT EXISTS social_runs (
+                day TEXT PRIMARY KEY, state TEXT NOT NULL, packet TEXT, summary TEXT, updated TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS social_leads (
+                post TEXT PRIMARY KEY, issue INTEGER NOT NULL, lead TEXT NOT NULL,
+                day TEXT NOT NULL, confirmed TEXT
+            );
+            CREATE INDEX IF NOT EXISTS social_issue ON social_leads(issue);
             CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
             CREATE TABLE IF NOT EXISTS events (
                 id INTEGER PRIMARY KEY, at TEXT, job TEXT, state TEXT, detail TEXT
             );
         """)
+        # Older installations have a two-column reservation ledger. Freeze the category
+        # at the first start so later edits to a GitHub issue cannot rebalance today's slots.
+        columns = {r["name"] for r in self.db.execute("PRAGMA table_info(starts)")}
+        if "social" not in columns:
+            with self.db:
+                self.db.execute("ALTER TABLE starts ADD COLUMN social INTEGER NOT NULL DEFAULT 0")
+                for row in self.db.execute("SELECT issue FROM starts").fetchall():
+                    self.db.execute("UPDATE starts SET social=? WHERE issue=?",
+                                    (self._social_issue(row["issue"]), row["issue"]))
 
     def close(self):
         self.db.close()
@@ -98,6 +119,10 @@ class Queue:
         # Preserve event history and quota while resetting this input revision for a fresh audit.
         return self.put(key, payload, fresh=True)
 
+    def _social_issue(self, number):
+        job = self.get("issue-" + str(number))
+        return int(bool(job and social_post_key(candidate_url(json.loads(job["payload"])["issue"]["body"]))))
+
     def reserve(self, issue, limit=6, day=None):
         day = day or seoul_day()
         with self.db:
@@ -106,8 +131,27 @@ class Queue:
             used = self.db.execute("SELECT COUNT(*) FROM starts WHERE local_day=?", (day,)).fetchone()[0]
             if used >= limit:
                 return False
-            self.db.execute("INSERT INTO starts VALUES (?,?)", (issue, day))
+            self.db.execute("INSERT INTO starts(issue,local_day,social) VALUES (?,?,?)", (issue, day, self._social_issue(issue)))
             return True
+
+    def prioritize(self, rows, people, *, priority=4, day=None):
+        """Resume started work, then fill reserved social slots and ordinary slots."""
+        ranked = self.rotate(rows, people)
+        started = {row[0] for row in self.db.execute("SELECT issue FROM starts")}
+        prior_social = self.db.execute(
+            "SELECT COUNT(*) FROM starts WHERE local_day=? AND social=1", (day or seoul_day(),)
+        ).fetchone()[0]
+        resumed, social, other = [], [], []
+        for item in ranked:
+            issue = json.loads(item[1]["payload"])["issue"]
+            if issue["number"] in started:
+                resumed.append(item)
+            elif social_post_key(candidate_url(issue["body"])):
+                social.append(item)
+            else:
+                other.append(item)
+        remaining = max(0, priority - prior_social)
+        return resumed + social[:remaining] + other + social[remaining:]
 
     def rotate(self, rows, people):
         """Put the oldest candidate for the next available person first."""

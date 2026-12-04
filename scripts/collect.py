@@ -33,6 +33,31 @@ def read(url):
         return response.read()
 
 
+def social_post_key(url):
+    """Return a profile-independent identity for a concrete X or Threads post."""
+    try:
+        parsed = urlsplit(url.strip())
+        host = (parsed.hostname or '').lower().removeprefix('www.')
+        if parsed.scheme not in ('http', 'https') or parsed.username or parsed.password or parsed.port or '\\' in url:
+            return None
+    except (ValueError, AttributeError):
+        return None
+    if host in ('x.com', 'twitter.com', 'mobile.twitter.com', 'mobile.x.com'):
+        match = re.fullmatch(r'/(?:[A-Za-z0-9_]+/status|i/web/status)/(\d+)(?:/(?:photo|video)/\d+)?/?', parsed.path)
+        if match:
+            return 'x', match[1]
+    if host in ('threads.com', 'threads.net'):
+        match = re.fullmatch(r'/(?:@[A-Za-z0-9._]+/post|t)/([A-Za-z0-9_-]+)/?', parsed.path)
+        if match:
+            return 'threads', match[1]
+    return None
+
+
+def candidate_url(body):
+    match = re.search(r'^### 게시물 URL\s*\n\s*(https?://[^\s<>]+)', body or '', re.M)
+    return match[1] if match else ''
+
+
 def normalized(url):
     parsed = urlsplit(unescape(url.strip()))
     if parsed.scheme not in ('http', 'https') or not parsed.hostname:
@@ -41,8 +66,10 @@ def normalized(url):
     host = {'twitter.com': 'x.com', 'mobile.twitter.com': 'x.com', 'threads.net': 'threads.com'}.get(host, host)
     query = [(k, v) for k, v in parse_qsl(parsed.query) if not k.startswith('utm_') and k not in ('fbclid', 'ref_src')]
     route = parsed.path.rstrip('/')
-    if host == 'x.com' and (m := re.search(r'/status/(\d+)', route)):
-        return 'https://x.com/i/status/' + m[1]
+    social = social_post_key(url)
+    if social:
+        prefix = 'https://x.com/i/status/' if social[0] == 'x' else 'https://threads.com/t/'
+        return prefix + social[1]
     if host == 'reddit.com' and (m := re.search(r'/comments/([a-z0-9]+)', route)):
         return 'https://reddit.com/comments/' + m[1]
     return urlunsplit(('https', host, route, urlencode(sorted(query)), ''))
@@ -109,8 +136,8 @@ def gh(*args, data=None):
     return subprocess.check_output(cmd, input=json.dumps(data) if data is not None else None, text=True)
 
 
-def known_issues():
-    endpoint = 'repos/' + REPO + '/issues?state=all&labels=candidate&per_page=100'
+def known_issues(repo=REPO):
+    endpoint = 'repos/' + repo + '/issues?state=all&labels=candidate&per_page=100'
     pages = json.loads(gh('--paginate', '--slurp', endpoint))
     known = {}
     for page in pages:
@@ -121,6 +148,35 @@ def known_issues():
                 key = normalized(match[1] or match[2])
                 known.setdefault(key, issue)
     return known
+
+
+def upsert_candidate(item, known, *, dry_run=False, reopen=True, repo=REPO):
+    """Reuse the same issue for both the cloud feeds and the local discovery agent."""
+    key = normalized(item['url'])
+    existing = known.get(key)
+    if existing:
+        missing = [s for s in sorted(set(item['sources'])) if s not in (existing.get('body') or '')]
+        if not missing:
+            return 'existing', existing
+        body = existing['body'] + '\n\n추가 발견 경로\n' + '\n'.join('- ' + s for s in missing)
+        data = {'body': body}
+        if reopen:
+            data['state'] = 'open'
+        if not dry_run:
+            endpoint = 'repos/' + repo + '/issues/' + str(existing['number'])
+            gh('--method', 'PATCH', endpoint, data=data)
+        issue = {**existing, **data}
+        known[key] = issue
+        return 'updated', issue
+    body = (f'<!-- candidate: {key} -->\n### 게시물 URL\n\n{item["url"]}\n\n### 인물\n\n'
+            + ', '.join(sorted(item['speakers'])) + '\n\n### 발견 경로\n\n'
+            + '\n'.join('- ' + s for s in sorted(set(item['sources']))))
+    data = {'title': '[후보] ' + ' '.join(item['title'].split())[:160], 'body': body, 'labels': ['candidate']}
+    issue = {**data, 'state': 'open', 'number': None}
+    if not dry_run:
+        issue = json.loads(gh('--method', 'POST', 'repos/' + repo + '/issues', data=data))
+    known[key] = issue
+    return 'created', issue
 
 
 def main():
@@ -151,23 +207,11 @@ def main():
     known = known_issues()
     created = updated = 0
     for key, item in candidates.items():
-        existing = known.get(key)
-        if existing:
-            missing = [s for s in sorted(item['sources']) if s not in existing['body']]
-            if missing:
-                body = existing['body'] + '\n\n추가 발견 경로\n' + '\n'.join('- ' + s for s in missing)
-                if not args.dry_run:
-                    endpoint = 'repos/' + REPO + '/issues/' + str(existing['number'])
-                    gh('--method', 'PATCH', endpoint, data={'body': body, 'state': 'open'})
-                updated += 1
-        elif created < 12:
-            body = (f'<!-- candidate: {key} -->\n### 게시물 URL\n\n{item["url"]}\n\n### 인물\n\n'
-                    + ', '.join(sorted(item['speakers'])) + '\n\n### 발견 경로\n\n'
-                    + '\n'.join('- ' + s for s in sorted(item['sources'])))
-            title = '[후보] ' + ' '.join(item['title'].split())[:160]
-            if not args.dry_run:
-                gh('--method', 'POST', 'repos/' + REPO + '/issues', data={'title': title, 'body': body, 'labels': ['candidate']})
-            created += 1
+        if key not in known and created >= 12:
+            continue
+        action, _ = upsert_candidate(item, known, dry_run=args.dry_run)
+        created += int(action == 'created')
+        updated += int(action == 'updated')
     print(f'후보 {len(candidates)}건 · 신규 {created}건 · 경로 추가 {updated}건 · 수집원 오류 {len(failures)}건')
 
 

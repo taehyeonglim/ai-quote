@@ -6,6 +6,8 @@ from unittest.mock import patch
 
 from harness.cli import lock, process, publication_record, refresh_access, report
 from harness.queue import Queue, digest
+from harness.social_queue import confirm_for_published, discover_daily, discovery_report
+from scripts.collect import candidate_url, social_post_key
 
 
 class QueueTests(unittest.TestCase):
@@ -144,3 +146,152 @@ class QueueTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "active"):
                 with lock(self.state):
                     self.fail("acquired duplicate lock")
+
+
+class SocialQueueTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.state = Path(self.temp.name)
+        self.queue = Queue(self.state / "queue.db")
+        self.addCleanup(self.queue.close)
+
+    def lead(self, identifier):
+        url = "https://x.com/editor/status/" + str(identifier)
+        return {"title": "AI 인터뷰", "speakers": ["얀 르쿤"], "url": url,
+                "sources": [url], "profileUrl": "https://x.com/editor", "authorConfirmed": True}
+
+    def test_four_social_two_general_then_fallback(self):
+        rows = []
+        for n in range(1, 11):
+            url = "https://example.org/story/" + str(n) if n < 4 else "https://threads.net/@alice/post/a" + str(n)
+            issue = {"number": n, "title": "관련 자료", "body": "### 게시물 URL\n\n" + url}
+            rows.append(self.queue.put("issue-" + str(n), {"kind": "candidate", "issue": issue}))
+        ranked = self.queue.prioritize(rows, [], day="2099-01-01")
+        chosen = [r["key"] for _, r in ranked if self.queue.reserve(int(r["key"].split("-")[1]), day="2099-01-01")]
+        self.assertEqual(chosen, ["issue-4", "issue-5", "issue-6", "issue-7", "issue-1", "issue-2"])
+        # Social alone can fill the unclaimed two ordinary slots.
+        ranked = self.queue.prioritize(rows[3:], [], day="2099-01-02")
+        self.assertEqual(len(ranked[:6]), 6)
+        two_reserved = self.queue.prioritize(rows[2:], [], day="2099-01-01")
+        self.assertEqual([r["key"] for _, r in two_reserved][4:6], ["issue-3", "issue-8"])
+
+    def test_specific_post_required_for_priority(self):
+        self.assertIsNone(social_post_key(candidate_url("### 게시물 URL\n\nhttps://x.com/editor/")))
+        self.assertIsNone(social_post_key(candidate_url("### 게시물 URL\n\nhttps://example.org/news\nhttps://x.com/a/status/12345")))
+        self.assertEqual(social_post_key("https://threads.net/@alice/post/Ab12?source=x"),
+                         social_post_key("https://www.threads.com/t/Ab12/"))
+
+    def test_resume_delivery_without_rerunning_discovery(self):
+        lead = self.lead(123456)
+        packet = {"leads": [lead], "stats": {"allFailed": False}, "searchedAt": "today", "failures": []}
+        issue = {"number": 88, "title": "tested", "state": "open", "body": "x"}
+        with (patch("harness.discovery.discover", return_value=packet) as search,
+              patch("harness.social_queue.known_issues", return_value={}),
+              patch("harness.social_queue.upsert_candidate", side_effect=[OSError("GitHub timeout"), ("existing", issue)])):
+            with self.assertRaisesRegex(OSError, "timeout"):
+                discover_daily(self.queue, self.state, day="2099-01-01")
+            self.assertEqual(discovery_report(self.queue)["state"], "delivering")
+            report, _ = discover_daily(self.queue, self.state, day="2099-01-01")
+            self.assertEqual((report["state"], report["leads"][0]["issue"]), ("complete", 88))
+            discover_daily(self.queue, self.state, day="2099-01-01")
+            self.assertEqual(search.call_count, 1)
+        registry = self.state / "discovery/registry.json"
+        self.assertTrue(registry.exists())
+
+    def test_failed_search_retries_empty_success_waits_next_day(self):
+        outage = {"leads": [], "stats": {"allFailed": True}, "failures": ["login wall"]}
+        empty = {"leads": [], "stats": {"allFailed": False}, "failures": []}
+        with patch("harness.discovery.discover", side_effect=[outage, empty]) as search:
+            for expected in ["retry", "complete", "complete"]:
+                result, _ = discover_daily(self.queue, self.state, day="2099-01-03")
+                self.assertEqual(result["state"], expected)
+            self.assertEqual(search.call_count, 2)
+
+    def test_preview_has_no_issue_write_or_registry_acknowledgement(self):
+        lead = self.lead(789012)
+        packet = {"leads": [lead], "stats": {"allFailed": False}, "failures": []}
+        with (patch("harness.discovery.discover", return_value=packet),
+              patch("harness.social_queue.known_issues", return_value={}),
+              patch("scripts.collect.gh") as gh):
+            _, synthetic = discover_daily(self.queue, self.state, dry=True)
+            gh.assert_not_called()
+            self.assertTrue(synthetic[0]["number"] > 1_000_000_000)
+        self.assertFalse((self.state / "discovery/registry.json").exists())
+
+    def test_promotion_needs_two_distinct_verified_live_author_posts(self):
+        person = "https://x.com/editor"
+        published = {"state": "published", "urls": ["https://example.org/live"]}
+        for n, identifier, verified in [(1,123456,True), (2,123457,False), (3,123458,True), (4,123459,True)]:
+            lead = self.lead(identifier)
+            if n == 4:
+                lead["authorConfirmed"] = False
+            self.queue.db.execute("INSERT INTO social_leads(post, issue, lead, day) VALUES (?,?,?,?)",
+                                  ("x:"+str(identifier), n, json.dumps(lead), "2099-01-02"))
+            self.queue.db.commit()
+            job = {"kind": "candidate", "issue": {"number": n}}
+            result = {"status": "verified" if verified else "hold", "quote": {"sharedUrl": lead["url"]},
+                      "evidence": {"sources": [{"url": lead["url"], "status":"ok"}],
+                                   "stages": {"review":{"decision":"pass"},"verify":{"decision":"pass"}}}}
+            confirmed = confirm_for_published(self.queue, job, result, published)
+            if verified and lead["authorConfirmed"]:
+                self.assertEqual(confirmed[0]["promoted"], n == 3)
+                self.assertEqual(confirm_for_published(self.queue, job, result, published), [])
+            else:
+                self.assertEqual(confirmed, [])
+        registry = json.loads((self.state / "discovery/registry.json").read_text())
+        self.assertEqual(len(registry["profiles"][person]), 2)
+
+    def test_failed_started_jobs_dont_consume_new_or_shift_social_reserved_seats(self):
+        day = "2099-01-05"
+        rows = []
+        for n in range(1, 11):
+            url = "https://example.org/news" if n in (1, 2, 3, 4) else f"https://x.com/host/status/{n}12345"
+            issue = {"number": n, "title": "자료", "body": "### 게시물 URL\n\n" + url}
+            rows.append(self.queue.put("issue-" + str(n), {"kind": "candidate", "issue": issue}))
+        # One general and two social reviews started before this tick; a failed one resumes.
+        for n in (1, 5, 6):
+            self.assertTrue(self.queue.reserve(n, day=day))
+            self.queue.update("issue-" + str(n), "error", error="temporary outage")
+        selected = []
+        for _, row in self.queue.prioritize(rows, [], day=day):
+            n = json.loads(row["payload"])["issue"]["number"]
+            if self.queue.reserve(n, day=day):
+                selected.append(n)
+        self.assertEqual(selected, [1,5,6,7,8,2])
+        # Changes to an issue after a review started cannot reclassify the consumed seat.
+        revised = {"number":5,"title":"update","body":"### 게시물 URL\n\nhttps://example.org/changed"}
+        self.queue.put("issue-5", {"kind":"candidate","issue":revised})
+        categories = self.queue.db.execute("SELECT social,COUNT(*) FROM starts GROUP BY social ORDER BY social").fetchall()
+        self.assertEqual([tuple(r) for r in categories], [(0,2),(1,4)])
+
+    def test_tick_preview_never_writes_live_health_registry_or_quota(self):
+        from harness.cli import main
+        import os
+        from contextlib import redirect_stdout
+        from io import StringIO
+        lead = self.lead(843829)
+        packet = {"leads":[lead],"stats":{"allFailed":False},"failures":[]}
+        for n in range(1, 7):
+            self.queue.reserve(n)
+        registry = self.state / "discovery/registry.json"
+        registry.parent.mkdir()
+        registry.write_text('{"profiles":{},"seen":{}}')
+        old_umask = os.umask(0o077)
+        self.addCleanup(os.umask, old_umask)
+        with (patch("harness.discovery.discover", return_value=packet) as search,
+              patch("harness.social_queue.known_issues", return_value={}),
+              patch("harness.cli.checkout", return_value=self.state),
+              patch("harness.cli.content", return_value=[]),
+              patch("harness.cli.issues", return_value=[]),
+              patch("harness.cli.diagnose") as doctor,
+              patch("scripts.collect.gh") as gh,
+              redirect_stdout(StringIO())):
+            main(["--state-dir", str(self.state), "tick", "--dry-run"])
+        self.assertTrue(search.call_args.kwargs["dry_run"])
+        doctor.assert_not_called()
+        gh.assert_not_called()
+        self.assertEqual(discovery_report(self.queue)["state"], "not-run")
+        self.assertEqual(self.queue.all(), [])
+        self.assertEqual(registry.read_text(), '{"profiles":{},"seen":{}}')
+        self.assertFalse((self.state / "launch-health.json").exists())

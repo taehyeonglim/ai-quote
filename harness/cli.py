@@ -18,6 +18,7 @@ import unicodedata
 from urllib.request import urlopen
 
 from .queue import Queue, digest, stamp
+from .social_queue import confirm_for_published, discover_daily, discovery_report
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "taehyeonglim/ai-quote"
@@ -185,6 +186,16 @@ def preflight(record, catalog):
         prepare(catalog, bind([record]))
 
 
+def sidecar(state, quote_id):
+    runtime = state / "runtime"
+    if not runtime.exists():
+        return None
+    path = "editorial/evidence/" + quote_id + ".json"
+    if not command(["git", "-C", str(runtime), "ls-tree", "origin/main", "--", path]).strip():
+        return None
+    return json.loads(command(["git", "-C", str(runtime), "show", "origin/main:" + path]))
+
+
 def reconcile_duplicate(record, dry):
     # Verify the submitted evidence exactly as for a fresh quote. Keep the canonical entry intact.
     q, old = record["quote"], record["duplicateOf"]
@@ -198,8 +209,11 @@ def reconcile_duplicate(record, dry):
         url = base + "quotes/" + old["id"] + "/"
         with urlopen(url + "?check=" + release["commit"], timeout=25) as response:
             import hashlib
-            if hashlib.sha256(response.read()).hexdigest() != revision.get("html"):
-                raise RuntimeError("Canonical page has not reached the checked revision")
+            from .shares import page_has_shares
+            body = response.read()
+            if (hashlib.sha256(body).hexdigest() != revision.get("html")
+                    or not page_has_shares(body, [q["sharedUrl"]])):
+                raise RuntimeError("Canonical page has not deployed the verified share")
     return {"state": "dry-run" if dry else "published", "canonical": old["id"],
             "urls": [base + "quotes/" + old["id"] + "/"], "share": q["sharedUrl"]}
 
@@ -241,6 +255,10 @@ def notify_outcome(queue, key, dry):
     elif job["kind"] == "audit" and not dry:
         if result["status"] != "verified" or job["quote"].get("status") in {"rechecking", "withdrawn"}:
             receipt["reviewIssue"] = audit_issue(job["quote"]["id"], notes, resolved=result["status"] == "verified")
+    if published and not dry:
+        confirmations = confirm_for_published(queue, job, result, receipt)
+        if confirmations:
+            receipt["socialAccounts"] = confirmations
     queue.update(key, "published" if published else "held", receipt=receipt)
 
 
@@ -259,6 +277,8 @@ def publish_batch(queue, state, manifest, dry):
         raise
     for key, record in zip(keys, records):
         updated = dict(receipt, publishedQuoteHash=digest(record["quote"]))
+        if "addedShare" in record:
+            updated.update(canonical=record["quote"]["id"], share=record["addedShare"])
         page = "https://taehyeonglim.github.io/ai-quote/quotes/" + record["quote"]["id"] + "/"
         if page in receipt["urls"]:
             updated["urls"] = [page]
@@ -316,7 +336,15 @@ def process(queue, state, rows, catalog, dry, workers):
                     queue.update(row["key"], "error", error=str(error))
                     failures.append(row["key"] + ": " + str(error))
                 submit_next()
+    from .shares import attach_prior, new_share
     audit_batch = []
+    sidecars = {}
+
+    def latest_evidence(quote_id):
+        if quote_id not in sidecars:
+            sidecars[quote_id] = sidecar(state, quote_id)
+        return sidecars[quote_id]
+
     for original in pending:
         row = queue.get(original["key"])
         if not row["result"] or row["state"] in TERMINAL:
@@ -327,7 +355,16 @@ def process(queue, state, rows, catalog, dry, workers):
         try:
             record = publication_record(row, catalog)
             if record is not None:
-                preflight(record, catalog)
+                if record.get("duplicateOf"):
+                    preflight(record, catalog)
+                    old = record["duplicateOf"]
+                    merged = new_share(record, latest_evidence(old["id"]))
+                    if merged is not None:
+                        record = merged
+                elif row["kind"] == "audit":
+                    record = attach_prior(record, latest_evidence(record["quote"]["id"]))
+                if not record.get("duplicateOf"):
+                    preflight(record, catalog)
         except (ValueError, KeyError, TypeError, PublishRejected) as error:
             # Journal the model's result as well as the deterministic checker's decision.
             result = json.loads(row["result"])
@@ -347,6 +384,9 @@ def process(queue, state, rows, catalog, dry, workers):
             audit_batch.append((row, record))
         else:
             start_batch(queue, state, [(row, record)], dry)
+            from .publish import bind
+            bound, = bind([record])
+            sidecars[record["quote"]["id"]] = bound["evidence"]
             catalog[:] = [q for q in catalog if q["id"] != record["quote"]["id"]] + [record["quote"]]
     if audit_batch:
         start_batch(queue, state, audit_batch, dry)
@@ -373,6 +413,20 @@ def refresh_access(queue, catalog, state):
 
 
 def run(args, queue, state):
+    preview_issues = []
+    if args.cmd == "discover" or (args.cmd in ("run", "tick") and not args.issue):
+        try:
+            outcome, preview_issues = discover_daily(queue, state, dry=args.dry_run)
+            print(json.dumps(outcome, ensure_ascii=False, indent=2), flush=True)
+        except Exception as error:
+            # A platform outage should not prevent previously discovered candidates from being reviewed.
+            if args.cmd == "discover":
+                raise
+            print("소셜 후보 발견을 다음 실행에서 재시도합니다. " + concise_error(error), file=sys.stderr)
+        if args.cmd == "discover":
+            if outcome["state"] == "retry":
+                raise RuntimeError("Social discovery will retry on the next scheduled tick")
+            return
     runtime = checkout(state, refresh=True)
     catalog = content(runtime, "quotes.json")
     people = content(runtime, "people.json")
@@ -434,10 +488,10 @@ def run(args, queue, state):
             raise ValueError("Candidate has been closed")
         incoming = [clean_issue(current)]
     else:
-        incoming = issues()
+        incoming = issues() + preview_issues
     rows = [queue.put("issue-" + str(i["number"]), {"kind": "candidate", "issue": i}) for i in incoming]
     chosen = []
-    for person, row in queue.rotate([r for r in rows if r["state"] not in TERMINAL], people):
+    for person, row in queue.prioritize([r for r in rows if r["state"] not in TERMINAL], people):
         number = json.loads(row["payload"])["issue"]["number"]
         if queue.reserve(number, DAILY_LIMIT):
             chosen.append(row)
@@ -540,7 +594,10 @@ def parser():
             sub.add_argument("--fresh", action="store_true", help="Re-fetch even an incomplete cached review")
     for name in ("doctor", "install", "uninstall"):
         subs.add_parser(name)
-    subs.add_parser("status").add_argument("--json", action="store_true")
+    subs.add_parser("discover").add_argument("--dry-run", action="store_true")
+    status = subs.add_parser("status")
+    status.add_argument("--json", action="store_true")
+    status.add_argument("--discovery", action="store_true", help="Show the latest daily social search and issue deliveries")
     return p
 
 
@@ -553,10 +610,13 @@ def main(argv=None):
         return
     if args.cmd == "status":
         if not (state / "queue.db").exists():
-            print("[]" if args.json else "아직 실행 기록이 없습니다.")
+            print('{"state":"not-run"}' if args.discovery else "[]" if args.json else "아직 실행 기록이 없습니다.")
             return
         queue = Queue(state / "queue.db")
         try:
+            if args.discovery:
+                print(json.dumps(discovery_report(queue), ensure_ascii=False, indent=2))
+                return
             rows = report(queue)
             if args.json:
                 print(json.dumps(rows, ensure_ascii=False, indent=2))
@@ -566,7 +626,7 @@ def main(argv=None):
         finally:
             queue.close()
         return
-    if args.cmd == "tick":
+    if args.cmd == "tick" and not args.dry_run:
         diagnose(state, scheduled=True)
     if args.cmd in ("install", "uninstall"):
         with lock(state):
@@ -576,7 +636,11 @@ def main(argv=None):
         if args.dry_run:
             # A preview never reserves live quota, changes the live journal or publishes.
             live = state / "queue.db"
+            registry = state / "discovery/registry.json"
             state = Path(preview)
+            if registry.is_file():
+                (state / "discovery").mkdir()
+                shutil.copyfile(registry, state / "discovery/registry.json")
             if live.exists():
                 from contextlib import closing
                 with closing(sqlite3.connect(live.as_uri() + "?mode=ro", uri=True)) as source:
@@ -586,7 +650,7 @@ def main(argv=None):
             queue = Queue(state / "queue.db")
             try:
                 run(args, queue, state)
-                if args.dry_run:
+                if args.dry_run and args.cmd != "discover":
                     print(json.dumps(report(queue), ensure_ascii=False, indent=2))
             finally:
                 queue.close()

@@ -1,6 +1,7 @@
 ---
-import { profile, displayDate, path, type Quote } from "../data/archive";
+import { profile, displayDate, path, pendingReviewIssue, type Quote } from "../data/archive";
 import Icon from "./Icon.astro";
+import { dateLabel } from "../data/date-label.mjs";
 const { items } = Astro.props as { items: Quote[] };
 ---
 
@@ -28,7 +29,7 @@ const { items } = Astro.props as { items: Quote[] };
           <time class="mono" datetime={q.date}>
             {displayDate(q.date)}
           </time>
-          <small>{q.dateKind}</small>
+          <small>{dateLabel(q.dateKind)}</small>
         </div>
         <div class="entrybody">
           <div class="byline">
@@ -38,6 +39,7 @@ const { items } = Astro.props as { items: Quote[] };
             {q.status === "rechecking" && (
               <span class="review-label">출처 재확인 중</span>
             )}
+            {pendingReviewIssue(q.id) && <span class="review-label">편집 검토 보류</span>}
           </div>
           <h3>{q.ko}</h3>
         </div>

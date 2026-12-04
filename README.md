@@ -4,9 +4,11 @@
 
 [첫 운영 보고서](docs/first-editorial-run.md)에서 기존 발언 18건과 신규 후보 6건의 판정, 보류 사유, 배포 기록을 확인할 수 있습니다.
 
+홈에서 인물을 선택하고 **이미지 복사**를 누르면 사진, 한국어 번역, 영어 원문과 출처가 담긴 1080 × 1350 PNG를 가져갈 수 있습니다. 복사를 지원하지 않는 브라우저에서는 같은 이미지를 다운로드할 수 있습니다. 출처 검증과 번역 감수를 마친 발언만 공유용 카드로 제공합니다.
+
 ## 편집 과정
 
-1. GitHub Actions가 매일 오전 6시 23분(한국 시간)에 Lex Fridman·BBC·Guardian 피드와 Hacker News 검색에서 [후보 이슈](https://github.com/taehyeonglim/ai-quote/issues?q=label%3Acandidate)를 모읍니다. [제보 양식](https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml)으로 X·Threads·Reddit 등의 게시물도 추가할 수 있습니다.
+1. 로그인된 Mac의 Codex가 매일 X와 Threads에서 발언을 공유한 개별 게시물을 찾습니다. Threads의 `@choi.openai`와 X의 `@tsarnick`부터 시작하고, 여섯 인물의 한영 이름과 주제를 조합해 다른 계정과 외부 글에 실린 게시물 링크도 탐색합니다. 별도로 GitHub Actions가 매일 오전 6시 23분(한국 시간)에 Lex Fridman·BBC·Guardian 피드와 Hacker News 검색에서 [후보 이슈](https://github.com/taehyeonglim/ai-quote/issues?q=label%3Acandidate)를 모읍니다. [제보 양식](https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml)으로 개별 게시물을 추가할 수 있습니다.
 2. Mac의 조사 에이전트가 실제 화자와 인용할 영어 문구, 당시의 날짜와 공유 날짜, 원자료 위치를 찾습니다. 독립 검증 에이전트는 출처를 다시 열어 화자·문구·날짜·공유 경로·영상 시점을 각각 판정합니다. 당사자 게시물은 원문과 공유 기록 두 역할을 할 수 있습니다.
 3. 한국어 편집 에이전트가 번역과 맥락을 작성합니다. 최종 감수 에이전트가 원문과 대조해 조건, 부정, 수치와 상대 날짜를 확인합니다. 감수에서 수정을 요청하면 한 번 고쳐 다시 검토합니다.
 4. 통과한 발언의 변경안은 [편집 PR](https://github.com/taehyeonglim/ai-quote/pulls?q=is%3Apr+%22%EB%B0%9C%EC%96%B8+%EA%B2%80%EC%A6%9D+%EA%B2%B0%EA%B3%BC%22)에 올라갑니다. PR 검사는 변경 파일 범위, 자료 구조, 발언과 증거 기록의 해시, 실제 렌더링을 검사합니다. 로컬 게시 프로세스는 검사된 커밋을 병합하고 Pages의 배포 커밋과 상세 페이지 내용을 확인합니다.
@@ -20,6 +22,9 @@ Python 3.12 이상, Node.js 24 이상, Git, GitHub CLI와 Codex CLI를 사용합
 | 명령 | 용도 |
 |---|---|
 | `python3 -m harness.cli doctor` | 무인 실행에 필요한 프로그램, 인증, 저장소 접근 점검 |
+| `python3 -m harness.cli discover --dry-run` | X·Threads 검색 결과와 후보 이슈 등록 내용 미리보기 |
+| `python3 -m harness.cli discover` | 오늘의 소셜 후보 검색 및 이슈 등록 |
+| `python3 -m harness.cli status --discovery --json` | 최근 소셜 탐색의 후보·제외 사유·접근 실패 및 조사 상태 확인 |
 | `python3 -m harness.cli run --dry-run` | 후보 처리 결과 미리보기 |
 | `python3 -m harness.cli run --issue 6` | 지정한 이슈 처리 |
 | `python3 -m harness.cli audit --all` | 기존 발언 전체 점검 |
@@ -28,7 +33,7 @@ Python 3.12 이상, Node.js 24 이상, Git, GitHub CLI와 Codex CLI를 사용합
 | `python3 -m harness.cli install` | 로그인·시간별 실행 설치 |
 | `python3 -m harness.cli uninstall` | 시간별 실행 해제 |
 
-대기열과 작업 기록은 `~/Library/Application Support/ai-quote-harness`에 보관합니다. 후보 조사 한도는 한국 날짜 기준 하루 6건입니다. Mac을 켜고 로그인하면 대기 중인 작업을 이어갑니다. 이미 끝난 전수 점검을 새 근거로 다시 실행하려면 `audit --all --refresh`, 한 건만 새로 조사하려면 `retry KEY --fresh`를 사용하세요. 하네스 프로그램을 업데이트한 뒤에는 `install`을 다시 실행해 예약 작업의 독립 체크아웃을 갱신합니다. 이슈나 PR이 대기 중일 때는 해당 이슈의 보류 사유와 `status`의 최근 오류를 함께 확인하세요.
+대기열과 작업 기록은 `~/Library/Application Support/ai-quote-harness`에 보관합니다. 후보 조사 한도는 한국 날짜 기준 하루 6건입니다. 그중 최대 4자리는 X·Threads 후보를 먼저 조사하고, 남은 자리는 대기 중인 다른 후보로 채웁니다. 서로 다른 게시물 두 건이 발언 공개까지 이어진 공유 계정은 다음 검색에 포함됩니다. Mac을 켜고 로그인하면 대기 중인 작업을 이어갑니다. 이미 끝난 전수 점검을 새 근거로 다시 실행하려면 `audit --all --refresh`, 한 건만 새로 조사하려면 `retry KEY --fresh`를 사용하세요. 하네스 프로그램을 업데이트한 뒤에는 `install`을 다시 실행해 예약 작업의 독립 체크아웃을 갱신합니다. 이슈나 PR이 대기 중일 때는 해당 이슈의 보류 사유와 `status`의 최근 오류를 함께 확인하세요.
 
 ## 사이트와 테스트
 
