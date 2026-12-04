@@ -1,0 +1,55 @@
+{
+  "quoteId": "joy-buolamwini-d83ba58fb2eb",
+  "quoteDigest": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:10:08.001395+00:00",
+  "axes": {
+    "openness": {
+      "score": -1,
+      "rationale": "기업이 AI를 학습시키는 데 개인 데이터를 자유롭게 사용하는 것을 제한해야 한다는 입장이다.",
+      "excerpt": "Your personal data should not be free food for training corporate AI systems",
+      "sourceUrl": "https://x.com/jovialjoy/status/1836901138412769517",
+      "locator": "X status 1836901138412769517"
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "기업의 AI 학습용 개인 데이터 사용에 반대하지만, 그 사용이 사람이나 사회에 어떤 구체적 피해를 주는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/jovialjoy/status/1836901138412769517",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1836901138412769517&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:10:00.213857+00:00",
+    "sha256": "de57e5c5c0e1e00bfa188e4fb7607639832dee61fd6bd07654867ce734be1ca6",
+    "reviewHash": "de57e5c5c0e1e00bfa188e4fb7607639832dee61fd6bd07654867ce734be1ca6",
+    "anchors": [
+      {
+        "axis": "openness",
+        "kind": "quote",
+        "locator": "X status 1836901138412769517",
+        "excerptHash": "70ab33d3fb1b9f3f06ba0d47bc64d6580a17b35b9ff3bc8a9ed6db4d7cde96d0",
+        "offset": 0,
+        "speakerId": "joy-buolamwini",
+        "checkedAt": "2026-12-04T15:10:00.213857+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "5c3cc31b1b595f478a5a19ba0c1a84c10f15b3527f55fc725f562b06b5f612bb",
+      "outputHash": "6c666dbbc8b7c37fe6085eb540e509f7949130c3e428e03b1e47f030d89815be",
+      "reason": "기업의 AI 학습에 쓰이는 개인 데이터의 이용 조건에 한정된 발언이다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "70252d144189e03c5e5905a972def2b73512713df50fca1d547de108d5982545",
+      "outputHash": "3a1e6d47a355c11b3c0eb67646c7743b308feac56fa8dd4105be73d95a0f0f5e",
+      "reason": "같은 화자의 원문에서 연속으로 발췌한 인용문은 기업이 AI 학습에 개인 데이터를 자유롭게 쓰는 데 반대한다는 설명을 뒷받침한다. 개인 데이터 이용 조건에 한정된 입장이므로 개방성은 -1이다. 발언은 AI가 사람이나 사회에 가져올 구체적인 이익이나 피해를 제시하지 않으므로 전망은 unknown이며, 근거란을 비운 것도 기준에 맞는다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "9ff55484a945edff46a0c68b62afff0e6849de9f6cd9fd7e354ae16ed81a9a1f"
+}

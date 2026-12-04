@@ -1,0 +1,45 @@
+{
+  "quoteId": "sundar-pichai-fc2f7bcfbcd1",
+  "quoteDigest": "c7e20f40eb4efafb8c43d5439fe816c7cddeee3527036c2bc4b752fe0454a9b1",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:10:25.777974+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "모델을 소개하지만 누가 어떤 조건에서 접근하거나 사용할 수 있어야 하는지는 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "모델의 성능과 범용성을 강조하지만 사람이나 사회에 어떤 구체적 이익이나 피해를 가져올지는 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/sundarpichai/status/1732414873139589372",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1732414873139589372&token=1&lang=en",
+    "checkedAt": "2026-12-04T15:10:17.495568+00:00",
+    "sha256": "8d60bb4e04937164d16b7132780d65ce5b4287c08da500876b5e33974515c834",
+    "reviewHash": "8d60bb4e04937164d16b7132780d65ce5b4287c08da500876b5e33974515c834",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "7aa5a946de895256afdc977349e1b946df78ae7585aafe9f3a526c6bad6f1dcd",
+      "outputHash": "f6ed222837f50738c6c8c6cbc40cc8c762f655769766ad395f0f103b91a682ca",
+      "reason": "제공된 발언은 Gemini 1.0의 출시와 기술적 특성을 소개하는 데 그쳐 두 축 모두 판단 근거가 부족하다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "de5c5ed08ac3ed666aea042a7ba14228ee82ffad7fa3e2530a0245694291fe87",
+      "outputHash": "465111c03d113d221cd2a9219cb199fad2b68c40990ffcb9433c1ac0778d45b7",
+      "reason": "개방성은 인용문과 같은 화자의 인접 본문에 누가 어떤 조건에서 모델에 접근하거나 사용할 수 있어야 하는지에 관한 입장이 없어 판단할 수 없다. 전망은 모델의 성능과 범용성을 소개하는 대목에서 사람·사회·과학·경제에 미칠 구체적 이익이나 피해를 제시하지 않아 판단할 수 없다. 두 축의 설명과 빈 인용란은 루브릭에 부합한다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "b662c217c7dd9bab74380127334819295ef7500610ea80654d7a9eafc9d03878"
+}
