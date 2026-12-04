@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-04T15:21:31.243508+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "엘리자 스트릭랜드의 IEEE 스펙트럼 인터뷰에서 앤드루 응이 데이터 중심 AI의 정의를 묻는 질문에 답한 첫 문장이다. 2022년 2월 9일은 인터뷰 공개일이다. 해커 뉴스의 sbehere 계정은 2022년 4월 7일(UTC)에 인터뷰 원문 전체를 링크했다.",
+      "inputHash": "c7710f2877725d4450d47c72f3fba4ac0917f78f615a3803edc7c4a3df556237",
+      "outputHash": "a5224ffcd77799d7a55998a3ec98dc49e3b18457bab68dc612be2a23e8cac956"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "IEEE 스펙트럼의 엘리자 스트릭랜드 인터뷰에서 앤드루 응이 데이터 중심 AI의 정의를 묻는 질문에 답하며 인용문을 그대로 말했다. 2022년 2월 9일은 인터뷰 기사의 온라인 게시일이다. 해커 뉴스의 sbehere는 2022년 4월 7일에 같은 제목과 원문 URL로 인터뷰 기사 전체를 공유했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "9661b15fb93b86f3a5dcee9c606728de9103cea4f81413ac64df3099ded93549",
+      "outputHash": "9b5f886d18fe72c5b2e6b82c0a7678cd2b33973ecc625671397ae3e32d15ec4e"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "d3c07772aa724f5739ad93e516865dd13e7d77356eec2919196db95b0d1f9280",
+      "outputHash": "3436f5d25d8051f2cbdf2acbd5146b146afa52bb339001d29ba0fedc75896b8b"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 정의를 충실히 옮겼으며, ‘설계하고 개선하는’은 인터뷰에서 설명한 데이터 엔지니어링의 의미에 부합합니다. 문맥의 공개일과 문답의 귀속은 기사에서 확인됩니다. 신경망 구조를 고정하고 데이터를 개선하는 편이 더 생산적이라는 설명도 인터뷰 당시의 많은 실무 응용으로 범위를 한정했으며, 직접 인용과 구분됩니다. 해커 뉴스의 공유일과 게시자도 제공 자료와 일치합니다.",
+      "inputHash": "ceaf067f9cb571080d89c391c2bcacf95a3f92d87e3a2e46de33f3a8cbc4e0d7",
+      "outputHash": "6e2fff794310cc02bbd4083dfeb3471173eb2cdf20a0a5dae46592371ff1bcb4"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "d3c07772aa724f5739ad93e516865dd13e7d77356eec2919196db95b0d1f9280",
+      "outputHash": "3436f5d25d8051f2cbdf2acbd5146b146afa52bb339001d29ba0fedc75896b8b"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 정의를 충실히 옮겼으며, ‘설계하고 개선하는’은 인터뷰에서 설명한 데이터 엔지니어링의 의미에 부합합니다. 문맥의 공개일과 문답의 귀속은 기사에서 확인됩니다. 신경망 구조를 고정하고 데이터를 개선하는 편이 더 생산적이라는 설명도 인터뷰 당시의 많은 실무 응용으로 범위를 한정했으며, 직접 인용과 구분됩니다. 해커 뉴스의 공유일과 게시자도 제공 자료와 일치합니다.",
+      "inputHash": "ceaf067f9cb571080d89c391c2bcacf95a3f92d87e3a2e46de33f3a8cbc4e0d7",
+      "outputHash": "6e2fff794310cc02bbd4083dfeb3471173eb2cdf20a0a5dae46592371ff1bcb4"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://spectrum.ieee.org/andrew-ng-data-centric-ai",
+      "fetchedUrl": "https://spectrum.ieee.org/andrew-ng-data-centric-ai",
+      "checkedAt": "2026-12-04T15:20:51.747249+00:00",
+      "status": "ok",
+      "sha256": "1504997a6f0c3e1894268b32bc3326f89a4500f86c55e48726e7986decd5b3e3",
+      "excerpt": "do you consider it a movement? Ng: Data-centric AI is the discipline of systematically engineering the data needed to successfully build an AI system. For an AI system, you have to impl",
+      "locator": "IEEE 스펙트럼 인터뷰 「Andrew Ng: Unbiggen AI」에서 데이터 중심 AI의 정의와 이를 운동으로 보는 이유를 묻는 질문에 대한 응의 답변 첫 문장. 해커 뉴스 항목 30939282의 제목과 원문 링크에서 공유 대상을 확인할 수 있다.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Andrew Ng: Farewell, Big Data",
+      "sourceAuthor": "https://www.facebook.com/48576411181",
+      "sourcePublishedAt": "2022-02-09T15:31:12+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=30939282",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/30939282.json",
+      "checkedAt": "2026-12-04T15:20:51.747379+00:00",
+      "status": "ok",
+      "sha256": "65a31d7f85763750a0bdd811c3bf4585bbf85f7b310c39e064cb22f9a45791d7",
+      "excerpt": "Andrew Ng: Unbiggen AI 2022-04-07T00:41:57+00:00 https://spectrum.ieee.org/andrew-ng-data-centric-ai Andrew Ng: Unbiggen AI",
+      "locator": "Hacker News item 30939282",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Andrew Ng: Unbiggen AI",
+      "sourceAuthor": "sbehere",
+      "sourcePublishedAt": "2022-04-07T00:41:57+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "andrew-ng-db620e066b9e",
+  "decision": "verified",
+  "reason": "인용문은 원문의 정의를 충실히 옮겼으며, ‘설계하고 개선하는’은 인터뷰에서 설명한 데이터 엔지니어링의 의미에 부합합니다. 문맥의 공개일과 문답의 귀속은 기사에서 확인됩니다. 신경망 구조를 고정하고 데이터를 개선하는 편이 더 생산적이라는 설명도 인터뷰 당시의 많은 실무 응용으로 범위를 한정했으며, 직접 인용과 구분됩니다. 해커 뉴스의 공유일과 게시자도 제공 자료와 일치합니다.",
+  "quoteDigest": "a6a2a1483bab1bf19d8f55fb408f9f9857d09a9081ad1575d9020a87bd06dc27"
+}

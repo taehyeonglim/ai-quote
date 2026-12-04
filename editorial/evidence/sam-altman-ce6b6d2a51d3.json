@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-04T15:17:57.104957+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "샘 올트먼은 본인 X 계정(@sama)에서 오픈 웨이트 모델의 출시를 미루고 추가 안전성 검사를 진행한다고 밝히며, 공개된 가중치는 회수할 수 없다고 썼습니다. 인용문은 게시물의 연속된 한 문장이며, 날짜는 UTC 기준 게시일입니다. Hacker News의 같은 날 공유 기록도 동일한 게시물을 가리킵니다.",
+      "inputHash": "7817d2a582fb22e143f96df8d6f9e4c8a22ced9bb02065321109eb346b6f0062",
+      "outputHash": "410b0595a2ab8aa2b1ef88877096ee97c8db8873202bd62abcfe16beb9c77939"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "샘 올트먼(@sama)이 오픈 웨이트 모델 출시 연기를 알린 X 원문에 인용문이 연속해서 그대로 나온다. 출처 URL과 공유 URL은 같은 원문 게시물을 가리키며, 게시 메타데이터는 게시일이 2025년 7월 12일임을 확인해 준다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "01c8d25086fcaadf7fa4c74281a6d1dd203231d1e560ef31e1d037cc2363e603",
+      "outputHash": "30088234f97038c0a336fde657f0abf1129152c32703e87fbb0ee97ab3bd5e85"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "f6cbdcf5d66c99e410a5ec33201fa3a5f31f9ccdef0c600876f65225ce36298c",
+      "outputHash": "6d829e799c2e9884818c9e91b50b6312c7280cf5201110eba09dd3cbec867c2b"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 커뮤니티에 대한 신뢰와 가중치가 일단 공개되면 회수할 수 없다는 조건을 정확히 옮겼습니다. 해설의 게시일과 발언 주체, 게시 시점 기준 다음 주로 예정됐던 출시의 연기, 추가 안전성 테스트와 고위험 영역 검토의 필요성, 당시 작업 소요 기간이 불확실했다는 설명은 모두 원문에 근거합니다.",
+      "inputHash": "9accb3bdc9f130e9322bf372173f52ab3e7b4b07a60d8d985a425a4eec2e326d",
+      "outputHash": "908b5ea9264a4e65bfd726ac3be4d3a0cb09af4cdadd481b37bfda172ff545bc"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/1943837550369812814",
+      "fetchedUrl": "https://x.com/sama/status/1943837550369812814",
+      "checkedAt": "2026-12-04T15:17:32.495313+00:00",
+      "status": "ok",
+      "sha256": "86dce11eed2b678f649a5e31c49559699d7b26c508ee3ffd2d2dc0e145cec4b2",
+      "excerpt": "yet sure how long it will take us. while we trust the community will build great things with this model, once weights are out, they can’t be pulled back. this is new for us and we want to ",
+      "locator": "샘 올트먼(@sama)의 X 원문 세 번째 문단 첫 문장. 게시 시각은 2025년 7월 12일 00:59:21 UTC. https://x.com/sama/status/1943837550369812814",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2025-07-12T00:59:21.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=44538413",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/44538413.json",
+      "checkedAt": "2026-12-04T15:17:32.495544+00:00",
+      "status": "ok",
+      "sha256": "3bc03d0d1273ac26de36fc4cd77182ce75c22dfc8bf8b002810b46c63fe1cb44",
+      "excerpt": "OpenAI delays launch of open-weight model 2025-07-12T01:07:33+00:00 https://twitter.com/sama/status/1943837550369812814 OpenAI delays launch of open-weight model",
+      "locator": "Hacker News item 44538413",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "OpenAI delays launch of open-weight model",
+      "sourceAuthor": "martinald",
+      "sourcePublishedAt": "2025-07-12T01:07:33+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://threadreaderapp.com/thread/1943837550369812814.html",
+      "fetchedUrl": "https://threadreaderapp.com/thread/1943837550369812814.html",
+      "checkedAt": "2026-12-04T15:17:32.495656+00:00",
+      "status": "ok",
+      "sha256": "1e0b6c8f5c413dc844c8f49a918e32cb73534668e16e707ee40dc8f9de9811ca",
+      "excerpt": "Thread by @sama on Thread Reader App Share this page! × Post Share Email Enter URL or ID to Unroll × Unroll Thread You can paste full URL like: https://x.com/threadreaderapp/status/1644127596119195649 or just the ID like",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Thread by @sama on Thread Reader App",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-ce6b6d2a51d3",
+  "decision": "verified",
+  "reason": "인용문은 커뮤니티에 대한 신뢰와 가중치가 일단 공개되면 회수할 수 없다는 조건을 정확히 옮겼습니다. 해설의 게시일과 발언 주체, 게시 시점 기준 다음 주로 예정됐던 출시의 연기, 추가 안전성 테스트와 고위험 영역 검토의 필요성, 당시 작업 소요 기간이 불확실했다는 설명은 모두 원문에 근거합니다.",
+  "quoteDigest": "bcd985e6903d32c4ccb4e3004ffcd191b916cc0b601b799432a899189908849f"
+}
