@@ -820,5 +820,20 @@
     "ko": "하지만 저는 이 기술이 발전함에 따라 질병이 전례 없는 속도로 완치되는 모습을 보게 될 것이라고 믿습니다.",
     "context": "2025년 1월 21일 백악관 스타게이트 프로젝트 발표에서 도널드 트럼프 대통령은 AI가 암을 비롯한 질병에 대응하는 데 어떻게 도움이 될지 물었다. 오픈AI 최고경영자 샘 올트먼은 AI가 발전함에 따라 질병을 완치하는 속도가 전례 없이 빨라질 것이라는 전망을 밝혔다.",
     "topic": "AI와 질병 치료"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "we pioneered this type of model with AlphaGo, AlphaZero, AlphaProof…",
+    "date": "2024-12-23",
+    "dateKind": "posting",
+    "url": "https://x.com/demishassabis/status/1871309937730613704",
+    "source": "데미스 허사비스의 X 연말 AI 성과 정리",
+    "sharedUrl": "https://x.com/demishassabis/status/1871309937730613704",
+    "sharedDate": "2024-12-23",
+    "sharedLabel": "X · @demishassabis",
+    "id": "demis-hassabis-9f23041cc7e0",
+    "ko": "우리는 알파고, 알파제로, 알파프루프를 통해 이런 유형의 모델을 개척했습니다…",
+    "context": "데미스 허사비스는 2024년 12월 23일(UTC) 구글과 구글 딥마인드의 연말 성과를 정리한 X 게시물에서 제미나이 2.0 플래시 싱킹을 팀의 첫 ‘생각하는’ 모델이라고 소개했다. 그는 게시 시점에 이 모델에 관한 소식이 곧 더 많이 나올 것이라고 예고하며, 이런 유형을 개척한 사례로 알파고, 알파제로, 알파프루프를 들었다.",
+    "topic": "추론 모델의 선구적 사례"
   }
 ]
