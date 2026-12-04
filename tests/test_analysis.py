@@ -278,6 +278,10 @@ class AnalysisTests(unittest.TestCase):
             + "\n[This post includes attached video.]",
         )
         self.assertEqual(set(source_passages(q, post)), {"quote"})
+        full = dict(post, via="X syndication + official permalink", text=CLAIM + " More context.")
+        self.assertIn("author", source_passages(q, full))
+        with self.assertRaises(InsufficientEvidence):
+            source_passages(q, dict(full, author="Other (@other)"))
         with self.assertRaises(InsufficientEvidence):
             source_passages(q, dict(post, author="Other (@other)"))
         bad = dict(q, en="This post includes attached video.")

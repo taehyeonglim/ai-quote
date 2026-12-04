@@ -305,3 +305,104 @@ class SourcesTests(unittest.TestCase):
         self.assertIn("https://x.com/guest/status/234", result["links"])
         self.assertNotIn("https://t.co/vid", result["links"])
         self.assertNotIn("Different sentence.", result["text"])
+
+    def test_x_long_note_requires_own_status_author_and_visible_post_text(self):
+        url = "https://x.com/author/status/123"
+        preview = "The directly attributed first paragraph introduces this long policy statement."
+        quote = "Only the author wrote this sentence."
+        post = {
+            "id_str": "123",
+            "user": {"name": "Author", "screen_name": "author"},
+            "text": "@someone " + preview,
+            "note_tweet": {"id": "note-id"},
+            "created_at": "2025-01-02T00:00:00Z",
+        }
+        api = "https://cdn.syndication.twimg.com/tweet-result?id=123"
+        payload = json.dumps(post).encode()
+
+        def article(text, post_id, author):
+            return f'<article><a href="/{author}">@{author}</a><a href="/{author}/status/{post_id}">Date</a><div lang="en" dir="auto" class="whitespace-pre-wrap">{text}</div></article>'
+
+        page = (
+            f'<meta property="og:url" content="{url}"><meta name="twitter:creator" content="@author">'
+            '<meta property="og:description" content="Metadata-only misattribution.">'
+            + article("Other speaker's quote.", "456", "other")
+            + article(preview + " " + quote, "123", "author")
+            + "<script>Untrusted hydration content.</script>"
+        )
+        invalid_pages = [
+            (url, page.replace('content="@author"', 'content="@wrong"')),
+            (
+                url,
+                page.replace(
+                    f'content="{url}"', 'content="https://x.com/other/status/456"'
+                ),
+            ),
+            ("https://other.example/status/123", page),
+            (
+                url,
+                page.replace("The directly attributed", "Someone else has a different"),
+            ),
+            (url, page.replace(quote, "<blockquote>" + quote + "</blockquote>")),
+            (
+                url,
+                page.replace('href="/author/status/123"', 'href="/author/status/999"'),
+            ),
+        ]
+
+        def load(endpoint, doc):
+            with (
+                patch.object(socket, "getaddrinfo", side_effect=public_addresses),
+                patch.object(
+                    sources,
+                    "_get",
+                    side_effect=[
+                        (api, payload, "utf-8"),
+                        (endpoint, doc.encode(), "utf-8"),
+                    ],
+                ),
+            ):
+                return sources.fetch_source(url, needle=quote)
+
+        result = load(url, page)
+        self.assertEqual(result["text"], preview + " " + quote)
+        self.assertEqual(result["via"], "X syndication + official permalink")
+        self.assertEqual(result["retrievedUrl"], url)
+        self.assertEqual(result["author"], "Author (@author)")
+        self.assertEqual(result["publishedAt"], post["created_at"])
+        self.assertEqual(result["sha256"], hashlib.sha256(page.encode()).hexdigest())
+        for endpoint, doc in invalid_pages:
+            with self.subTest(endpoint=endpoint, doc=doc[-100:]):
+                result = load(endpoint, doc)
+                self.assertEqual(result["via"], "X syndication")
+                self.assertEqual(result["retrievedUrl"], api)
+                self.assertEqual(result["status"], "ok")
+                self.assertEqual(result["sha256"], hashlib.sha256(payload).hexdigest())
+                self.assertIn(preview, result["text"])
+                self.assertNotIn(quote, result["text"])
+
+    def test_x_does_not_fetch_a_second_page_for_short_posts_or_full_notes(self):
+        api = "https://cdn.syndication.twimg.com/tweet-result?id=123"
+        for note, expected in [
+            ({}, "Short post"),
+            ({"id": "note", "text": "Available full note"}, "Available full note"),
+        ]:
+            packet = dict(
+                id_str="123",
+                user={"screen_name": "author"},
+                text="Short post",
+                note_tweet=note,
+            )
+            with (
+                patch.object(socket, "getaddrinfo", side_effect=public_addresses),
+                patch.object(
+                    sources,
+                    "_get",
+                    return_value=(api, json.dumps(packet).encode(), "utf-8"),
+                ) as http,
+            ):
+                self.assertIn(
+                    expected,
+                    sources.fetch_source("https://x.com/author/status/123")["text"],
+                )
+                http.assert_called_once()

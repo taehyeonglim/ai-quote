@@ -714,7 +714,7 @@ def _x(raw, status_id):
         )
         if link not in short_urls
     ]
-    return dict(
+    result = dict(
         title=title,
         author=author,
         publishedAt=dates,
@@ -724,6 +724,114 @@ def _x(raw, status_id):
         segments=[],
         intermediary=False,
     )
+
+    if (
+        note.get("id")
+        and not note.get("text")
+        and re.fullmatch(r"[A-Za-z0-9_]+", user["screen_name"])
+    ):
+        # Syndication can expose the note ID with only the short reply preview.
+        preview = (
+            re.sub(r"^(?:@[A-Za-z0-9_]+\s+)+", "", unescape(item.get("text", "")))
+            .rstrip("…")
+            .strip()
+        )
+        if len(preview) >= 40:
+            result["_longNote"] = (user["screen_name"], status_id, preview)
+    return result
+
+
+def _owned_x_nodes(article):
+    """Skip quoted cards, nested articles, navigation and accessibility duplicates."""
+    for child in article.children:
+        if not isinstance(child, Node):
+            continue
+        if (
+            child.tag in SKIP
+            or child.tag in ("article", "blockquote")
+            or child.attrs.get("data-testid") == "quoteTweet"
+            or child.attrs.get("role") == "link"
+            and child.tag != "a"
+            or "hidden" in child.attrs
+            or child.attrs.get("aria-hidden") == "true"
+        ):
+            continue
+        yield child
+        yield from _owned_x_nodes(child)
+
+
+def _x_long_note(permalink, handle, status_id, preview, needle):
+    final, raw, charset = _get(permalink)
+    expected_path = f"/{handle}/status/{status_id}".casefold()
+
+    def same_post(href):
+        p = urlsplit(urljoin(permalink, href))
+        return (
+            p.scheme == "https"
+            and p.hostname in {"x.com", "www.x.com", "twitter.com", "www.twitter.com"}
+            and p.path.rstrip("/").casefold() == expected_path
+        )
+
+    if not same_post(final):
+        raise Unavailable("X permalink redirected away from the requested note")
+    page = Page(raw.decode(charset, errors="replace"))
+    nodes = list(page.root.nodes())
+    meta = {
+        n.attrs.get("property") or n.attrs.get("name"): n.attrs.get("content", "")
+        for n in nodes
+        if n.tag == "meta"
+    }
+    if (
+        not meta.get("og:url")
+        or not same_post(meta["og:url"])
+        or meta.get("twitter:creator", "").casefold() != "@" + handle.casefold()
+    ):
+        raise Unavailable("X permalink does not identify the matching note and author")
+    bodies = []
+    for article in (n for n in nodes if n.tag == "article"):
+        owned = list(_owned_x_nodes(article))
+        links = [n for n in owned if n.tag == "a" and n.attrs.get("href")]
+        if not any(same_post(n.attrs["href"]) for n in links):
+            continue
+        if not any(
+            n.content().strip().casefold() == "@" + handle.casefold()
+            and urlsplit(urljoin(permalink, n.attrs["href"]))
+            .path.rstrip("/")
+            .casefold()
+            == "/" + handle.casefold()
+            for n in links
+        ):
+            continue
+        for n in owned:
+            if not (
+                n.attrs.get("data-testid") == "tweetText"
+                or (
+                    n.attrs.get("dir") == "auto"
+                    and n.attrs.get("lang")
+                    and _has_class(n, "whitespace-pre-wrap")
+                )
+            ):
+                continue
+            # A plain tweet-text container may contain inline links but never another post's card.
+            if any(
+                desc.tag in ("article", "blockquote")
+                or desc.attrs.get("data-testid") == "quoteTweet"
+                or desc.attrs.get("role") == "link"
+                and desc.tag != "a"
+                for desc in n.nodes()
+            ):
+                continue
+            value = n.content().strip()
+            prefix = _tidy(preview)
+            if _tidy(value).startswith(prefix) and len(_tidy(value)) > len(prefix):
+                bodies.append((value, n))
+    if len(bodies) != 1:
+        raise Unavailable("X page contains no unique matching full post text")
+    text, node = bodies[0]
+    links = _post_links(
+        [n.attrs.get("href") for n in node.nodes() if n.tag == "a"], text, permalink
+    )
+    return final, raw, text if len(text) <= MAX_TEXT else _focus(text, needle), links
 
 
 def _oembed(raw, url, provider):
@@ -1020,6 +1128,29 @@ def fetch_source(url, *, needle="", seconds=None):
             try:
                 final, body, charset = _get(target)
                 parsed = parse(body.decode(charset, errors="replace"), final)
+                if note := parsed.pop("_longNote", None):
+                    handle, status_id, preview = note
+                    permalink = f"https://x.com/{handle}/status/{status_id}"
+                    try:
+                        page_url, page_bytes, text, links = _x_long_note(
+                            permalink, handle, status_id, preview, needle
+                        )
+                    except (
+                        ValueError,
+                        LookupError,
+                        OSError,
+                        http.client.HTTPException,
+                        zlib.error,
+                    ):
+                        pass  # The original official preview remains independently valid.
+                    else:
+                        final, body = page_url, page_bytes
+                        parsed.update(
+                            text=text,
+                            links=parsed["links"] + links,
+                            locator="X full note " + status_id,
+                        )
+                        result["via"] = "X syndication + official permalink"
                 parsed["links"] = _url_links(parsed["links"], url)[:120]
                 if not parsed["text"].strip():
                     raise Unavailable("Empty source text")

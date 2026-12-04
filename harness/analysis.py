@@ -173,7 +173,7 @@ def source_passages(quote, doc):
             )
         signed = bool(
             handle
-            and doc.get("via") == "X syndication"
+            and doc.get("via") in {"X syndication", "X syndication + official permalink"}
             and not any(
                 "Article preview:" in line for line in doc.get("text", "").splitlines()
             )
