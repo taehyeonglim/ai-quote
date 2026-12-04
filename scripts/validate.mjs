@@ -1,24 +1,45 @@
-import assert from 'node:assert/strict';
-import {readFileSync, existsSync} from 'node:fs';
-const read = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url)));
-const people = read('people');
-const quotes = read('quotes');
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+const read = (name) =>
+  JSON.parse(
+    readFileSync(new URL("../src/data/" + name + ".json", import.meta.url)),
+  );
+const people = read("people");
+const quotes = read("quotes");
 for (const items of [people, quotes]) {
-  assert.equal(new Set(items.map(item => item.id)).size, items.length, '중복 ID');
+  assert.equal(
+    new Set(items.map((item) => item.id)).size,
+    items.length,
+    "중복 ID",
+  );
   for (const item of items) assert.match(item.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 }
 for (const p of people) {
-  assert(existsSync('public/portraits/' + p.id + '.webp'));
+  assert(existsSync("public/portraits/" + p.id + ".webp"));
   assert(p.artist && p.license && p.licenseUrl && p.photoSource);
 }
 for (const q of quotes) {
-  assert(people.some(p => p.id === q.person), q.id);
-  for (const key of ['ko','en','context','source','dateKind','topic','sharedLabel']) assert(q[key]?.trim(), q.id + ' ' + key);
-  for (const key of ['date','sharedDate']) {
+  assert(
+    people.some((p) => p.id === q.person),
+    q.id,
+  );
+  for (const key of [
+    "ko",
+    "en",
+    "context",
+    "source",
+    "dateKind",
+    "topic",
+    "sharedLabel",
+  ])
+    assert(q[key]?.trim(), q.id + " " + key);
+  for (const key of ["date", "sharedDate"]) {
     assert.match(q[key], /^\d{4}-\d\d-\d\d$/);
-    assert.equal(new Date(q[key]).toISOString().slice(0,10), q[key]);
+    assert.equal(new Date(q[key]).toISOString().slice(0, 10), q[key]);
   }
-  for (const url of [q.url, q.sharedUrl, q.video].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:');
-  if (q.seconds !== undefined) assert.equal(new URL(q.video).searchParams.get('t'), q.seconds + 's');
+  for (const url of [q.url, q.sharedUrl, q.video].filter(Boolean))
+    assert.equal(new URL(url).protocol, "https:");
+  if (q.seconds !== undefined)
+    assert.equal(new URL(q.video).searchParams.get("t"), q.seconds + "s");
 }
-console.log(people.length + '명 · ' + quotes.length + '건 검증 완료');
+console.log(people.length + "명 · " + quotes.length + "건 검증 완료");

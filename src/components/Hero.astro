@@ -1,27 +1,131 @@
 ---
-import {quotes,profile,path,displayDate,timecode} from '../data/archive';
-import Icon from './Icon.astro';
-import Portrait from './Portrait.astro';
-const ids=['a-future-without-jobs','open-source-diversity','the-world-and-words'];
-const lines=[['일자리가 필요 없는','시점이 올 겁니다.'],['오픈소스는 다양성을','가능하게 합니다.'],['세계는 단어로','이루어져 있지 않습니다.']];
+import { quotes, profile, path, displayDate } from "../data/archive";
+import Icon from "./Icon.astro";
+import Portrait from "./Portrait.astro";
+const ids = [
+  "a-future-without-jobs",
+  "open-source-diversity",
+  "the-world-and-words",
+];
+const lines = [
+  ["일자리가 필요 없는", "시점이 올 겁니다."],
+  ["오픈소스는 다양성을", "가능하게 합니다."],
+  ["세계는 단어로", "이루어져 있지 않습니다."],
+];
 ---
+
 <section class="feature" aria-label="선정 발언">
-{ids.map((id,index)=>{const q=quotes.find(q=>q.id===id)!;const p=profile(q.person);return <article class="slide" hidden={index!==0}>
-<div class="visual"><div class="gridlines"></div><div class="rain" aria-hidden="true">{Array.from({length:22},(_,i)=><span style={'--col:'+i+';--length:'+(25+(i*17)%63)+'%;--delay:-'+(i*3.7)+'s;--dim:'+(0.14+(i%4)*0.07)}>{Array.from({length:29},(_,j)=>'アイカサ01ネキリホタ7ナヨシヌ3'[(i*9+j*7)%17]).join('')}</span>)}</div><Portrait person={p} large/><div class="scan"></div><div class="framecorner tl"></div><div class="framecorner br"></div><div class="subject mono">{p.english.toUpperCase()}</div></div>
-<div class="herotext"><div class="eyebrow"><span class="signal"></span> FEATURED QUOTE <span class="slash">/</span> 선정 발언</div>
-<a class="quotetitle" href={path('quotes/'+id+'/')} aria-label={q.ko+' 상세 보기'}><span class="bigmark" aria-hidden="true">“</span><h1>{lines[index][0]}<br/><em>{lines[index][1]}</em></h1></a>
-<div class="heroauthor"><b>{p.name}</b><span lang="en">{p.english}</span></div><p class="herosource">{q.source}<i/> <time datetime={q.date}>{displayDate(q.date)}</time></p>
-<div class="actions"><a class="btn primary" href={q.video||q.url}><Icon name={q.video?'play':'file'} size={16}/>{q.video?'원본 영상 보기':'원문 읽기'}<Icon name="outside" size={14}/></a><a class="btn quiet" href={path('quotes/'+id+'/')}>발언 상세 <Icon name="arrow" size={15}/></a></div></div>
-</article>})}
-<div class="herobar"><div class="barcode" aria-hidden="true"></div><span class="mono barname">CURATED SELECTION</span><div class="switcher"><button data-step="-1" aria-label="이전 선정 발언"><Icon name="left" size={16}/></button><span class="mono" aria-live="polite"><b id="slidecount">01</b> / 03</span><button data-step="1" aria-label="다음 선정 발언"><Icon name="right" size={16}/></button></div></div>
+  {ids.map((id, index) => {
+    const q = quotes.find((q) => q.id === id)!;
+    const p = profile(q.person);
+    return (
+      <article class="slide" data-topic={q.topic} hidden={index !== 0}>
+        <div class="visual">
+          <div class="gridlines"></div>
+          <div class="rain" aria-hidden="true">
+            {Array.from({ length: 22 }, (_, i) => (
+              <span
+                style={
+                  "--col:" +
+                  i +
+                  ";--length:" +
+                  (25 + ((i * 17) % 63)) +
+                  "%;--delay:-" +
+                  i * 3.7 +
+                  "s;--dim:" +
+                  (0.14 + (i % 4) * 0.07)
+                }
+              >
+                {Array.from(
+                  { length: 29 },
+                  (_, j) =>
+                    "アイカサ01ネキリホタ7ナヨシヌ3"[(i * 9 + j * 7) % 17],
+                ).join("")}
+              </span>
+            ))}
+          </div>
+          <Portrait person={p} large />
+          <div class="scan"></div>
+          <div class="framecorner tl"></div>
+          <div class="framecorner br"></div>
+          <div class="subject mono">{p.english.toUpperCase()}</div>
+        </div>
+        <div class="herotext">
+          <div class="eyebrow">
+            <span class="signal"></span> FEATURED QUOTE{" "}
+            <span class="slash">/</span> 선정 발언
+          </div>
+          <a
+            class="quotetitle"
+            href={path("quotes/" + id + "/")}
+            aria-label={q.ko + " 상세 보기"}
+          >
+            <span class="bigmark" aria-hidden="true">
+              “
+            </span>
+            <h1>
+              {lines[index][0]}
+              <br />
+              <em>{lines[index][1]}</em>
+            </h1>
+          </a>
+          <div class="heroauthor">
+            <b>{p.name}</b>
+            <span lang="en">{p.english}</span>
+          </div>
+          <p class="herosource">
+            {q.source}
+            <i /> <time datetime={q.date}>{displayDate(q.date)}</time>
+          </p>
+          <div class="actions">
+            <a class="btn primary" href={q.video || q.url}>
+              <Icon name={q.video ? "play" : "file"} size={16} />
+              {q.video ? "원본 영상 보기" : "원문 읽기"}
+              <Icon name="outside" size={14} />
+            </a>
+            <a class="btn quiet" href={path("quotes/" + id + "/")}>
+              발언 상세 <Icon name="arrow" size={15} />
+            </a>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+  <div class="herobar">
+    <div class="barcode" aria-hidden="true"></div>
+    <span class="mono barname" id="herotopic">
+      {quotes.find((q) => q.id === ids[0])!.topic}
+    </span>
+    <div class="switcher">
+      <button data-step="-1" aria-label="이전 선정 발언">
+        <Icon name="left" size={16} />
+      </button>
+      <span class="mono" aria-live="polite">
+        <b id="slidecount">01</b> / 03
+      </span>
+      <button data-step="1" aria-label="다음 선정 발언">
+        <Icon name="right" size={16} />
+      </button>
+    </div>
+  </div>
 </section>
 <script>
-const slides=Array.from(document.querySelectorAll<HTMLElement>('.slide'));
-let current=0;
-document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button=>button.addEventListener('click',()=>{
-  slides[current].hidden=true;
-  current=(current+Number(button.dataset.step)+slides.length)%slides.length;
-  slides[current].hidden=false;
-  document.getElementById('slidecount')!.textContent=String(current+1).padStart(2,'0');
-}));
+  const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
+  let current = 0;
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-step]")
+    .forEach((button) =>
+      button.addEventListener("click", () => {
+        slides[current].hidden = true;
+        current =
+          (current + Number(button.dataset.step) + slides.length) %
+          slides.length;
+        slides[current].hidden = false;
+        document.getElementById("herotopic")!.textContent =
+          slides[current].dataset.topic || "";
+        document.getElementById("slidecount")!.textContent = String(
+          current + 1,
+        ).padStart(2, "0");
+      }),
+    );
 </script>

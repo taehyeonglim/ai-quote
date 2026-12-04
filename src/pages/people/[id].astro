@@ -1,10 +1,42 @@
 ---
-import Layout from '../../components/Layout.astro';
-import Entries from '../../components/Entries.astro';
-import Portrait from '../../components/Portrait.astro';
-import {people,quotes,latest,path} from '../../data/archive';
-export function getStaticPaths(){return people.map(p=>({params:{id:p.id},props:{p}}))}
-const {p}=Astro.props;const items=latest(quotes.filter(q=>q.person===p.id));
+import Layout from "../../components/Layout.astro";
+import Entries from "../../components/Entries.astro";
+import Portrait from "../../components/Portrait.astro";
+import { people, quotes, latest, path } from "../../data/archive";
+export function getStaticPaths() {
+  return people.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const items = latest(quotes.filter((q) => q.person === p.id));
 ---
-<Layout active="people" title={p.name+'의 AI 발언 · AI Quote'} description={p.bio} photo={p.id}>
-<a class="crumb" href={path('people/')}>← 전체 인물</a><div class="profile"><div class="profileimg"><Portrait person={p}/></div><div><div class="kicker"><i></i> {p.english.toUpperCase()}</div><h1>{p.name}</h1><div class="role">{p.role}</div><p>{p.bio}</p></div></div><div class="sectionhead"><h2>발언 타임라인 <small>{items.length}</small></h2><span class="muted">최신순</span></div><Entries items={items}/></Layout>
+
+<Layout
+  active="people"
+  title={p.name + "의 AI 발언 · AI Quote"}
+  description={p.bio}
+  photo={p.id}
+>
+  <a class="crumb" href={path("people/")}>
+    ← 전체 인물
+  </a>
+  <div class="profile">
+    <div class="profileimg">
+      <Portrait person={p} />
+    </div>
+    <div>
+      <div class="kicker">
+        <i></i> {p.english.toUpperCase()}
+      </div>
+      <h1>{p.name}</h1>
+      <div class="role">{p.role}</div>
+      <p>{p.bio}</p>
+    </div>
+  </div>
+  <div class="sectionhead">
+    <h2>
+      발언 타임라인 <small>{items.length}</small>
+    </h2>
+    <span class="muted">최신순</span>
+  </div>
+  <Entries items={items} />
+</Layout>

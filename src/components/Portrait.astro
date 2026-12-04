@@ -1,37 +1,78 @@
 ---
-import {path,type Person} from '../data/archive';
-const {person,large=false}=Astro.props as {person:Person,large?:boolean};
+import { path, type Person } from "../data/archive";
+const { person, large = false } = Astro.props as {
+  person: Person;
+  large?: boolean;
+};
 ---
-<div class:list={['portrait',large&&'large',person.id]} aria-hidden="true">
-<img src={path('portraits/'+person.id+'.webp')} alt="" decoding="async" loading={large?'eager':'lazy'}/>
-{large&&<canvas class="glyphs"></canvas>}
+
+<div class:list={["portrait", large && "large", person.id]} aria-hidden="true">
+  <img
+    src={path("portraits/" + person.id + ".webp")}
+    alt=""
+    decoding="async"
+    loading={large ? "eager" : "lazy"}
+  />
+  {large && <canvas class="glyphs"></canvas>}
 </div>
 
 <script>
-for (const canvas of document.querySelectorAll<HTMLCanvasElement>('.portrait .glyphs')) {
-  const image=canvas.previousElementSibling as HTMLImageElement;
-  const draw=()=>{
-    const width=600, height=Math.round(width*image.naturalHeight/image.naturalWidth);
-    const sample=document.createElement('canvas');
-    const cell=6;
-    sample.width=width/cell;
-    sample.height=Math.ceil(height/8);
-    const source=sample.getContext('2d');
-    const output=canvas.getContext('2d');
-    if(!source||!output)return;
-    source.drawImage(image,0,0,sample.width,sample.height);
-    const pixels=source.getImageData(0,0,sample.width,sample.height).data;
-    canvas.width=width;canvas.height=height;
-    output.fillStyle='#091a0f';output.fillRect(0,0,width,height);
-    output.font='8px monospace';
-    const characters='·:1+=スカナタキネ';
-    for(let row=0;row<sample.height;row++)for(let col=0;col<sample.width;col++){
-      const offset=(row*sample.width+col)*4;
-      const value=(pixels[offset]*.299+pixels[offset+1]*.587+pixels[offset+2]*.114)/255;
-      output.fillStyle='rgb('+Math.round(42+value*146)+','+Math.round(68+value*184)+','+Math.round(53+value*127)+')';
-      output.fillText(characters[Math.min(characters.length-1,Math.floor(value*characters.length))],col*cell,row*8+7);
-    }
-  };
-  if(image.complete&&image.naturalWidth)draw();else image.addEventListener('load',draw,{once:true});
-}
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>(
+    ".portrait .glyphs",
+  )) {
+    const image = canvas.previousElementSibling as HTMLImageElement;
+    const draw = () => {
+      const width = 600,
+        height = Math.round((width * image.naturalHeight) / image.naturalWidth);
+      const sample = document.createElement("canvas");
+      const cell = 6;
+      sample.width = width / cell;
+      sample.height = Math.ceil(height / 8);
+      const source = sample.getContext("2d");
+      const output = canvas.getContext("2d");
+      if (!source || !output) return;
+      source.drawImage(image, 0, 0, sample.width, sample.height);
+      const pixels = source.getImageData(
+        0,
+        0,
+        sample.width,
+        sample.height,
+      ).data;
+      canvas.width = width;
+      canvas.height = height;
+      output.fillStyle = "#091a0f";
+      output.fillRect(0, 0, width, height);
+      output.font = "8px monospace";
+      const characters = "·:1+=スカナタキネ";
+      for (let row = 0; row < sample.height; row++)
+        for (let col = 0; col < sample.width; col++) {
+          const offset = (row * sample.width + col) * 4;
+          const value =
+            (pixels[offset] * 0.299 +
+              pixels[offset + 1] * 0.587 +
+              pixels[offset + 2] * 0.114) /
+            255;
+          output.fillStyle =
+            "rgb(" +
+            Math.round(42 + value * 146) +
+            "," +
+            Math.round(68 + value * 184) +
+            "," +
+            Math.round(53 + value * 127) +
+            ")";
+          output.fillText(
+            characters[
+              Math.min(
+                characters.length - 1,
+                Math.floor(value * characters.length),
+              )
+            ],
+            col * cell,
+            row * 8 + 7,
+          );
+        }
+    };
+    if (image.complete && image.naturalWidth) draw();
+    else image.addEventListener("load", draw, { once: true });
+  }
 </script>

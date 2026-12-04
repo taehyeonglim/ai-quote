@@ -1,8 +1,47 @@
 ---
-import {profile,displayDate,path,type Quote} from '../data/archive';
-import Icon from './Icon.astro';
-const {items}=Astro.props as {items:Quote[]};
+import { profile, displayDate, path, type Quote } from "../data/archive";
+import Icon from "./Icon.astro";
+const { items } = Astro.props as { items: Quote[] };
 ---
-<div class="entries">{items.map(q=><article class="entry" data-entry data-person={q.person} data-topic={q.topic} data-search={[q.ko,q.en,q.topic,q.source,q.context,profile(q.person).name,profile(q.person).english].join(' ').toLowerCase()}>
-<a href={path('quotes/'+q.id+'/')}><div class="entrydate"><time class="mono" datetime={q.date}>{displayDate(q.date)}</time><small>{q.dateKind}</small></div><div class="entrybody"><div class="byline">{profile(q.person).name}<i></i>{q.topic}</div><h3>{q.ko}</h3></div><span class="entrygo"><Icon name="outside"/></span></a>
-</article>)}</div>
+
+<div class="entries">
+  {items.map((q) => (
+    <article
+      class="entry"
+      data-entry
+      data-person={q.person}
+      data-topic={q.topic}
+      data-search={[
+        q.ko,
+        q.en,
+        q.topic,
+        q.source,
+        q.context,
+        profile(q.person).name,
+        profile(q.person).english,
+      ]
+        .join(" ")
+        .toLowerCase()}
+    >
+      <a href={path("quotes/" + q.id + "/")}>
+        <div class="entrydate">
+          <time class="mono" datetime={q.date}>
+            {displayDate(q.date)}
+          </time>
+          <small>{q.dateKind}</small>
+        </div>
+        <div class="entrybody">
+          <div class="byline">
+            {profile(q.person).name}
+            <i></i>
+            {q.topic}
+          </div>
+          <h3>{q.ko}</h3>
+        </div>
+        <span class="entrygo">
+          <Icon name="outside" />
+        </span>
+      </a>
+    </article>
+  ))}
+</div>

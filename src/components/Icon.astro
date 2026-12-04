@@ -1,11 +1,33 @@
 ---
-const {name, size=18} = Astro.props;
-const paths:Record<string,string> = {
-  arrow:'M4 12h15m-6-6 6 6-6 6', outside:'M6 18 18 6M7 6h11v11', left:'m14 6-6 6 6 6', right:'m9 6 6 6-6 6',
-  search:'M15.8 15.8 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z', play:'m8 5 11 7-11 7Z',
-  copy:'M8 8h12v13H8zM15 8V3H3v13h5', plus:'M12 5v14M5 12h14', people:'M2 20v-2c0-3 3-5 7-5s7 2 7 5v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 4a4 4 0 0 1 0 7m2 3q4 1 4 6',
-  list:'M7 5h14M7 12h14M7 19h14M2 5h1M2 12h1M2 19h1', link:'m10 14 4-4m-6 2-2 2a3.5 3.5 0 0 0 5 5l3-3m-4-8 3-3a3.5 3.5 0 0 1 5 5l-2 2',
-  file:'M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6', back:'M20 12H4m6-6-6 6 6 6'
+const { name, size = 18 } = Astro.props;
+const paths: Record<string, string> = {
+  arrow: "M4 12h15m-6-6 6 6-6 6",
+  outside: "M6 18 18 6M7 6h11v11",
+  left: "m14 6-6 6 6 6",
+  right: "m9 6 6 6-6 6",
+  search: "M15.8 15.8 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z",
+  play: "m8 5 11 7-11 7Z",
+  copy: "M8 8h12v13H8zM15 8V3H3v13h5",
+  plus: "M12 5v14M5 12h14",
+  people:
+    "M2 20v-2c0-3 3-5 7-5s7 2 7 5v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 4a4 4 0 0 1 0 7m2 3q4 1 4 6",
+  list: "M7 5h14M7 12h14M7 19h14M2 5h1M2 12h1M2 19h1",
+  link: "m10 14 4-4m-6 2-2 2a3.5 3.5 0 0 0 5 5l3-3m-4-8 3-3a3.5 3.5 0 0 1 5 5l-2 2",
+  file: "M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6",
+  back: "M20 12H4m6-6-6 6 6 6",
 };
 ---
-<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>

@@ -1,20 +1,74 @@
 ---
-import {path} from '../data/archive';
-import Icon from './Icon.astro';
-import '../styles/site.css';
-const {title='AI Quote — 인공지능을 말한 사람들', description='인공지능을 말한 사람들. 인터뷰, 연설, 소셜 게시물에서 발언의 원문과 맥락을 따라 읽는 아카이브.', photo='elon-musk', active=''} = Astro.props;
+import { path } from "../data/archive";
+import Icon from "./Icon.astro";
+import "../styles/site.css";
+const {
+  title = "AI Quote — 인공지능을 말한 사람들",
+  description = "인공지능을 말한 사람들. 인터뷰, 연설, 소셜 게시물에서 발언의 원문과 맥락을 따라 읽는 아카이브.",
+  photo = "elon-musk",
+  active = "",
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const report='https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml';
+const report =
+  "https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml";
 ---
-<!doctype html><html lang="ko"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#090c0a"/>
-<title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><link rel="icon" href={path('favicon.svg')}/>
-<meta property="og:type" content="website"/><meta property="og:locale" content="ko_KR"/><meta property="og:site_name" content="AI Quote"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(path('portraits/'+photo+'.webp'),Astro.site).href}/><meta name="twitter:card" content="summary"/>
-</head><body>
-<a class="skip" href="#main">본문으로 이동</a>
-<header class="top"><div class="shell navwrap"><a class="brand" href={path()} aria-label="AI Quote 홈"><img width="29" height="29" src={path('favicon.svg')} alt=""/>AI<span>QUOTE</span></a>
-<nav aria-label="주 메뉴">{[['home','홈',path()],['people','인물',path('people/')],['archive','발언 아카이브',path('archive/')]].map(([key,label,href])=><a href={href} aria-current={active===key?'page':undefined}>{label}</a>)}</nav>
-<a class="report" href={report}><Icon name="plus" size={15}/> 발언 제보</a></div></header>
-<main class="shell" id="main"><slot/></main>
-<footer class="shell"><span class="footname">AI QUOTE</span><span>인공지능 발언 아카이브</span><a href={path('about/')}>편집 기준 · 사진 출처</a><a href="https://github.com/taehyeonglim/ai-quote">GitHub ↗</a></footer>
-</body></html>
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090c0a" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={path("favicon.svg")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="AI Quote" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content={new URL(path("portraits/" + photo + ".webp"), Astro.site).href}
+    />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      본문으로 이동
+    </a>
+    <header class="top">
+      <div class="shell navwrap">
+        <a class="brand" href={path()} aria-label="AI Quote 홈">
+          <img width="29" height="29" src={path("favicon.svg")} alt="" />
+          AI<span>QUOTE</span>
+        </a>
+        <nav aria-label="주 메뉴">
+          {[
+            ["home", "홈", path()],
+            ["people", "인물", path("people/")],
+            ["archive", "발언 아카이브", path("archive/")],
+          ].map(([key, label, href]) => (
+            <a href={href} aria-current={active === key ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a class="report" href={report}>
+          <Icon name="plus" size={15} /> 발언 제보
+        </a>
+      </div>
+    </header>
+    <main class="shell" id="main">
+      <slot />
+    </main>
+    <footer class="shell">
+      <span class="footname">AI QUOTE</span>
+      <span>인공지능 발언 아카이브</span>
+      <a href={path("about/")}>편집 기준 · 사진 출처</a>
+      <a href="https://github.com/taehyeonglim/ai-quote">GitHub ↗</a>
+    </footer>
+  </body>
+</html>

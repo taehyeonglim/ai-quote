@@ -2,6 +2,12 @@
   "name": "ai-quote",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "astro dev", "build": "node scripts/validate.mjs && astro build", "preview": "astro preview" },
-  "dependencies": { "astro": "7.4.14" }
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/validate.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
 }
