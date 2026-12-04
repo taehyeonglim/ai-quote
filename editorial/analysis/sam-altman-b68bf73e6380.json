@@ -1,0 +1,55 @@
+{
+  "quoteId": "sam-altman-b68bf73e6380",
+  "quoteDigest": "4054e05867c9cdd1247d27860fca6abf0acf50c8c9919dc2c7b0976ea77020e6",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:39:20.643653+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "누가 어떤 조건에서 AI를 개발하거나 이용할 수 있어야 하는지에 관한 입장은 드러나지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": 1,
+      "rationale": "여러 AI가 악의적 행위자를 저지할 가능성이 더 크다고 보며, 구체적인 보호 효과를 전망한다.",
+      "excerpt": "many, many AIs will work to stop the occasional bad actors",
+      "sourceUrl": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+      "locator": "article text"
+    }
+  },
+  "source": {
+    "url": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+    "fetchedUrl": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+    "checkedAt": "2026-12-04T14:39:13.704523+00:00",
+    "sha256": "20df17d36d1317b36ee3595e25c57f7437bcd9b7f684086af30ce27596a49d6b",
+    "reviewHash": "5a4b3f3b21cd7f5f1860473cfbd88b15864b43efcc4808d6123a85c92f736544",
+    "anchors": [
+      {
+        "axis": "outlook",
+        "kind": "quote",
+        "locator": "article text",
+        "excerptHash": "5cfcc864551ac8bcb4476c1d1d7a17cf8dedccf4e6acf61c847fd5f147adee0d",
+        "offset": 34,
+        "speakerId": "sam-altman",
+        "checkedAt": "2026-12-04T14:39:13.704523+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "4d90b9f78c688f170e28910643e78da664495ccacd1b71d87ee854a11c8a6a7d",
+      "outputHash": "6136ebf3b22d42f3f0b200247facd1a06306e4925ac423c566df188e0afc2f90",
+      "reason": "발언은 악의적 행위자를 막는 데 AI가 기여할 가능성을 제시하며, 공개나 접근 조건에 대한 판단 근거는 제공하지 않는다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "4e1f21d16cddcc706ee966433d74c89bc50841c049da4e56e8c8655a61a590f6",
+      "outputHash": "1854b494a9f41b30bcdb2911288242f8b3f2e9fd538911c061ea2cce11890122",
+      "reason": "AI를 누가 어떤 조건에서 개발하거나 이용할 수 있어야 하는지 밝히지 않아 개방성은 판단할 수 없다. 여러 AI가 악의적 행위자를 저지할 가능성이 더 크다는 전망은 구체적인 보호 효과에 한정되므로 전망은 +1이다. 제시된 영어 발췌는 샘 올트먼의 확인된 발언에서 그대로 이어지는 구절이며, 두 축의 설명은 해당 발언의 범위에 맞는다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "5ddb59881fcb3ac0329e367cdba8ee8bdde5033b78d81da04b97fea24d251b61"
+}

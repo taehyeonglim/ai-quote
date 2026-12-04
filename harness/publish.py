@@ -160,6 +160,10 @@ def commit_revision(gh, base_sha, old_head, branch, records, receipt, path):
     contents = {f'{EVIDENCE}/{r["quote"]["id"]}.json': pretty(r["evidence"]) for r in records}
     if next_records != previous:
         contents[QUOTE_FILE] = pretty(next_records)
+    return write_revision(gh, base_sha, old_head, branch, contents, receipt, path, "Publish verified editorial records")
+
+
+def write_revision(gh, base_sha, old_head, branch, contents, receipt, path, message):
     parent = gh.api("git/commits/" + base_sha)
     tree = gh.api("git/trees", method="POST", data={
         "base_tree": parent["tree"]["sha"],
@@ -170,7 +174,7 @@ def commit_revision(gh, base_sha, old_head, branch, records, receipt, path):
     parents = [old_head, base_sha] if old_head else [base_sha]
     commit = gh.api("git/commits", method="POST", data={
         "tree": tree["sha"], "parents": parents,
-        "message": "Publish verified editorial records\n\nAI-Quote-Bundle: " + receipt["bundle"],
+        "message": message + "\n\nAI-Quote-Bundle: " + receipt["bundle"],
     })
     head = commit["sha"]
     # Persist before the ref mutation. Recovery distinguishes a lost HTTP reply
@@ -311,15 +315,26 @@ def publish(records, *, job_key, issue=None, dry_run=False, repo=REPO, state_dir
     fingerprint = digest({"job": job_key, "records": records, "repository": repo})
     branch = "editorial/quotes-" + fingerprint[:24]
     path = Path(state_dir) / "publisher.json" if state_dir else None
-    receipt = json.loads(path.read_text()) if path and path.exists() else {"bundle": fingerprint}
-    if receipt["bundle"] != fingerprint:
-        raise PublishRejected("The durable receipt belongs to another batch")
     gh = GitHub(repo)
     urls = [SITE + "quotes/" + r["quote"]["id"] + "/" for r in records]
     if dry_run:
         prepare(gh.file(QUOTE_FILE, gh.ref("main")), records)
         return {"state": "dry-run", "pr": None, "head": None, "merge": None, "urls": urls}
 
+    body = "조사·독립 검증·편집 판정과 공개 상태를 각 발언의 증거 파일에서 확인할 수 있습니다."
+    if issue is not None:
+        body += "\n\n후보 이슈 #" + str(int(issue))
+    return publish_checked(gh, records, fingerprint, branch, path, urls, wait_seconds,
+                           create_revision=commit_revision, verify_revision=verify_remote_revision,
+                           is_live=live_revision, workflow="editorial.yml", required_job="Verify editorial records",
+                           title=f"발언 검증 결과 {len(records)}건 반영", body=body)
+
+
+def publish_checked(gh, records, fingerprint, branch, path, urls, wait_seconds, *,
+                    create_revision, verify_revision, is_live, workflow, required_job, title, body):
+    receipt = json.loads(path.read_text()) if path and path.exists() else {"bundle": fingerprint}
+    if receipt["bundle"] != fingerprint:
+        raise PublishRejected("The durable receipt belongs to another batch")
     deadline = time.monotonic() + wait_seconds
     pr = gh.pr(branch)
     remote_head = gh.ref(branch, missing=True)
@@ -341,7 +356,7 @@ def publish(records, *, job_key, issue=None, dry_run=False, repo=REPO, state_dir
         else:
             raise PublishRejected("The publication branch was changed outside this run")
     if head:
-        verify_remote_revision(gh, head, receipt, records)
+        verify_revision(gh, head, receipt, records)
     if pr:
         # When recovering after a locally initiated branch update GitHub can
         # briefly serve the old PR head. It may never be merged under this check.
@@ -368,13 +383,10 @@ def publish(records, *, job_key, issue=None, dry_run=False, repo=REPO, state_dir
         while True:
             base = gh.ref("main")
             if not head or receipt.get("base") != base:
-                head = commit_revision(gh, base, head, branch, records, receipt, path)
+                head = create_revision(gh, base, head, branch, records, receipt, path)
             if not pr:
-                body = "조사·독립 검증·편집 판정과 공개 상태를 각 발언의 증거 파일에서 확인할 수 있습니다."
-                if issue is not None:
-                    body += "\n\n후보 이슈 #" + str(int(issue))
                 pr = gh.api("pulls", method="POST", data={
-                    "base": "main", "head": branch, "title": f"발언 검증 결과 {len(records)}건 반영", "body": body,
+                    "base": "main", "head": branch, "title": title, "body": body,
                 })
             receipt.update(pr=pr["number"], prUrl=pr["html_url"])
             save(path, receipt)
@@ -383,8 +395,8 @@ def publish(records, *, job_key, issue=None, dry_run=False, repo=REPO, state_dir
                 if not pr_head_visible(gh, gh.api("pulls/" + str(pr["number"])),
                                        head, branch, receipt.get("previous")):
                     return False
-                return workflow_passed(gh, "editorial.yml", head, "pull_request", branch, "Verify editorial records", retry_failed)
-            wait_for(checked, deadline, "Exact editorial check is still pending: " + pr["html_url"])
+                return workflow_passed(gh, workflow, head, "pull_request", branch, required_job, retry_failed)
+            wait_for(checked, deadline, required_job + " is still pending: " + pr["html_url"])
             if gh.ref("main") == base:
                 break
             if time.monotonic() >= deadline:
@@ -397,7 +409,7 @@ def publish(records, *, job_key, issue=None, dry_run=False, repo=REPO, state_dir
     save(path, receipt)
     wait_for(lambda: workflow_passed(gh, "pages.yml", merge, "push", "main", "deploy", retry_failed),
              deadline, "The matching Pages deployment has not completed: " + merge)
-    served = wait_for(lambda: live_revision(gh, merge, records), deadline,
+    served = wait_for(lambda: is_live(gh, merge, records), deadline,
                       "Public Pages does not yet serve the verified record and HTML digests")
     receipt.update(state="published", servedCommit=served, urls=urls)
     save(path, receipt)

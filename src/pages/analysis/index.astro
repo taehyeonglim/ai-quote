@@ -1,0 +1,251 @@
+---
+import Layout from "../../components/Layout.astro";
+import AnalysisEntry from "../../components/AnalysisEntry.astro";
+import { people } from "../../data/archive";
+import { analysisRecords } from "../../data/analysis-records";
+import "../../styles/analysis.css";
+
+const groups = new Map<
+  string,
+  { x: number; y: number; items: typeof analysisRecords }
+>();
+const openOnly: typeof analysisRecords = [],
+  outlookOnly: typeof analysisRecords = [],
+  insufficient: typeof analysisRecords = [];
+for (const entry of analysisRecords) {
+  const x = entry.analysis.axes.openness.score,
+    y = entry.analysis.axes.outlook.score;
+  if (x !== null && y !== null) {
+    const key = x + "," + y;
+    if (!groups.has(key)) groups.set(key, { x, y, items: [] });
+    groups.get(key)!.items.push(entry);
+  } else if (x !== null) openOnly.push(entry);
+  else if (y !== null) outlookOnly.push(entry);
+  else insufficient.push(entry);
+}
+const coordinates = [...groups.values()];
+const plotted = coordinates.reduce((sum, g) => sum + g.items.length, 0);
+const pointId = (x: number, y: number) => "point-" + x + "_" + y;
+const signed = (n: number) => (n > 0 ? "+" + n : String(n));
+const levels = [-2, -1, 0, 1, 2];
+const pos = (n: number) => 50 + n * 18 + "%";
+const readers = people.filter((p) =>
+  analysisRecords.some(({ quote }) => quote.person === p.id),
+);
+const buckets = [
+  { key: "openness", title: "개발·공개·사용만 판단 가능", items: openOnly },
+  { key: "outlook", title: "인간·사회 전망만 판단 가능", items: outlookOnly },
+];
+---
+
+<Layout
+  title="발언 분석 · AI Quote"
+  description="AI 발언을 개발·공개·사용에 대한 입장과 인간·사회 전망으로 읽고, 각 판단의 근거를 원문에서 확인하세요."
+  active="analysis"
+>
+  <div class="analysis-page">
+    <header class="analysis-head">
+      <div>
+        <h1>발언 분석</h1>
+        <p>
+          AI를 얼마나 개방해야 하는지, 사람과 사회에 어떤 영향을 줄지에 관해 각
+          발언이 드러내는 관점을 읽습니다.
+        </p>
+      </div>
+      <a class="analysis-method-link" href="#reading">
+        분석 기준 ↓
+      </a>
+    </header>
+    <div class="analysis-filters">
+      <fieldset class="speaker-filter" hidden>
+        <legend class="sr">분석할 발언자의 이름</legend>
+        <label>
+          <input type="radio" class="sr" name="speaker" value="" checked />
+          <span>전체</span>
+        </label>
+        {readers.map((p) => (
+          <label>
+            <input type="radio" class="sr" name="speaker" value={p.id} />
+            <span>{p.name}</span>
+          </label>
+        ))}
+      </fieldset>
+      <span class="analysis-total" role="status">
+        분석한 발언 <b data-total>{analysisRecords.length}</b>건
+      </span>
+    </div>
+    <section class="analysis-top" aria-label="두 축에서 읽는 발언">
+      <figure class="analysis-plot">
+        <figcaption>
+          <h2>관점 좌표</h2>
+          <span>
+            발언 <b data-paired-total>{plotted}</b>건
+          </span>
+        </figcaption>
+        <div
+          class="matrix-chart"
+          aria-label="가로축은 통제에서 개방, 세로축은 비관에서 낙관으로 향합니다."
+        >
+          <div class="matrix-plane">
+            {levels.map((n) => (
+              <>
+                <span
+                  class:list={["grid-x", n === 0 && "zero"]}
+                  style={"left:" + pos(n)}
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class:list={["grid-y", n === 0 && "zero"]}
+                  style={"top:" + pos(-n)}
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="tick-x"
+                  style={"left:" + pos(n)}
+                  aria-hidden="true"
+                >
+                  {signed(n)}
+                </span>
+                <span
+                  class="tick-y"
+                  style={"top:" + pos(-n)}
+                  aria-hidden="true"
+                >
+                  {signed(n)}
+                </span>
+              </>
+            ))}
+            <span class="quadrant upper west">통제 · 낙관</span>
+            <span class="quadrant upper east">개방 · 낙관</span>
+            <span class="quadrant lower west">통제 · 비관</span>
+            <span class="quadrant lower east">개방 · 비관</span>
+            {coordinates.map((g) => (
+              <a
+                class="matrix-point"
+                data-point={pointId(g.x, g.y)}
+                data-x={g.x}
+                data-y={g.y}
+                href={"#" + pointId(g.x, g.y)}
+                style={"left:" + pos(g.x) + ";top:" + pos(-g.y)}
+                aria-label={`개방성 ${signed(g.x)}, 사회 전망 ${signed(g.y)}의 발언 ${g.items.length}건 보기`}
+              >
+                <span>{g.items.length}</span>
+              </a>
+            ))}
+          </div>
+          <div class="matrix-y-plus" aria-hidden="true">
+            낙관 ↑
+          </div>
+          <div class="matrix-y-minus" aria-hidden="true">
+            비관 ↓
+          </div>
+          <div class="matrix-y-name" aria-hidden="true">
+            인간·사회 전망
+          </div>
+          <div class="matrix-x-name">
+            <span>← 통제</span>
+            <b>개발·공개·사용</b>
+            <span>개방 →</span>
+          </div>
+        </div>
+        <p class="plot-legend">
+          <i></i>점 안의 숫자는 같은 좌표에 놓인 발언 수입니다.
+        </p>
+      </figure>
+      <section class="analysis-panel" aria-labelledby="selection">
+        <div class="analysis-panel-heading">
+          <h2 id="selection">좌표별 발언</h2>
+          <span class="interactive-hint" hidden>
+            점을 선택해 보기
+          </span>
+        </div>
+        {coordinates.map((g) => (
+          <section class="point-group" id={pointId(g.x, g.y)} data-group>
+            <h3 tabindex="-1">
+              개방성 <b>{signed(g.x)}</b> <i></i> 사회 전망 <b>{signed(g.y)}</b>
+              <span>
+                <b data-group-count>{g.items.length}</b>건
+              </span>
+            </h3>
+            {g.items.map((entry) => (
+              <AnalysisEntry entry={entry} />
+            ))}
+          </section>
+        ))}
+        <p class="analysis-empty" data-chart-empty hidden={plotted > 0}>
+          두 축을 모두 판단할 수 있는 발언이 없습니다.
+          <a href="#unplotted">좌표 밖 발언 보기 ↓</a>
+        </p>
+      </section>
+    </section>
+    <section class="analysis-section" id="unplotted">
+      <header>
+        <h2>한 축만 판단한 발언</h2>
+        <span>
+          <b data-single-count>{openOnly.length + outlookOnly.length}</b>건
+        </span>
+      </header>
+      <div class="single-grid">
+        {buckets.map((b) => (
+          <section class="analysis-bucket" data-bucket={b.key}>
+            <h3>
+              {b.title}
+              <span>
+                <b data-bucket-count>{b.items.length}</b>건
+              </span>
+            </h3>
+            {b.items.map((entry) => (
+              <AnalysisEntry entry={entry} />
+            ))}
+            <p class="analysis-empty" hidden={b.items.length > 0}>
+              해당 발언이 없습니다.
+            </p>
+          </section>
+        ))}
+      </div>
+    </section>
+    <section class="analysis-section analysis-neither" data-bucket="neither">
+      <header>
+        <h2>두 축 모두 근거가 부족한 발언</h2>
+        <span>
+          <b data-bucket-count>{insufficient.length}</b>건
+        </span>
+      </header>
+      {insufficient.map((entry) => (
+        <AnalysisEntry entry={entry} />
+      ))}
+      <p class="analysis-empty" hidden={insufficient.length > 0}>
+        해당 발언이 없습니다.
+      </p>
+    </section>
+    <section class="analysis-method" id="reading">
+      <h2>분석 기준</h2>
+      <dl>
+        <dt>가로축</dt>
+        <dd>
+          AI 개발, 공개, 접근·사용에 더 강한 통제를 지지할수록 −2, 더 넓은
+          개방을 지지할수록 +2에 가깝습니다.
+        </dd>
+        <dt>세로축</dt>
+        <dd>
+          AI가 인간과 사회에 미칠 영향을 비관적으로 볼수록 −2, 낙관적으로 볼수록
+          +2에 가깝습니다.
+        </dd>
+        <dt>0과 근거 부족</dt>
+        <dd>
+          0은 발언에서 양쪽 입장을 명시적으로 저울질한 경우입니다. 한쪽 축의
+          근거가 부족하면 그 축의 점수를 비워 두고 좌표도 밖에 표시합니다.
+        </dd>
+        <dt>판단 단위</dt>
+        <dd>
+          인용문과 당시 맥락을 기준으로 발언마다 판단합니다. 같은 사람도 발언
+          시점과 주제에 따라 다른 위치에 놓일 수 있습니다.
+        </dd>
+      </dl>
+    </section>
+  </div>
+</Layout>
+<script>
+  import { initAnalysis } from "../../lib/analysis-ui";
+  initAnalysis();
+</script>

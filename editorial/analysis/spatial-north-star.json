@@ -1,0 +1,67 @@
+{
+  "quoteId": "spatial-north-star",
+  "quoteDigest": "1af8c567f735b2f1c37e24b7e58000ff86626593e9495c7ba84c6ce2e9db6036",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:39:04.276610+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "AI를 누가 어떤 조건에서 개발하거나 이용해야 하는지, 모델이나 데이터를 공개해야 하는지에 관한 입장은 드러나지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": 2,
+      "rationale": "공간 지능이 현실과 가상 세계를 만들고 그 세계와 상호작용하는 방식을 바꾸고, 창작과 로봇공학, 과학적 발견에 혁신을 가져올 것으로 전망한다.",
+      "excerpt": "revolutionizing storytelling, creativity, robotics, scientific discovery",
+      "sourceUrl": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence",
+      "locator": "article text · 같은 저자의 인접 본문"
+    }
+  },
+  "source": {
+    "url": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence",
+    "fetchedUrl": "https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence",
+    "checkedAt": "2026-12-04T14:38:57.006997+00:00",
+    "sha256": "df35bc610c869de97d31866442fdcc5c230896f0ada5a18efb9d26819f15d748",
+    "reviewHash": "009f98987ecd2b114b9e7f91754fe871c574be44728a8898a88d96b9c5ca6989",
+    "anchors": [
+      {
+        "axis": "outlook",
+        "kind": "context",
+        "locator": "article text · 같은 저자의 인접 본문",
+        "excerptHash": "f671a208120d72a70a8605d37e883e6993059bcbbc62d7d34041f7880d3ec607",
+        "offset": 353,
+        "speakerId": "fei-fei-li",
+        "checkedAt": "2026-12-04T14:38:57.006997+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "03eaeccce7ebe533a02f1e26a3d0be2c0373a4bf0a7d1c50010e15dab15e9832",
+      "outputHash": "555f3297b443ac10451c7c06c661efc5d32e9bd6bbdaf641fea68da2ae2b75a1",
+      "reason": "원 인용문은 연구의 방향을 밝히며, 같은 화자의 인접 발언은 공간 지능이 여러 분야에 가져올 큰 이익을 구체적으로 제시한다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "6d9e2fd50fd04cbdb433edd6a15b53dca7f46be8836a676376cbde3743312ed0",
+      "outputHash": "80713dddba28eccbed638abfb67b8fe7d1f0d72ec45b819952a69f33122b4a26",
+      "reason": "원 인용문과 같은 화자의 인접 본문에는 AI 개발·공개·접근·이용의 주체나 조건에 관한 입장이 드러나지 않아 개방성은 unknown이다. 같은 화자는 공간 지능이 창작, 로봇공학, 과학적 발견에 혁신을 가져올 것으로 전망하므로 전망은 2다. 제안된 영어 발췌는 인접 본문에서 이 전망을 직접 뒷받침하는 7단어의 연속 구절이다.",
+      "decision": "approved"
+    },
+    "firstAnalysis": {
+      "inputHash": "312595d98628dd32bce115665b8e1f8145e5f79e195ced38a739fd4670d1a2d7",
+      "outputHash": "2d07063f587efb776a7fc018107c2e2f7c64ee4be548a9befedc878cafa80866",
+      "reason": "원 인용문은 연구의 방향을 밝히며, 같은 화자의 인접 발언은 공간 지능이 여러 분야에 가져올 큰 이익을 구체적으로 제시한다.",
+      "decision": "proposed"
+    },
+    "firstReview": {
+      "inputHash": "2b5dc38cd6631e1ea048c007abbe5246fe16b8d621e7a3970d8027db46ad0df7",
+      "outputHash": "f65f1b29166ba7bee2607b09f9795e71d4f967cb289a35280b401272e15419a3",
+      "reason": "개방성은 AI 개발·이용의 조건이나 공개 범위에 관한 입장이 드러나지 않아 unknown이다. 전망은 같은 화자의 인접 본문에서 공간 지능이 창작·로봇공학·과학적 발견에 큰 변화를 가져올 것으로 내다보므로 2다. 두 점수는 유지하고, 전망 설명의 ‘경험하는’을 원문의 ‘interact with’에 맞춰 ‘상호작용하는’으로 고친다. 영문 발췌는 author에서 ‘revolutionizing storytelling, creativity, robotics, scientific discovery’로 줄인다.",
+      "decision": "revise"
+    }
+  },
+  "analysisDigest": "5065ae4f9d8cbc14908062b5c54f7e5c90c24f02a46249909238d4f9ef757f64"
+}

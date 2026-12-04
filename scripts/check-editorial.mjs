@@ -1,3 +1,4 @@
+import { checkAnalysisRelease } from "./check-analysis.mjs";
 import { checkCard, checkCardInventory, checkQuotePreview, checkArchivePreviews } from "./check-card.mjs";
 import { digest, evidenceFor, normalized, status } from "../src/data/editorial-evidence.mjs";
 import assert from "node:assert/strict";
@@ -132,7 +133,7 @@ function run() {
     }
     checkCardInventory(quotes);
     checkArchivePreviews(quotes);
-    writeFileSync("dist/editorial-release.json", JSON.stringify({commit, quotes}));
+    writeFileSync("dist/editorial-release.json", JSON.stringify({commit, quotes, ...checkAnalysisRelease()}));
   } else {
     throw Error("Use --bundle, --paths BASE HEAD, --pr BASE HEAD, or --release");
   }

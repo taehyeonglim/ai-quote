@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "revise",
+        "hold"
+      ]
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "openness": {
+          "type": "string",
+          "enum": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "unknown"
+          ]
+        },
+        "outlook": {
+          "type": "string",
+          "enum": [
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "openness",
+        "outlook"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "scores",
+    "reason"
+  ]
+}

@@ -536,43 +536,46 @@ def diagnose(state, scheduled=False):
     return info
 
 
-def service(state, install):
-    path = Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")
+def service(state, install, *, analysis_only=False):
     domain = f"gui/{os.getuid()}"
-    if not install:
+    agents = [(LABEL + ".analysis", "analyze", "analysis/launch", False)]
+    if not analysis_only:
+        agents.insert(0, (LABEL, "tick", "launch", True))
+    runtime = None
+    dirs = []
+    if install:
+        runtime = checkout(state, refresh=True)
+        if command(["git", "-C", str(runtime), "status", "--porcelain"]).strip():
+            raise RuntimeError("Private runtime checkout has local changes")
+        command(["git", "-C", str(runtime), "merge", "--ff-only", "origin/main"])
+        if not (runtime / "harness/analysis_jobs.py").is_file():
+            raise RuntimeError("Deploy the analysis harness to main before installing the LaunchAgent")
+        dirs = [str(Path(sys.executable).parent), "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin",
+                "/bin", "/usr/sbin", "/sbin"]
+        for tool in ("codex", "gh", "git", "node", "npm"):
+            if location := shutil.which(tool):
+                dirs.insert(0, str(Path(location).parent))
+    for label, subcommand, log, on_load in agents:
+        path = Path.home() / "Library/LaunchAgents" / (label + ".plist")
         if path.exists():
-            if plistlib.loads(path.read_bytes()).get("Label") != LABEL:
-                raise RuntimeError("Unexpected launchd plist")
-            registered = subprocess.run(["launchctl", "print", domain + "/" + LABEL], capture_output=True)
+            if plistlib.loads(path.read_bytes()).get("Label") != label:
+                raise RuntimeError("Unexpected LaunchAgent file: " + str(path))
+            registered = subprocess.run(["launchctl", "print", domain + "/" + label], capture_output=True)
             if registered.returncode == 0:
-                command(["launchctl", "bootout", domain + "/" + LABEL])
+                command(["launchctl", "bootout", domain + "/" + label])
             path.unlink()
-        return
-    runtime = checkout(state, refresh=True)
-    if command(["git", "-C", str(runtime), "status", "--porcelain"]).strip():
-        raise RuntimeError("Private runtime checkout has local changes")
-    command(["git", "-C", str(runtime), "merge", "--ff-only", "origin/main"])
-    if not (runtime / "harness/cli.py").exists():
-        raise RuntimeError("Deploy the harness to main before installing the LaunchAgent")
-    dirs = [str(Path(sys.executable).parent), "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"]
-    for tool in ("codex", "gh", "git", "node", "npm"):
-        if location := shutil.which(tool):
-            dirs.insert(0, str(Path(location).parent))
-    spec = {"Label": LABEL, "WorkingDirectory": str(runtime),
-            "ProgramArguments": [sys.executable, "-m", "harness.cli", "--state-dir", str(state), "tick"],
-            "EnvironmentVariables": {"PATH": ":".join(dict.fromkeys(dirs)), "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1"},
-            "RunAtLoad": True, "StartInterval": 3600, "ProcessType": "Background", "Umask": 0o077,
-            "StandardOutPath": str(state / "launch.log"), "StandardErrorPath": str(state / "launch-errors.log")}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists():
-        if plistlib.loads(path.read_bytes()).get("Label") != LABEL:
-            raise RuntimeError("Refusing to replace a different service")
-        registered = subprocess.run(["launchctl", "print", domain + "/" + LABEL], capture_output=True)
-        if registered.returncode == 0:
-            command(["launchctl", "bootout", domain + "/" + LABEL])
-    path.write_bytes(plistlib.dumps(spec))
-    command(["launchctl", "bootstrap", domain, str(path)])
-    print("Installed", path)
+        if install:
+            (state / log).parent.mkdir(parents=True, exist_ok=True)
+            spec = {"Label": label, "WorkingDirectory": str(runtime),
+                    "ProgramArguments": [sys.executable, "-m", "harness.cli", "--state-dir", str(state), subcommand],
+                    "EnvironmentVariables": {"PATH": ":".join(dict.fromkeys(dirs)), "PYTHONUNBUFFERED": "1",
+                                             "PYTHONDONTWRITEBYTECODE": "1"},
+                    "RunAtLoad": on_load, "StartInterval": 3600, "ProcessType": "Background", "Umask": 0o077,
+                    "StandardOutPath": str(state / (log + ".log")), "StandardErrorPath": str(state / (log + "-errors.log"))}
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(plistlib.dumps(spec))
+            command(["launchctl", "bootstrap", domain, str(path)])
+            print("Installed", path)
 
 
 def parser():
@@ -591,11 +594,18 @@ def parser():
         if name == "retry":
             sub.add_argument("key")
             sub.add_argument("--fresh", action="store_true", help="Re-fetch even an incomplete cached review")
-    for name in ("doctor", "install", "uninstall"):
-        subs.add_parser(name)
+    subs.add_parser("doctor")
+    for name in ("install", "uninstall"):
+        subs.add_parser(name).add_argument("--analysis-only", action="store_true", help="Manage only the hourly analysis service")
     subs.add_parser("discover").add_argument("--dry-run", action="store_true")
+    analyze = subs.add_parser("analyze", help="Catch up independently reviewed quote analyses")
+    analyze.add_argument("--local", action="store_true", help="Generate approved files in this checkout")
+    analyze.add_argument("--workers", type=int, choices=(1, 2, 3), default=1)
+    analyze.add_argument("--quote", metavar="ID", help="Process one quote")
+    analyze.add_argument("--retry-held", action="store_true", help="Revisit held evidence before its daily retry")
     status = subs.add_parser("status")
     status.add_argument("--json", action="store_true")
+    status.add_argument("--analysis", action="store_true", help="Show analysis review and publication progress")
     status.add_argument("--discovery", action="store_true", help="Show the latest daily social search and issue deliveries")
     return p
 
@@ -604,10 +614,24 @@ def main(argv=None):
     args = parser().parse_args(argv)
     state = args.state_dir.expanduser().resolve()
     os.umask(0o077)
+    if args.cmd == "analyze":
+        from .analysis_jobs import run as run_analysis
+        run_analysis(args)
+        return
     if args.cmd == "doctor":
         diagnose(state)
         return
     if args.cmd == "status":
+        if args.analysis:
+            from .analysis_jobs import read_json
+            from .analysis_publish import publication_id
+            root = state / "analysis"
+            pending = read_json(root / "pending.json", [])
+            print(json.dumps({"review": read_json(root / "status.json"),
+                              "pending": [r["analysis"]["quoteId"] for r in pending],
+                              "pendingPublication": read_json(root / "publications" / publication_id(pending) / "publisher.json") if pending else None,
+                              "publication": read_json(root / "last-publication.json")}, ensure_ascii=False, indent=2))
+            return
         if not (state / "queue.db").exists():
             print('{"state":"not-run"}' if args.discovery else "[]" if args.json else "아직 실행 기록이 없습니다.")
             return
@@ -628,8 +652,8 @@ def main(argv=None):
     if args.cmd == "tick" and not args.dry_run:
         diagnose(state, scheduled=True)
     if args.cmd in ("install", "uninstall"):
-        with lock(state):
-            service(state, args.cmd == "install")
+        with lock(state), lock(state / "analysis"):
+            service(state, args.cmd == "install", analysis_only=args.analysis_only)
         return
     with tempfile.TemporaryDirectory(prefix="quote-preview-") as preview:
         if args.dry_run:

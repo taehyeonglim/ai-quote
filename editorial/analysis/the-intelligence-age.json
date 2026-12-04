@@ -1,0 +1,45 @@
+{
+  "quoteId": "the-intelligence-age",
+  "quoteDigest": "df3cb633311867498b2f1ca9ee5c32b9c4009fa88794c96cd3c2d48452ca0f6f",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:38:25.245456+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "AI를 누가 개발하거나 이용할 수 있어야 하는지, 무엇을 공개해야 하는지에 관한 입장이 드러나지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "인간이 할 수 있는 일이 늘어날 것으로 내다보지만, AI가 가져올 구체적인 이익이나 피해는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://ia.samaltman.com/",
+    "fetchedUrl": "https://ia.samaltman.com/",
+    "checkedAt": "2026-12-04T14:38:18.807382+00:00",
+    "sha256": "8ccb6729196c174c792d6c7c8f5c00b6c2a49ffaeaf16fbeb42370a2cc7f5ad6",
+    "reviewHash": "8ccb6729196c174c792d6c7c8f5c00b6c2a49ffaeaf16fbeb42370a2cc7f5ad6",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "fd3ca7d2716f9e32fc9f9fa7ab8cae76fbd4580b3bb3875afffad1cf19f06995",
+      "outputHash": "6f5866a10c59a15eb0ffb095900bd1cc95636be4c3dc59fce59a623a39f78a5f",
+      "reason": "인용문은 인간의 역량이 커질 것이라는 전망을 담고 있으며, 인접 본문은 사회 기반이 지금까지 그 역량을 키워 온 배경을 설명한다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "700e74be851bc2fa96a7374e3e3a460f096b6ea506e90fe07e88c99ed0f3c1fe",
+      "outputHash": "17fd81ee5d6de79fa620a0be2e37c04a9fb6e5ce61c178cda4332b956388035f",
+      "reason": "개방성은 AI의 개발·공개·이용 주체나 조건에 대한 입장이 드러나지 않아 판단할 수 없다. 전망은 인간의 역량이 커질 것이라고 예측하지만, 같은 화자의 인접 본문까지 보아도 AI가 가져올 구체적인 이익이나 피해는 제시하지 않아 판단할 수 없다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "f6c801c1421a987dec009c5e5a26be217f819c468afa1e32d251f6ebe11a6ae4"
+}

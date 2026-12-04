@@ -1,0 +1,97 @@
+---
+import { dateLabel } from "../data/date-label.mjs";
+import { displayDate, path, profile } from "../data/archive";
+import type { analysisRecords } from "../data/analysis-records";
+import Icon from "./Icon.astro";
+
+const { entry } = Astro.props as { entry: (typeof analysisRecords)[number] };
+const { quote: q, analysis } = entry;
+const person = profile(q.person);
+const axes = [
+  {
+    name: "개발·공개·사용",
+    key: "openness",
+    labels: ["강한 통제", "통제", "균형", "개방", "강한 개방"],
+  },
+  {
+    name: "인간·사회 전망",
+    key: "outlook",
+    labels: ["강한 비관", "비관", "균형", "낙관", "강한 낙관"],
+  },
+] as const;
+const scoreLabel = (labels: readonly string[], score: number) =>
+  labels[score + 2] + " (" + (score > 0 ? "+" : "") + score + ")";
+const scored = axes.flatMap(({ key, labels }) => {
+  const score = analysis.axes[key].score;
+  return score === null ? [] : [scoreLabel(labels, score)];
+});
+---
+
+<details
+  class="analysis-entry"
+  id={"quote-" + q.id}
+  data-analysis-id={q.id}
+  data-person={q.person}
+  open
+>
+  <summary>
+    <span class="analysis-byline">
+      <img
+        src={path("portraits/" + person.id + ".webp")}
+        width="28"
+        height="28"
+        alt=""
+        loading="lazy"
+      />
+      <strong>{person.name}</strong>
+      <span>
+        {dateLabel(q.dateKind)}{" "}
+        <time datetime={q.date}>{displayDate(q.date)}</time>
+      </span>
+      {scored.length === 1 && <span class="single-score">{scored[0]}</span>}
+      <span class="analysis-chevron">
+        <Icon name="right" size={15} />
+      </span>
+    </span>
+    <span class="analysis-quote">{q.ko}</span>
+  </summary>
+  <div class="analysis-evidence">
+    <blockquote class="analysis-original" lang="en">
+      {q.en}
+    </blockquote>
+    {axes.map(({ name, key, labels }) => {
+      const a = analysis.axes[key];
+      const score = a.score;
+      return (
+        <section
+          class="axis-evidence"
+          data-axis={key}
+          data-score={score ?? "unknown"}
+        >
+          <h4>
+            {name}{" "}
+            <span>
+              {score === null ? "판단 근거 부족" : scoreLabel(labels, score)}
+            </span>
+          </h4>
+          <p>{a.rationale}</p>
+          {a.excerpt && <blockquote lang="en">{a.excerpt}</blockquote>}
+          {a.sourceUrl && (
+            <a class="axis-source" href={a.sourceUrl}>
+              근거 원문 <Icon name="outside" size={12} />
+            </a>
+          )}
+          {a.locator && <small class="analysis-locator">{a.locator}</small>}
+        </section>
+      );
+    })}
+    <div class="analysis-record-links">
+      <a href={path("quotes/" + q.id + "/")}>
+        발언·출처 보기 <Icon name="arrow" size={15} />
+      </a>
+      <a href={q.url}>
+        {q.source} <Icon name="outside" size={12} />
+      </a>
+    </div>
+  </div>
+</details>

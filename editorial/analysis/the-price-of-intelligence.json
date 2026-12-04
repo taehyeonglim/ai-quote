@@ -1,0 +1,57 @@
+{
+  "quoteId": "the-price-of-intelligence",
+  "quoteDigest": "0d15d4d24cce877c36f537973d2df8aa773bfa10b09976269dd60df54652aa9d",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:38:49.842760+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "가격이 낮아지면 이용이 늘어난다고 설명하며, 누가 어떤 조건에서 AI를 이용할 수 있어야 하는지에 대한 입장은 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "AI 지능이 높아질수록 사회경제적 가치가 커진다고 말하지만, 사람이나 사회에 어떤 구체적 이익이 생기는지는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://blog.samaltman.com/three-observations",
+    "fetchedUrl": "https://blog.samaltman.com/three-observations",
+    "checkedAt": "2026-12-04T14:38:41.976962+00:00",
+    "sha256": "d59bb8c8bafe175ec583a907c0ac35695190b46e2614c65661f442fdcf760798",
+    "reviewHash": "d59bb8c8bafe175ec583a907c0ac35695190b46e2614c65661f442fdcf760798",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "d6316be2dbbd713a6fb6a279b1dd41cacd29f932f159bc982c8dc3dc554859ec",
+      "outputHash": "57ef5cc18abd4460d0e57424e1e1cfa7faebd8d472efcaecb2d91ed545713663",
+      "reason": "발언은 이용 비용 하락과 이용 증가, 사회경제적 가치의 확대를 언급하지만, 접근 조건에 대한 입장이나 사람과 사회에 미칠 구체적 결과는 제시하지 않는다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "42517544c084315568f3e59bc3736010f1ee09455c4aca1c6d1ff59c7fd576c4",
+      "outputHash": "7f4f54009ca32edfd87d3a2d92702e42911dcaf586ce19724ffe53437d54b239",
+      "reason": "개방성은 비용 하락과 이용 증가를 설명할 뿐, 누가 어떤 조건에서 AI를 이용할 수 있어야 하는지에 대한 입장은 밝히지 않아 판단할 수 없다. 전망은 사회경제적 가치가 커진다고 말하지만 사람이나 사회에 어떤 구체적 이익이나 피해가 생기는지는 제시하지 않아 판단할 수 없다. 등록 인용문은 원문과 연속해서 일치하고, 인접 본문은 같은 화자의 발언으로 확인된다. 두 축의 근거 구간 ID와 발췌를 비워 둔 처리도 기준에 맞는다.",
+      "decision": "approved"
+    },
+    "firstAnalysis": {
+      "inputHash": "95bc68a1c0b751c933fd8370c2da7a1a9ae14e5a8d826acb5d8ae27daa96ec94",
+      "outputHash": "1a4d43654aff4d9fdb3ef1c0859a3ac94f472b0fcea337e17f732567a41a61fc",
+      "reason": "원문은 AI 이용 비용의 하락을 설명하며, 인접 발언은 AI 지능 향상의 사회경제적 가치를 긍정적으로 평가한다.",
+      "decision": "proposed"
+    },
+    "firstReview": {
+      "inputHash": "91d85e06c1524b2c5204cd6fceafed2fe37cc07444974b7d2cf89a6447493117",
+      "outputHash": "98c4bc9845ad0b447782a38dad5393fc4b8c156814c1b7e6de9409133cac0334",
+      "reason": "개방성은 가격 하락에 따른 이용 증가를 설명하는 대목에서 누가 어떤 조건으로 AI를 이용할 수 있어야 한다는 입장이 드러나지 않으므로 기존 판정을 유지한다. 전망은 같은 화자의 인접 본문에서 사회경제적 가치가 커진다고 말하지만 사람이나 사회에 어떤 구체적 이익이 생기는지 제시하지 않으므로 unknown으로 수정하고 passageId와 excerpt를 비운다.",
+      "decision": "revise"
+    }
+  },
+  "analysisDigest": "78e412ae4971f16200de7459fe352a7b1da9aea3767356a23dc4027a343666e3"
+}

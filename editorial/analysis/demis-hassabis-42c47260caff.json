@@ -1,0 +1,45 @@
+{
+  "quoteId": "demis-hassabis-42c47260caff",
+  "quoteDigest": "bd00ccd90ba295e614a7f0dba22773090da1ae2a3f15d2549cf8f7328234f4ca",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:39:29.641515+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "Veo로 영상을 생성한 사례를 언급하지만 누가 어떤 조건에서 모델에 접근하거나 사용할 수 있어야 하는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "Veo의 액체 표현 능력을 높게 평가하지만 그 성능이 사람이나 과학 활동에 어떤 이익이나 해악을 가져오는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://lexfridman.com/demis-hassabis-2-transcript/",
+    "fetchedUrl": "https://lexfridman.com/demis-hassabis-2-transcript/",
+    "checkedAt": "2026-12-04T14:39:22.096845+00:00",
+    "sha256": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+    "reviewHash": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "8b455a92c9be98376ab7f82524585bc034655eb1d0f201911517baf9b3f12349",
+      "outputHash": "66da4822edf140678e5088ba2fe4d96008b48096e188fb1629a759c62887ca45",
+      "reason": "영상 속 액체를 구현하는 성능과 기존 방식의 구현 난이도를 설명하는 발언이므로 개방성이나 AI의 영향에 관한 입장을 판단하기 어렵다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "7d977b483b5eff4d8b4385d613eba5987d824af8b33a8ade52bd4b2952fe5a67",
+      "outputHash": "aadaf75a79cdd028b3af44ce422611242ca2aad7387207788cf7a58e7dca5d93",
+      "reason": "Veo로 영상을 생성한 사례를 언급하지만 누가 어떤 조건에서 모델에 접근하거나 사용할 수 있어야 하는지는 밝히지 않는다. 액체 표현 성능과 기존 구현 방식의 난이도를 설명하지만 그 성능이 사람이나 과학 활동에 가져오는 구체적인 이익이나 해악은 밝히지 않는다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "0d61075c8cb19bbf4289cdde44932e4eca1e531617b87c3957b9657f206551aa"
+}

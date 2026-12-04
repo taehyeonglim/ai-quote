@@ -1,0 +1,45 @@
+{
+  "quoteId": "elon-musk-8cf410029a92",
+  "quoteDigest": "48e5cae35043c30527ae2430f96ff6715ee08e8cdb65036051dced5f335c146e",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:40:00.315067+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "벤치마크 제작을 제안하며 AI의 개발·공개·접근·이용 조건에 대해서는 입장을 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "초지능의 특정 행동 성향을 측정하자고 제안하며 그 성향이 사람이나 사회에 어떤 이익이나 피해를 줄지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2126787897961648383",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126787897961648383&token=1&lang=en",
+    "checkedAt": "2026-12-04T14:39:52.660077+00:00",
+    "sha256": "35e5c0eae4c1baf043959d8f75d54adba4018719bef4094602bab2873d4a68fe",
+    "reviewHash": "35e5c0eae4c1baf043959d8f75d54adba4018719bef4094602bab2873d4a68fe",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "7d3cf2e96db6be8b4c5d99f623b266335f5a08733c6b8bab0490fb023fd23782",
+      "outputHash": "5bca7ada78f04500deec5e7609c26c606cf5be63293495eb7c0f19466657a1e6",
+      "reason": "발언의 초점은 ‘KarenBench’로 초지능의 행동 성향을 측정하자는 제안이다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "89193b889fddecb6a48c3f43fa510da251fd51343c498edb44d72324e77dec36",
+      "outputHash": "c5c0bdbe90f45fd2c21dfa480d8ff1dfab856a5470dfcc25e1a202f24f83d903",
+      "reason": "해당 발언은 초지능의 행동 성향을 측정할 벤치마크를 제안한다. AI의 개발·공개·접근·이용 조건에 대한 입장이나 그 행동이 사람과 사회에 가져올 구체적인 이익·피해는 제시하지 않아 두 축 모두 unknown이 적절하다. 두 축의 한국어 설명과 빈 인용 필드도 기준에 맞는다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "a746755c8e7620ab38e1fd9af10a5b4f817a4bb36e2aeb84527de3b48a55e46e"
+}

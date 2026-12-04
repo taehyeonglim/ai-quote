@@ -10,6 +10,8 @@
 
 카드는 기본적으로 하트가 많은 순서로 표시하며, 동률이면 최근 발언을 먼저 보여줍니다. 한 브라우저에서 카드마다 하트를 한 번 주거나 취소할 수 있습니다. 푸터의 오늘 방문은 한국 시간 하루 동안의 고유 브라우저 수이고, 누적 방문은 일별 방문 수의 합입니다. 집계는 2026년 12월 4일부터 시작했습니다.
 
+[분석 지도](https://taehyeonglim.github.io/ai-quote/analysis/)는 개별 발언을 두 축으로 읽습니다. 가로축은 AI 개발·공개·이용에 대한 통제와 개방, 세로축은 사람과 사회에 미칠 영향에 대한 비관과 낙관입니다. 두 축의 근거가 모두 있으면 지도에 표시합니다. 점의 숫자는 그 위치의 발언 수입니다. 한 축만 확인되거나 양쪽 모두 판단할 근거가 부족한 발언도 목록에서 근거와 함께 읽을 수 있습니다.
+
 ## 방문·하트 집계 운영
 
 정적 페이지는 GitHub Pages에서 제공하고 공유 집계는 전용 Cloudflare Worker와 D1이 처리합니다. 공개 API 주소는 `src/data/engagement-config.json`에 있습니다. 로컬 테스트에서는 `PUBLIC_ENGAGEMENT_API`로 주소를 지정할 수 있습니다. 브라우저 식별자는 방문일별·카드별로 서버에서 HMAC 처리하며, 비밀키는 Worker의 `VISITOR_HMAC_KEY`에 보관합니다. 키를 변경하면 기존 브라우저의 하트를 인식할 수 없으므로 일반 배포에서는 기존 바인딩을 유지합니다.
@@ -38,12 +40,17 @@ Python 3.12 이상, Node.js 24 이상, Git, GitHub CLI와 Codex CLI를 사용합
 | `python3 -m harness.cli run --dry-run` | 후보 처리 결과 미리보기 |
 | `python3 -m harness.cli run --issue 6` | 지정한 이슈 처리 |
 | `python3 -m harness.cli audit --all` | 기존 발언 전체 점검 |
+| `python3 -m harness.cli analyze --local` | 현재 체크아웃에서 검증된 발언을 분석하고 감수를 통과한 기록 생성 |
+| `python3 -m harness.cli analyze` | 최신 공개본을 기준으로 분석을 갱신하고 독립 PR을 통해 게시 |
+| `python3 -m harness.cli status --analysis` | 분석별 처리 상태와 마지막 배포 확인 기록 조회 |
 | `python3 -m harness.cli status --json` | 작업별 판정과 게시 기록 확인 |
 | `python3 -m harness.cli retry KEY` | 상태 목록의 작업 키로 재시도 |
 | `python3 -m harness.cli install` | 로그인·시간별 실행 설치 |
 | `python3 -m harness.cli uninstall` | 시간별 실행 해제 |
 
 대기열과 작업 기록은 `~/Library/Application Support/ai-quote-harness`에 보관합니다. 한국 날짜 기준 하루에 신규 후보를 최대 50건 조사합니다. X·Threads 후보 34건과 기타 후보 16건을 우선 배정하고, 한쪽의 후보가 부족하면 다른 쪽에서 남은 자리를 채웁니다. 이미 시작한 후보의 재시도는 새 자리를 사용하지 않습니다. 서로 다른 게시물 두 건이 발언 공개까지 이어진 공유 계정은 다음 검색에 포함됩니다. Mac을 켜고 로그인하면 대기 중인 작업을 이어갑니다. 이미 끝난 전수 점검을 새 근거로 다시 실행하려면 `audit --all --refresh`, 한 건만 새로 조사하려면 `retry KEY --fresh`를 사용하세요. 하네스 프로그램을 업데이트한 뒤에는 `install`을 다시 실행해 예약 작업의 독립 체크아웃을 갱신합니다. 이슈나 PR이 대기 중일 때는 해당 이슈의 보류 사유와 `status`의 최근 오류를 함께 확인하세요.
+
+분석 예약 작업은 로그인한 Mac에서 매시간 공개된 발언과 감수 기록을 대조합니다. 분석 에이전트는 인용문과 같은 화자의 인접 발화에서 각 축의 근거를 찾고, 별도 감수 에이전트는 다시 조회한 원문을 읽습니다. 근거가 부족하다고 두 단계가 합의한 축은 비워 둡니다. 원문 확인에 실패하거나 두 판정이 끝까지 일치하지 않으면 해당 분석은 보류합니다. 발언 또는 분석 기준이 바뀌면 이전 좌표는 공개 목록에서 빠지고 재분석 대상이 됩니다.
 
 ## 사이트와 테스트
 

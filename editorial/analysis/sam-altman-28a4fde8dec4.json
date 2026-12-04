@@ -1,0 +1,55 @@
+{
+  "quoteId": "sam-altman-28a4fde8dec4",
+  "quoteDigest": "7fcee8e8fb001f0741cdf8b77952f48a21df273f7b66d22e3e76cb66170125b3",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:40:03.709044+00:00",
+  "axes": {
+    "openness": {
+      "score": 1,
+      "rationale": "Dots를 Plus와 EU에서 제공한다고 밝혀 해당 기능의 이용 범위가 넓어졌음을 보여 준다.",
+      "excerpt": "Dots come to Plus today! And the EU.",
+      "sourceUrl": "https://x.com/sama/status/2128248766792618217",
+      "locator": "X status 2128248766792618217"
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "앱 개편에 대한 개인적 선호를 밝힌 대목에는 AI가 사람이나 사회에 가져올 구체적인 이익이나 피해가 제시되지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2128248766792618217",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2128248766792618217&token=1&lang=en",
+    "checkedAt": "2026-12-04T14:39:56.420815+00:00",
+    "sha256": "fa69edcf32a84ce20ef180d046d38845a4880ef99c9c1ca60f0da9fb480c8a24",
+    "reviewHash": "fa69edcf32a84ce20ef180d046d38845a4880ef99c9c1ca60f0da9fb480c8a24",
+    "anchors": [
+      {
+        "axis": "openness",
+        "kind": "quote",
+        "locator": "X status 2128248766792618217",
+        "excerptHash": "40102f28c2a79020cf5452675a93a3e8a6cb3ad9ee0428400b69c852c9c7b8ea",
+        "offset": 0,
+        "speakerId": "sam-altman",
+        "checkedAt": "2026-12-04T14:39:56.420815+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "82d43d5bb245debd6303de04263ef57e95264e08f350c435896cc7dad09bd924",
+      "outputHash": "d62e71b3523ed42c7ee608f2ad214fafb8f15262f122fdff44e9ec154866da57",
+      "reason": "Dots의 제공 확대는 해당 기능에 한정된 개방의 근거이며, 앱 개편에 대한 호감만으로는 AI의 영향을 판단하기 어렵다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "46f16a5691ddfa9ff8a19c7ecb71253ee019a0d0c6dc0af4e45da67cb068a104",
+      "outputHash": "863e9bce3b7c2d72548f3a3fdcdbee7a9c9e5ca912b390a78ce2d81879ab51bd",
+      "reason": "같은 화자의 원문에서 연속으로 발췌한 문구는 Dots의 제공 범위가 Plus와 EU로 확대됐음을 보여 주므로, 해당 기능에 한해 개방성 1을 뒷받침한다. 앱 개편에 대한 개인적 선호는 AI가 사람이나 사회에 미칠 구체적인 이익이나 피해를 제시하지 않으므로 전망은 unknown이며, 빈 인용란이 적절하다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "efaf7e332080da509fce8e6eee49ed7af8fed29153d3ab27774e84ed427d60bc"
+}

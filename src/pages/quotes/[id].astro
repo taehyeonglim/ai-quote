@@ -4,6 +4,7 @@ import Icon from "../../components/Icon.astro";
 import { dateLabel } from "../../data/date-label.mjs";
 import { quotePreviewPath } from "../../data/social-preview.mjs";
 import { cardIds } from "../../data/card-records";
+import { analysisRecords } from "../../data/analysis-records";
 import {
   allQuotes,
   profile,
@@ -17,6 +18,7 @@ export function getStaticPaths() {
 }
 const { q } = Astro.props;
 const p = profile(q.person);
+const hasAnalysis = analysisRecords.some(({ quote }) => quote.id === q.id);
 const withdrawn = q.status === "withdrawn";
 const rechecking = q.status === "rechecking";
 const pendingIssue = pendingReviewIssue(q.id);
@@ -108,6 +110,11 @@ const reviewedDay = reviewedAt?.slice(0, 10);
             <section>
               <h2>발언의 맥락</h2>
               <p>{q.context}</p>
+              {hasAnalysis && (
+                <a class="textlink" href={path("analysis/#quote-" + q.id)}>
+                  분석 지도에서 이 발언 보기 <Icon name="right" size={14} />
+                </a>
+              )}
             </section>
           </div>
           <aside>

@@ -1,0 +1,55 @@
+{
+  "quoteId": "demis-hassabis-9712670e04c2",
+  "quoteDigest": "68161a1203af55419fe241bd7234d8503bc0d7fb87619537905db65c1e23f15a",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T14:39:42.794151+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "AI 무리의 행동을 감시하는 방안을 제안하지만, 누가 어떤 조건에서 AI를 개발하거나 이용할 수 있어야 하는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": 1,
+      "rationale": "감시용 AI가 AI/SI 무리의 행동을 추적하고 정해진 범위를 벗어나지 않도록 하는 데 유용하다고 평가한다.",
+      "excerpt": "would be very useful in the mix to help keep track of an AI/SI swarm and to ensure it stays within bounds",
+      "sourceUrl": "https://x.com/demishassabis/status/2126802664591958209",
+      "locator": "X status 2126802664591958209"
+    }
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2126802664591958209",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126802664591958209&token=1&lang=en",
+    "checkedAt": "2026-12-04T14:39:34.511915+00:00",
+    "sha256": "94d6c6341a618de32490a2706f6870f6371bbb2a8c1e3230fbc419b7652af3dd",
+    "reviewHash": "94d6c6341a618de32490a2706f6870f6371bbb2a8c1e3230fbc419b7652af3dd",
+    "anchors": [
+      {
+        "axis": "outlook",
+        "kind": "quote",
+        "locator": "X status 2126802664591958209",
+        "excerptHash": "a74a4137c539a457d48b15cbae9ab44bddfc238122e55ceca037f2fb79bbefef",
+        "offset": 23,
+        "speakerId": "demis-hassabis",
+        "checkedAt": "2026-12-04T14:39:34.511915+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "d0f7d3eff4b5a5893f61884e65313f24ab843d9145e4158aefcee9d35f77d00b",
+      "outputHash": "69fd85c5d63ad15e0512e6a970e44e32d7c7f2825ee4858892f5e0eed4c5c694",
+      "reason": "감시용 AI의 구체적인 안전상 효용을 긍정적으로 평가하며, AI의 공개나 접근 조건에 관한 입장은 드러나지 않는다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "b849c70d01d4b825167fafa248fdc224361a338e8995f69f0cc54e914165b732",
+      "outputHash": "21408bf599cd01fed9052aec669f296bf9bf61f1c5a7bd201f3aae399e8a79e8",
+      "reason": "발언은 AI/SI 무리의 행동을 감시하는 방안을 다루며, AI 개발·공개·접근·이용의 조건에 관한 입장은 밝히지 않는다. 감시용 AI가 무리의 행동을 추적하고 정해진 범위 안에 머물도록 돕는다는 평가는 특정 용도의 안전상 효용을 뒷받침하므로 1이 적절하다. 두 한국어 설명은 같은 화자의 발언 범위에 맞고, 전망 축의 발췌는 원문에서 이어지는 22단어로 평가와 근거를 함께 담는다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "023ba2090edeb0ed99c728f0823100a13b991226b86d97a64fa75b9b740de190"
+}
