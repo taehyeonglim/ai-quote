@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-04T15:43:16.584732+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "다리오 아모데이가 본인 X 계정에 올린 글에서 AI를 정당한 민주적 절차에 따라 관리해야 한다고 직접 썼습니다. 액시오스 후속 기사에 인용된 문장과 원문 사본의 문구가 일치하며, 게시일은 UTC 기준입니다.",
+      "inputHash": "d89e336183ae72b06f3bf8e7f546727c9922ec24f718d85a730f2931e3060793",
+      "outputHash": "578a2ba976b281801f28a90366f99a2a86b41b909a677fea911c2738d4ff29ad"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 데이터에서 다리오 아모데이 본인 계정의 게시물에 인용문 전체가 연속해서 그대로 나온다. 원문과 공유 링크는 같은 게시물을 가리키며, X가 표시한 게시 시각은 2026년 11월 25일 18시 22분 33초(UTC)다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "be4ee2a0f741877646cc5d68a8022ed6382de6f2bde3acc6763d1e0304ddf3a1",
+      "outputHash": "55cc3a6cd103b84070577f19db050b36baed608472dc1608f74ae311a3e28550"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "5b3224ed007c1a2b24335cda67108c7da6583eef6811c98c4234f7722e1e8a75",
+      "outputHash": "7a03122f0be8ffc0964f259a549f3f05b1b8bd1bdc4ac949f526cb208f77f801"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 수백 쪽이라는 분량과 AI를 정당한 민주적 절차에 따라 통제해야 한다는 원문의 취지를 충실히 전달합니다. 맥락에 제시된 게시일(UTC), 악시오스 보도에 대한 반박, 자유의지 이양 주장에 대한 부인, 통치권 이양과 특정 업무 자동화의 구분은 모두 제공된 자료에서 확인됩니다.",
+      "inputHash": "6d5737e8b9040488c95e27f4d82db03a365e4ae47ee193305b4b9b8f630d617f",
+      "outputHash": "78e7c3931cc634b95c3257a01215500e284f6d33ca8b91dd722eba8e6b3a2d1d"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/darioamodei/status/2125656399392690605",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2125656399392690605&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:42:46.826156+00:00",
+      "status": "ok",
+      "sha256": "f0bf15c2909c55c561699d57750027c3a6755cf8218effc2114919d205e64681",
+      "excerpt": " it’s absurd to suggest that I do. I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes. For millennia (going X post by Dar",
+      "locator": "다리오 아모데이(@DarioAmodei)의 X 게시물 본문 첫 문단 두 번째 문장. https://x.com/darioamodei/status/2125656399392690605",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Dario Amodei (@DarioAmodei)",
+      "sourceAuthor": "Dario Amodei (@DarioAmodei)",
+      "sourcePublishedAt": "2026-11-25T18:22:33.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.axios.com/2026/11/25/anthropic-dario-amodei-ai-free-will-contro-axios",
+      "fetchedUrl": "https://www.axios.com/2026/11/25/anthropic-dario-amodei-ai-free-will-contro-axios",
+      "checkedAt": "2026-12-04T15:42:46.826465+00:00",
+      "status": "ok",
+      "sha256": "b3ebb713871b92d88a81e47c3c7ed545193207eeca6d9f5ed0b44076725d630e",
+      "excerpt": "Anthropic CEO pushes back on Axios reporting on AI and free will Madison Mills 2026-11-25T19:28:00.770000Z Updated Nov 25, 2026 - Business Anthropic CEO pushes back on Axios reporting on AI and free will Madison Mills em",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Anthropic CEO pushes back on Axios reporting on AI and free will",
+      "sourceAuthor": "Madison Mills",
+      "sourcePublishedAt": "2026-11-25T19:28:00.770000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.nitter.cf/DarioAmodei/status/2125656399392690605",
+      "fetchedUrl": "https://www.nitter.cf/DarioAmodei/status/2125656399392690605",
+      "checkedAt": "2026-12-04T15:42:46.826659+00:00",
+      "status": "ok",
+      "sha256": "d25161a298da4e002ec9860371a362c2b75eb099130fa5375152ad6b1ac0b848",
+      "excerpt": "Dario Amodei (@DarioAmodei) 2026-11-25T18:22:33Z Dario Amodei @DarioAmodeiNov 25 No, I do not believe that we should “surrender human free will” to AI systems, and it’s absurd to suggest that I do. I have written hundred",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Dario Amodei (@DarioAmodei)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-11-25T18:22:33Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-d94f12be6c26",
+  "decision": "verified",
+  "reason": "인용문은 수백 쪽이라는 분량과 AI를 정당한 민주적 절차에 따라 통제해야 한다는 원문의 취지를 충실히 전달합니다. 맥락에 제시된 게시일(UTC), 악시오스 보도에 대한 반박, 자유의지 이양 주장에 대한 부인, 통치권 이양과 특정 업무 자동화의 구분은 모두 제공된 자료에서 확인됩니다.",
+  "quoteDigest": "1ef251196b1c7579fdf0d7dbb947272a28d9ea55398485c9c9768bdd92f4ea4c"
+}

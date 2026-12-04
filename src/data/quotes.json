@@ -835,5 +835,20 @@
     "ko": "우리는 알파고, 알파제로, 알파프루프를 통해 이런 유형의 모델을 개척했습니다…",
     "context": "데미스 허사비스는 2024년 12월 23일(UTC) 구글과 구글 딥마인드의 연말 성과를 정리한 X 게시물에서 제미나이 2.0 플래시 싱킹을 팀의 첫 ‘생각하는’ 모델이라고 소개했다. 그는 게시 시점에 이 모델에 관한 소식이 곧 더 많이 나올 것이라고 예고하며, 이런 유형을 개척한 사례로 알파고, 알파제로, 알파프루프를 들었다.",
     "topic": "추론 모델의 선구적 사례"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "I have written hundreds of pages of essays and a constant theme in them is the need for AI to be governed by legitimate democratic processes.",
+    "date": "2026-11-25",
+    "dateKind": "posting",
+    "url": "https://x.com/darioamodei/status/2125656399392690605",
+    "source": "다리오 아모데이의 X 게시물",
+    "sharedUrl": "https://x.com/darioamodei/status/2125656399392690605",
+    "sharedDate": "2026-11-25",
+    "sharedLabel": "X · @DarioAmodei",
+    "id": "dario-amodei-d94f12be6c26",
+    "ko": "저는 지금까지 수백 쪽에 달하는 에세이를 써 왔으며, 그 글들을 관통하는 한 가지 주제는 AI를 정당한 민주적 절차에 따라 통제해야 한다는 것입니다.",
+    "context": "다리오 아모데이는 2026년 11월 25일(UTC) X에서 AI에 인간의 의사결정권을 넘기는 문제를 다룬 악시오스 보도에 반박했다. 그는 인간이 AI에 자유의지를 넘겨야 한다는 견해를 부인하고, AI에 통치권을 넘기는 문제와 AI로 특정 업무를 자동화하는 문제를 구분했다.",
+    "topic": "AI의 민주적 통제"
   }
 ]
