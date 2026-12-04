@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-04T13:27:58.660350+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "공식 전사본의 2시간 0분 0초 구간에 데미스 허사비스의 발언으로 인용문 전체가 그대로 실려 있다. 유튜브 공개 기록과 렉스 프리드먼이 해당 인터뷰를 소개한 X 게시물의 날짜는 모두 2025-07-23이다. 다만 전사본은 앞 구간 끝과 2시간 지점 시작에 같은 문장 도입부를 싣고 있어, 실제 반복 발화인지 전사 구간이 겹친 것인지는 영상에서 1시간 59분 9초부터 2시간 지점까지 재생해 확인할 필요가 있다.",
+      "inputHash": "f304eda3665287c1b6879d4b90c05ab32527b70c050ea58fba1c954c6a4f037f",
+      "outputHash": "937cbd9c94dfafba4595c79bdba5489730be483e2585e7c7b701d52b8191838a"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "렉스 프리드먼의 공식 녹취록에서 데미스 허사비스가 AI 위험의 존재는 알지만 그 정도를 정량화하기 어렵다고 말한 대목이 인용문과 연속해서 일치한다. 녹취록의 2시간 지점은 제시된 공식 유튜브 영상과 연결되며, 영상 메타데이터는 2025년 7월 23일이 인터뷰 공개일임을 확인해 준다. 같은 날짜의 X 게시물에서 진행자는 출연자와 주요 주제가 일치하는 인터뷰를 영상과 함께 공유했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "a8dad6eb421811e8d0ae06710e9a1c1b90ff6245bb737baf86116d746fba9092",
+      "outputHash": "6026493b898aa3c4f24220f365b874e5685feec717a8fabd8cdde604f4f089fd"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "debbdc20d3e0bd976e4254cf3567080ce65720bbb90e9d693503e76df9a273af",
+      "outputHash": "de346805730312d99868fd5b0e78e4d041987583b67e1baa32556c321eda904b"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 위험의 존재를 알고 있지만 정확히 수치화하기는 어렵다는 허사비스의 발언을 충실히 옮겼습니다. 7월 23일은 영상 출처에 표시된 공개일이며, 회차와 발언자도 일치합니다. AI의 잠재적 이점과 위험을 함께 논했다는 설명과 과학적 방법으로 추가 연구를 진행해 위험을 더 정밀하게 규명하고 대응해야 한다는 요약은 모두 전사문에서 확인됩니다.",
+      "inputHash": "afd650433faffed00d39d9d2e2007bd4ff44b7783f40672b248f1f3695e8b0bf",
+      "outputHash": "bdca991fb24745fe080b22bdf54d6427917b4abf6d164420b4bd9d2ea8ba405b"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://lexfridman.com/demis-hassabis-2-transcript/",
+      "fetchedUrl": "https://lexfridman.com/demis-hassabis-2-transcript/",
+      "checkedAt": "2026-12-04T13:27:32.738764+00:00",
+      "status": "ok",
+      "sha256": "6d0cfdb65ce421fe97e9e3547273cbb72df877540a1bdbf1611085e2503ff144",
+      "excerpt": "s Hassabis: But on the other hand, there are these risks that we know are there, but we can’t quite quantify. So the best thing to do is to use ",
+      "locator": "렉스 프리드먼 팟캐스트 475회 공식 녹취록 및 연결된 유튜브 영상의 2시간 지점(7200초), 데미스 허사비스 답변",
+      "intermediary": false,
+      "via": "HTML"
+    },
+    {
+      "url": "https://x.com/lexfridman/status/1948097403057320093",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1948097403057320093&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:27:32.738973+00:00",
+      "status": "ok",
+      "sha256": "e090e9104895e920c307eed966a1fbce159c7c7ae3cba4e66d21f24cd4c73d48",
+      "excerpt": "X post by Lex Fridman (@lexfridman) Lex Fridman (@lexfridman) 2025-07-23T19:06:29.000Z Here's my conversation with @demishassabis, CEO of Google DeepMind, all about the future of AI & AGI, simulating biology & physics, v",
+      "locator": "X status 1948097403057320093",
+      "intermediary": false,
+      "via": "X syndication"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-HzgcbRXUK8&t=7200s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=-HzgcbRXUK8",
+      "checkedAt": "2026-12-04T13:27:32.739098+00:00",
+      "status": "ok",
+      "sha256": "88d3f127beada6a7595f94b7a221da92bf19906eb59f8ffcff46f7a72b962c3a",
+      "excerpt": "Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast #475 Lex Fridman Video published: 2025-07-23T11:39:15-07:00 Demis Hassabis: Future of AI, Simulating Reality, Physics and Vi",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "intermediary": false,
+      "via": "YouTube watch metadata"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-HzgcbRXUK8&t=7149s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=-HzgcbRXUK8",
+      "checkedAt": "2026-12-04T13:27:32.739207+00:00",
+      "status": "ok",
+      "sha256": "d6600352f0b69eb7f02a9f35eb587f0f32e65360082a783654d73a71881a8a7d",
+      "excerpt": "Demis Hassabis: Future of AI, Simulating Reality, Physics and Video Games | Lex Fridman Podcast #475 Lex Fridman Video published: 2025-07-23T11:39:15-07:00 Demis Hassabis: Future of AI, Simulating Reality, Physics and Vi",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "intermediary": false,
+      "via": "YouTube watch metadata"
+    }
+  ],
+  "quoteId": "measuring-ai-risk",
+  "decision": "verified",
+  "reason": "인용문은 위험의 존재를 알고 있지만 정확히 수치화하기는 어렵다는 허사비스의 발언을 충실히 옮겼습니다. 7월 23일은 영상 출처에 표시된 공개일이며, 회차와 발언자도 일치합니다. AI의 잠재적 이점과 위험을 함께 논했다는 설명과 과학적 방법으로 추가 연구를 진행해 위험을 더 정밀하게 규명하고 대응해야 한다는 요약은 모두 전사문에서 확인됩니다.",
+  "quoteDigest": "a3c7699edd7f928da128e08471ed32f4552829aff140b15af51a86600749cf0b"
+}

@@ -1,0 +1,96 @@
+{
+  "checkedAt": "2026-12-04T13:23:53.354984+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "ITV의 현장 보도와 공개 대담 전사에서 머스크의 발언 문구가 일치한다. 대담은 2023년 11월 2일 런던 랭커스터 하우스에서 열렸다. 머스크의 X 게시물은 같은 대담 영상을 담고 있으며, 게시물 ID가 가리키는 시각은 같은 날 21:16:13 UTC다. 영상 위치는 별도 확인이 필요하다. 공개 전사는 답변 시작을 15:28, 인용문이 포함된 전사 구간의 시작을 15:40으로 표시한다. 제공된 자료는 인용문 자체의 시작을 약 15:46으로 표시하지만, 수낙 채널 영상의 음성으로 그 초를 직접 확인하지 못했다. 기존 946초를 보존했으며, 정확한 문장 시작은 원본 영상의 15:40~15:50 구간에서 확인할 수 있다.",
+      "inputHash": "bd4aeafa1659f76bbc082f11c3a459f39e50db5a1ad91977e4f821f59a26813d",
+      "outputHash": "790cf154e058933ff258c885c74e2baca2e29c0e676e3379780bb8931df09000"
+    },
+    "verify": {
+      "decision": "access_limited",
+      "reason": "대담일은 영국 현지 기준 2023년 11월 2일이다. X 게시물의 신디케이션 기록은 같은 날 21시 16분 UTC에 게시됐음을 보여 주며, 법원 제출 자료의 51분 16초짜리 영상 캡처는 머스크가 해당 대담을 공유했음을 뒷받침한다. 복수의 전사와 당시 ITV 보도는 수낙의 일자리 질문에 머스크가 이 문구로 답했다고 기록한다. 머스크는 AI가 모든 일을 할 수 있게 되는 미래를 전망하며 그 시점은 특정하기 어렵다고 말했다. 수낙 채널 원본의 메타데이터는 확인했으나, 해당 구간의 음성이나 공식 자막에 접근할 수 없어 화자와 정확한 문구, 15분 46초 위치의 1차 확인은 보류한다.",
+      "checks": {
+        "speaker": "unknown",
+        "wording": "unknown",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "unknown"
+      },
+      "inputHash": "29c232b8adb4558d92116d724559d91e149bb5b3fa4e65ec631e046c40effc34",
+      "outputHash": "db45b24aa5c624e154329b7544fa91fd31f667418d45c56ba968ce25758cb49c"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
+      "fetchedUrl": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
+      "checkedAt": "2026-12-04T13:22:56.832659+00:00",
+      "status": "ok",
+      "sha256": "34c67a1110da572c1d456582a17e7e4da78da57f9a1efd4e10c6be8a4e27268e",
+      "excerpt": "ctly what that moment is, but. But there will come a point where no job is needed. You can have a job if you want to ",
+      "locator": "수낙 채널의 [대담 영상 15분 46초](https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s) 부근의 일자리 문답. 공유 영상은 [싱 진술서 39쪽 79항](https://www.rcfp.org/wp-content/uploads/2025/06/2025-06-13-Jigsaw-v.-SEC-Gunita-Singh-declaration.pdf#page=39)에서 확인된다.",
+      "intermediary": true,
+      "via": "HTML"
+    },
+    {
+      "url": "https://x.com/elonmusk/status/1720188083780370481",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1720188083780370481&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:22:56.832956+00:00",
+      "status": "ok",
+      "sha256": "e946a5409ffcddbc16a5c9f64327118ed5dd5cfb076a0d6b2dcb16a2c53bbad4",
+      "excerpt": "X post by Elon Musk (@elonmusk) Elon Musk (@elonmusk) 2023-11-02T21:16:13.000Z AI discussion with @RishiSunak https://t.co/f5FHGQzE4r [This post includes attached video.] X post by Elon Musk (@elonmusk)",
+      "locator": "X status 1720188083780370481",
+      "intermediary": false,
+      "via": "X syndication"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s",
+      "fetchedUrl": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DR2meHtrO1n8%26t%3D946s&format=json",
+      "checkedAt": "2026-12-04T13:22:56.833110+00:00",
+      "status": "ok",
+      "sha256": "961eeba842d0ca9fb75810fe7d632457d532e5de8495b559efde285606f7f654",
+      "excerpt": "Rishi Sunak & Elon Musk: Talk AI, Tech & the Future Video channel: Rishi Sunak Rishi Sunak & Elon Musk: Talk AI, Tech & the Future",
+      "locator": "YouTube metadata only; no verified timestamp or transcript",
+      "intermediary": false,
+      "via": "YouTube oEmbed"
+    },
+    {
+      "url": "https://www.itv.com/news/2023-11-02/sunak-branded-out-of-touch-for-saying-people-should-give-up-pay-to-start-firms",
+      "fetchedUrl": "https://www.itv.com/news/2023-11-02/sunak-branded-out-of-touch-for-saying-people-should-give-up-pay-to-start-firms",
+      "checkedAt": "2026-12-04T13:22:56.833254+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: The read operation timed out",
+      "intermediary": false,
+      "via": "HTML"
+    },
+    {
+      "url": "https://elonsfaq.org/i/R2meHtrO1n8",
+      "fetchedUrl": "https://elonsfaq.org/i/R2meHtrO1n8",
+      "checkedAt": "2026-12-04T13:22:56.987367+00:00",
+      "status": "ok",
+      "sha256": "9539a58c9f628eade4036c660b8db5b4a12293e18f93f4ce180065ff4704498b",
+      "excerpt": "In Conversation with Rishi Sunak · video and transcript | ElonsFAQ In Conversation with Rishi Sunak 2023-11-02 · with Rishi Sunak · Watch on YouTube Questions on ElonsFAQ asked in this interview (8) ▶ 3:59Q37 How should ",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML"
+    },
+    {
+      "url": "https://www.rcfp.org/wp-content/uploads/2025/06/2025-06-13-Jigsaw-v.-SEC-Gunita-Singh-declaration.pdf#page=39",
+      "fetchedUrl": "https://www.rcfp.org/wp-content/uploads/2025/06/2025-06-13-Jigsaw-v.-SEC-Gunita-Singh-declaration.pdf#page=39",
+      "checkedAt": "2026-12-04T13:22:57.416366+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Unsupported content type: application/pdf",
+      "intermediary": false,
+      "via": "HTML"
+    }
+  ],
+  "quoteId": "a-future-without-jobs",
+  "decision": "rechecking",
+  "reason": "원문이나 소셜 게시물을 발행 경로에서 직접 재확인할 수 없습니다.",
+  "quoteDigest": "a295fa91b0ff5a6c7eee41656779ab203a5752396d2c1056fbfdf14b19e3f59d"
+}

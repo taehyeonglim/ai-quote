@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-04T13:25:54.407866+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "샘 올트먼의 에세이 「The Intelligence Age」에 게시일이 2024-09-23으로 표시되어 있으며, 본문 첫 문장이 기록의 영어 인용문과 정확히 일치한다. Hacker News의 firloop가 원문으로 직접 연결되는 글을 2024-09-23 17:01:15 UTC에 게시했다. 한국 시간으로는 9월 24일이지만, 공유일 기록은 UTC 기준으로 정확하다.",
+      "inputHash": "6c758e59c244a4449c1b64ded5ee172ee586aeaf3f8b4b50166bafefa177f7d5",
+      "outputHash": "e6d1e91694e946a331095541637c2844a01bafd00fc73ece01aa5b669bd0036a"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "샘 올트먼의 개인 도메인에 게시된 에세이에서 인용문은 저자 자신의 첫 문장과 정확히 일치한다. 문맥상 향후 수십 년의 기술 발전에 대한 전망이며, 2024년 9월 23일은 에세이 게시일이다. Hacker News 공식 API의 항목 41628167은 같은 제목과 원문 URL을 담고 있으며, 기록된 공유 시각은 2024년 9월 23일 17시 01분 15초 UTC다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "51a9b07dc67496af1c684df8c207332c3cac52743c0b8136e3ebc1e823736c99",
+      "outputHash": "fccb14436682df2e59d350a2360a34bfd4985eea95b3364f66fdad2fbd59a5d8"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "79daed0a7472d08a6e16c9a497c1d5bb16fa264e6415196783c5cb193653d729",
+      "outputHash": "06038a6b81a3cbaef33a8d5d5549e254e01dfaa7ee5c223c89f130d31b083c42"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "‘앞으로 약 20년 안에’는 원문의 대략적인 기간을, ‘할 수 있게 될 겁니다’는 미래 전망을, ‘마법처럼 보였을’은 조부모 세대의 가정적 반응을 살렸다. 인용문은 2024년 9월 23일 게시된 샘 올트먼의 에세이 《The Intelligence Age》 본문 첫 문장과 일치한다. 기간의 기준이 게시 시점이라는 설명과 여러 세대가 쌓은 사회적 기반 위에서 AI가 개인의 역량을 넓힐 것이라는 요약은 원문에 근거하며, 인용문과도 구분되어 있다.",
+      "inputHash": "0b03eafc31e2c5626e89857b3ab1af52dd2b049d2c224e3bb9ae52e39621173e",
+      "outputHash": "f2c67cafe20097210be786afcb4b3af102a784ea5774277bd0601cdc5844cd71"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://ia.samaltman.com/",
+      "fetchedUrl": "https://ia.samaltman.com/",
+      "checkedAt": "2026-12-04T13:25:30.464087+00:00",
+      "status": "ok",
+      "sha256": "8ccb6729196c174c792d6c7c8f5c00b6c2a49ffaeaf16fbeb42370a2cc7f5ad6",
+      "excerpt": "ntelligence Age September 23, 2024 In the next couple of decades, we will be able to do things that would have seemed like magic to our grandparents. This phenomenon is not new, but it",
+      "locator": "샘 올트먼의 에세이 「The Intelligence Age」에서 게시일 표기 바로 아래의 첫 문장. 공유 기록은 Hacker News 항목 41628167의 공식 API 응답.",
+      "intermediary": false,
+      "via": "HTML"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=41628167",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/41628167.json",
+      "checkedAt": "2026-12-04T13:25:30.464198+00:00",
+      "status": "ok",
+      "sha256": "84468817a8474d0a5d4bc085cf6791f54d369751adb74f17fc3586a5f087cf85",
+      "excerpt": "The Intelligence Age 2024-09-23T17:01:15+00:00 https://ia.samaltman.com/ The Intelligence Age",
+      "locator": "Hacker News item 41628167",
+      "intermediary": false,
+      "via": "HN Firebase"
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/41628167.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/41628167.json",
+      "checkedAt": "2026-12-04T13:25:30.464271+00:00",
+      "status": "ok",
+      "sha256": "84468817a8474d0a5d4bc085cf6791f54d369751adb74f17fc3586a5f087cf85",
+      "excerpt": "{\"by\":\"firloop\",\"descendants\":425,\"id\":41628167,\"kids\":[41629493,41628439,41628745,41630031,41630920,41629400,41630118,41630299,41629637,41629418,41628785,41628824,41628888,41628307,41628484,41628512,41629765,41628553,41",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML"
+    }
+  ],
+  "quoteId": "the-intelligence-age",
+  "decision": "verified",
+  "reason": "‘앞으로 약 20년 안에’는 원문의 대략적인 기간을, ‘할 수 있게 될 겁니다’는 미래 전망을, ‘마법처럼 보였을’은 조부모 세대의 가정적 반응을 살렸다. 인용문은 2024년 9월 23일 게시된 샘 올트먼의 에세이 《The Intelligence Age》 본문 첫 문장과 일치한다. 기간의 기준이 게시 시점이라는 설명과 여러 세대가 쌓은 사회적 기반 위에서 AI가 개인의 역량을 넓힐 것이라는 요약은 원문에 근거하며, 인용문과도 구분되어 있다.",
+  "quoteDigest": "df3cb633311867498b2f1ca9ee5c32b9c4009fa88794c96cd3c2d48452ca0f6f"
+}

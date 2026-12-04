@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-12-04T13:23:06.921488+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 신디케이션 기록에서 일론 머스크(@elonmusk)가 작성한 첫 문장이 등록된 영어 인용문과 일치한다. 게시 시각은 UTC 기준 2024-03-13 02:25:46이며, 게시물 ID에서 계산한 시각도 같은 초에 해당한다. 원문과 공유 항목은 동일한 게시물을 가리킨다. 미국 태평양 시간으로는 3월 12일 저녁이므로, 독립 검증에서 3월 12일로 표시되면 표시 시간대를 확인할 필요가 있다. 답글이라는 분류는 민트의 보도가 뒷받침하며, 제공된 X 기록에는 상위 게시물 정보가 없다.",
+      "inputHash": "674da78d7474a458f9716da072a5f0c92be72b993c50c4bdb4f4753de3817e6e",
+      "outputHash": "f2cddedecd8dcc9e7e8a61e4df20b450821ccfc7e787b194c10e1198efe2128a"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 응답에서 일론 머스크(@elonmusk)가 작성한 답글의 첫 문장이 제안된 인용문과 정확히 일치한다. ‘probably’가 유지되어 확률적 전망이라는 의미도 보존된다. 출처와 공유 링크는 인용문을 직접 담은 동일한 답글을 가리키며, 응답에 기록된 게시 시각은 2024년 3월 13일 02:25:46 UTC다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "8a2747b52865f2d687bf15ec7796eaa5bac06d2f5527d5e7938727aa0f5b428d",
+      "outputHash": "89b8d610a65810bbd4dfd26df1c55fc6bc70a5fe89d23d771c08b0ca51365b45"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c1d520f04a41f1bc4955def76b137e1291be8b9c82f7450c9034798fc9477e04",
+      "outputHash": "6b493c17e341c80adad43ebeac1d69d103660a50c3c672a724916170158643e8"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "‘아마’는 원문의 가능성 판단을 살리고, ‘어느 한 사람보다도’는 인간 개인과의 비교를 전달합니다. X 원문은 2024년 3월 13일 게시일과 ‘내년’이 2025년이라는 해석, 2029년까지 모든 사람의 지능을 합친 수준을 넘어설 가능성이 높다는 후속 전망을 뒷받침합니다. 조 로건과 레이 커즈와일이 AI가 인간 수준의 지능에 도달할 시점을 논의한 영상에 머스크가 X로 응답했다는 설명은 Mint 보도에서 확인됩니다. 직접 인용과 편집 설명도 구분되어 있습니다.",
+      "inputHash": "43a34b1f8896f0808b0ed174a125e2f70741ed8745245c5d22bf126d15c7b53c",
+      "outputHash": "ae8674964815a66b958744634e514941e86898af1d3f58d8339d38b78384f55f"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c1d520f04a41f1bc4955def76b137e1291be8b9c82f7450c9034798fc9477e04",
+      "outputHash": "6b493c17e341c80adad43ebeac1d69d103660a50c3c672a724916170158643e8"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "‘아마’는 원문의 가능성 판단을 살리고, ‘어느 한 사람보다도’는 인간 개인과의 비교를 전달합니다. X 원문은 2024년 3월 13일 게시일과 ‘내년’이 2025년이라는 해석, 2029년까지 모든 사람의 지능을 합친 수준을 넘어설 가능성이 높다는 후속 전망을 뒷받침합니다. 조 로건과 레이 커즈와일이 AI가 인간 수준의 지능에 도달할 시점을 논의한 영상에 머스크가 X로 응답했다는 설명은 Mint 보도에서 확인됩니다. 직접 인용과 편집 설명도 구분되어 있습니다.",
+      "inputHash": "43a34b1f8896f0808b0ed174a125e2f70741ed8745245c5d22bf126d15c7b53c",
+      "outputHash": "ae8674964815a66b958744634e514941e86898af1d3f58d8339d38b78384f55f"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/1767738797276451090",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1767738797276451090&token=1&lang=en",
+      "checkedAt": "2026-12-04T13:22:25.718090+00:00",
+      "status": "ok",
+      "sha256": "23825537db2289f7e3a7ac5f333d57fcf65497b9f70f528a6c9851e101f2d4bd",
+      "excerpt": "elonmusk) 2024-03-13T02:25:46.000Z AI will probably be smarter than any single human next year. By 2029, AI is probably smarter th",
+      "locator": "일론 머스크(@elonmusk)의 X 답글(게시물 ID 1767738797276451090), 공식 신디케이션 응답 본문 첫 문장",
+      "intermediary": false,
+      "via": "X syndication"
+    },
+    {
+      "url": "https://www.livemint.com/technology/tech-news/elon-musk-says-ai-will-be-smarter-than-any-single-human-by-next-year-how-close-are-we-to-agi-openai-meta-google/amp-11710299436779.html",
+      "fetchedUrl": "https://www.livemint.com/technology/tech-news/elon-musk-says-ai-will-be-smarter-than-any-single-human-by-next-year-how-close-are-we-to-agi-openai-meta-google/amp-11710299436779.html",
+      "checkedAt": "2026-12-04T13:22:25.718330+00:00",
+      "status": "ok",
+      "sha256": "670b66b65d6d0cc44af647395ae730996c5c016db27e99ea4d390b09c81e40da",
+      "excerpt": "Elon Musk says ‘AI will be smarter than any single human by next year’ | Mint 2024-03-13T10:08:50+05:30 SubscribeSign in Home Latest News Market News Premium Companies Money Warren Buffett Death Industry Politics Mint Po",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML"
+    }
+  ],
+  "quoteId": "a-prediction-for-2025",
+  "decision": "verified",
+  "reason": "‘아마’는 원문의 가능성 판단을 살리고, ‘어느 한 사람보다도’는 인간 개인과의 비교를 전달합니다. X 원문은 2024년 3월 13일 게시일과 ‘내년’이 2025년이라는 해석, 2029년까지 모든 사람의 지능을 합친 수준을 넘어설 가능성이 높다는 후속 전망을 뒷받침합니다. 조 로건과 레이 커즈와일이 AI가 인간 수준의 지능에 도달할 시점을 논의한 영상에 머스크가 X로 응답했다는 설명은 Mint 보도에서 확인됩니다. 직접 인용과 편집 설명도 구분되어 있습니다.",
+  "quoteDigest": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6"
+}
