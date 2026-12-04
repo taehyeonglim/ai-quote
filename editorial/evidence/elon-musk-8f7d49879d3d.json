@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-04T15:44:00.084314+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 신디케이션 기록은 지정된 인용 게시물의 작성자를 일론 머스크(@elonmusk)로 표시하며, 해당 문장을 머스크가 직접 덧붙인 본문으로 보여 준다. 기록의 게시 시각은 UTC 11월 28일 01:40:44로, 미국 동부시간 11월 27일 20:40:44에 해당한다. 날짜 필드에는 UTC 기준을 적용했다. 이번 조회에서는 X 원문과 신디케이션 응답에 직접 접근할 수 없어 본문 확인에는 제공된 기록을 사용했다.",
+      "inputHash": "7c13364e3ad381506058e6b6f5a6c87eb12196dfacd933ee9e81e2d9019265d2",
+      "outputHash": "8069e06fa39900b77e7ba96ec47db64ce6f2d21a610fe215916daa18d1779a21"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 신디케이션 원본에서 @elonmusk가 작성한 게시물 본문이 제안된 영어 문구와 연속해서 정확히 일치한다. 원본에 표시된 게시 시각은 2026년 11월 28일 01:40:44 UTC이며, 공유 URL도 해당 문구를 직접 담은 동일 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "42377c5bf391bb7d1c136918c5091a559eb5d60da748b333727162df1f563688",
+      "outputHash": "061a09249e022c6ff90a4e1544a2c42403c5ba115dc7b89b23cd4afc83dce2bb"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c8bec6566504a6bad929acddb8c4b69342b5b7cb0e3c79b8c654361ab6e372de",
+      "outputHash": "131afd01430b9c88e5ebc63582c8996bd466fab0adec1a73e9785f76de4cdff8"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 초지능 AI가 어느 기업이든 소프트웨어 우위를 없앤다는 원문의 단정과 적용 범위를 정확히 전달합니다. 문맥의 게시일, 게시자, 플랫폼은 제공된 X 자료와 일치하며, 해당 발언이 머스크의 견해임을 분명히 밝힙니다.",
+      "inputHash": "9dfc7738b8cce937aa5d05a6e2d070b5c7a994a6716df2fa11838c41f0cf8b02",
+      "outputHash": "a82e7b21304f9d8fac06f1131cda735946d81fbad7dbab410129e4e79dc3f616"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c8bec6566504a6bad929acddb8c4b69342b5b7cb0e3c79b8c654361ab6e372de",
+      "outputHash": "131afd01430b9c88e5ebc63582c8996bd466fab0adec1a73e9785f76de4cdff8"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "번역은 초지능 AI가 어느 기업이든 소프트웨어 우위를 없앤다는 원문의 단정과 적용 범위를 정확히 전달합니다. 문맥의 게시일, 게시자, 플랫폼은 제공된 X 자료와 일치하며, 해당 발언이 머스크의 견해임을 분명히 밝힙니다.",
+      "inputHash": "9dfc7738b8cce937aa5d05a6e2d070b5c7a994a6716df2fa11838c41f0cf8b02",
+      "outputHash": "a82e7b21304f9d8fac06f1131cda735946d81fbad7dbab410129e4e79dc3f616"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2126491449722302494",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2126491449722302494&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:43:16.687947+00:00",
+      "status": "ok",
+      "sha256": "14e38e66d2084cc76ad9bbab6b4608beb3804dadb406cacf2a538a8ec9785b36",
+      "excerpt": "elonmusk) 2026-11-28T01:40:44.000Z Super intelligent AI eliminates any company’s software advantage X post by Elon Musk (@elonmusk)",
+      "locator": "X 신디케이션의 @elonmusk 게시물 2126491449722302494 본문 및 게시 시각",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Elon Musk (@elonmusk)",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-11-28T01:40:44.000Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-8f7d49879d3d",
+  "decision": "verified",
+  "reason": "번역은 초지능 AI가 어느 기업이든 소프트웨어 우위를 없앤다는 원문의 단정과 적용 범위를 정확히 전달합니다. 문맥의 게시일, 게시자, 플랫폼은 제공된 X 자료와 일치하며, 해당 발언이 머스크의 견해임을 분명히 밝힙니다.",
+  "quoteDigest": "2db83fe2b4d7f1873ce97964deb0de7bb613b9916fe4570c6bda75a5864716c7"
+}

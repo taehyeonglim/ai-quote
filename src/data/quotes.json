@@ -865,5 +865,20 @@
     "ko": "저는 평생 범용인공지능(AGI)을 목표로 노력해 왔습니다.",
     "context": "데미스 허사비스는 2026년 8월 5일 X 게시물에서 구글 딥마인드 의장과 알파벳 최고과학자라는 새 역할을 맡는다고 발표하며, 범용인공지능이 평생 추구해 온 목표라고 밝혔다. 그는 새 역할을 통해 장기 전략에 집중하고 과학적 돌파구를 앞당기는 데 힘쓸 수 있을 것이라고 설명했다.",
     "topic": "범용인공지능"
+  },
+  {
+    "person": "elon-musk",
+    "en": "Super intelligent AI eliminates any company’s software advantage",
+    "date": "2026-11-28",
+    "dateKind": "posting",
+    "url": "https://x.com/elonmusk/status/2126491449722302494",
+    "source": "일론 머스크의 X 인용 게시물",
+    "sharedUrl": "https://x.com/elonmusk/status/2126491449722302494",
+    "sharedDate": "2026-11-28",
+    "sharedLabel": "X · @elonmusk",
+    "id": "elon-musk-8f7d49879d3d",
+    "ko": "초지능 AI는 어떤 기업이든 소프트웨어에서 가진 우위를 없앤다.",
+    "context": "일론 머스크는 2026년 11월 28일 X에서 초지능 AI가 기업의 소프트웨어 우위에 미칠 영향에 대한 견해를 밝혔다.",
+    "topic": "초지능 AI와 소프트웨어 경쟁 우위"
   }
 ]
