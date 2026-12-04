@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-04T14:23:07.233077+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "샘 올트먼이 지정된 @sama 게시물에서 Dots의 Plus 및 EU 제공 소식과 새 ChatGPT 앱 디자인에 대한 선호를 직접 밝혔다. X 배포본과 공개 미러에서 문구가 일치하며, 날짜는 UTC 기준 게시일이다.",
+      "inputHash": "68579fddc3690d031c7d8dc9d3490ea44e7860b7efe878812e14e8e51b45fbfc",
+      "outputHash": "0b36dba4df4e58e5eeb03cf40ed1b7f6a8d67a744b25667859602ae46a7c6ea1"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 응답에서 샘 올트먼(@sama)이 작성한 연속된 두 문단이 인용문과 정확히 일치한다. 공유 URL은 해당 원 게시물을 가리키며, 2026년 12월 2일은 UTC 기준 원 게시물의 게시일이다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "afe07f9316845b0e2205a0c1c06fcc02d1fe5efc20f8ff89e5d2769a1cb025e4",
+      "outputHash": "58437a674add8b809773be03438dc9a05d389ada85a8cf248e8f9615fe795efd"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "1aa37626e20d1a2b2951835960b8162ffe1c379b0de2d793e4174c705ed17af5",
+      "outputHash": "686c055e1566e44d49964efa3f7b40a7a136e05f6380aeb9abb2aa88d77ab45e"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 게시 당일의 Plus·EU 제공 소식과 새 앱 디자인에 대한 올트먼의 개인적 선호를 정확히 전달한다. 게시일과 공유 사실은 X 게시물 자료에서 확인되며, EU를 포함한 전 세계의 Plus·Pro·Business·Enterprise 요금제 대상 순차 제공은 OpenAI의 발표에 근거한다.",
+      "inputHash": "1d3734d2d395353d94961e96c23a286cb0b70cf7a4a05983232a1fc0388a7e4c",
+      "outputHash": "84554aa1aa13a6ac01259d58535056b4526780d908aaa682c7df98f6f20274a1"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2128248766792618217",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2128248766792618217&token=1&lang=en",
+      "checkedAt": "2026-12-04T14:22:39.633816+00:00",
+      "status": "ok",
+      "sha256": "0869c9ece2cf52343663fa733c531ace0b9f87d16fa2d61c8ed508a9d8d7187b",
+      "excerpt": "ama) 2026-12-02t22:03:41.000z dots come to plus today! and the eu. also a redesign of the chatgpt app i like much better. x post by sam altman (@sama)",
+      "locator": "샘 올트먼(@sama)의 X 원 게시물 본문 및 게시 시각(2026년 12월 2일 22:03:41 UTC) — https://x.com/sama/status/2128248766792618217",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-12-02T22:03:41.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://xitter.cf/sama/status/2128248766792618217",
+      "fetchedUrl": "https://xitter.cf/sama/status/2128248766792618217",
+      "checkedAt": "2026-12-04T14:22:39.634109+00:00",
+      "status": "ok",
+      "sha256": "33a14aabefb7a0c4bf2590f581c023576cb2b973f0f533d8693f876e03dfc818",
+      "excerpt": "Sam Altman (@sama) 2026-12-02T22:03:41Z Sam Altman @samaDec 2 Dots come to Plus today! And the EU. Also a redesign of the ChatGPT app I like much better. OpenAI @OpenAIDec 2 Dots are now included in Plus, Pro, Business, ",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Sam Altman (@sama)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-02T22:03:41Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-28a4fde8dec4",
+  "decision": "verified",
+  "reason": "번역은 게시 당일의 Plus·EU 제공 소식과 새 앱 디자인에 대한 올트먼의 개인적 선호를 정확히 전달한다. 게시일과 공유 사실은 X 게시물 자료에서 확인되며, EU를 포함한 전 세계의 Plus·Pro·Business·Enterprise 요금제 대상 순차 제공은 OpenAI의 발표에 근거한다.",
+  "quoteDigest": "7fcee8e8fb001f0741cdf8b77952f48a21df273f7b66d22e3e76cb66170125b3"
+}
