@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-12-04T15:48:29.111665+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "샘 올트먼이 ChatGPT 출시 4주년을 맞아 자신의 X 계정 @sama에 직접 쓴 문장이다. X 신디케이션 사본에서 인용문을 확인했으며, 게시물 ID에서 계산한 시각도 사본의 게시일인 2026-11-30(UTC)과 일치한다. 브라우징 도구에서는 X 원문을 직접 열 수 없었다.",
+      "inputHash": "3dcf394c1384ae8affcb31726f690c0788d1a766229cdfa7190deeb0bdc7e059",
+      "outputHash": "248ab77308786af5f9b61cb046cd7ef74c563380ee620f8d850c124a5c28736b"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 신디케이션 원문에서 샘 올트먼(@sama)이 ChatGPT 출시 4주년을 맞아 직접 작성한 영어 문장이 인용문과 정확히 일치한다. 같은 게시물의 게시 시각은 2026년 11월 30일 19시 16분 06초 UTC로 기록되어 있다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "2d86330e95f1822692d5c5faca695fbccc5ae501ba0a24526c40e195caba0ccd",
+      "outputHash": "317ee199ea908aee5e71dc96fd0be4d5c1b0d8e0e60b166694dcffef35c05807"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c849c44bb1132a91b3a3f945b2837ae3043b5203c4b3a73e08143e2c870f894a",
+      "outputHash": "9cb17718c0f88455093f02fed48860bfc73811a9265102b0e624cb03af4747ba"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 의무 표현과 사람들이 계속 통제권을 유지해야 한다는 취지를 정확히 전달합니다. 맥락에 적힌 게시일(UTC), 작성자, 출시 4주년, 지난 4년간의 AI 발전에 대한 평가, 게시 시점부터 향후 4년에 대한 기대와 커진 우려가 모두 X 게시물에서 확인됩니다.",
+      "inputHash": "3b617b2d1087f9908c37ffe9928855f51fb7450aa9718416662d45fd542e3df7",
+      "outputHash": "c18f7f2cab0c32aded2eaee42c9704ff46477626695ef65de4386c51d95b0877"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c849c44bb1132a91b3a3f945b2837ae3043b5203c4b3a73e08143e2c870f894a",
+      "outputHash": "9cb17718c0f88455093f02fed48860bfc73811a9265102b0e624cb03af4747ba"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "번역은 원문의 의무 표현과 사람들이 계속 통제권을 유지해야 한다는 취지를 정확히 전달합니다. 맥락에 적힌 게시일(UTC), 작성자, 출시 4주년, 지난 4년간의 AI 발전에 대한 평가, 게시 시점부터 향후 4년에 대한 기대와 커진 우려가 모두 X 게시물에서 확인됩니다.",
+      "inputHash": "3b617b2d1087f9908c37ffe9928855f51fb7450aa9718416662d45fd542e3df7",
+      "outputHash": "c18f7f2cab0c32aded2eaee42c9704ff46477626695ef65de4386c51d95b0877"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2127481816756216165",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2127481816756216165&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:47:41.524655+00:00",
+      "status": "ok",
+      "sha256": "2034aa4ad98f08cd523ecf2a7f8210997cb5b241c8ff624dee7ef40d2d5b25da",
+      "excerpt": "s too, but with more reservations. We must proceed with some limits that ensure people remain in control. X post by Sam Altman (@sama)",
+      "locator": "샘 올트먼(@sama)의 X 게시물 본문 마지막 문장. https://x.com/sama/status/2127481816756216165",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-11-30T19:16:06.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://cdn.syndication.twimg.com/tweet-result?id=2127481816756216165&token=1&lang=en",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2127481816756216165&token=1&lang=en",
+      "checkedAt": "2026-12-04T15:47:41.525048+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    },
+    {
+      "url": "https://eu.36kr.com/en/p/4092834672869897",
+      "fetchedUrl": "https://eu.36kr.com/en/p/4092834672869897",
+      "checkedAt": "2026-12-04T15:47:41.525252+00:00",
+      "status": "ok",
+      "sha256": "1ef6c5ab6b41767cbb001ee9c0fb9af351485485f1705361840cecdf7e6671e2",
+      "excerpt": "ChatGPT 4th Anniversary: Sam Altman Calls for Superintelligence Limits – Why Humanity Must Secure Control of Its AI-Powered Future English 中文 Deutsch Home Article As ChatGPT marks its 4th anniversary, Sam Altman is calli",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "ChatGPT 4th Anniversary: Sam Altman Calls for Superintelligence Limits – Why Humanity Must Secure Control of Its AI-Powered Future",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-2aa50be4e80a",
+  "decision": "verified",
+  "reason": "번역은 원문의 의무 표현과 사람들이 계속 통제권을 유지해야 한다는 취지를 정확히 전달합니다. 맥락에 적힌 게시일(UTC), 작성자, 출시 4주년, 지난 4년간의 AI 발전에 대한 평가, 게시 시점부터 향후 4년에 대한 기대와 커진 우려가 모두 X 게시물에서 확인됩니다.",
+  "quoteDigest": "9f36216b5e9077556cfe3a6c16797d881592b3ab22a273cd404bbe25714ff7c8"
+}
