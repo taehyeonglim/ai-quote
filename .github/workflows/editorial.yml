@@ -32,7 +32,12 @@ jobs:
           git cat-file -e "$HEAD^{commit}"
           node scripts/check-editorial.mjs --paths "$BASE" "$HEAD"
           git checkout --detach "$HEAD"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: npm ci
+      - run: node --test tests/*.test.mjs
       - run: npm run build
       - name: Check evidence, rendered quotations and sharing metadata
         run: node scripts/check-editorial.mjs --pr "$BASE" "$HEAD"

@@ -13,7 +13,15 @@ from harness import publish as pub
 
 
 def record():
-    q = json.loads((pub.ROOT / pub.QUOTE_FILE).read_text())[0]
+    q = {
+        "id": "fixture-interview", "person": "yann-lecun", "date": "2024-05-01",
+        "dateKind": "인터뷰 공개일", "topic": "연구", "ko": "테스트 인용문입니다.",
+        "en": "This is the fixture quotation.", "context": "질의응답에서 나온 발언입니다.",
+        "source": "Fixture interview", "url": "https://example.org/interview",
+        "sharedUrl": "https://news.ycombinator.com/item?id=123456",
+        "sharedDate": "2024-05-04", "sharedLabel": "Hacker News · 인터뷰 공유",
+        "video": "https://www.youtube.com/watch?v=Fixture1234&t=92s", "seconds": 92,
+    }
     when = "2026-12-04T00:00:00Z"
     stages = {role: {"decision": choice, "reason": "fixture verdict",
                      "inputHash": "1" * 64, "outputHash": "2" * 64}
@@ -29,6 +37,17 @@ def record():
 
 
 class PublicationTest(unittest.TestCase):
+    def test_pending_previous_pr_revision_is_never_merged(self):
+        gh = Mock()
+        gh.ref.return_value = "new"
+        pr = {"base": {"ref": "main"}, "head": {"sha": "old"}}
+        self.assertFalse(pub.pr_head_visible(gh, pr, "new", "branch", "old"))
+        pr["head"]["sha"] = "different"
+        with self.assertRaises(pub.PublishRejected):
+            pub.pr_head_visible(gh, pr, "new", "branch", "old")
+        pr["head"]["sha"] = "new"
+        self.assertTrue(pub.pr_head_visible(gh, pr, "new", "branch", "old"))
+
     def test_exact_quote_bound_to_evidence(self):
         entries = pub.bind([record()])
         q = entries[0]["quote"]
