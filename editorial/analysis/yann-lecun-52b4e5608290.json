@@ -1,0 +1,45 @@
+{
+  "quoteId": "yann-lecun-52b4e5608290",
+  "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+  "rubricVersion": "df1d6c6cf983c2e1f1271c3cf25f4fd417b7255df90fc7bff8ed74462c4542bc",
+  "analyzedAt": "2026-12-04T15:26:11.567479+00:00",
+  "axes": {
+    "openness": {
+      "score": null,
+      "rationale": "AI를 누가 어떤 조건에서 개발하거나 이용할 수 있어야 하는지에 대한 입장이 드러나지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "outlook": {
+      "score": null,
+      "rationale": "AI가 목표 달성을 위해 행동 순서를 계획할 수 있다고 설명하지만, 그 능력이 사람이나 사회에 가져올 이익이나 해악은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1728867136049709208",
+    "fetchedUrl": "https://x.com/ylecun/status/1728867136049709208",
+    "checkedAt": "2026-12-04T15:26:02.244292+00:00",
+    "sha256": "91a2f727799dfbb00b8c17552cecdeff2c56f3bbe57282cc91393d91a5877cf6",
+    "reviewHash": "adc2d139da3112078b711f990e29ac4d62c794621da9f555f7b15af4b36a8e1e",
+    "anchors": []
+  },
+  "stages": {
+    "analysis": {
+      "inputHash": "dc0603e2fab4c5c0917200118cfd3973ab5b5e9d136c02479b4622f65b437d84",
+      "outputHash": "a94efed136f3f494b3629919afa6465b18aeb9a4c514156324a071bc35d7bb31",
+      "reason": "발언은 월드 모델이 가능하게 하는 계획 능력과 이를 구현하는 데 남은 기술적 난제를 설명한다.",
+      "decision": "proposed"
+    },
+    "review": {
+      "inputHash": "cc12eb528f03467860c54b5870cc4cc0511950d1c47753f711792ba93d60907b",
+      "outputHash": "eaf209efdb1b9ea2be715f4b7bf25a8902cc5b967016f8cb302fec05d0cffb2c",
+      "reason": "인용문은 같은 화자의 인접 본문과 연속된 문구로 일치한다. 발언은 월드 모델을 통한 계획 능력과 구현 과제를 설명하지만, AI의 개발·공개·이용을 누가 어떤 조건에서 할 수 있어야 하는지에 대한 입장이나 그 능력이 사람·사회·과학·경제에 가져올 구체적인 이익과 해악을 제시하지 않는다. 두 축의 한국어 설명과 빈 근거란이 기준에 부합한다.",
+      "decision": "approved"
+    }
+  },
+  "analysisDigest": "1c0b0a535f814c9564c1258995830f3422e0d97b996e788b3ed68a20c9755c54"
+}
