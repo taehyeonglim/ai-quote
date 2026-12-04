@@ -47,7 +47,10 @@ for (const q of quotes) {
   }
   for (const url of [q.url, q.sharedUrl, q.video, q.reviewUrl].filter(Boolean))
     assert.equal(new URL(url).protocol, "https:");
-  if (q.seconds !== undefined)
-    assert.equal(new URL(q.video).searchParams.get("t"), q.seconds + "s");
+  if (q.seconds !== undefined) {
+    assert(Number.isSafeInteger(q.seconds) && q.seconds >= 0, q.id + " seconds");
+    const offset = new URL(q.video).searchParams.get("t");
+    assert([String(q.seconds), q.seconds + "s"].includes(offset), q.id + " video offset");
+  }
 }
 console.log(people.length + "명 · " + quotes.length + "건 검증 완료");

@@ -50,7 +50,7 @@ class QueueTests(unittest.TestCase):
     def test_temporary_failure_resumes_only_unfinished_jobs(self):
         first, second = self.issue(1, "x"), self.issue(2, "y")
         hold = dict(status="hold", reason="추가 근거 필요", quote=None, evidence={"stages": {}})
-        def evaluate(row, state):
+        def evaluate(row, state, catalog):
             if row["key"] == first["key"]:
                 return hold
             raise RuntimeError("offline")
