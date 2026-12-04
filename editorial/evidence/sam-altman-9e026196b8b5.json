@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-04T15:47:23.822193+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "샘 올트먼은 지정된 @sama 게시물에서 오픈AI 퇴직자의 확정 지분 환수 논란에 직접 답했다. 날짜는 제공된 X 신디케이션 기록의 UTC 게시일이며, 복스도 같은 게시물에 링크하고 해당 문장을 인용했다.",
+      "inputHash": "6f7931a93825538ea3eb943ba425dc6013d0e8bca7524ef0a77fed423d7fe25f",
+      "outputHash": "1150f4e40eefeb089378724fcc223d63adbc7aee9b556848cece766a3dbd7582"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "샘 올트먼이 본인 계정 @sama에 직접 올린 X 게시물에 인용문이 그대로 나온다. 원문과 공유 링크는 같은 게시물을 가리키며, 게시 시각은 2024년 5월 18일 21:00:14 UTC다. 올트먼은 퇴직 합의서에 서명하지 않거나 비방 금지 약정에 동의하지 않아도 이미 확정된 지분을 환수하지 않겠다고 밝혔다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "4043293f0fc3d9831a592ef0c1b60a5b1bf459783196c8f480b3e80474f96c7a",
+      "outputHash": "1ced0ca87f6db938d1e8c535f8831e3d247827d4f2439027e4b5adeb4f4bf4fc"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "2ee7dd8251901e722030f55664f8f00efeab8aec8773b2965c25fb4d49a0456c",
+      "outputHash": "0edad806bf937a598ff59afc9cac4eeaa4686a21a7454444620b5ec9408935a8"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 ‘vested equity’의 의미와 ‘full stop’의 단호한 어조를 살렸다. 복스 후속 기사는 5월 17일자 최초 보도 이튿날인 5월 18일에 올트먼이 글을 올렸음을 뒷받침한다. 맥락 설명은 지분 취소 가능 조항이 있었다는 인정과 귀속된 지분을 회수한 적이 없고 퇴직 합의서에 서명하지 않거나 비방 금지 약정에 동의하지 않아도 회수하지 않겠다는 발언을 정확히 구분해 전달한다.",
+      "inputHash": "a9d68307af37c4229e65a2ef1ee00e238f5d8e153208638804b6f24f56dfd2dd",
+      "outputHash": "03efaf7fefc7da88320e268808f6a666def606f193c361123e78541ed5eb25cf"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/1791936857594581428",
+      "fetchedUrl": "https://x.com/sama/status/1791936857594581428",
+      "checkedAt": "2026-12-04T15:46:54.785125+00:00",
+      "status": "ok",
+      "sha256": "962fdd580dae19ebf0a1c5bc7a75b575706145a54a677ecc1b4bc82177604258",
+      "excerpt": "to a non-disparagement agreement). vested equity is vested equity, full stop. there was a provision about potent",
+      "locator": "샘 올트먼의 X 원문에서 ‘in regards to recent stuff about how openai handles equity:’로 시작하는 도입부 바로 다음 문단의 마지막 문장. https://x.com/sama/status/1791936857594581428",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2024-05-18T21:00:14.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.vox.com/future-perfect/351132/openai-vested-equity-nda-sam-altman-documents-employees",
+      "fetchedUrl": "https://www.vox.com/future-perfect/351132/openai-vested-equity-nda-sam-altman-documents-employees",
+      "checkedAt": "2026-12-04T15:46:54.785460+00:00",
+      "status": "ok",
+      "sha256": "174131ce5385170ca4d15e878019324192b5f66df41b40b4415f214e2b2a0e4a",
+      "excerpt": "Leaked OpenAI documents reveal aggressive tactics toward former employees Kelsey Piper 2024-05-22T23:36:22+00:00 Future Perfect Leaked OpenAI documents reveal aggressive tactics toward former employees Has Sam Altman tol",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Leaked OpenAI documents reveal aggressive tactics toward former employees",
+      "sourceAuthor": "Kelsey Piper",
+      "sourcePublishedAt": "2024-05-22T23:36:22+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-9e026196b8b5",
+  "decision": "verified",
+  "reason": "번역은 ‘vested equity’의 의미와 ‘full stop’의 단호한 어조를 살렸다. 복스 후속 기사는 5월 17일자 최초 보도 이튿날인 5월 18일에 올트먼이 글을 올렸음을 뒷받침한다. 맥락 설명은 지분 취소 가능 조항이 있었다는 인정과 귀속된 지분을 회수한 적이 없고 퇴직 합의서에 서명하지 않거나 비방 금지 약정에 동의하지 않아도 회수하지 않겠다는 발언을 정확히 구분해 전달한다.",
+  "quoteDigest": "7090eedc670d6b1d20a85acaea81d52c998fa648a01347d781fb78319f8d8e7c"
+}
