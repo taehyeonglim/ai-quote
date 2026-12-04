@@ -144,6 +144,11 @@ const reviewedDay = reviewedAt?.slice(0, 10);
         </div>
       </>
     )}
+    {reviewedDay && (
+      <a class="crumb" href={`https://github.com/taehyeonglim/ai-quote/blob/main/editorial/evidence/${q.id}.json`}>
+        {displayDate(reviewedDay)} 검증 기록 ↗
+      </a>
+    )}
   </article>
 </Layout>
 <script>

@@ -366,12 +366,10 @@ def _html(body, url, needle, seconds):
     def first(tag):
         return next((n for n in nodes if n.tag == tag), None)
 
-    title = (
-        meta.get("og:title") or _tidy(first("title").content())
-        if first("title")
-        else meta.get("og:title", "")
-    )
-    title = title or ""
+    title_node = first("title")
+    title = meta.get("og:title") or (_tidy(title_node.content()) if title_node else "")
+    if not any(n.tag in ("article", "body", "main", "p") for n in nodes):
+        raise Unavailable("Expected readable HTML page")
     article = first("article") or first("main") or first("body") or doc.root
     content = _tidy(article.content())
     wall = re.search(
@@ -424,7 +422,78 @@ def _html(body, url, needle, seconds):
         links=links[:120],
         segments=segments,
         locator="timestamped transcript" if segments else "article text",
-        intermediary=host == "elonmuskarchive.org",
+        intermediary=host
+        in {
+            "elonmuskarchive.org",
+            "fxtwitter.com",
+            "api.fxtwitter.com",
+            "fixupx.com",
+            "vxtwitter.com",
+        },
+    )
+
+
+def _threads(raw, url, post_id):
+    page = Page(raw)
+    nodes = list(page.root.nodes())
+    meta = {
+        n.attrs.get("property") or n.attrs.get("name"): n.attrs.get("content", "")
+        for n in nodes
+        if n.tag == "meta"
+    }
+    canonical = meta.get("og:url") or next(
+        (
+            n.attrs.get("href")
+            for n in nodes
+            if n.tag == "link" and n.attrs.get("rel") == "canonical"
+        ),
+        "",
+    )
+    if (urlsplit(canonical).hostname or "").removeprefix("www.") not in (
+        "threads.net",
+        "threads.com",
+    ):
+        raise Unavailable("Threads did not return a canonical post")
+    match = re.fullmatch(r"/@([^/]+)/post/([a-zA-Z0-9_-]+)/?", urlsplit(canonical).path)
+    if not match or match[2] != post_id:
+        raise Unavailable("Threads returned a different post or a login page")
+    description = meta.get("og:description", "")
+    article = next((n for n in nodes if n.tag == "article"), None)
+    text = _tidy(article.content()) if article else description
+    if not text or text.lower().startswith(
+        ("log in to", "join threads", "see photos and videos")
+    ):
+        raise Unavailable("No public Threads post content")
+    author = "@" + match[1]
+    date = meta.get("article:published_time") or next(
+        (
+            n.attrs.get("datetime")
+            for n in (article or page.root).nodes()
+            if n.tag == "time" and n.attrs.get("datetime")
+        ),
+        "",
+    )
+    links = _url_links(
+        [
+            canonical,
+            *(
+                n.attrs.get("href")
+                for n in (article or page.root).nodes()
+                if n.tag == "a"
+            ),
+        ],
+        url,
+    )
+    title = meta.get("og:title") or "Threads post by " + author
+    return dict(
+        title=title,
+        author=author,
+        publishedAt=date,
+        text="\n".join(filter(None, [title, author, date, text]))[:MAX_TEXT],
+        links=links[:120],
+        segments=[],
+        locator="Threads post " + post_id,
+        intermediary=False,
     )
 
 
@@ -682,6 +751,11 @@ def _requests(url, needle, seconds):
             "HN Firebase",
             lambda s, u: _hn(s, id),
         )
+        return
+    if host in ("threads.net", "threads.com") and (
+        m := re.fullmatch(r"/@[^/]+/post/([a-zA-Z0-9_-]+)/?", p.path)
+    ):
+        yield url, "Threads post", lambda s, u: _threads(s, u, m[1])
         return
     if host == "reddit.com" and (
         m := re.search(r"/comments/([a-z0-9]+)(?:/|$)", p.path)

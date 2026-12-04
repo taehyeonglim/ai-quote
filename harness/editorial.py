@@ -76,7 +76,9 @@ def run_agent(role, payload):
         cmd = [codex, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral", "--skip-git-repo-check",
                "--sandbox", "read-only", "--disable", "shell_tool", "--disable", "unified_exec",
                "--disable", "plugins", "--disable", "apps", "--disable", "hooks", "--disable", "multi_agent",
-               "--disable", "multi_agent_v2", "-c", 'shell_environment_policy.inherit="none"',
+               "--disable", "multi_agent_v2", "--disable", "view_image", "--disable", "goals",
+               "--disable", "image_generation", "-c", "skills.include_instructions=false",
+               "-c", "mcp_servers={}", "-c", 'shell_environment_policy.inherit="none"',
                "-c", 'approval_policy="never"', "-c", 'model_reasoning_effort="low"',
                "-c", 'web_search="live"' if role == "research" and payload.get("discovery") else 'web_search="disabled"',
                "--output-schema", str(schema), "--output-last-message", str(answer), "--json", "-"]
@@ -168,7 +170,10 @@ def summarize_source(doc, quote, verify):
             "status": "ok" if doc.get("status") == "ok" else "unavailable",
             "sha256": doc.get("sha256") or "", "excerpt": excerpt(doc, target),
             "locator": (verify.get("location") if target else "") or doc.get("locator") or doc.get("title") or doc.get("reason", ""),
-            "intermediary": bool(doc.get("intermediary")), "via": doc.get("via", "")}
+            "intermediary": bool(doc.get("intermediary")), "via": doc.get("via", ""),
+            "sourceTitle": doc.get("title", "")[:220], "sourceAuthor": doc.get("author", "")[:180],
+            "sourcePublishedAt": doc.get("publishedAt", "")[:100],
+            "accessDetail": doc.get("reason", "")[:360] if doc.get("status") != "ok" else ""}
 
 
 def proof_problem(record, verification, docs):

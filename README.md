@@ -7,7 +7,7 @@
 1. GitHub Actions가 매일 오전 6시 23분(한국 시간)에 Lex Fridman·BBC·Guardian 피드와 Hacker News 검색에서 [후보 이슈](https://github.com/taehyeonglim/ai-quote/issues?q=label%3Acandidate)를 모읍니다. [제보 양식](https://github.com/taehyeonglim/ai-quote/issues/new?template=quote.yml)으로 X·Threads·Reddit 등의 게시물도 추가할 수 있습니다.
 2. Mac의 조사 에이전트가 실제 화자와 인용할 영어 문구, 당시의 날짜와 공유 날짜, 원자료 위치를 찾습니다. 독립 검증 에이전트는 출처를 다시 열어 화자·문구·날짜·공유 경로·영상 시점을 각각 판정합니다. 당사자 게시물은 원문과 공유 기록 두 역할을 할 수 있습니다.
 3. 한국어 편집 에이전트가 번역과 맥락을 작성합니다. 최종 감수 에이전트가 원문과 대조해 조건, 부정, 수치와 상대 날짜를 확인합니다. 감수에서 수정을 요청하면 한 번 고쳐 다시 검토합니다.
-4. 통과한 발언의 변경안은 [편집 PR](https://github.com/taehyeonglim/ai-quote/pulls?q=is%3Apr+%22%5B편집%5D%22)에 올라갑니다. PR 검사는 변경 파일 범위, 자료 구조, 발언과 증거 기록의 해시, 실제 렌더링을 검사합니다. 로컬 게시 프로세스는 검사된 커밋을 병합하고 Pages의 배포 커밋과 상세 페이지 내용을 확인합니다.
+4. 통과한 발언의 변경안은 [편집 PR](https://github.com/taehyeonglim/ai-quote/pulls?q=is%3Apr+%22%EB%B0%9C%EC%96%B8+%EA%B2%80%EC%A6%9D+%EA%B2%B0%EA%B3%BC%22)에 올라갑니다. PR 검사는 변경 파일 범위, 자료 구조, 발언과 증거 기록의 해시, 실제 렌더링을 검사합니다. 로컬 게시 프로세스는 검사된 커밋을 병합하고 Pages의 배포 커밋과 상세 페이지 내용을 확인합니다.
 
 원문에 접근할 수 없는 신규 후보는 보류합니다. 기존 발언은 출처 재확인 상태로 표시할 수 있습니다. 적극적인 반증으로 오인용이 확인되면 기존 주소에 정정 안내를 게시합니다. 접근 실패만으로 발언을 철회하지 않습니다.
 

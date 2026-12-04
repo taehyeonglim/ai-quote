@@ -97,6 +97,48 @@ class QueueTests(unittest.TestCase):
         result, = report(self.queue)
         self.assertEqual((result["reason"], result["receipt"]["reviewIssue"]), ("근거 부족", 2))
 
+    def test_bad_audit_receipt_only_holds_that_quote(self):
+        from harness.publish import PublishRejected
+        rows = []
+        for name in ("valid", "invalid"):
+            q = {"id": name, "person": "p", "en": name, "url": "https://example.com"}
+            row = self.queue.put("audit-" + name, {"kind": "audit", "quote": q})
+            self.queue.update(row["key"], "ready", result={
+                "status": "verified", "reason": "verified", "quote": q,
+                "evidence": {"checkedAt": "2026-01-01", "sources": [], "stages": {"verify": {}}}})
+            rows.append(self.queue.get(row["key"]))
+
+        def validate(record, _catalog):
+            if record["quote"]["id"] == "invalid":
+                raise PublishRejected("Missing actual primary evidence")
+
+        with patch("harness.cli.preflight", side_effect=validate):
+            with patch("harness.cli.start_batch") as publish:
+                process(self.queue, self.state, rows, [], True, 1)
+                actual = publish.call_args.args[2]
+                self.assertEqual([record["quote"]["id"] for _, record in actual], ["valid"])
+        bad = self.queue.get("audit-invalid")
+        self.assertEqual(bad["state"], "held")
+        self.assertEqual(json.loads(bad["result"])["proposedStatus"], "verified")
+
+    def test_pending_publish_keeps_receipt_and_input_for_retry(self):
+        from harness.cli import start_batch, publish_batch
+        from harness.publish import PublishPending
+        row = self.issue(9, "test")
+        self.queue.update(row["key"], "ready", result={"status": "verified", "reason": "verified"})
+        record = {"quote": {"id": "sample"}, "evidence": {}, "baseQuote": None}
+        with patch("harness.publish.publish", side_effect=PublishPending("timeout")):
+            with self.assertRaises(PublishPending):
+                start_batch(self.queue, self.state, [(row, record)], True)
+        manifest = json.loads(self.queue.setting("publication"))
+        self.assertEqual(self.queue.get(row["key"])["state"], "publishing")
+        self.assertEqual(manifest["records"], [record])
+        receipt = {"state": "dry-run", "urls": ["https://example.org/sample/"], "pr": 45}
+        with patch("harness.publish.publish", return_value=receipt) as submit:
+            publish_batch(self.queue, self.state, manifest, True)
+            self.assertEqual(submit.call_args.kwargs["job_key"], manifest["id"])
+        self.assertEqual(self.queue.get(row["key"])["state"], "published")
+
     def test_parallel_command_cannot_claim_same_state(self):
         with lock(self.state):
             with self.assertRaisesRegex(RuntimeError, "active"):

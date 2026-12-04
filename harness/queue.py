@@ -59,15 +59,15 @@ class Queue:
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO meta VALUES (?,?)", (key, value))
 
-    def put(self, key, payload):
+    def put(self, key, payload, *, fresh=False):
         fingerprint = digest(payload)
         row = self.get(key)
-        if row and row["fingerprint"] == fingerprint:
+        if row and not fresh and row["fingerprint"] == fingerprint:
             return row
         if row and row["state"] in ("publishing", "notifying"):
             # A merge may already exist. Reconcile it before importing new input.
             return row
-        if row and row["receipt"] and payload["kind"] == "audit":
+        if row and not fresh and row["receipt"] and payload["kind"] == "audit":
             receipt = json.loads(row["receipt"])
             if receipt.get("publishedQuoteHash") == digest(payload["quote"]):
                 return row
@@ -96,9 +96,7 @@ class Queue:
 
     def restart(self, key, payload):
         # Preserve event history and quota while resetting this input revision for a fresh audit.
-        with self.db:
-            self.db.execute("DELETE FROM jobs WHERE key=?", (key,))
-        return self.put(key, payload)
+        return self.put(key, payload, fresh=True)
 
     def reserve(self, issue, limit=6, day=None):
         day = day or seoul_day()

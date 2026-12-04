@@ -181,3 +181,28 @@ class SourcesTests(unittest.TestCase):
         self.assertIn("Spoken line in this article.", result["text"])
         for text in ["Advertised", "fake quote", "Hidden prose", "Terms"]:
             self.assertNotIn(text, result["text"])
+
+    def test_threads_requires_canonical_identity_and_actual_post_content(self):
+        url = "https://www.threads.com/@alice/post/aB12345/"
+        raw = f'<meta property="og:url" content="{url}"><meta property="og:description" content="My argument about machine learning."><meta property="article:published_time" content="2025-03-01">'
+        doc = sources._threads(raw, url, "aB12345")
+        self.assertEqual((doc["author"], doc["publishedAt"]), ("@alice", "2025-03-01"))
+        self.assertIn("My argument about machine learning.", doc["text"])
+        with self.assertRaises(sources.Unavailable):
+            sources._threads(raw, url, "different")
+        with self.assertRaises(sources.Unavailable):
+            sources._threads(
+                "<title>Threads</title><body>Log in or join Threads today.</body>",
+                url,
+                "aB12345",
+            )
+
+    def test_mirror_never_marked_as_first_party(self):
+        for domain in ["www.elonmuskarchive.org", "fxtwitter.com", "api.fxtwitter.com"]:
+            meta = sources._html(
+                "<article><p>This quotation appears on a third-party source.</p></article>",
+                "https://" + domain + "/page",
+                "",
+                None,
+            )
+            self.assertTrue(meta["intermediary"])
