@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-04T13:30:31.687290+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "케이드 메츠의 와이어드 기사에서 여러 AI가 악의적 행위자를 막을 가능성이 더 크다는 발언을 샘 올트먼에게 직접 귀속한다. 인용문은 원문의 ‘its’ 표기를 그대로 옮겼다. 발언일은 기사에 명시되어 있지 않아 기사 게시일을 기록했다. 제공된 해커 뉴스 공개 API 기록에는 같은 기사로 연결되는 공유 게시물과 UTC 게시일이 표시되어 있다.",
+      "inputHash": "0932e16dd5d6f4dcec39e0250dcb4ef47df2430861fd8af705e12222a7cd2057",
+      "outputHash": "6d39c26e5b0147488f55ee6ca78187d855a0eeb84e6e0eaabf095c884d08e6ae"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "와이어드 원문은 해당 문구를 샘 올트먼의 발언으로 명시하며, 인용문의 철자와 쉼표까지 일치한다. 문맥상 AI 기술을 누구나 사용할 수 있다면 다수의 AI가 일부 악의적 행위자를 막을 가능성이 더 높다는 전망이다. 2016년 4월 27일은 와이어드 기사 발행일이다. 해커 뉴스 공식 API의 항목 50710450은 같은 와이어드 기사 URL을 담고 있으며, 공유 시각은 2026년 12월 1일 03:32:12 UTC로 기록되어 있다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "26cf4ed1a7e286bda25edce38bac94ef3185a15c93fd6ff843ce782d29b69425",
+      "outputHash": "b3f654d51087ab4f36b1d78ce9177de3fdff2e79caada97ee735c3e15c9458e0"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "707b682a04c15f33b3b7612a7513a6f8a234899a70efa0f1c3ef7db12aab6a04",
+      "outputHash": "cfa2c66ec3f0bf96b8ef4a2fd3a662bf0efc96fef40cf8eb8b81a0907e41a351"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 올트먼의 판단과 ‘훨씬 더 큰 가능성’을 살리고, 수많은 AI가 간헐적으로 나타나는 악의적 행위자를 막기 위해 행동한다는 원문의 의미를 보존합니다. 문맥의 위협 완화 전망과 누구나 AI 기술을 이용할 수 있다는 조건은 기사 본문에 근거합니다. 와이어드 기사 발행일인 2016년 4월 27일과 해커 뉴스 공유일인 2026년 12월 1일도 각각 자료와 일치합니다.",
+      "inputHash": "e923e0fa757a42006664906408f1216918116aa19f55d0bd270ed6e05754fdd3",
+      "outputHash": "a6862b46bbb0d3f050ab1f807552cd5f1128f060dda521dbeae397ba85af6b1a"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+      "fetchedUrl": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+      "checkedAt": "2026-12-04T13:30:04.086726+00:00",
+      "status": "ok",
+      "sha256": "846cfd8d5022751eda02b59956fd4bb5cc2a3b520ca78212d8a45e24e59366be",
+      "excerpt": "logy would be usable by everyone. \"We think its far more likely that many, many AIs will work to stop the occasional bad actors,\" Altman says. But not everyone in ",
+      "locator": "케이드 메츠의 와이어드 기사에서 ‘The Super-Intelligence Problem’ 절 첫 문단. 공유 기록은 해커 뉴스 공식 API의 항목 50710450.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Inside OpenAI, Elon Musk's Wild Plan to Set Artificial Intelligence Free",
+      "sourceAuthor": "Cade Metz",
+      "sourcePublishedAt": "2016-04-27T06:00:56-04:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50710450",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/50710450.json",
+      "checkedAt": "2026-12-04T13:30:04.086991+00:00",
+      "status": "ok",
+      "sha256": "1c465dc1b7146f3a92339174b94776108d6c6bb3ce290e92474ab67aa25178e7",
+      "excerpt": "OpenAI, Elon Musk's Wild Plan to Set Artificial Intelligence Free 2026-12-01T03:32:12+00:00 https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/ OpenAI, Elon Musk's Wild Pla",
+      "locator": "Hacker News item 50710450",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "OpenAI, Elon Musk's Wild Plan to Set Artificial Intelligence Free",
+      "sourceAuthor": "nastynate",
+      "sourcePublishedAt": "2026-12-01T03:32:12+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/50710450.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/50710450.json",
+      "checkedAt": "2026-12-04T13:30:04.087241+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "sam-altman-b68bf73e6380",
+  "decision": "verified",
+  "reason": "번역은 올트먼의 판단과 ‘훨씬 더 큰 가능성’을 살리고, 수많은 AI가 간헐적으로 나타나는 악의적 행위자를 막기 위해 행동한다는 원문의 의미를 보존합니다. 문맥의 위협 완화 전망과 누구나 AI 기술을 이용할 수 있다는 조건은 기사 본문에 근거합니다. 와이어드 기사 발행일인 2016년 4월 27일과 해커 뉴스 공유일인 2026년 12월 1일도 각각 자료와 일치합니다.",
+  "quoteDigest": "4054e05867c9cdd1247d27860fca6abf0acf50c8c9919dc2c7b0976ea77020e6"
+}

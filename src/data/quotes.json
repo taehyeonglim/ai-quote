@@ -287,5 +287,20 @@
     "sharedLabel": "X · 진행자가 공유한 인터뷰",
     "video": "https://www.youtube.com/watch?v=-HzgcbRXUK8&t=7200s",
     "seconds": 7200
+  },
+  {
+    "person": "sam-altman",
+    "en": "We think its far more likely that many, many AIs will work to stop the occasional bad actors,",
+    "date": "2016-04-27",
+    "dateKind": "publication",
+    "url": "https://www.wired.com/2016/04/openai-elon-musk-sam-altman-plan-to-set-artificial-intelligence-free/",
+    "source": "와이어드의 오픈AI 창립 취재 기사",
+    "sharedUrl": "https://news.ycombinator.com/item?id=50710450",
+    "sharedDate": "2026-12-01",
+    "sharedLabel": "해커 뉴스 기사 공유",
+    "id": "sam-altman-b68bf73e6380",
+    "ko": "우리는 아주 많은 AI가 간혹 나타나는 악의적 행위자들을 막기 위해 움직일 가능성이 훨씬 더 크다고 봅니다.",
+    "context": "2016년 4월 27일 와이어드가 보도한 오픈AI 창립 취재 기사에서 샘 올트먼은 AI 기술을 누구나 쓸 수 있다면 악의적인 초지능이 등장하더라도 그 위협이 줄어들 것이라는 전망을 설명했다.",
+    "topic": "AI 안전"
   }
 ]
