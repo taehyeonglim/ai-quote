@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-05T02:18:55.078728+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 제작자 영상의 영어 자동 자막에서 머스크는 25분 13초에 답변을 시작해 행동·사고·표현의 자유와 능력주의를 언급하고, 같은 답변에서 그 가치들을 AI에 심어야 한다고 말했다. 지정된 Threads 게시물이 소개한 대목과 일치한다. 제작자 페이지의 회차 공개일은 12월 1일이며, 제공된 Threads 공식 임베드의 게시일은 12월 2일이다. 12월 4일은 위키독스 큐레이션 날짜다.",
+      "inputHash": "85da39b50772d8e1f777eacee9a39d43acc28133dc8b13fdadad7bde4014cbac",
+      "outputHash": "8d8155642262add0f3a6b182aca63ec84e6a54f7193670bf5f2528691aae1e05"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "태블릿 매거진 공식 영상의 25분 37초 구간에서 일론 머스크가 인용문을 연속해서 말하며, 영어 자동 자막에도 반복된 ‘and and’까지 일치한다. 2026년 12월 1일은 공식 영상과 팟캐스트 1회의 공개일이다. Threads 공식 임베드에 표시된 2026년 12월 2일자 @choi.openai 게시물은 진행자의 질문과 자유·능력주의 가치를 유지해 AI에 심자는 머스크의 답변을 한국어로 요약해 같은 발언 구간을 다룬다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "1ece052cf8d2ab22b4b093256c3ad4705a9d0cf055bcf73ddbbe44c3fab39d4f",
+      "outputHash": "4d95c8eb8abd6a2fdc1cee7e053a750828411b71642cfd61fddecc90f919d1b8"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "6c358edef3e08da09bba5e0f9c791cf226f6616b2ad8850d19a18a1b41cb10cc",
+      "outputHash": "f328e6de59232a290eeb170a4a83442a9b983c3b1936c702dd31feeb356be46d"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 머스크의 판단을 나타내는 ‘생각합니다’와 두 차례의 ‘try’, 그리고 ‘then’이 나타내는 순서를 모두 살렸습니다. 문맥에 제시된 미국적 가치의 예와 그 가치가 전 세계에 보편적이지 않다는 설명은 원본 영상에서 확인됩니다. 공식 회차 페이지는 《God Coded》 첫 회의 출연자와 2026년 12월 1일 공개일을 뒷받침하며, Threads 게시일인 12월 2일도 별도로 정확히 표기됐습니다.",
+      "inputHash": "f26a6bf8ba06df115c1262e63048f25922fff5336ac42a894a55ba0bcbfc8240",
+      "outputHash": "3ad7ddb005140fa4b70d05a9575b277bc9d1fe53c04ee71e54e3d4e4eeb74b81"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1537s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=-c2zvob2TN0",
+      "checkedAt": "2026-12-05T02:18:37.181301+00:00",
+      "status": "ok",
+      "sha256": "71e59a0a12573cbcb06fbca21b9b5eb5aa8929b6b7537b0978a7523fa9d5902a",
+      "excerpt": "sk: So but I like them. And uh and I think we should try to have it stay that way and and then try to imbue AI with those values. [1546s] Liel Leibovitz: >> Which w",
+      "locator": "태블릿 매거진 〈God Coded〉 1회 공식 유튜브 영상 25분 37초, 일론 머스크의 답변 구간. https://www.youtube.com/watch?v=-c2zvob2TN0&t=1537s",
+      "intermediary": false,
+      "via": "YouTube original video and English automatic captions (en-orig)",
+      "sourceTitle": "Elon Musk on God, AI and the Future of Humanity",
+      "sourceAuthor": "Tablet Magazine",
+      "sourcePublishedAt": "2026-12-01T05:26:17-08:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.threads.com/@choi.openai/post/DgdeIEnjeb3",
+      "fetchedUrl": "https://www.threads.com/@choi.openai/post/DgdeIEnjeb3/embed",
+      "checkedAt": "2026-12-05T02:18:37.181472+00:00",
+      "status": "ok",
+      "sha256": "71e7aaac501d7726767bc06e4eae3a9ce7895a79801cff406d4fa0b740fe12c6",
+      "excerpt": "Threads post by @choi.openai 2026-12-02 일론 머스크(Elon Musk)는 급변하는 AI 시대에도 \"행동과 사상의 자유, 표현의 자유, 그리고 능력주의(merit-based)로 대표되는 핵심 가치를 지켜내고 이를 AI에 심어주는 것이 무엇보다 중요하다\"고 강조했습니다. 진행자가 AI가 가져올 거대한 변화 앞에서 미국의 미래나 국가적 가치를 고민할 필요가 있는지 ",
+      "locator": "Threads official embed DgdeIEnjeb3",
+      "intermediary": false,
+      "via": "Threads official embed",
+      "sourceTitle": "Threads post by @choi.openai",
+      "sourceAuthor": "@choi.openai",
+      "sourcePublishedAt": "2026-12-02",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.tabletmag.com/podcasts/god-coded/god-coded-episode-one-elon-musk-261201",
+      "fetchedUrl": "https://www.tabletmag.com/podcasts/god-coded/god-coded-episode-one-elon-musk-261201",
+      "checkedAt": "2026-12-05T02:18:37.181590+00:00",
+      "status": "ok",
+      "sha256": "6bd2c3ea4c959b5ce91f15033ab82c9dbdee6ac4ebb405394e2cdad68345144c",
+      "excerpt": "God Coded, Episode 1: Elon Musk - God Coded - Tablet Magazine God Coded God Coded, Episode 1: Elon Musk The Tesla and SpaceX founder on God, AI, and the future of humanity December 1, 2026 Listen on Apple Podcasts Spotif",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "God Coded, Episode 1: Elon Musk - God Coded - Tablet Magazine",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://wikidocs.net/507384",
+      "fetchedUrl": "https://wikidocs.net/507384",
+      "checkedAt": "2026-12-05T02:18:37.181740+00:00",
+      "status": "ok",
+      "sha256": "03b03dbad212a2289c325612b2c9d33e0c6b8b739a11d0ba279bfcd1cb2647fd",
+      "excerpt": "12-04 (금) Cognition 기업가치 780억 달러, 5월의 3배 · 제프 딘 Discovery Loop 시드 12억 달러 목차보기 Show Hide What Happened: Daily AI News 00. 이 책 소개 01. 오늘의 AI News 02. 이번 주 TOP 10 03. 회사별 모아보기 Anthropic · Claude Google · Gemini Microsoft · ",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "12-04 (금) Cognition 기업가치 780억 달러, 5월의 3배 · 제프 딘 Discovery Loop 시드 12억 달러",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-e413b110274e",
+  "decision": "verified",
+  "reason": "번역은 머스크의 판단을 나타내는 ‘생각합니다’와 두 차례의 ‘try’, 그리고 ‘then’이 나타내는 순서를 모두 살렸습니다. 문맥에 제시된 미국적 가치의 예와 그 가치가 전 세계에 보편적이지 않다는 설명은 원본 영상에서 확인됩니다. 공식 회차 페이지는 《God Coded》 첫 회의 출연자와 2026년 12월 1일 공개일을 뒷받침하며, Threads 게시일인 12월 2일도 별도로 정확히 표기됐습니다.",
+  "quoteDigest": "474968936a0698c928c3e345d7494b1d325fc9c276d4041cbd8c20e7a47ea76c"
+}
