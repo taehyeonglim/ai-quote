@@ -68,7 +68,10 @@ function paintProfile(ctx, photo, p) {
   font(ctx, "Archive Bold", nameSize);
   while (ctx.measureText(p.name).width > 514 && nameSize > 52) font(ctx, "Archive Bold", --nameSize);
   text(ctx, p.name, PAD - 3, base + 5, "Archive Bold", nameSize, PALETTE.white);
-  text(ctx, p.role, PAD, base + 48, "Archive Sans", 26, PALETTE.silver);
+  font(ctx, "Archive Sans", 26);
+  const roleText = ctx.measureText(p.role).width > 514 ? p.role.replace(" · ", "\n") : p.role;
+  const role = block(ctx, roleText, 514, "Archive Sans", 26, 31);
+  drawBlock(ctx, role, PAD, base + 48, PALETTE.silver);
   rule(ctx, 0, TOP + h - 1, W, PALETTE.line);
 }
 

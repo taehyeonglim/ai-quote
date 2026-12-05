@@ -22,8 +22,10 @@ import Icon from "./Icon.astro";
         <span class="mono english" lang="en">
           {p.english}
         </span>
-        <span class="p-arrow">
-          <Icon name="outside" size={14} />
+        <span class="person-role">{p.role}</span>
+        <p class="person-bio">{p.bio}</p>
+        <span class="p-arrow" aria-hidden="true">
+          <Icon name="right" size={14} />
         </span>
       </div>
     </a>

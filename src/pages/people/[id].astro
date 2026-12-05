@@ -2,7 +2,7 @@
 import Layout from "../../components/Layout.astro";
 import Entries from "../../components/Entries.astro";
 import Portrait from "../../components/Portrait.astro";
-import { publishedPeople, quotes, latest, path } from "../../data/archive";
+import { publishedPeople, quotes, latest, path, displayDate } from "../../data/archive";
 export function getStaticPaths() {
   return publishedPeople.map((p) => ({ params: { id: p.id }, props: { p } }));
 }
@@ -30,6 +30,10 @@ const items = latest(quotes.filter((q) => q.person === p.id));
       <h1>{p.name}</h1>
       <div class="role">{p.role}</div>
       <p>{p.bio}</p>
+      {p.profileSources?.length > 0 && <div class="profile-sources">
+        {p.profileReviewedOn && <span>소개 확인 <time datetime={p.profileReviewedOn}>{displayDate(p.profileReviewedOn)}</time></span>}
+        {p.profileSources.map((source) => <a href={source.url}>{source.label} ↗</a>)}
+      </div>}
     </div>
   </div>
   <div class="sectionhead">

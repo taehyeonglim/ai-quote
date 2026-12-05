@@ -246,7 +246,7 @@ h2 small {
 }
 .peoplegrid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 .personcard {
@@ -301,6 +301,7 @@ h2 small {
 }
 .personinfo strong {
   display: block;
+  padding-right: 14px;
   letter-spacing: -0.06em;
   font-size: 17px;
 }
@@ -313,8 +314,25 @@ h2 small {
 .p-arrow {
   position: absolute;
   right: 9px;
-  bottom: 12px;
+  top: 14px;
   color: #82927d;
+}
+.person-role {
+  display: block;
+  color: var(--lime);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0 5px;
+}
+.person-bio {
+  margin: 0;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.person-role, .person-bio {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .entry {
   border-top: 1px solid var(--line);
@@ -406,6 +424,18 @@ h2 small {
   margin-bottom: 8px;
   color: var(--lime);
   font-size: 14px;
+}
+.profile-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.profile-sources a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .filters {
   display: flex;
@@ -762,6 +792,20 @@ footer a:first-of-type {
   }
   footer.shell {
     margin-top: 40px;
+  }
+}
+@media (max-width: 480px) {
+  .peoplegrid {
+    grid-template-columns: 1fr;
+  }
+  .personcard {
+    display: grid;
+    grid-template-columns: minmax(80px, 27%) minmax(0, 1fr);
+  }
+  .cardimage {
+    height: auto;
+    border-bottom: 0;
+    border-right: 1px solid #29332a;
   }
 }
 @media (prefers-reduced-motion: reduce) {

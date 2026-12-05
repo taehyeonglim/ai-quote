@@ -3,8 +3,8 @@
     "id": "elon-musk",
     "name": "일론 머스크",
     "english": "Elon Musk",
-    "role": "xAI 창업자",
-    "bio": "AI의 발전 속도와 일자리, 초지능 시대의 위험에 대해 공개적으로 발언해 왔다.",
+    "role": "테슬라·스페이스X CEO",
+    "bio": "대화형 AI 그록을 개발한 xAI를 창업했다. 테슬라에서는 자율주행 기술 개발을 이끌고 있다.",
     "artist": "Gage Skidmore",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -18,14 +18,25 @@
         "handle": "elonmusk",
         "source": "https://x.com/elonmusk/status/1767738797276451090"
       }
-    }
+    },
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "테슬라 경영진 소개",
+        "url": "https://ir.tesla.com/corporate/elon-musk"
+      },
+      {
+        "label": "xAI의 그록 발표",
+        "url": "https://x.ai/news/grok"
+      }
+    ]
   },
   {
     "id": "yann-lecun",
     "name": "얀 르쿤",
     "english": "Yann LeCun",
-    "role": "딥러닝 연구자",
-    "bio": "합성곱 신경망을 개척한 연구자. 기계가 세계를 학습하는 방식과 공개 모델의 역할을 논한다.",
+    "role": "뉴욕대 컴퓨터과학 교수 · AMI Labs 회장",
+    "bio": "합성곱 신경망을 손글씨 인식에 적용했다. 지금은 기계가 행동의 결과를 예측하고 계획을 세우는 데 쓰는 세계 모델을 연구한다.",
     "artist": "Jérémy Barande",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
@@ -41,14 +52,21 @@
         "handle": "ylecun",
         "source": "https://www.youtube.com/watch?v=5t1vTLU7s40"
       }
-    }
+    },
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "뉴욕대 연구자 소개",
+        "url": "https://courant.nyu.edu/ai/events/919/"
+      }
+    ]
   },
   {
     "id": "geoffrey-hinton",
     "name": "제프리 힌튼",
     "english": "Geoffrey Hinton",
-    "role": "신경망 연구자",
-    "bio": "인공 신경망 연구로 2024년 노벨 물리학상을 공동 수상했다. AI의 통제 가능성을 공개적으로 묻는다.",
+    "role": "토론토대 컴퓨터과학과 명예교수",
+    "bio": "인공 신경망이 데이터에서 패턴을 학습하는 원리를 연구해 2024년 노벨 물리학상을 공동 수상했다.",
     "artist": "Cmichel67",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -63,14 +81,21 @@
         "handle": "geoffreyhinton",
         "source": "https://x.com/geoffreyhinton/status/1652993570721210372"
       }
-    }
+    },
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "토론토대 수상자 소개",
+        "url": "https://www.utoronto.ca/news/geoffrey-hinton-wins-nobel-prize"
+      }
+    ]
   },
   {
     "id": "sam-altman",
     "name": "샘 올트먼",
     "english": "Sam Altman",
-    "role": "OpenAI 공동창업자",
-    "bio": "AI의 연산 비용과 보급 속도, 기술의 경제적 효과를 글과 인터뷰에서 다룬다.",
+    "role": "오픈AI 공동창업자·CEO",
+    "bio": "챗GPT를 개발한 오픈AI를 이끈다. 연산 비용이 내려가면 누가 AI를 쓸 수 있고 어떤 일이 달라지는지를 글로 풀어 왔다.",
     "artist": "首相官邸ホームページ / Office of the Prime Minister of Japan Official Website",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
@@ -90,14 +115,25 @@
     "essayDomains": [
       "ia.samaltman.com",
       "blog.samaltman.com"
+    ],
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "오픈AI 인물 소개",
+        "url": "https://forum.openai.com/public/videos/event-replay-sam-altman-on-building-the-future-of-ai-2026-04-06"
+      },
+      {
+        "label": "올트먼의 에세이",
+        "url": "https://blog.samaltman.com/three-observations"
+      }
     ]
   },
   {
     "id": "fei-fei-li",
     "name": "페이페이 리",
     "english": "Fei-Fei Li",
-    "role": "컴퓨터 비전 연구자",
-    "bio": "ImageNet 프로젝트를 이끌었다. 기계가 공간을 이해하고 행동하는 데 필요한 능력을 연구한다.",
+    "role": "스탠포드대 컴퓨터과학과 석좌교수 · AMD 수석과학자",
+    "bio": "이미지넷을 이끌어 컴퓨터의 시각 인식 능력을 비교할 기반을 마련했다. 월드랩스를 공동 창업해 AI가 3차원 공간을 이해하고 생성하는 방법을 연구했다.",
     "artist": "ITU Pictures",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -115,14 +151,25 @@
     },
     "essayDomains": [
       "drfeifei.substack.com"
+    ],
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "스탠포드대 교수 프로필",
+        "url": "https://profiles.stanford.edu/fei-fei-li"
+      },
+      {
+        "label": "AMD 합류 발표",
+        "url": "https://newsroom.amd.com/news/amd-completes-acquisition-world-labs/"
+      }
     ]
   },
   {
     "id": "demis-hassabis",
     "name": "데미스 허사비스",
     "english": "Demis Hassabis",
-    "role": "DeepMind 공동창업자",
-    "bio": "게임에서 과학 연구까지 학습 시스템의 적용 범위를 넓혀 왔다. 단백질 구조 예측 연구로 2024년 노벨 화학상을 공동 수상했다.",
+    "role": "구글 딥마인드 CEO · 유니버시티 칼리지 런던 명예임상교수",
+    "bio": "딥마인드를 공동 창업해 바둑 AI 알파고와 단백질 구조 예측 AI 알파폴드 개발을 이끌었다. 2024년 노벨 화학상 공동 수상자다.",
     "artist": "John Sears",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -137,14 +184,29 @@
         "handle": "demishassabis",
         "source": "https://x.com/demishassabis/status/866909712305995776"
       }
-    }
+    },
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "구글 딥마인드 소개",
+        "url": "https://deepmind.google/about/"
+      },
+      {
+        "label": "UCL 컴퓨터과학과 명예직 명단",
+        "url": "https://www.ucl.ac.uk/engineering/computer-science/people/computer-science-honorary-staff"
+      },
+      {
+        "label": "딥마인드의 수상 발표",
+        "url": "https://deepmind.google/blog/demis-hassabis-john-jumper-awarded-nobel-prize-in-chemistry/"
+      }
+    ]
   },
   {
     "id": "jensen-huang",
     "name": "젠슨 황",
     "english": "Jensen Huang",
-    "role": "NVIDIA 공동창업자",
-    "bio": "GPU를 이용한 컴퓨팅과 AI 모델의 학습·추론에 필요한 하드웨어를 논한다.",
+    "role": "엔비디아 공동창업자·CEO",
+    "bio": "1993년 엔비디아를 공동 창업했다. 그래픽 처리용 칩인 GPU를 과학 계산과 AI 모델 학습에 쓸 수 있도록 하드웨어와 소프트웨어를 함께 개발해 왔다.",
     "aliases": [
       "Jen-Hsun Huang",
       "젠순 황",
@@ -159,14 +221,21 @@
     "artist": "Anderseidesvik",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "엔비디아 경영진 소개",
+        "url": "https://nvidianews.nvidia.com/bios/jensen-huang"
+      }
+    ]
   },
   {
     "id": "dario-amodei",
     "name": "다리오 아모데이",
     "english": "Dario Amodei",
-    "role": "Anthropic 공동창업자",
-    "bio": "대규모 언어 모델의 능력과 안전성, AI 개발이 사회에 미치는 영향을 다룬다.",
+    "role": "앤트로픽 공동창업자·CEO",
+    "bio": "모델의 크기와 학습 데이터의 양에 따라 성능이 어떻게 달라지는지 연구했다. 앤트로픽에서 클로드 개발과 AI 안전 연구를 이끈다.",
     "aliases": [],
     "accounts": {
       "x": {
@@ -177,14 +246,21 @@
     "artist": "TechCrunch",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "앤트로픽 경영진 소개",
+        "url": "https://investor.anthropic.com/leadership-governance/co-founders-executives/default.aspx"
+      }
+    ]
   },
   {
     "id": "yoshua-bengio",
     "name": "요슈아 벤지오",
     "english": "Yoshua Bengio",
-    "role": "딥러닝 연구자",
-    "bio": "표현 학습과 심층 신경망을 연구했다. AI 안전성과 개발 방식에 관해 발언한다.",
+    "role": "몬트리올대 컴퓨터과학 교수",
+    "bio": "AI 연구소 밀라를 설립했다. 비영리 연구기관 로제로(LawZero)의 공동대표이자 과학 책임자로서 AI가 위험한 행동을 하기 전에 이를 알아내는 방법을 연구한다.",
     "aliases": [
       "Bengio",
       "요수아 벤지오",
@@ -199,14 +275,25 @@
     "artist": "Xuthoria",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "로제로 연구자 프로필",
+        "url": "https://lawzero.org/en/team/yoshua-bengio"
+      },
+      {
+        "label": "로제로 설립과 연구 방향",
+        "url": "https://lawzero.org/en/news/yoshua-bengio-launches-lawzero-new-nonprofit-advancing-safe-design-ai"
+      }
+    ]
   },
   {
     "id": "andrew-ng",
     "name": "앤드루 응",
     "english": "Andrew Ng",
-    "role": "머신러닝 연구자·교육자",
-    "bio": "머신러닝을 가르치며 기업과 개발자가 AI를 실제 문제에 적용하는 방법을 설명한다.",
+    "role": "스탠포드대 컴퓨터과학과 겸임교수",
+    "bio": "온라인 교육 플랫폼 코세라를 공동 창업하고 머신러닝 교육기관 DeepLearning.AI를 세웠다. 개발자가 머신러닝을 직접 구현하고 활용하는 법을 가르친다.",
     "aliases": [
       "Andrew Y. Ng",
       "앤드류 응",
@@ -221,14 +308,21 @@
     "artist": "Steve Jurvetson",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_WSJ_(2).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_WSJ_(2).jpg",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "스탠포드대 교수 프로필",
+        "url": "https://aimi.stanford.edu/people/andrew-ng"
+      }
+    ]
   },
   {
     "id": "joy-buolamwini",
     "name": "조이 부올람위니",
     "english": "Joy Buolamwini",
-    "role": "알고리즘 편향 연구자",
-    "bio": "얼굴 분석 시스템의 성별·피부색에 따른 성능 차이를 연구했다.",
+    "role": "알고리즘 정의 연맹(AJL) 창립자·대표",
+    "bio": "팀닛 게브루와 함께 상용 얼굴 분석 시스템을 평가했다. 성별 분류 오류가 피부색이 짙은 여성 집단에서 가장 많다는 결과를 발표했다.",
     "aliases": [
       "Buolamwini",
       "조이 불람위니",
@@ -243,14 +337,25 @@
     "artist": "Niccolò Caranti",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Joy_Buolamwini_-_Wikimania_2018_01.jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Joy_Buolamwini_-_Wikimania_2018_01.jpg",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "AJL 인물 소개",
+        "url": "https://www.ajl.org/about"
+      },
+      {
+        "label": "젠더 셰이즈 연구",
+        "url": "https://gs.ajl.org/"
+      }
+    ]
   },
   {
     "id": "sundar-pichai",
     "name": "순다르 피차이",
     "english": "Sundar Pichai",
-    "role": "기술 기업 경영인",
-    "bio": "구글의 제품과 검색에 AI를 어떻게 적용하는지 공개 석상에서 설명해 왔다.",
+    "role": "구글·알파벳 CEO",
+    "bio": "크롬 개발을 이끈 뒤 구글의 CEO가 됐다. 검색과 제미나이를 비롯한 구글 제품에서 이용자가 AI를 쓰는 방식을 총괄한다.",
     "aliases": [
       "Pichai",
       "선다 피차이",
@@ -266,14 +371,21 @@
     "artist": "Krystian Maj (Gov.pl)",
     "license": "CC BY 3.0 pl",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Mateusz_Morawiecki_spotka%C5%82_si%C4%99_z_CEO_Google_Sundar_Pichai_w_KPRM_(2022.03.29)_01_(cropped).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Mateusz_Morawiecki_spotka%C5%82_si%C4%99_z_CEO_Google_Sundar_Pichai_w_KPRM_(2022.03.29)_01_(cropped).jpg",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "구글 경영진 소개",
+        "url": "https://blog.google/authors/sundar-pichai/"
+      }
+    ]
   },
   {
     "id": "satya-nadella",
     "name": "사티아 나델라",
     "english": "Satya Nadella",
-    "role": "기술 기업 경영인",
-    "bio": "마이크로소프트의 클라우드 서비스와 업무용 소프트웨어에 AI를 적용하는 방향을 논한다.",
+    "role": "마이크로소프트 이사회 의장·CEO",
+    "bio": "마이크로소프트의 클라우드 사업을 이끌다 2014년 CEO가 됐다. 애저의 AI 인프라와 업무용 코파일럿을 회사의 주요 사업으로 키웠다.",
     "aliases": [
       "Nadella",
       "사티야 나델라",
@@ -288,14 +400,25 @@
     "artist": "Brian Smale and Microsoft",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "마이크로소프트 경영진 소개",
+        "url": "https://news.microsoft.com/source/exec/satya-nadella/"
+      },
+      {
+        "label": "마이크로소프트 연차보고서",
+        "url": "https://www.microsoft.com/investor/reports/ar26/"
+      }
+    ]
   },
   {
     "id": "andrej-karpathy",
     "name": "안드레이 카파시",
     "english": "Andrej Karpathy",
-    "role": "신경망 연구자·교육자",
-    "bio": "컴퓨터 비전과 언어 모델을 연구하고 신경망의 원리와 학습 과정을 가르친다.",
+    "role": "앤트로픽 사전학습팀 연구자",
+    "bio": "오픈AI 창립 멤버로 참여했고 테슬라에서 자율주행 시각 인식팀을 이끌었다. 앤트로픽에서는 클로드를 이용해 언어 모델의 사전학습 연구를 개선하는 일을 맡았다.",
     "aliases": [
       "안드레이 카르파티",
       "Karpathy",
@@ -312,6 +435,17 @@
     "artist": "Gladwin Analytics",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png"
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png",
+    "profileReviewedOn": "2026-12-05",
+    "profileSources": [
+      {
+        "label": "카파시의 합류 발표",
+        "url": "https://x.com/karpathy/status/2056753169888334312"
+      },
+      {
+        "label": "앤트로픽이 확인한 연구 역할",
+        "url": "https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/"
+      }
+    ]
   }
 ]
