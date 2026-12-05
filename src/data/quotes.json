@@ -1008,5 +1008,22 @@
     "ko": "매우 강력한 추론 능력",
     "context": "일론 머스크는 2025년 2월 13일 두바이 세계정부정상회의의 ‘지루한 도시, AI, 그리고 DOGE’ 대담에서 그록 3의 기능과 출시 시점을 묻는 질문에 답했다. 그는 당시까지 자체적으로 실시한 테스트에서 그록 3가 자신들이 아는 한 이미 출시된 모든 모델보다 좋은 성능을 보였다고 말했다. 출시 시점은 대담 당시를 기준으로 약 1~2주 뒤로 예상했다.",
     "topic": "그록 3의 추론 능력"
+  },
+  {
+    "person": "elon-musk",
+    "en": "I think we should try to have it stay that way and and then try to imbue AI with those values.",
+    "date": "2026-12-01",
+    "dateKind": "publication",
+    "url": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1537s",
+    "source": "태블릿 매거진 팟캐스트 〈God Coded〉 1회 일론 머스크 인터뷰",
+    "sharedUrl": "https://www.threads.com/@choi.openai/post/DgdeIEnjeb3",
+    "sharedDate": "2026-12-02",
+    "sharedLabel": "Threads @choi.openai",
+    "video": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1537s",
+    "seconds": 1537,
+    "id": "elon-musk-e413b110274e",
+    "ko": "그런 상태를 유지하려고 노력한 다음, AI에도 그런 가치를 심으려 노력해야 한다고 생각합니다.",
+    "topic": "AI가 반영해야 할 가치",
+    "context": "2026년 12월 1일 공개된 태블릿 매거진의 《God Coded》 첫 회에서 머스크는 행동·사상·표현의 자유와 능력과 성과를 중시하는 사회를 미국적 가치의 예로 들었다. 그는 이런 가치가 전 세계에 보편적이지 않다며, 이를 지키고 AI에도 반영하자고 말했다."
   }
 ]
