@@ -1,0 +1,114 @@
+{
+  "checkedAt": "2026-12-05T02:16:52.332573+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "Threads의 @choi.openai 게시물이 요약한 디지털 초지능과 국가 간 경쟁에 관한 대목은 태블릿 매거진 공식 영상의 머스크 답변과 일치한다. 제공된 영어 자동 자막에서 답변은 23분 53초에 시작하며 인용문은 24분 00초 자막 구간에 나온다. 12월 1일은 인터뷰 공개일이며 Threads 공식 임베드에도 게시일이 12월 1일로 표시된다. 후보 제목의 12월 3일은 위키독스 큐레이션 날짜와 일치한다.",
+      "inputHash": "8051e4aeaa41be0d63a991cfce7b74abba8512a1ab97974794fa1cc07c130e00",
+      "outputHash": "320013176319b69d6fae67354de5c2b3f6279938d2d48798fa92146afd8da416"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "태블릿 매거진의 공식 유튜브 영상 24분 구간에서 일론 머스크가 말한 내용이 영어 자막에 제시된 인용문과 연속해서 일치합니다. 머스크는 디지털 초지능이 등장하면 국가에 관한 우려가 무의미해질 수도 있다고 말했습니다. 2026년 12월 1일은 영상 공개일이며, 같은 날짜의 Threads 공식 임베드에서 @choi.openai가 이 조건부 발언과 직후의 침팬지 비유를 한국어로 요약한 것을 확인했습니다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "fa0576db8b212c99641cb685751f8e53c22a422420270ba236766cde87d594b8",
+      "outputHash": "1665bb7ec172bf40201317a5361db86427fda17c32abfb624f17a3b5a58939c7"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "7e18fd03fce4750553af4a96e0df04e6442e9bb5f22cadb52a4a136a2d616627",
+      "outputHash": "8eac4a06c5645905688f2240315cb67b3702a1eb459b26d6a0cfa93d7a1a5366"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 디지털 초지능이 있다는 조건과 국가에 관한 우려가 의미를 잃을 수 있다는 가능성을 살렸습니다. 맥락의 공개일과 회차는 영상 공개 정보와 태블릿 매거진의 회차 URL에 부합하며, 질문자와 발언자, 특이점의 시점, 지능 격차의 규모와 침팬지 비유는 영상 자막에 근거합니다.",
+      "inputHash": "ff6209374d1a715b347e403823f3fec60c957527ae00ff755cd06de7da690c58",
+      "outputHash": "0bd2c6411dc25045943045e9424806bc11e8427b77fb687f4c5634646b3147a5"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "7e18fd03fce4750553af4a96e0df04e6442e9bb5f22cadb52a4a136a2d616627",
+      "outputHash": "8eac4a06c5645905688f2240315cb67b3702a1eb459b26d6a0cfa93d7a1a5366"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 디지털 초지능이 있다는 조건과 국가에 관한 우려가 의미를 잃을 수 있다는 가능성을 살렸습니다. 맥락의 공개일과 회차는 영상 공개 정보와 태블릿 매거진의 회차 URL에 부합하며, 질문자와 발언자, 특이점의 시점, 지능 격차의 규모와 침팬지 비유는 영상 자막에 근거합니다.",
+      "inputHash": "ff6209374d1a715b347e403823f3fec60c957527ae00ff755cd06de7da690c58",
+      "outputHash": "0bd2c6411dc25045943045e9424806bc11e8427b77fb687f4c5634646b3147a5"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1440s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=-c2zvob2TN0",
+      "checkedAt": "2026-12-05T02:16:05.719850+00:00",
+      "status": "ok",
+      "sha256": "71e59a0a12573cbcb06fbca21b9b5eb5aa8929b6b7537b0978a7523fa9d5902a",
+      "excerpt": "y, like we are it is upon us here. So maybe like all these like concerns about like nation states and countries are they might be moot um if you've got uh digital super intelligence. [1458s] Elon Musk: And if that dig",
+      "locator": "태블릿 매거진 공식 유튜브 인터뷰의 24분 00초 자막 구간(https://www.youtube.com/watch?v=-c2zvob2TN0&t=1440s) 및 Threads @choi.openai의 2026년 12월 1일 게시물(https://www.threads.com/@choi.openai/post/DgbpW1PivAL)",
+      "intermediary": false,
+      "via": "YouTube original video and English automatic captions (en-orig)",
+      "sourceTitle": "Elon Musk on God, AI and the Future of Humanity",
+      "sourceAuthor": "Tablet Magazine",
+      "sourcePublishedAt": "2026-12-01T05:26:17-08:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.threads.com/@choi.openai/post/DgbpW1PivAL",
+      "fetchedUrl": "https://www.threads.com/@choi.openai/post/DgbpW1PivAL/embed",
+      "checkedAt": "2026-12-05T02:16:05.719974+00:00",
+      "status": "ok",
+      "sha256": "227abf3758f4c61d07fbe4cb266067ad59bdc8303a3da6ff3452b7ff7c75543c",
+      "excerpt": "Threads post by @choi.openai 2026-12-01 일론 머스크(Elon Musk)는 “초지능 특이점(Superintelligence Singularity)이 이미 우리 눈앞에 다가왔다”고 진단하며, 디지털 초지능이 등장할 경우 현재 인류가 매달리고 있는 국가 간 패권 경쟁이나 지정학적 갈등은 무의미해질 것이라고 내다봤습니다. 전 인류의 지능을 합친 것보다 수십, 수백 배",
+      "locator": "Threads official embed DgbpW1PivAL",
+      "intermediary": false,
+      "via": "Threads official embed",
+      "sourceTitle": "Threads post by @choi.openai",
+      "sourceAuthor": "@choi.openai",
+      "sourcePublishedAt": "2026-12-01",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.tabletmag.com/podcasts/god-coded/god-coded-episode-one-elon-musk-261201",
+      "fetchedUrl": "https://www.tabletmag.com/podcasts/god-coded/god-coded-episode-one-elon-musk-261201",
+      "checkedAt": "2026-12-05T02:16:05.720114+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: HTTP 403",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: HTTP 403"
+    },
+    {
+      "url": "https://wikidocs.net/506877",
+      "fetchedUrl": "https://wikidocs.net/506877",
+      "checkedAt": "2026-12-05T02:16:05.720245+00:00",
+      "status": "ok",
+      "sha256": "c0e5e0a6144ff7bd7dee01145d16bb67d7a3f587884758e45d992f5de6acf505",
+      "excerpt": "12-03 (목) NSA·CISA 등 3개 기관, AI 암호 발견에 양자내성암호 전환 가속 권고 · Gemini 4 Live 0.39초 목차보기 Show Hide What Happened: Daily AI News 00. 이 책 소개 01. 오늘의 AI News 02. 이번 주 TOP 10 03. 회사별 모아보기 Anthropic · Claude Google · Gemini Microsoft",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "12-03 (목) NSA·CISA 등 3개 기관, AI 암호 발견에 양자내성암호 전환 가속 권고 · Gemini 4 Live 0.39초",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-b170f9039e0a",
+  "decision": "verified",
+  "reason": "한국어 인용문은 디지털 초지능이 있다는 조건과 국가에 관한 우려가 의미를 잃을 수 있다는 가능성을 살렸습니다. 맥락의 공개일과 회차는 영상 공개 정보와 태블릿 매거진의 회차 URL에 부합하며, 질문자와 발언자, 특이점의 시점, 지능 격차의 규모와 침팬지 비유는 영상 자막에 근거합니다.",
+  "quoteDigest": "1b02f4498d4a02a8d6fc3157d35ae2438931bdc0882fdc1ba69bb95a9d391996"
+}
