@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-05T15:30:29.612585+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "공식 전사에서 일론 머스크가 54분 00초에 시작한 답변에서 진실을 따르는 것이 가장 중요하다고 말한 뒤, AI에 거짓말을 강요하거나 그렇게 학습시키는 위험을 설명했다. 인터뷰는 2024년 8월 2일 공개됐고, mgiannopoulos는 8월 3일(UTC) Hacker News에 전체 영상을 공유했다.",
+      "inputHash": "95c8e4cd101f05996711187d83825d2852c7759c4a5c5cd4349472de0728e704",
+      "outputHash": "00aed2f0336059e60ceb591728aaf62d01d0e166ea94a728ab41e0be81c5b3b3"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "렉스 프리드먼 팟캐스트 438회 공식 전사는 2024년 8월 2일에 공개됐다. 인용문은 일론 머스크가 AI에 거짓말을 강요하거나 거짓말하도록 훈련하는 경우를 경고한 발언과 연속해서 일치한다. 54분 00초는 해당 발언이 포함된 머스크 답변의 시작 지점이며, 전사에 연결된 영상 ID도 일치한다. Hacker News의 mgiannopoulos는 2024년 8월 3일(UTC)에 같은 영상 ID의 전체 회차를 공유했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "2c089de240366ed72a27ad98f3021503902180c42112e2ad5e21d1d355b0d14c",
+      "outputHash": "40375a2e56a84b2febdb7edbcb19305d5e938f53e67c4254072399afaa94f2f3"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "6363dc3fff1dbd9e5aab80562b70209e405cc30fddc6ae9dd4e29c0315a7d37d",
+      "outputHash": "0a6ca010b19c4b4110ebc3c95488494ed7e287ebe87d967f33ef56a48d39c070"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 AI에 거짓말을 강요하거나 그렇게 훈련한다는 조건, 좋은 의도에서 비롯된 거짓말에도 해당한다는 양보, ‘문제를 자초한다’는 경고의 강도를 충실히 살렸습니다. 공식 회차 페이지는 2024년 8월 2일 공개와 438회 표기를 뒷받침하고, 공식 전사는 프리드먼의 질문과 머스크의 답변을 확인해 줍니다. 해설은 두 발언을 간접화법으로 정확히 요약했습니다. 해커 뉴스 공유일과 게시자도 제공된 기록과 일치합니다.",
+      "inputHash": "15e65cd8b82b768b184ba36b42aed152490abe33e67e909c8dd4616a429340ab",
+      "outputHash": "4e7e4f2fc63e4b1822ffff137f666bfc18e500420ec85bf5447eabef284c5bac"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+      "fetchedUrl": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+      "checkedAt": "2026-12-05T15:29:59.056690+00:00",
+      "status": "ok",
+      "sha256": "166b8711a0e11d29baaf34276ccd91fcee3e920038d0ffd967f70860607f3835",
+      "excerpt": "ically correct or not. So, I think if you force AIs to lie or train them to lie, you’re really asking for trouble, even if that lie is done with good intentions. So, you saw issues with ChatGPT an",
+      "locator": "렉스 프리드먼 팟캐스트 438회 공식 전사에서 54분 00초에 시작하는 일론 머스크의 답변. https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Transcript for Elon Musk: Neuralink and the Future of Humanity | Lex Fridman Podcast #438 - Lex Fridman",
+      "sourceAuthor": "Lex Fridman",
+      "sourcePublishedAt": "2024-08-02T12:19:07-04:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=41148211",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/41148211.json",
+      "checkedAt": "2026-12-05T15:29:59.056976+00:00",
+      "status": "ok",
+      "sha256": "fe105f4eed40a5c50f62930b68c8b350ed430da20c9c03a79dfad7133c2df223",
+      "excerpt": "Neuralink and the Future of Humanity – Lex Fridman Podcast #438 2024-08-03T18:14:33+00:00 https://www.youtube.com/watch?v=Kbk9BiPhm7o Neuralink and the Future of Humanity – Lex Fridman Podcast #438",
+      "locator": "Hacker News item 41148211",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Neuralink and the Future of Humanity – Lex Fridman Podcast #438",
+      "sourceAuthor": "mgiannopoulos",
+      "sourcePublishedAt": "2024-08-03T18:14:33+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Kbk9BiPhm7o&t=3240s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=Kbk9BiPhm7o",
+      "checkedAt": "2026-12-05T15:29:59.057149+00:00",
+      "status": "ok",
+      "sha256": "443a1326ea6ac03b982d6192879f910fc19401c935e50b3b3e7e49eeb5167a83",
+      "excerpt": "Elon Musk: Neuralink and the Future of Humanity | Lex Fridman Podcast #438 Lex Fridman Video published: 2024-08-02T10:15:41-07:00 Elon Musk: Neuralink and the Future of Humanity | Lex Fridman Podcast #438",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "intermediary": false,
+      "via": "YouTube watch metadata",
+      "sourceTitle": "Elon Musk: Neuralink and the Future of Humanity | Lex Fridman Podcast #438",
+      "sourceAuthor": "Lex Fridman",
+      "sourcePublishedAt": "2024-08-02T10:15:41-07:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://lexfridman.com/elon-musk-and-neuralink-team/",
+      "fetchedUrl": "https://lexfridman.com/elon-musk-and-neuralink-team/",
+      "checkedAt": "2026-12-05T15:29:59.057299+00:00",
+      "status": "ok",
+      "sha256": "d968fa7a6ecc515a90347ae86bfc8f6ccf7bd49685ee389ab26039c7deb567ec",
+      "excerpt": "#438 – Elon Musk: Neuralink and the Future of Humanity | Lex Fridman Podcast Lex Fridman Team 2024-08-02T15:19:20-04:00 #438 – Elon Musk: Neuralink and the Future of Humanity https://media.blubrry.com/takeituneasy/conten",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "#438 – Elon Musk: Neuralink and the Future of Humanity | Lex Fridman Podcast",
+      "sourceAuthor": "Lex Fridman Team",
+      "sourcePublishedAt": "2024-08-02T15:19:20-04:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/41148211.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/41148211.json",
+      "checkedAt": "2026-12-05T15:29:59.467859+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "elon-musk-7cd8a6303482",
+  "decision": "verified",
+  "reason": "번역은 AI에 거짓말을 강요하거나 그렇게 훈련한다는 조건, 좋은 의도에서 비롯된 거짓말에도 해당한다는 양보, ‘문제를 자초한다’는 경고의 강도를 충실히 살렸습니다. 공식 회차 페이지는 2024년 8월 2일 공개와 438회 표기를 뒷받침하고, 공식 전사는 프리드먼의 질문과 머스크의 답변을 확인해 줍니다. 해설은 두 발언을 간접화법으로 정확히 요약했습니다. 해커 뉴스 공유일과 게시자도 제공된 기록과 일치합니다.",
+  "quoteDigest": "c200e2c389c7445a569981446743ce1f745d44e3ff3315e2385b0aded6cb7e54"
+}
