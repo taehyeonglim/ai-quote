@@ -1,0 +1,54 @@
+{
+  "quoteId": "jensen-huang-511d54da1f8a",
+  "quoteDigest": "8feb1743d8e3bcc0f66e1a7caab9c5697a9255ed894ab9d41a298ea84dcbce5c",
+  "evidenceDigest": "8c8278df3f52f01eb37a5ff3d8e62bdb6d18d08aacf794da0fc1b3aa9c51c550",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-05T01:11:09.793518+00:00",
+  "familyId": "g12",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "이미 범용 인공지능에 도달했다고 보지만, 세계를 얼마나 충실하게 재현하는지나 환경에서 행동하고 그 결과를 예측할 수 있는지는 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "범용 인공지능에 도달했다는 판단에는 개발 속도나 공개 조건을 조정하자는 제안도, AI의 행동을 감시하거나 동기를 바꾸자는 제안도 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-b20999a971c6",
+    "quoteDigest": "17e4e406a2a6ac04ce7ca545db0bd41e3a8b1715385ee53f5b13174c942022b0",
+    "reason": "두 발언 모두 범용 인공지능 개발이 어디까지 왔는지를 다룬다. 황은 이미 도달했다고 보고, 올트먼은 통상적인 의미의 범용 인공지능을 만드는 방법을 안다고 확신한다."
+  },
+  "source": {
+    "url": "https://lexfridman.com/jensen-huang-transcript/",
+    "fetchedUrl": "https://lexfridman.com/jensen-huang-transcript/",
+    "checkedAt": "2026-12-05T01:11:00.601647+00:00",
+    "sha256": "fa1470dce8ca74ef0a4ad4774acd9981854c34a1f3cdee278331932c47b26e50",
+    "reviewHash": "fa1470dce8ca74ef0a4ad4774acd9981854c34a1f3cdee278331932c47b26e50",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e6ef806129f3e8d478408e172818744db1f352f334b62012c9e08b22a874f351",
+      "outputHash": "ff89d4a6bd25880fd5cd391b849f6979c966bc6d4f6cb6cb9c6892831dcebafe",
+      "decision": "proposed",
+      "reason": "범용 인공지능에 이미 도달했다는 화자의 판단이다. 그 판단을 뒷받침하는 구체적인 능력이나 AI를 통제하기 위한 조치는 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "50e46580f4ce8d364349ddb0ef8f132401cf56d3f4945dd4f73ec135cf153d8e",
+      "outputHash": "ab3d60d49605ca13391951b3629385edd9050a43abc3cb406030a3d69d2cdab0",
+      "decision": "approved",
+      "reason": "황은 범용 인공지능에 이미 도달했다고 보지만, 세계를 재현하거나 환경에서 행동하는 구체적 능력과 개발·공개 조건이나 AI 행동에 개입할 방안은 제시하지 않는다. 도달했다는 황의 판단을 만드는 방법을 안다는 올트먼의 확신과 비교한 설명도 정확하다."
+    }
+  },
+  "placementDigest": "875eaa57d22d477e6e119521fa76db2defa59360213a9dcb262ca693551c9c69"
+}
