@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-05T02:14:56.434576+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "Threads의 @choi.openai 게시물이 요약한 테라팹의 시설 규모와 장비 도입 계획은 일론 머스크가 TomorrowX Summit에서 한 답변과 일치한다. 발췌문은 주최 측 영상의 영어 자막 31분 27초에 나온다. 날짜는 영상에 기록된 태평양 표준시 기준 공개일이다.",
+      "inputHash": "65c7f9592276eb98c1269d600beaf116959557069cb67f4907a286c5c62af289",
+      "outputHash": "5d50df5061ebfb2a6faf18397c24b5ecb26a7eaec61694448a64965661b5f056"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "iConnections의 공식 영상 영어 자동 자막에서 일론 머스크가 테라팹의 목표를 설명하며 인용문과 일치하는 문구를 말한다. 2026년 11월 18일은 영상 메타데이터에 표시된 시간대(UTC−08:00) 기준 공개일이다. 2026년 11월 21일자 Threads 게시물에서 @choi.openai는 해당 발언을 한국어로 옮기고, 같은 대목의 최종 목표 면적과 표준·맞춤형 장비 도입 계획을 함께 요약했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "394f0ff3586df566ec580caa9ad0d81d4254e81c195dad11bfb869d8bf0488d1",
+      "outputHash": "1de89a68f0ddb89c4eb5611ccf82962cb4e2bae2dbd15eae2fe830fafc607413"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "9cad4ede65f5e1ab0b165ec8a47aae515390a95bdb17552430ff1cac6eaab7fd",
+      "outputHash": "6c59f7ce50687b326217343c2ed9f9bb44b64deb840cde9c336c0f62d8d699d4"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 세계 최대이자 가장 앞선 반도체 제조 시설을 짓겠다는 목표를 정확히 옮겼습니다. 행사명과 2026년 11월 미국 오스틴 개최는 주최 측 자료와 일치합니다. 테라팹이 초기 단계라는 설명, 최종 규모가 1억 제곱피트에 이를 것이라는 예상, 2027년 6월쯤 연구용 팹에서 첫 시험용 칩을 만들 수 있기를 바란다는 내용은 모두 머스크의 발언에 근거하며, 초안은 전망과 기대의 강도를 유지했습니다.",
+      "inputHash": "34cf2803b15166065df505cf6b18cecf1347347fc7b4a8de8ab54da5cf27f13a",
+      "outputHash": "a47279f9e171a3619dbcc2fa5fe21ceb801aba4c24945ab290cc1c1afef9e389"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=DY8clym2-jQ&t=1887s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=DY8clym2-jQ",
+      "checkedAt": "2026-12-05T02:14:27.988117+00:00",
+      "status": "ok",
+      "sha256": "03a0abd64cd21cedb5f0d0ebda013817431a5f02a6dac94aa9eb72f0b17609f6",
+      "excerpt": "ts in the world [1887s] Elon Musk: to create the largest and most advanced chip fabrication facility on Earth. And in fact it'll be the largest b",
+      "locator": "iConnections 투모로우X 서밋 공식 유튜브 영상 31분 27초(1887초), 일론 머스크의 테라팹 답변. Threads @choi.openai의 2026년 11월 21일 게시물 첫 문장.",
+      "intermediary": false,
+      "via": "YouTube original video and English automatic captions (en-orig)",
+      "sourceTitle": "Elon Musk on Why the Future Should Make You Glad to Be Alive | TomorrowX Summit",
+      "sourceAuthor": "iConnections",
+      "sourcePublishedAt": "2026-11-18T18:09:13-08:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.threads.com/@choi.openai/post/Df_zlzngrS2",
+      "fetchedUrl": "https://www.threads.com/@choi.openai/post/Df_zlzngrS2/embed",
+      "checkedAt": "2026-12-05T02:14:27.988260+00:00",
+      "status": "ok",
+      "sha256": "79d63ffc670e31fe15af3caba6f94bf94f24ed403957c478c79f19f6080eee83",
+      "excerpt": "Threads post by @choi.openai 2026-11-21 일론 머스크는 초대형 자체 반도체 공장 프로젝트인 ‘테라팹(Terafab)’에 대해 “지구상에서 가장 크고 진보한 반도체 제조 시설”이 될 것이라고 밝혔습니다. 최종 1억 제곱피트 규모로 구축될 이 공장은 내년 6월경 연구용 팹에서 첫 테스트 칩을 생산하고, 2028년 말 1단계 대량 양산에 돌입하는 것을 목표로 하고 있",
+      "locator": "Threads official embed Df_zlzngrS2",
+      "intermediary": false,
+      "via": "Threads official embed",
+      "sourceTitle": "Threads post by @choi.openai",
+      "sourceAuthor": "@choi.openai",
+      "sourcePublishedAt": "2026-11-21",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://elonmuskarchive.org/video/tomorrowx-summit-2026-11",
+      "fetchedUrl": "https://elonmuskarchive.org/video/tomorrowx-summit-2026-11",
+      "checkedAt": "2026-12-05T02:14:27.988352+00:00",
+      "status": "ok",
+      "sha256": "1b21d16b344f6ad76b2338b14705b3d1062a1786dc4f750b0d7b456f803eec72",
+      "excerpt": "TomorrowX Summit – Full transcript November 18, 2026 [1834.6s] Gavin Baker: Just talk about the idea, talk about how it's going so far. And it does really feel like. I remember in the early days of Terror Tesla, you were",
+      "locator": "timestamped transcript",
+      "intermediary": true,
+      "via": "HTML",
+      "sourceTitle": "TomorrowX Summit – Full transcript",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "November 18, 2026",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://iconnections.io/insights/events/tomorrowx-summit-2026-austin/",
+      "fetchedUrl": "https://iconnections.io/insights/events/tomorrowx-summit-2026-austin/",
+      "checkedAt": "2026-12-05T02:14:27.988448+00:00",
+      "status": "ok",
+      "sha256": "14d68fd52a8f4958e8d69f89765a075715d7653660e18b0a5fd6f3a2e4447d8a",
+      "excerpt": "TomorrowX Summit 2026: AI Capital in Austin | iConnections Juliana Sales 2026-10-13T18:55:08+00:00 Login Request Access TABLE OF CONTENTS SHARE THIS CONTENT Copy to clipboard FOLLOW US Return to Main Page TomorrowX Summi",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "TomorrowX Summit 2026: AI Capital in Austin | iConnections",
+      "sourceAuthor": "Juliana Sales",
+      "sourcePublishedAt": "2026-10-13T18:55:08+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-a5f2e1308ed0",
+  "decision": "verified",
+  "reason": "인용문은 세계 최대이자 가장 앞선 반도체 제조 시설을 짓겠다는 목표를 정확히 옮겼습니다. 행사명과 2026년 11월 미국 오스틴 개최는 주최 측 자료와 일치합니다. 테라팹이 초기 단계라는 설명, 최종 규모가 1억 제곱피트에 이를 것이라는 예상, 2027년 6월쯤 연구용 팹에서 첫 시험용 칩을 만들 수 있기를 바란다는 내용은 모두 머스크의 발언에 근거하며, 초안은 전망과 기대의 강도를 유지했습니다.",
+  "quoteDigest": "881ae83c5d22878266536891c72e0b9bede393a17d48cdace474f10d224d7464"
+}

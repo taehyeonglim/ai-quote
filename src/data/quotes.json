@@ -957,5 +957,22 @@
     "ko": "지금이라고 생각합니다. 우리가 범용인공지능(AGI)을 달성했다고 생각합니다.",
     "context": "2026년 3월 23일 공개된 렉스 프리드먼 팟캐스트 494회에서 프리드먼은 AI가 혁신을 이루고 고객을 찾아 판매하며 팀을 꾸리는 등 여러 업무를 맡아 기업가치가 10억 달러를 넘는 회사를 운영할 수 있으려면 얼마나 더 걸릴지 물었다. 엔비디아 CEO 젠슨 황은 대화 당시에도 가능하다고 봤다. 이어 그 가치가 계속 유지될 필요는 없다는 점을 짚으며, 클로드가 만든 웹 서비스를 수십억 명이 갑자기 50센트씩 내고 이용한 뒤 그 사업이 얼마 지나지 않아 문을 닫는 경우도 가능하다고 설명했다.",
     "topic": "범용인공지능"
+  },
+  {
+    "person": "elon-musk",
+    "en": "to create the largest and most advanced chip fabrication facility on Earth.",
+    "date": "2026-11-18",
+    "dateKind": "publication",
+    "url": "https://www.youtube.com/watch?v=DY8clym2-jQ&t=1887s",
+    "source": "아이커넥션스 투모로우X 서밋 대담",
+    "sharedUrl": "https://www.threads.com/@choi.openai/post/Df_zlzngrS2",
+    "sharedDate": "2026-11-21",
+    "sharedLabel": "Threads @choi.openai",
+    "video": "https://www.youtube.com/watch?v=DY8clym2-jQ&t=1887s",
+    "seconds": 1887,
+    "id": "elon-musk-a5f2e1308ed0",
+    "ko": "지구상에서 가장 크고 가장 앞선 반도체 제조 시설을 짓는 것.",
+    "context": "일론 머스크는 2026년 11월 미국 오스틴에서 열린 아이커넥션스 투모로우X 서밋 대담에서 테라팹 프로젝트의 목표를 설명했다. 그는 프로젝트가 아직 초기 단계이며, 시설의 최종 규모를 1억 제곱피트로 예상한다고 말했다. 또 2027년 6월쯤 연구용 팹에서 첫 시험용 칩을 만들 수 있기를 기대한다고 밝혔다.",
+    "topic": "테라팹 반도체 제조 시설"
   }
 ]
