@@ -974,5 +974,22 @@
     "ko": "지구상에서 가장 크고 가장 앞선 반도체 제조 시설을 짓는 것.",
     "context": "일론 머스크는 2026년 11월 미국 오스틴에서 열린 아이커넥션스 투모로우X 서밋 대담에서 테라팹 프로젝트의 목표를 설명했다. 그는 프로젝트가 아직 초기 단계이며, 시설의 최종 규모를 1억 제곱피트로 예상한다고 말했다. 또 2027년 6월쯤 연구용 팹에서 첫 시험용 칩을 만들 수 있기를 기대한다고 밝혔다.",
     "topic": "테라팹 반도체 제조 시설"
+  },
+  {
+    "person": "elon-musk",
+    "en": "So maybe like all these like concerns about like nation states and countries are they might be moot um if you've got uh digital super intelligence.",
+    "date": "2026-12-01",
+    "dateKind": "publication",
+    "url": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1440s",
+    "source": "태블릿 매거진 《갓 코디드》 1화 인터뷰",
+    "sharedUrl": "https://www.threads.com/@choi.openai/post/DgbpW1PivAL",
+    "sharedDate": "2026-12-01",
+    "sharedLabel": "Threads @choi.openai",
+    "video": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1440s",
+    "seconds": 1440,
+    "id": "elon-musk-b170f9039e0a",
+    "ko": "그러니까 디지털 초지능이 있다면, 국민국가나 국가에 관한 이런 온갖 우려가 어쩌면 의미를 잃을 수도 있죠.",
+    "context": "2026년 12월 1일 공개된 태블릿 매거진 《갓 코디드》 1화에서 리엘 라이보비츠는 미국도 하나의 다문화 경제권이 되어 가는지, 미국만의 특수한 문제가 있는지 물었다. 일론 머스크는 지능의 특이점이 이미 우리에게 닥쳐 있다고 말하며, 디지털 초지능이 존재할 경우 국가에 관한 우려가 의미를 잃을 가능성을 제기했다. 이어 그런 초지능의 지능이 인류 전체의 지능을 합친 것보다 여러 자릿수만큼 더 높다면, 그 초지능에 비해 인류는 작은 침팬지 무리와 비슷한 수준일 수도 있다고 말했다.",
+    "topic": "디지털 초지능과 국가"
   }
 ]
