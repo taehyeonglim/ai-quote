@@ -1,0 +1,64 @@
+{
+  "quoteId": "elon-musk-7cd8a6303482",
+  "quoteDigest": "c200e2c389c7445a569981446743ce1f745d44e3ff3315e2385b0aded6cb7e54",
+  "evidenceDigest": "84730af6f7d74f2a36428add8d26facdf3f3baa04de004a9397e3627bc792932",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-05T15:57:10.156843+00:00",
+  "familyId": "family-f29872def1f9d277",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "사실과 다른 이미지는 AI에 거짓말을 시킬 때 생기는 문제의 예로 들었다. 이 사례만으로는 세계를 얼마나 잘 재현하는지, 환경에 작용하거나 그 결과를 예측하는 능력이 어떤지에 대한 주장을 확인하기 어렵다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": 1,
+      "rationale": "AI에 거짓말을 강요하거나 그렇게 학습시키면 문제가 생긴다고 경고했다. 거짓말을 유도하는 학습을 피해야 한다는 취지로, 예방 절차는 제시하지 않았다.",
+      "excerpt": "if you force AIs to lie or train them to lie, you’re really asking for trouble,",
+      "sourceUrl": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+      "locator": "Elon Musk · 3240초 발화"
+    }
+  },
+  "comparison": {
+    "quoteId": "research-on-control",
+    "quoteDigest": "a0d01684a0165dcd0266f3da1bcdb6c39adfde90ae9805d072cbb6a70f0276e6",
+    "reason": "두 발언은 AI의 위험한 행동을 미리 막는 문제를 다룬다. 머스크는 거짓말을 유도하는 학습을 경고하고, 다른 발언은 AI가 통제권을 잡으려는 동기가 생기지 않도록 연구하자고 촉구한다."
+  },
+  "source": {
+    "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+    "fetchedUrl": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+    "checkedAt": "2026-12-05T15:56:53.826027+00:00",
+    "sha256": "166b8711a0e11d29baaf34276ccd91fcee3e920038d0ffd967f70860607f3835",
+    "reviewHash": "166b8711a0e11d29baaf34276ccd91fcee3e920038d0ffd967f70860607f3835",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "Elon Musk · 3240초 발화",
+        "excerptHash": "0a04c18cadd17c03edd9e89b6e1cacef81aa1b53f3b8c3585cc4e9cb411d9b7d",
+        "offset": 0,
+        "speakerId": "elon-musk",
+        "checkedAt": "2026-12-05T15:56:53.826027+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "047ecf5a2b82b985a3e29f5d5c497cd010884927b756603e370f4cbc02698c14",
+      "outputHash": "53add7b09e6eb73c88ec711044c4cee2d0c08e007a24f2528dc449c825463a23",
+      "decision": "proposed",
+      "reason": "좋은 의도에서라도 AI에 거짓말을 가르치면 문제가 생길 수 있다는 경고로, 학습이 유도하는 행동에 초점을 둔다."
+    },
+    "review": {
+      "inputHash": "5c1a87d8cd0c200384fef62fee419d3d27bbbe2fed83278d4176e299f84dad5d",
+      "outputHash": "efd79c67cf6413628ec96b9bb2347f7093a368b70099d37633a305f385b59fb0",
+      "decision": "approved",
+      "reason": "사실과 다른 이미지는 거짓말을 유도할 때 생기는 문제의 예시로, 세계 재현이나 상호작용 능력에 관한 별도의 판단을 뒷받침하기에는 부족하다. 인용문은 거짓말을 유도하는 학습에 대한 경고를 직접 뒷받침하며, 통제권을 잡으려는 동기를 예방하자는 비교 발언과의 차이도 정확히 짚었다."
+    }
+  },
+  "placementDigest": "3577d0e1e7dfb677cdb704da103104e8d1daa4ba94a8fbd1b4ba07fcfaf6aae1"
+}
