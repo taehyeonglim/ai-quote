@@ -1025,5 +1025,22 @@
     "ko": "그런 상태를 유지하려고 노력한 다음, AI에도 그런 가치를 심으려 노력해야 한다고 생각합니다.",
     "topic": "AI가 반영해야 할 가치",
     "context": "2026년 12월 1일 공개된 태블릿 매거진의 《God Coded》 첫 회에서 머스크는 행동·사상·표현의 자유와 능력과 성과를 중시하는 사회를 미국적 가치의 예로 들었다. 그는 이런 가치가 전 세계에 보편적이지 않다며, 이를 지키고 AI에도 반영하자고 말했다."
+  },
+  {
+    "person": "elon-musk",
+    "en": "if you force AIs to lie or train them to lie, you’re really asking for trouble, even if that lie is done with good intentions.",
+    "date": "2024-08-02",
+    "dateKind": "publication",
+    "url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript/",
+    "source": "렉스 프리드먼 팟캐스트 438회 공식 전사",
+    "sharedUrl": "https://news.ycombinator.com/item?id=41148211",
+    "sharedDate": "2024-08-03",
+    "sharedLabel": "Hacker News의 mgiannopoulos",
+    "video": "https://www.youtube.com/watch?v=Kbk9BiPhm7o&t=3240s",
+    "seconds": 3240,
+    "id": "elon-musk-7cd8a6303482",
+    "ko": "AI에 억지로 거짓말을 시키거나 거짓말하도록 훈련하면, 그 거짓말이 좋은 의도에서 나온 것이라 해도 정말 문제를 자초하는 겁니다.",
+    "context": "2024년 8월 2일 공개된 렉스 프리드먼 팟캐스트 438회에서 일론 머스크는 인류에 해를 끼치지 않으려면 AI를 어떻게 개발해야 하느냐는 질문을 받았다. 그는 사실에 충실한 것이 가장 중요하다고 답하며, 좋은 의도에서라도 AI에 거짓말을 시키거나 그렇게 훈련하면 문제를 자초한다고 경고했다.",
+    "topic": "AI 안전"
   }
 ]
