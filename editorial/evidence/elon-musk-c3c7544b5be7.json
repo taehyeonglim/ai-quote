@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-05T15:31:23.685570+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제작자의 공식 전사에서 일론 머스크가 안전한 AGI 개발 협력에 관한 질문에 답하며 이 문구를 말한 것을 확인했다. 1:16:42는 전사에 표시된 답변 시작 시점이다. 2023-11-09는 회차와 영상의 공개일이다. 공식 전사 게시일과 제공된 Hacker News 기록의 공유일은 2023-11-10이다.",
+      "inputHash": "5120ef3c5db9348d07c58cd7be85faf2874b60ad2438cb1e4515f028ab7cd45b",
+      "outputHash": "f7396eaa2ce216579b4892b2b2563e315c3dceadaded5499a32f2a3084e177df"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "공식 전사에서 일론 머스크가 AI 규제 감독을 오랫동안 촉구해 왔다고 말한 대목이 인용문과 연속해서 일치한다. 전사는 해당 발언을 공식 영상의 4602초에 연결한다. 2023년 11월 9일은 팟캐스트 400회와 공식 영상의 공개일이며, 전사 페이지는 11월 10일에 게시됐다. Hacker News의 doppp 게시물은 11월 10일(UTC)에 같은 영상 ID의 전체 회차를 공유했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "7e20c8776d36fe652762a071aa140326f4f3e5d2376fe94b710893078d9ca16b",
+      "outputHash": "9e38f7d6e38d35fd70519a65689d178a885d01c69670103a1b856cdc43b6a7b2"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "592a8c6c22b65f39f692cdae395bc78dbe5faf650d6888e59cd4fe186ae64715",
+      "outputHash": "9bdec5897ca17e7a1107cc209cd0ab5542bc4cf37023b01b8f325fc0e7cb128f"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 머스크가 특정한 감독 방식을 정하지 않은 채 규제 차원의 감독을 오랫동안 촉구해 왔다는 뜻을 충실히 전달합니다. 해설의 질문 취지와 객관적 제3자의 역할, 집행 권한이 없어도 우려를 공개적으로 제기할 수 있다는 조건은 공식 전사에서 확인됩니다. 팟캐스트 400회와 영상의 공개일은 2023년 11월 9일이며, 공식 전사 게시일과 Hacker News 공유일은 11월 10일입니다.",
+      "inputHash": "8140d34088cf62dde293b513487389340020742a744db3f9956c4be56116d9cd",
+      "outputHash": "348b061d85197a7a4f9e4506d700c34d69f0e29f181d38dc95bbc77ee0d0ee91"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://lexfridman.com/elon-musk-4-transcript/",
+      "fetchedUrl": "https://lexfridman.com/elon-musk-4-transcript/",
+      "checkedAt": "2026-12-05T15:30:54.266164+00:00",
+      "status": "ok",
+      "sha256": "0303d27e9dc532f19259d46a9a38bb14d676571f8eef265063ce673a27a68722",
+      "excerpt": "I? [4602s] Elon Musk: Well, I mean I’ve been pushing for some kind of regulatory oversight for a long time. I’ve been somewhat of a Cassandra ",
+      "locator": "렉스 프리드먼 팟캐스트 400회 공식 전사 및 영상 1시간 16분 42초(4602초), 렉스 프리드먼의 AGI 경쟁 관련 질문 직후 일론 머스크의 답변 첫머리",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Transcript for Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity | Lex Fridman Podcast #400 - Lex Fridman",
+      "sourceAuthor": "Lex Fridman",
+      "sourcePublishedAt": "2023-11-10T12:39:39-05:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=38216072",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/38216072.json",
+      "checkedAt": "2026-12-05T15:30:54.266330+00:00",
+      "status": "ok",
+      "sha256": "15f480c5a4c02e573d7ff4a71a4e84cc5d4f026cb3e258f06d048b577e243ebc",
+      "excerpt": "Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity 2023-11-10T07:17:41+00:00 https://www.youtube.com/watch?v=JN3KPFbWCy8 Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity",
+      "locator": "Hacker News item 38216072",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity",
+      "sourceAuthor": "doppp",
+      "sourcePublishedAt": "2023-11-10T07:17:41+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JN3KPFbWCy8&t=4602s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=JN3KPFbWCy8",
+      "checkedAt": "2026-12-05T15:30:54.266444+00:00",
+      "status": "ok",
+      "sha256": "d89d8fe079db5e732fa5f4714ce50dd74bb59316d707565e34888e2a2da8cd7e",
+      "excerpt": "Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity | Lex Fridman Podcast #400 Lex Fridman Video published: 2023-11-09T10:23:24-08:00 Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and H",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "intermediary": false,
+      "via": "YouTube watch metadata",
+      "sourceTitle": "Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity | Lex Fridman Podcast #400",
+      "sourceAuthor": "Lex Fridman",
+      "sourcePublishedAt": "2023-11-09T10:23:24-08:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://lexfridman.com/elon-musk-4/",
+      "fetchedUrl": "https://lexfridman.com/elon-musk-4/",
+      "checkedAt": "2026-12-05T15:30:54.266522+00:00",
+      "status": "ok",
+      "sha256": "786b73a1105b87dea28d20797d1a99f94969486c5253441b497081ebd3b5bc84",
+      "excerpt": "#400 – Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity | Lex Fridman Podcast Lex Fridman Team 2023-11-09T14:03:46-05:00 #400 – Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Huma",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "#400 – Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity | Lex Fridman Podcast",
+      "sourceAuthor": "Lex Fridman Team",
+      "sourcePublishedAt": "2023-11-09T14:03:46-05:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/38216072.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/38216072.json",
+      "checkedAt": "2026-12-05T15:30:54.661426+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "elon-musk-c3c7544b5be7",
+  "decision": "verified",
+  "reason": "인용문은 머스크가 특정한 감독 방식을 정하지 않은 채 규제 차원의 감독을 오랫동안 촉구해 왔다는 뜻을 충실히 전달합니다. 해설의 질문 취지와 객관적 제3자의 역할, 집행 권한이 없어도 우려를 공개적으로 제기할 수 있다는 조건은 공식 전사에서 확인됩니다. 팟캐스트 400회와 영상의 공개일은 2023년 11월 9일이며, 공식 전사 게시일과 Hacker News 공유일은 11월 10일입니다.",
+  "quoteDigest": "0cb8aefeb5720d4d664e0d9391aab02533ffd6713a1ec8842ba615030b283412"
+}

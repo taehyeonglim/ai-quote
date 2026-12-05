@@ -1042,5 +1042,22 @@
     "ko": "AI에 억지로 거짓말을 시키거나 거짓말하도록 훈련하면, 그 거짓말이 좋은 의도에서 나온 것이라 해도 정말 문제를 자초하는 겁니다.",
     "context": "2024년 8월 2일 공개된 렉스 프리드먼 팟캐스트 438회에서 일론 머스크는 인류에 해를 끼치지 않으려면 AI를 어떻게 개발해야 하느냐는 질문을 받았다. 그는 사실에 충실한 것이 가장 중요하다고 답하며, 좋은 의도에서라도 AI에 거짓말을 시키거나 그렇게 훈련하면 문제를 자초한다고 경고했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "elon-musk",
+    "en": "I’ve been pushing for some kind of regulatory oversight for a long time.",
+    "date": "2023-11-09",
+    "dateKind": "publication",
+    "url": "https://lexfridman.com/elon-musk-4-transcript/",
+    "source": "렉스 프리드먼 팟캐스트 400회 공식 전사",
+    "sharedUrl": "https://news.ycombinator.com/item?id=38216072",
+    "sharedDate": "2023-11-10",
+    "sharedLabel": "Hacker News · doppp",
+    "video": "https://www.youtube.com/watch?v=JN3KPFbWCy8&t=4602s",
+    "seconds": 4602,
+    "id": "elon-musk-c3c7544b5be7",
+    "ko": "저는 오랫동안 어떤 형태로든 규제 차원의 감독이 필요하다고 주장해 왔습니다.",
+    "context": "일론 머스크는 2023년 11월 9일 공개된 렉스 프리드먼 팟캐스트 400회에서 안전한 범용인공지능(AGI)을 협력해 개발하려면 어떻게 해야 하느냐는 질문에 이렇게 답했다. 그는 객관적인 제3자가 주요 AI 개발 주체들의 활동을 파악하고, 규제를 집행할 권한이 없더라도 우려를 공개적으로 제기할 수 있으면 좋겠다고 말했다.",
+    "topic": "AI 규제와 감독"
   }
 ]
