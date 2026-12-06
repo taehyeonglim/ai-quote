@@ -1089,5 +1089,20 @@
     "ko": "사람들이 AI 모델에 종교적 힘을 부여하거나 인간의 판단을 AI 모델에 맡겨 버리려는 것이 저는 매우 불편하며, 이는 실제로 안전 문제라고 생각합니다.",
     "context": "샘 올트먼은 2026년 10월 3일 자신의 X 계정에 올린 글에서 사람들이 AI 모델에 종교적 힘을 부여하거나 인간의 판단을 모델에 넘기려는 태도를 안전 문제로 보았다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "sam-altman",
+    "en": "People should not cede control of the future to superintelligence, and that requirement should ultimately constrain AI progress.",
+    "date": "2026-11-04",
+    "dateKind": "posted",
+    "url": "https://x.com/sama/status/2117794005165748448",
+    "source": "샘 올트먼의 X 게시물",
+    "sharedUrl": "https://x.com/sama/status/2117794005165748448",
+    "sharedDate": "2026-11-04",
+    "sharedLabel": "X · @sama",
+    "id": "sam-altman-38116c289f77",
+    "ko": "사람들은 미래에 대한 통제권을 초지능에 넘겨서는 안 되며, 그 요건이 궁극적으로 AI의 발전을 제약해야 한다.",
+    "context": "샘 올트먼은 2026년 11월 4일 X에 올린 글에서 미래에 대한 통제권은 언제나 사람에게 있어야 한다고 밝혔다. 그는 사람들이 AI 시스템이 보상할 만하다고 판단하는 일만 하는 역할로 밀려나도 괜찮다는 생각에 오픈AI가 반대한다고 설명했다.",
+    "topic": "AI의 민주적 통제"
   }
 ]
