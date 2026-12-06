@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-06T15:54:07.757923+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 배포본에서 샘 올트먼의 @sama 계정이 2026년 9월 29일(UTC)에 직접 게시한 문구를 확인했다. 인용문은 Dots가 상시 작동해 사용자가 더 중요한 일에 시간과 주의를 돌릴 수 있다는 설명이다. 게시물의 링크는 같은 날 공개된 OpenAI 공식 Dots 소개 페이지로 연결된다.",
+      "inputHash": "89a9602397f6d2ab7550bc26474eb485012cadfbce9695c1828d74731227c3b7",
+      "outputHash": "353c67d6c229bce182eeddad4edfe70548a35d3c5dfc29dabe7c298de71f5d8e"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 응답에서 샘 올트먼(@sama)이 2026년 9월 29일에 올린 게시물의 본문과 인용문이 연속된 문구로 정확히 일치한다. 게시물은 해당 문구를 직접 담고 있으며 OpenAI 공식 발표문 「Introducing dots」에 링크한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "780052f15263e14900394910998f786e26fecff41990966a30e9097ec96f68fb",
+      "outputHash": "5c28670e5038c9c38199c37fbc97ca34fd78522344c936a17c0191fc661e8809"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "0fb8c6284a28ab7911fe4ba169a9d1df2343017bc4a867fa4901c375eec6774f",
+      "outputHash": "1c31b6777986613a24dd6a394db9422215fd0395f8903fe9d5ae614910a44719"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 ‘24/7’의 상시성과 ‘더 높은 수준의 일’에 시간과 주의를 돌리라는 원문의 권유를 충실히 전달합니다. 게시자와 게시일(2026년 9월 29일 UTC)은 X 게시물에 명시되어 있으며, 오픈AI 공식 소개문은 Dots가 상시 작동하는 AI 에이전트라는 설명과 출시 발표를 뒷받침합니다. 인용문과 편집자 설명도 명확히 구분되어 있습니다.",
+      "inputHash": "672535b9c15aa50f12d0a3232fc42aa22f701367ee49d373e26edb14c05b6754",
+      "outputHash": "82118ce8d0b2dbc9cb144563fec8f14645adfc7f6a019ac62b1731b54eb330a3"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2104995014208258235",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2104995014208258235&token=1&lang=en",
+      "checkedAt": "2026-12-06T15:53:39.966673+00:00",
+      "status": "ok",
+      "sha256": "0a258b6884281583bde9b441afcd377f7e1dae3d0661deeaeb9c930d7f24ac4e",
+      "excerpt": "09-29T18:01:34.000Z Dots are here! A new way to use AI that works 24/7 for you; get more of your time and attention back to work at a higher level. https://t.co/Kp4fPSGUTT X post by ",
+      "locator": "샘 올트먼(@sama)의 X 게시물 본문에서 “Dots are here!” 바로 다음 문단. https://x.com/sama/status/2104995014208258235",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-09-29T18:01:34.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://openai.com/index/introducing-dots/",
+      "fetchedUrl": "https://openai.com/index/introducing-dots/",
+      "checkedAt": "2026-12-06T15:53:39.966916+00:00",
+      "status": "ok",
+      "sha256": "49b20d332f380c806c41fb1a63f49ac7f66176d1c183edaf7f4614b0d24c1a38",
+      "excerpt": "Introducing dots 2026-12-02T01:05 September 29, 2026 ProductCompany Introducing dots Create your dot(opens in a new window)Contact sales Share Update on November 3, 2026: We’re expanding the family of frontier models tha",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Introducing dots",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-02T01:05",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-b80411b49a13",
+  "decision": "verified",
+  "reason": "번역은 ‘24/7’의 상시성과 ‘더 높은 수준의 일’에 시간과 주의를 돌리라는 원문의 권유를 충실히 전달합니다. 게시자와 게시일(2026년 9월 29일 UTC)은 X 게시물에 명시되어 있으며, 오픈AI 공식 소개문은 Dots가 상시 작동하는 AI 에이전트라는 설명과 출시 발표를 뒷받침합니다. 인용문과 편집자 설명도 명확히 구분되어 있습니다.",
+  "quoteDigest": "e686fbeef3a3e99ef76c980b92389cf168f5cc4c9ec46ba825294bc0af019920"
+}
