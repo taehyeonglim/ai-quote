@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-7504e5cd2a24",
+  "quoteDigest": "de957f4b502b6375aea44bfb8a7a2736357b2f90a8880dbaf6134c441b23dfe4",
+  "evidenceDigest": "bd2c6d85b48def60c09fd620f65c89425ce4d5fafaa0d65ae5f67a66c820ee80",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-06T17:23:06.640318+00:00",
+  "familyId": "family-2236f4b59010e094",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "이용량이 서비스 수용 능력을 넘어섰다는 설명으로, AI의 재현 정확도나 환경과의 상호작용 능력은 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "이용량 급증에 대응해 기존 서비스의 신규 구독을 잠시 중단했다. 모델의 개발 속도나 공개 시점, AI의 행동을 조정한다는 내용은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-ce6b6d2a51d3",
+    "quoteDigest": "bcd985e6903d32c4ccb4e3004ffcd191b916cc0b601b799432a899189908849f",
+    "reason": "두 발언 모두 AI에 접근할 수 있게 할 때 고려하는 조건을 다룬다. 이 발언은 서비스가 감당할 수 있는 이용량을, 비교 발언은 일단 공개한 모델 가중치를 회수할 수 없다는 점을 짚는다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/1724626002595471740",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1724626002595471740&token=1&lang=en",
+    "checkedAt": "2026-12-06T17:22:45.449235+00:00",
+    "sha256": "87dec22ee3119b9b91be315d04d66046ec159d091417608a9e80910db491e2ad",
+    "reviewHash": "87dec22ee3119b9b91be315d04d66046ec159d091417608a9e80910db491e2ad",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "c704267ae071ecbff45436b86d29fc06bc344a6fb9585b14e8cf293f99978e4e",
+      "outputHash": "637e4564bf11d1c6ee82ccc6219eb45ed0903e60803ee4f94f3b6225ec57d7e6",
+      "decision": "proposed",
+      "reason": "이용량이 수용 능력을 넘자 이용 경험을 유지하기 위해 신규 구독을 일시 중단했다고 설명한다."
+    },
+    "review": {
+      "inputHash": "ac52e212f23560bfe6bf47170e6cff3e34a7e4854be36317d24c73f630cfdc65",
+      "outputHash": "ec3b0121814397f172ffcec18946e4a853ac50f9951d02d684c3708cc47c67a4",
+      "decision": "approved",
+      "reason": "이용량 급증에 따른 기존 서비스의 신규 구독 중단이다. 세계 재현이나 상호작용 능력, 모델 개발·공개 조건이나 AI 행동에 대한 개입은 제시하지 않는다. 서비스 수용량과 공개한 가중치의 회수 가능성을 구분한 비교도 정확하다."
+    }
+  },
+  "placementDigest": "3066054417437e2cd0fa9068c68c39ee7d9882c00bb86d4db5598a08bd9b553a"
+}

@@ -1,0 +1,64 @@
+{
+  "quoteId": "sam-altman-38116c289f77",
+  "quoteDigest": "2884e7f1960fea598b33da3bbf78029df38c5d10d405c891c230263631b120e4",
+  "evidenceDigest": "021dd4fa4469d3cee3f1fa3cef3d08bb26949ed0b6eab364c1d3935e342f7c32",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-06T17:23:29.781769+00:00",
+  "familyId": "family-55e4d97ef43564ef",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "인간이 미래의 통제권을 유지해야 한다는 주장으로, AI가 세계를 얼마나 정확하게 재현하는지나 행동의 결과를 예측하고 계획하는 능력은 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -1,
+      "rationale": "인간이 초지능에 미래의 통제권을 넘기지 않도록 AI의 발전을 제한하자고 한다. 개발에 제약을 두자는 방향은 분명하지만, 구체적인 상한이나 감속 방안은 제시하지 않는다.",
+      "excerpt": "People should not cede control of the future to superintelligence, and that requirement should ultimately constrain AI progress.",
+      "sourceUrl": "https://x.com/sama/status/2117794005165748448",
+      "locator": "X full note 2117794005165748448"
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-2b718102a227",
+    "quoteDigest": "171e65a36cbc85b6a0aa3d310e187482fd369df67b3c9281e897c3c69714da0b",
+    "reason": "두 발언 모두 초지능의 발전에 한계를 두자고 한다. 이 발언은 인간이 미래의 통제권을 유지해야 한다는 원칙을 제시하고, 비교 발언은 인간의 지능을 기준으로 초지능이 얼마나 똑똑해질 수 있는지에 상한을 두자고 한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2117794005165748448",
+    "fetchedUrl": "https://x.com/sama/status/2117794005165748448",
+    "checkedAt": "2026-12-06T17:23:20.104572+00:00",
+    "sha256": "68e459690d91d5cc7b21d8645ba75aaae0090dc02b6441a3b4ef43374bb17756",
+    "reviewHash": "aade3639805102b532b197b3f8cdbef1f31c73c36465d61415283da2f18a1159",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "X full note 2117794005165748448",
+        "excerptHash": "d9e28e75e04adc0c69fa924ab089ce936246b403306ae5ba5061d18e488d5e29",
+        "offset": 0,
+        "speakerId": "sam-altman",
+        "checkedAt": "2026-12-06T17:23:20.104572+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "ab647ae0850bfa698683ef04cbad6b039f26a6c10cf599b582fc466625719bef",
+      "outputHash": "1faadbd837e9c3b6d71a3ef088833ccf6a2df7bf262b7a6050854b4a9f3ebc2f",
+      "decision": "proposed",
+      "reason": "인간이 미래의 통제권을 유지해야 한다는 원칙을 AI 개발의 한계를 정하는 기준으로 삼자고 제안한다."
+    },
+    "review": {
+      "inputHash": "7be4365ef120f36c612efde4e53cd8c7fbd37d9c14c044b818343f9b6088f6e0",
+      "outputHash": "d26a1a8e90818a0b583f143a9bce6fa973b9a716d334c250b1e93c91fbac1df3",
+      "decision": "approved",
+      "reason": "원문은 인간이 미래의 통제권을 유지하도록 AI 발전에 제약을 두자고 하지만 구체적인 한도는 제시하지 않는다. 세계를 재현하거나 행동의 결과를 예측하고 계획하는 능력은 다루지 않는다. 비교 발언은 인간의 지능을 기준으로 초지능에 상한을 두자고 구체화한다."
+    }
+  },
+  "placementDigest": "61f5a3d4ec51be71731de2b176b298cb016722b66f0001e91b8b72a03019e795"
+}

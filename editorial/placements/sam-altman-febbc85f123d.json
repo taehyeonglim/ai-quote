@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-febbc85f123d",
+  "quoteDigest": "7246b15563377ca22a47d5499c47df56a38055c6d865e103da25b50b0de976be",
+  "evidenceDigest": "a7d02130cbaf08034d16ad9d1eab9c08163913dcefe2fa8f5d14ff205b057746",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-06T17:23:06.640666+00:00",
+  "familyId": "family-aea91bb5ca7c0a9e",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "사람이 AI에 어떤 권위를 부여하는지를 다룬다. AI가 세계를 재현하거나 환경과 상호작용하는 능력은 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI에 종교적 권위를 부여하거나 인간의 판단을 맡기는 일을 안전 문제로 본다. 개발·공개 조건을 바꾸거나 AI의 행동을 감시하고 제지하는 방안은 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-38116c289f77",
+    "quoteDigest": "2884e7f1960fea598b33da3bbf78029df38c5d10d405c891c230263631b120e4",
+    "reason": "두 발언 모두 사람이 AI에 판단이나 통제권을 넘기는 문제를 다룬다. 이 발언은 AI에 종교적 권위를 부여하거나 판단을 맡기는 일을 안전 문제로 보고, 비교 발언은 인간의 통제권을 지키기 위해 AI 발전을 제한하자고 한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2106388373221118198",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2106388373221118198&token=1&lang=en",
+    "checkedAt": "2026-12-06T17:22:46.581976+00:00",
+    "sha256": "f3b125a60ca200f41813d2fadd2630c9a5cdb78174168b126852f359e072b3e2",
+    "reviewHash": "f3b125a60ca200f41813d2fadd2630c9a5cdb78174168b126852f359e072b3e2",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "c704267ae071ecbff45436b86d29fc06bc344a6fb9585b14e8cf293f99978e4e",
+      "outputHash": "c0f051c1edcf969da1c5cd61d792fa37d5681993722480d75c037d55d1d4f3f2",
+      "decision": "proposed",
+      "reason": "사람이 AI에 과도한 권위를 부여하는 일을 안전 문제로 지목했으며, 대응 방안은 밝히지 않았다."
+    },
+    "review": {
+      "inputHash": "ac52e212f23560bfe6bf47170e6cff3e34a7e4854be36317d24c73f630cfdc65",
+      "outputHash": "e9e717188f230b08e8833c937a66ace78a0809db16add7b7bcd42fa683eb09cc",
+      "decision": "approved",
+      "reason": "AI에 종교적 권위를 부여하거나 인간의 판단을 맡기는 일을 안전 문제로 지목한다. 세계를 재현하거나 환경과 상호작용하는 능력도, 안전 문제에 대한 대응 방안도 제시하지 않는다. 인간의 통제권을 지키기 위해 AI 발전을 제한하자는 발언과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "0c0e7c311f9c5d6a27e37235ba2ee344f28a5d2e75781b224ccc1b792bb99ddf"
+}

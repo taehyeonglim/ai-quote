@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-b80411b49a13",
+  "quoteDigest": "e686fbeef3a3e99ef76c980b92389cf168f5cc4c9ec46ba825294bc0af019920",
+  "evidenceDigest": "bae137b274eb62975a67fe2009037f2c0dd995b73691740de186dd4f7fd23af3",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-06T17:23:06.640511+00:00",
+  "familyId": "family-c1210d0576f99ee0",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI가 사용자를 위해 상시 작동한다고 소개한다. 어떤 환경에 작용하거나 행동의 결과를 예측하고 계획하는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "사용자의 시간과 주의력을 되돌려 준다는 제품 설명으로, 개발이나 공개를 제한하거나 AI의 행동과 동기에 개입하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-28a4fde8dec4",
+    "quoteDigest": "7fcee8e8fb001f0741cdf8b77952f48a21df273f7b66d22e3e76cb66170125b3",
+    "reason": "두 발언 모두 Dots를 소개한다. 이 발언은 AI가 상시 작동해 사용자가 더 중요한 일에 집중할 수 있다고 설명하고, 비교 발언은 Plus와 유럽연합에서 이용할 수 있게 됐다고 알린다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2104995014208258235",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2104995014208258235&token=1&lang=en",
+    "checkedAt": "2026-12-06T17:22:46.003763+00:00",
+    "sha256": "0a258b6884281583bde9b441afcd377f7e1dae3d0661deeaeb9c930d7f24ac4e",
+    "reviewHash": "0a258b6884281583bde9b441afcd377f7e1dae3d0661deeaeb9c930d7f24ac4e",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "c704267ae071ecbff45436b86d29fc06bc344a6fb9585b14e8cf293f99978e4e",
+      "outputHash": "6d7be5665e4c0db8d6a189425423d1acc58e7ce78b7cbe8c7e0fafa25e6a37a8",
+      "decision": "proposed",
+      "reason": "상시 작동으로 사용자의 시간과 주의력을 확보해 준다는 제품 소개다."
+    },
+    "review": {
+      "inputHash": "ac52e212f23560bfe6bf47170e6cff3e34a7e4854be36317d24c73f630cfdc65",
+      "outputHash": "300799cc054a5791b8295fe85b0c3d934e101146ca47003360b4577cc2504e18",
+      "decision": "approved",
+      "reason": "상시 작동으로 사용자의 시간을 확보해 준다는 소개이며, 세계 재현이나 환경에서의 구체적 행동, AI 통제 방안은 제시하지 않는다. 같은 제품의 Plus 및 유럽연합 제공 소식과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "3fe2addceee4b644035018d856f7245aaec24c14b116819c5ec331cd35ae23b9"
+}
