@@ -1074,5 +1074,20 @@
     "ko": "데브데이 이후 이용량이 급증해 저희가 감당할 수 있는 수준을 넘어섰고, 저희는 모든 이용자가 좋은 경험을 할 수 있도록 하고 싶습니다.",
     "context": "샘 올트먼은 2023년 11월 15일 X에서 ChatGPT Plus 신규 가입을 일시 중단한다고 발표하며, 미국 현지시간으로 11월 6일 열린 오픈AI 개발자 행사 데브데이 이후 이용량이 급증했다고 설명했다. 신규 가입이 재개되면 알림을 받을 수 있도록 앱에서 신청할 수 있다고도 안내했다.",
     "topic": "이용량 급증과 ChatGPT Plus 신규 가입 일시 중단"
+  },
+  {
+    "person": "sam-altman",
+    "en": "I am very uncomfortable about people trying to ascribe religious force or a surrender of human judgment to AI models, and think it is a real safety issue.",
+    "date": "2026-10-03",
+    "dateKind": "posted",
+    "url": "https://x.com/sama/status/2106388373221118198",
+    "source": "샘 올트먼의 X 게시물",
+    "sharedUrl": "https://x.com/sama/status/2106388373221118198",
+    "sharedDate": "2026-10-03",
+    "sharedLabel": "X · @sama",
+    "id": "sam-altman-febbc85f123d",
+    "ko": "사람들이 AI 모델에 종교적 힘을 부여하거나 인간의 판단을 AI 모델에 맡겨 버리려는 것이 저는 매우 불편하며, 이는 실제로 안전 문제라고 생각합니다.",
+    "context": "샘 올트먼은 2026년 10월 3일 자신의 X 계정에 올린 글에서 사람들이 AI 모델에 종교적 힘을 부여하거나 인간의 판단을 모델에 넘기려는 태도를 안전 문제로 보았다.",
+    "topic": "AI 안전"
   }
 ]
