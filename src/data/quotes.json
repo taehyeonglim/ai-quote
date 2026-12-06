@@ -1059,5 +1059,20 @@
     "ko": "저는 오랫동안 어떤 형태로든 규제 차원의 감독이 필요하다고 주장해 왔습니다.",
     "context": "일론 머스크는 2023년 11월 9일 공개된 렉스 프리드먼 팟캐스트 400회에서 안전한 범용인공지능(AGI)을 협력해 개발하려면 어떻게 해야 하느냐는 질문에 이렇게 답했다. 그는 객관적인 제3자가 주요 AI 개발 주체들의 활동을 파악하고, 규제를 집행할 권한이 없더라도 우려를 공개적으로 제기할 수 있으면 좋겠다고 말했다.",
     "topic": "AI 규제와 감독"
+  },
+  {
+    "person": "sam-altman",
+    "en": "the surge in usage post devday has exceeded our capacity and we want to make sure everyone has a great experience.",
+    "date": "2023-11-15",
+    "dateKind": "posted",
+    "url": "https://x.com/sama/status/1724626002595471740",
+    "source": "샘 올트먼의 X 게시물",
+    "sharedUrl": "https://x.com/sama/status/1724626002595471740",
+    "sharedDate": "2023-11-15",
+    "sharedLabel": "X · @sama",
+    "id": "sam-altman-7504e5cd2a24",
+    "ko": "데브데이 이후 이용량이 급증해 저희가 감당할 수 있는 수준을 넘어섰고, 저희는 모든 이용자가 좋은 경험을 할 수 있도록 하고 싶습니다.",
+    "context": "샘 올트먼은 2023년 11월 15일 X에서 ChatGPT Plus 신규 가입을 일시 중단한다고 발표하며, 미국 현지시간으로 11월 6일 열린 오픈AI 개발자 행사 데브데이 이후 이용량이 급증했다고 설명했다. 신규 가입이 재개되면 알림을 받을 수 있도록 앱에서 신청할 수 있다고도 안내했다.",
+    "topic": "이용량 급증과 ChatGPT Plus 신규 가입 일시 중단"
   }
 ]
