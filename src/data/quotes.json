@@ -1104,5 +1104,20 @@
     "ko": "사람들은 미래에 대한 통제권을 초지능에 넘겨서는 안 되며, 그 요건이 궁극적으로 AI의 발전을 제약해야 한다.",
     "context": "샘 올트먼은 2026년 11월 4일 X에 올린 글에서 미래에 대한 통제권은 언제나 사람에게 있어야 한다고 밝혔다. 그는 사람들이 AI 시스템이 보상할 만하다고 판단하는 일만 하는 역할로 밀려나도 괜찮다는 생각에 오픈AI가 반대한다고 설명했다.",
     "topic": "AI의 민주적 통제"
+  },
+  {
+    "person": "sam-altman",
+    "en": "A new way to use AI that works 24/7 for you; get more of your time and attention back to work at a higher level.",
+    "date": "2026-09-29",
+    "dateKind": "posted",
+    "url": "https://x.com/sama/status/2104995014208258235",
+    "source": "샘 올트먼의 X 게시물 · Dots 공개",
+    "sharedUrl": "https://x.com/sama/status/2104995014208258235",
+    "sharedDate": "2026-09-29",
+    "sharedLabel": "X · @sama",
+    "id": "sam-altman-b80411b49a13",
+    "ko": "연중무휴로 여러분을 위해 일하는 AI를 활용하는 새로운 방식입니다. 시간과 주의력을 더 많이 되찾아 더 높은 수준의 일에 집중하세요.",
+    "context": "샘 올트먼은 2026년 9월 29일(UTC) X에서 오픈AI의 AI 에이전트 Dots 출시를 알렸다. 그는 Dots가 사용자를 대신해 상시 일함으로써 사용자가 더 높은 수준의 업무에 시간과 주의를 쏟을 수 있다고 소개했다.",
+    "topic": "Dots 출시와 상시 AI 에이전트"
   }
 ]
