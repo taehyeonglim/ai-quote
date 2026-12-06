@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-06T15:52:40.712726+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X의 공식 배포 데이터에서 샘 올트먼이 @sama 계정에 직접 쓴 문장을 확인했다. 이 문장은 DevDay 이후 이용량이 서비스 수용 한도를 넘어 ChatGPT Plus 신규 가입을 일시 중단한 이유를 설명한다. 게시일은 UTC 기준이다. [인프레스 워치 보도](https://www.watch.impress.co.jp/docs/news/1547158.html)",
+      "inputHash": "ac0e8c166234bc413ae5b58b5b91085514a51b699a7746c72f6d058412793fb2",
+      "outputHash": "8ba06d362eedf53d59464fdfc06e10ea8b4b3853e61609c808d308025331e860"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 원문에서 샘 올트먼(@sama)이 작성한 게시물과 인용문이 연속된 한 문장으로 정확히 일치한다. 출처 URL과 공유 URL은 같은 게시물을 가리키며, 게시 시각은 2023년 11월 15일 03:10:55 UTC로 두 날짜 모두 게시일과 일치한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "5f3d5ad9322335df31ca36e189e640db4f874dd283b3c2508ea8d1d1ded30881",
+      "outputHash": "07432e987ac8a4c92c5b84619e466d3ab8536f336916183e62a76987547e866f"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "bcb167f84c2c743288cb9c122b00608e2a3ca7de4efeeea196a88cc4b348684e",
+      "outputHash": "121a300f4a932aec0287827025ceba4a1d6670eeb2f77b8b1cd6a8a99a462bf5"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 이용량 급증이 수용 한도를 넘어섰다는 사실과 모든 이용자에게 좋은 경험을 제공하려는 의도를 정확히 전달한다. 문맥의 게시일은 한국시간 기준으로 맞으며, 신규 가입의 일시 중단과 재개 시 앱에서 알림을 받을 수 있다는 안내는 X 원문에서 확인된다. 데브데이의 주최와 미국 현지 개최일인 11월 6일은 보도에 근거한다.",
+      "inputHash": "cbea30de9e37527b79d56eac0cc4998644cef45255ad306dbd4f04a2a772792e",
+      "outputHash": "38ca0aba7bbb3d1aecb9e7d70ecaed64903530b4cc0a162c95347f4bd5f8e03a"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/1724626002595471740",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1724626002595471740&token=1&lang=en",
+      "checkedAt": "2026-12-06T15:52:01.034669+00:00",
+      "status": "ok",
+      "sha256": "87dec22ee3119b9b91be315d04d66046ec159d091417608a9e80910db491e2ad",
+      "excerpt": "ChatGPT Plus sign-ups for a bit :( the surge in usage post devday has exceeded our capacity and we want to make sure everyone has a great experience. you can still sign-up to be notifi",
+      "locator": "샘 올트먼(@sama)의 X 게시물 본문 두 번째 문단. https://x.com/sama/status/1724626002595471740",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2023-11-15T03:10:55.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.watch.impress.co.jp/docs/news/1547158.html",
+      "fetchedUrl": "https://www.watch.impress.co.jp/docs/news/1547158.html",
+      "checkedAt": "2026-12-06T15:52:01.034968+00:00",
+      "status": "ok",
+      "sha256": "f9a58698a719e3bbaead3f73c1ad544ae2f24e80a8ce97e6ce9a63957cee8f11",
+      "excerpt": "ChatGPT Plus、利用急増で新規登録を一旦停止 株式会社インプレス 2023-11-15T14:31:54+09:00 ニュース ChatGPT Plus、利用急増で新規登録を一旦停止 臼田勤哉 2023年11月15日 14:31 OpenAIのサム・アルトマンCEOは、ChatGPTの有料バージョン「ChatGPT Plus」(月額20ドル)の新規加入を当面停止するとX(旧Twitter)で発表した。 OpenAIでは6日(米",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "ChatGPT Plus、利用急増で新規登録を一旦停止",
+      "sourceAuthor": "株式会社インプレス",
+      "sourcePublishedAt": "2023-11-15T14:31:54+09:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-7504e5cd2a24",
+  "decision": "verified",
+  "reason": "번역은 이용량 급증이 수용 한도를 넘어섰다는 사실과 모든 이용자에게 좋은 경험을 제공하려는 의도를 정확히 전달한다. 문맥의 게시일은 한국시간 기준으로 맞으며, 신규 가입의 일시 중단과 재개 시 앱에서 알림을 받을 수 있다는 안내는 X 원문에서 확인된다. 데브데이의 주최와 미국 현지 개최일인 11월 6일은 보도에 근거한다.",
+  "quoteDigest": "de957f4b502b6375aea44bfb8a7a2736357b2f90a8880dbaf6134c441b23dfe4"
+}
