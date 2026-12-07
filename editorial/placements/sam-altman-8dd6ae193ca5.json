@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-8dd6ae193ca5",
+  "quoteDigest": "037d8588121ef0e961b332f4062d14d53d92b39fb0ef4b9cce4c6b5a8fbfaafb",
+  "evidenceDigest": "cdb2f9d87f4f50d98377f44b8dc0b39f9adb200a7e6ea32da313c107830e202f",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-07T15:55:02.797981+00:00",
+  "familyId": "family-b3b0fe631649e2b4",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "이사회가 자신의 지분을 두고 취할 조치를 제안하며, AI가 세계를 얼마나 충실히 재현하는지나 행동의 결과를 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "자신이 잘못된 방향으로 나아가면 이사회가 보유 지분의 전액을 청구해야 한다고 말한다. 제재 대상은 발언자 본인이며, AI의 개발·공개 조건이나 AI의 행동·동기를 겨냥한 조치는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-d94f12be6c26",
+    "quoteDigest": "1ef251196b1c7579fdf0d7dbb947272a28d9ea55398485c9c9768bdd92f4ea4c",
+    "reason": "두 발언 모두 AI를 둘러싼 의사결정을 누가 견제할지 다룬다. 알트먼은 이사회가 자신의 지분을 대상으로 취할 조치를 제안하고, 아모데이는 정당한 민주적 절차를 통해 AI를 관리해야 한다는 원칙을 제시한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/1725748751367852439",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1725748751367852439&token=1&lang=en",
+    "checkedAt": "2026-12-07T15:54:52.618453+00:00",
+    "sha256": "106153a4a6981f0100e0e2443c88545fe1d3a84858daacf2ff533f402f8a0ffe",
+    "reviewHash": "106153a4a6981f0100e0e2443c88545fe1d3a84858daacf2ff533f402f8a0ffe",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "3540fa6400848084fb5758e5cc99eb67bd2ecff9c2d1d8bf9d458ba6387700d3",
+      "outputHash": "c2f2be10f88a39cab148af1df4b19a264be18cac39fc6978ca76a1b257c36195",
+      "decision": "proposed",
+      "reason": "발언의 초점은 이사회가 발언자 개인에게 책임을 묻는 방법에 있다. AI의 세계 재현이나 상호작용 능력, AI 자체를 통제하는 방법에 관한 판단 근거는 없다."
+    },
+    "review": {
+      "inputHash": "a8fab5bc8168206c5745d772783801a35e3f931c560e438178ddd843b449e514",
+      "outputHash": "6167f924efab4235b43c4b1321507e896591ff4c683e67ef81558fdf65d4ba35",
+      "decision": "approved",
+      "reason": "알트먼은 자신이 잘못된 방향으로 나아갈 경우 이사회가 자신의 지분 전액을 걸고 책임을 물어야 한다고 제안한다. 이 발언만으로는 AI의 세계 재현이나 상호작용 능력, 개발·공개 조건이나 행동·동기에 대한 개입을 판단할 수 없다. 개인에게 책임을 묻는 이사회의 역할과 AI 거버넌스에 정당한 민주적 절차가 필요하다는 아모데이의 주장을 비교한 설명은 정확하다."
+    }
+  },
+  "placementDigest": "724cd416015703d4689294d36e0a31712b786b3424f80f8050d9bddfe472ed0e"
+}
