@@ -16,7 +16,7 @@
     "video": "https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s",
     "seconds": 946,
     "status": "rechecking",
-    "reviewNote": "ITV의 당일 보도에서 머스크의 인용 문구와 2023년 11월 2일 대담을 확인했다. 영국 총리실 사진 기록은 대담 장소를 런던 랭커스터 하우스로 명시한다. 유튜브의 11월 3일은 업로드 날짜다. 11월 2일 머스크의 X 게시물은 수낙 계정의 영상으로 연결되지만, 연결된 영상을 재생할 수 없어 ‘대담 전체’라는 공유 라벨은 확인을 보류했다. 영상 시각에도 재확인할 차이가 있다. 한 전사는 인용구를 15:46에 연결하지만, 다른 전사는 인용구가 들어 있는 자막 구간을 15:38에, 그다음 문장의 자막 구간을 15:46에 표시한다. 수낙의 유튜브 원본 15:38~15:48을 재생해 인용구의 시작점을 확인하고, X 영상의 길이와 처음·끝을 유튜브 원본과 대조하면 두 항목을 판정할 수 있다.",
+    "reviewNote": "ITV 보도에서 머스크의 인용 문구를 확인했다. 대담은 런던 랭커스터 하우스에서 2023년 11월 2일에 열렸으며, 수낙의 유튜브 영상은 11월 3일에 게시됐다. 제공된 X 기록에 따르면 @elonmusk는 11월 2일 @RishiSunak의 영상에 링크했다. 연결된 영상을 열 수 없어 ‘대담 전체’라는 라벨은 확인을 보류했다. 제공된 발췌 시각은 15:46.48이지만, Lilys 전사는 인용문이 포함된 자막 구간을 15:38에, 다음 문장의 자막 구간을 15:46에 표시한다. 자막 구간의 시작과 실제 발화 시작은 다를 수 있으므로, 수낙의 유튜브 원본 15:38~15:48에서 발화 시작을 확인하고 X 영상의 재생 길이와 처음·끝을 원본과 대조해야 한다.",
     "reviewUrl": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed"
   },
   {
@@ -36,8 +36,8 @@
     "video": "https://www.youtube.com/watch?v=4DUbiCQpw_4&t=4094s",
     "seconds": 4094,
     "status": "rechecking",
-    "reviewNote": "원문이나 소셜 게시물을 발행 경로에서 직접 재확인할 수 없습니다.",
-    "reviewUrl": "https://news.mit.edu/2014/aeroastro-centennial-symposium-1025"
+    "reviewNote": "MIT의 행사 보도와 2014년 10월 24일자 Hacker News 게시물의 MIT 금요일 오후 웹캐스트 링크가 행사와 공유 날짜를 뒷받침한다. 제3자 전사에는 인용문이 연속해서 나오지만, MIT 공식 전사의 재현이라는 출처 표기가 없다. 해당 녹화의 음성이나 공식 자막을 확인할 수 없어 발언자, 정확한 문구, 영상 시점을 확정할 수 없다.",
+    "reviewUrl": "https://www.washingtonpost.com/news/innovations/wp/2014/10/24/elon-musk-with-artificial-intelligence-we-are-summoning-the-demon/"
   },
   {
     "id": "a-prediction-for-2025",
