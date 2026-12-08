@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-db355e9eaaa1",
+  "quoteDigest": "db9b3e62d77b8398e5f300dd741a62d44f2ca387b8aefa60c0fe7cf9e496752e",
+  "evidenceDigest": "b100281bcf198db019324d87754e15e0679afd6a5c3f1369358a5f6250a36df8",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-08T16:59:26.539616+00:00",
+  "familyId": "family-6f48b294f2532c66",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "일부 사용자에게 다른 사용자의 대화 제목이 보였다는 보고에는 AI가 세계를 얼마나 정확히 재현하는지, 행동 결과를 예측하거나 행동을 계획하는지에 관한 설명이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "공개하고 검증한 것은 라이브러리 버그 수정 사항이다. 모델의 개발·공개 조건을 조정하거나 AI의 행동을 감시·제지하는 조치는 언급하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "joy-buolamwini-d83ba58fb2eb",
+    "quoteDigest": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763",
+    "reason": "두 발언 모두 AI 서비스에서 이용자 데이터가 어떻게 다뤄지는지를 말한다. 알트먼은 다른 사용자의 대화 제목이 노출된 사건을 보고하고, 불람위니는 기업이 AI 학습에 개인 데이터를 무상으로 사용해서는 안 된다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/1638635717462200320",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1638635717462200320&token=1&lang=en",
+    "checkedAt": "2026-12-08T16:59:17.363281+00:00",
+    "sha256": "4a25ec80f29af93bbb89c71742d8897ff1b4b50fcc363cc2c3f9e0fcd1f38d52",
+    "reviewHash": "4a25ec80f29af93bbb89c71742d8897ff1b4b50fcc363cc2c3f9e0fcd1f38d52",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "9b5f2984fcee0de4c318028fe78b89c1e734bebd988c616f771941c1bd476e38",
+      "outputHash": "469492e75a93720142425a420b61f7b69649eb2b72437878766c48fa51e1d9ab",
+      "decision": "proposed",
+      "reason": "알트먼은 라이브러리 버그로 일부 사용자에게 다른 사용자의 대화 제목이 보였으며, 버그 수정 사항을 공개하고 검증했다고 밝혔다."
+    },
+    "review": {
+      "inputHash": "78a4085d97f45005ee81c21d5598b550a8f4bb27db8bd5f72f6325d425fdccb8",
+      "outputHash": "ca3861d0d0ff7711c8b9350ee93431d97b7a0fbecf34c153defce49b291189ab",
+      "decision": "approved",
+      "reason": "대화 제목 노출 보고에는 AI의 세계 재현이나 행동 결과 예측·계획에 관한 근거가 없다. 라이브러리 버그 수정에도 모델의 개발·공개 조건 조정이나 AI 행동에 대한 개입은 드러나지 않는다. 불람위니와의 비교는 이용자 데이터 노출 사고와 기업의 학습용 개인 데이터 무상 사용에 대한 반대를 정확히 구분한다."
+    }
+  },
+  "placementDigest": "e2ba7853a3d59acce41f99a5beb423bea98452606857e05408f9b866365c8070"
+}
