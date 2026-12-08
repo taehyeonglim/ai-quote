@@ -1149,5 +1149,20 @@
     "ko": "중국도 참여하는 진정한 전 세계적 일시 중단이 이루어지고 그 이행을 검증할 수 있다면, 그렇습니다. 우리는 그렇게 해야 합니다.",
     "context": "다리오 아모데이는 2026년 12월 7일 X 게시물에서 AI 개발 속도 조절에 관한 두 서한의 입장을 재차 밝혔다. 그는 앤트로픽이나 미국 AI 업계가 일방적으로 개발을 멈춰서는 안 된다고 봤다. 중국이 참여하고 이행을 검증할 수 있는 전 세계적 일시 중단이 성사될 가능성은 매우 낮고 장기간 유지할 가능성은 특히 낮지만, 그래도 시도해야 한다고 봤다. 그는 여러 조치를 통해 세계적으로 개발 속도를 늦추는 편이 더 현실적이라고 설명했다.",
     "topic": "AI 개발 일시 중단과 국제 공조"
+  },
+  {
+    "person": "sam-altman",
+    "en": "a small percentage of users were able to see the titles of other users’ conversation history.",
+    "date": "2023-03-22",
+    "dateKind": "posting",
+    "url": "https://x.com/sama/status/1638635717462200320",
+    "source": "샘 올트먼의 X 게시물 · 챗GPT 대화 제목 노출 사고",
+    "sharedUrl": "https://x.com/sama/status/1638635717462200320",
+    "sharedDate": "2023-03-22",
+    "sharedLabel": "X · @sama",
+    "id": "sam-altman-db355e9eaaa1",
+    "ko": "전체 사용자 중 소수는 다른 사용자의 대화 기록에 있는 제목을 볼 수 있었습니다.",
+    "context": "샘 올트먼은 2023년 3월 22일(UTC) X 게시물에서 3월 20일 발생한 챗GPT 장애를 설명했다. 그는 오픈소스 라이브러리의 버그가 원인이었으며, 게시 당시 수정 사항이 이미 배포됐고 검증도 막 마쳤다고 밝혔다.",
+    "topic": "챗GPT 대화 제목 노출"
   }
 ]

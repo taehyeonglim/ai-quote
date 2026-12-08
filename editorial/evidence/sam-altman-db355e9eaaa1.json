@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-08T15:32:25.455130+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "지정된 X 게시물은 샘 올트먼이 @sama 계정에 직접 작성한 원문이다. 제공된 X 배포본에서 인용 문장과 UTC 기준 게시일을 확인했다. 오픈AI의 공식 사고 보고서도 일부 사용자가 다른 사용자의 대화 제목을 볼 수 있었다고 확인한다.",
+      "inputHash": "30c2efe63f09f1c52df39ce11fb011c16f8ee4a6ff4fc8bbaa582d41950db07a",
+      "outputHash": "fd0ad442ff9e1c9373172257909fdd7aed7a35aa1fe1411865bde208cdedf53c"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 응답에서 샘 올트먼(@sama)이 해당 문장을 직접 게시했으며, 인용문은 원문과 정확히 일치한다. 출처와 공유 링크는 같은 게시물을 가리킨다. 2023년 3월 22일은 X에 기록된 UTC 기준 게시일이며, OpenAI가 보고한 사고 발생일은 3월 20일이다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "cf9b125205c078202ab91d440398fb6f4d0a6df561de276bb35076df04f9bc6b",
+      "outputHash": "ee548b4185c65b2bbaf51fe4cd2c757ebd21766aa1156d266fd598e15e3ac2ec"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c4f8fcc7b39c288b379430b33baf0cbea8b3c09fc5c89ec19d32c2086963ca66",
+      "outputHash": "eb356fcac2417be3b87e07b34343626ab2ce69e1c0d3a5ccbcd66fcd19460c83"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 타인의 대화 기록 제목을 볼 수 있었던 사용자가 소수였다는 원문의 의미를 정확히 전달합니다. 게시일인 2023년 3월 22일(UTC)과 버그 원인, 수정 사항 배포, 검증 직후라는 설명은 올트먼의 게시물에서 확인됩니다. 장애가 발생한 3월 20일은 오픈AI의 사고 보고서가 뒷받침합니다.",
+      "inputHash": "04dc7ea67617e4def7f6dd61961c0a4085643c7c5d8b008ed537c800eb73f159",
+      "outputHash": "aac0faa1a57f70b4111a4c37cf7d1dfe8c6789bc510e1f1a257ca15ab3966409"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/1638635717462200320",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1638635717462200320&token=1&lang=en",
+      "checkedAt": "2026-12-08T15:31:58.893258+00:00",
+      "status": "ok",
+      "sha256": "4a25ec80f29af93bbb89c71742d8897ff1b4b50fcc363cc2c3f9e0fcd1f38d52",
+      "excerpt": " we have just finished validating. a small percentage of users were able to see the titles of other users’ conversation history. we feel awful about this. X post b",
+      "locator": "샘 올트먼(@sama)의 X 게시물 본문 두 번째 문단 (https://x.com/sama/status/1638635717462200320)",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Sam Altman (@sama)",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2023-03-22T20:16:14.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://openai.com/index/march-20-chatgpt-outage/",
+      "fetchedUrl": "https://openai.com/index/march-20-chatgpt-outage/",
+      "checkedAt": "2026-12-08T15:31:58.893386+00:00",
+      "status": "ok",
+      "sha256": "55799d0aecb691655699fab2e2386840bed1e32886ad48c4f3266a2311e76878",
+      "excerpt": "March 20 ChatGPT outage: Here’s what happened 2024-03-13T07:00:00Z March 24, 2023 Product March 20 ChatGPT outage: Here’s what happened An update on our findings, the actions we’ve taken, and technical details of the bug",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "March 20 ChatGPT outage: Here’s what happened",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2024-03-13T07:00:00Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.theregister.com/software/2023/03/23/openai-ceo-feels-awful-about-chatgpt-leaking-conversations/333385",
+      "fetchedUrl": "https://www.theregister.com/software/2023/03/23/openai-ceo-feels-awful-about-chatgpt-leaking-conversations/333385",
+      "checkedAt": "2026-12-08T15:31:58.893479+00:00",
+      "status": "ok",
+      "sha256": "4a170afc5bf588a8bca0ffdefbf71548cf40dd9a1c447f1a4feb81f20b24a026",
+      "excerpt": "OpenAI CEO 'feels awful' about ChatGPT leaking conversations Jessica Lyons 2023-03-23T20:06:52.000Z AI + ML OpenAI CEO 'feels awful' after ChatGPT leaks conversations, payment info Delayed mea culpa isn't a good look for",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "OpenAI CEO 'feels awful' about ChatGPT leaking conversations",
+      "sourceAuthor": "Jessica Lyons",
+      "sourcePublishedAt": "2023-03-23T20:06:52.000Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-db355e9eaaa1",
+  "decision": "verified",
+  "reason": "번역은 타인의 대화 기록 제목을 볼 수 있었던 사용자가 소수였다는 원문의 의미를 정확히 전달합니다. 게시일인 2023년 3월 22일(UTC)과 버그 원인, 수정 사항 배포, 검증 직후라는 설명은 올트먼의 게시물에서 확인됩니다. 장애가 발생한 3월 20일은 오픈AI의 사고 보고서가 뒷받침합니다.",
+  "quoteDigest": "db9b3e62d77b8398e5f300dd741a62d44f2ca387b8aefa60c0fe7cf9e496752e"
+}
