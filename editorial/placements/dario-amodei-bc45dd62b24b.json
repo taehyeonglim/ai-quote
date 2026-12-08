@@ -1,0 +1,64 @@
+{
+  "quoteId": "dario-amodei-bc45dd62b24b",
+  "quoteDigest": "0403ac4ed242f59d85aa69e41ffb55cd9f5465e9346f7169c219951773c032b5",
+  "evidenceDigest": "5e9af53414718bc622f1a97441c72f9acf1cba6ffb49da173353fb4f2f2efb70",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-08T08:28:06.548368+00:00",
+  "familyId": "family-dbe70c1404066b4c",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI가 세계를 얼마나 충실하게 재현하는지, 환경에 작용하거나 행동의 결과를 예측할 수 있는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -1,
+      "rationale": "중국도 참여하고 준수 여부를 검증할 수 있는 세계적 합의가 있을 때 개발을 일시 중단하자고 한다. 앤트로픽이나 미국 AI 업계의 단독 중단에는 반대하며, 세계적인 개발 감속을 더 현실적인 방안으로 본다.",
+      "excerpt": "a truly global, verifiable pause that included China,",
+      "sourceUrl": "https://x.com/DarioAmodei/status/2129780817027379486",
+      "locator": "X full note 2129780817027379486"
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-f8bd4ac9b82f",
+    "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "reason": "두 발언 모두 AI 개발 속도를 조절하자는 제안이다. 이 발언은 중국의 참여와 검증을 조건으로 일시 중단을 지지하고, 비교 발언은 모델의 능력을 높이는 속도를 늦춰야 한다고 요구한다."
+  },
+  "source": {
+    "url": "https://x.com/DarioAmodei/status/2129780817027379486",
+    "fetchedUrl": "https://x.com/DarioAmodei/status/2129780817027379486",
+    "checkedAt": "2026-12-08T08:27:55.786164+00:00",
+    "sha256": "08d4ab3ca542ab39fc4296efe9b05d0631ebb3c943ccd05e1f1e94a5327fe000",
+    "reviewHash": "f40a8709f017cf4ae47061326e1312bb74303b1d45282bd08fd2ac59320ed0c2",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "X full note 2129780817027379486",
+        "excerptHash": "89c3e5c5c9803a5ee477949d385061e9b2f0792f5baf0351d101245f57c9eb51",
+        "offset": 13,
+        "speakerId": "dario-amodei",
+        "checkedAt": "2026-12-08T08:27:55.786164+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "ab5764238f0f53684715b62b78271b2f5d399444e7ed29fd3bfc56aed3ba4fb5",
+      "outputHash": "f0e537491f92fa1e04933d7bd91ed44fcf4c816b1b6d40ef141aa59aaeee425e",
+      "decision": "proposed",
+      "reason": "중국이 참여하고 준수 여부를 검증할 수 있을 때 개발을 일시 중단하자는 조건부 제안이다."
+    },
+    "review": {
+      "inputHash": "44801c997769cbc9ec15eb09a0ab3636fa31048d743b1242d69e9cd153f8cb17",
+      "outputHash": "dde8a4c6a31c629a081222f8fa70d64ad6acdec0121a56a3d6f6fd3cf4ba108e",
+      "decision": "approved",
+      "reason": "원문은 중국이 참여하고 준수 여부를 검증할 수 있는 세계적 개발 중단을 조건부로 지지한다. 세계를 얼마나 충실히 재현하는지나 환경에서 어떻게 행동하는지는 다루지 않는다. 다른 발언군의 비교 인용문은 모델의 능력을 높이는 속도를 늦추자고 하므로, 조건부 중단과 감속의 차이를 정확히 짚었다."
+    }
+  },
+  "placementDigest": "1dc83c584b02ac82f82a64f9194133cf4589b95b61caeec71ec19d4d2329e569"
+}
