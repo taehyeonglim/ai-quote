@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-12-08T07:21:04.542024+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "지정된 X 게시물은 다리오 아모데이(@DarioAmodei)가 직접 작성한 원문이다. 인용문은 중국이 참여하는 검증 가능한 전 세계적 AI 개발 중단을 지지한다는 조건부 입장을 담고 있다. X 본문은 제공된 신디케이션 기록에서 확인했으며, 게시물 ID에서 확인한 UTC 날짜도 기록과 일치한다.",
+      "inputHash": "7a3670319807723d5175cceeb8f0b32e130c1c142beb2d8145fc0fff639f0519",
+      "outputHash": "32bcea297a3f48d1fe0a3701673e6b3a05843a1168727a286ebf7fa218977dd3"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "다리오 아모데이의 X 원문에 인용문이 연속해서 그대로 나온다. 아모데이는 일방적 중단에 반대하면서 중국이 참여하는 검증 가능한 세계적 중단에는 찬성한다는 조건을 명시했다. 제시된 두 주소는 같은 게시물을 가리키며, 게시 시각은 2026년 12월 7일 03:31:30 UTC다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "23580672142ce35bb0496768f0a6b4b503e3420ba6686bace7a141938b4964df",
+      "outputHash": "84415801b74752015069a0a32cd8f600f61013aea718520a8ae4fd1f8d1d2600"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "b9e48adb3b09adb71b136767fa151efbdb6d386d6206499b251e8bb4344ac27d",
+      "outputHash": "09b327d5b57bd8d3218ff5a0dc7beb94e3573d8c1d881221935d29380fe407c2"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 중국의 참여, 실질적인 전 세계적 일시 중단, 이행 검증 가능성이라는 조건과 그 조건이 충족될 때 중단해야 한다는 권고를 정확히 옮겼습니다. 게시일과 발언자 표기는 출처와 일치합니다. 맥락에 담긴 두 서한의 입장 재확인, 일방적 중단 반대, 합의 성사와 장기 유지에 대한 낮은 전망, 그럼에도 시도해야 한다는 판단, 여러 조치를 통한 세계적 감속이 더 현실적이라는 설명은 모두 게시물 본문에 근거하며 직접 인용과 구분되어 있습니다.",
+      "inputHash": "00df32fb03eaedbf958c086847235ec6d62a21d759efa40520035a8b427c5157",
+      "outputHash": "958da3b1f7591c8b13d07013268575d50140418190fafc02d7a31e91ae8b62f5"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "b9e48adb3b09adb71b136767fa151efbdb6d386d6206499b251e8bb4344ac27d",
+      "outputHash": "09b327d5b57bd8d3218ff5a0dc7beb94e3573d8c1d881221935d29380fe407c2"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "인용문은 중국의 참여, 실질적인 전 세계적 일시 중단, 이행 검증 가능성이라는 조건과 그 조건이 충족될 때 중단해야 한다는 권고를 정확히 옮겼습니다. 게시일과 발언자 표기는 출처와 일치합니다. 맥락에 담긴 두 서한의 입장 재확인, 일방적 중단 반대, 합의 성사와 장기 유지에 대한 낮은 전망, 그럼에도 시도해야 한다는 판단, 여러 조치를 통한 세계적 감속이 더 현실적이라는 설명은 모두 게시물 본문에 근거하며 직접 인용과 구분되어 있습니다.",
+      "inputHash": "00df32fb03eaedbf958c086847235ec6d62a21d759efa40520035a8b427c5157",
+      "outputHash": "958da3b1f7591c8b13d07013268575d50140418190fafc02d7a31e91ae8b62f5"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/DarioAmodei/status/2129780817027379486",
+      "fetchedUrl": "https://x.com/DarioAmodei/status/2129780817027379486",
+      "checkedAt": "2026-12-08T07:20:14.099060+00:00",
+      "status": "ok",
+      "sha256": "4070bb36c59c95374c2a7c11e7d18802350f1c2e54744c35bb512fb32db3766f",
+      "excerpt": "should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then yes, we should do it. I think the chances of that happen",
+      "locator": "다리오 아모데이(@DarioAmodei)의 X 게시물 첫 문단 첫 문장. https://x.com/DarioAmodei/status/2129780817027379486",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Dario Amodei (@DarioAmodei)",
+      "sourceAuthor": "Dario Amodei (@DarioAmodei)",
+      "sourcePublishedAt": "2026-12-07T03:31:30.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://twitter.com/DarioAmodei/status/2129780817027379486",
+      "fetchedUrl": "https://x.com/DarioAmodei/status/2129780817027379486",
+      "checkedAt": "2026-12-08T07:20:14.099319+00:00",
+      "status": "ok",
+      "sha256": "0e546c267356d51c886012d8827fb895f3f975ba072d4d0cee1c8d52e4543e51",
+      "excerpt": "To reiterate my views across both pacing letters: Anthropic should not unilaterally pause, and the US AI industry should not unilaterally pause, but if there was a truly global, verifiable pause that included China, then",
+      "locator": "X full note 2129780817027379486",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Dario Amodei (@DarioAmodei)",
+      "sourceAuthor": "Dario Amodei (@DarioAmodei)",
+      "sourcePublishedAt": "2026-12-07T03:31:30.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://antistatic.exchange/?post=478",
+      "fetchedUrl": "https://antistatic.exchange/?post=478",
+      "checkedAt": "2026-12-08T07:20:14.099515+00:00",
+      "status": "ok",
+      "sha256": "aeff12154551886298dbcdf254fee81f0bbf2e71388bd4f59438fdd38adeedab",
+      "excerpt": "Antistatic — Technology Forecasting Exchange / Ask ⏎ Markets Feed Sort markets Date Activity Liquidity Public markets Sort: Date Activity Liquidity Antistatic — Technology Forecasting Exchange",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Antistatic — Technology Forecasting Exchange",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-bc45dd62b24b",
+  "decision": "verified",
+  "reason": "인용문은 중국의 참여, 실질적인 전 세계적 일시 중단, 이행 검증 가능성이라는 조건과 그 조건이 충족될 때 중단해야 한다는 권고를 정확히 옮겼습니다. 게시일과 발언자 표기는 출처와 일치합니다. 맥락에 담긴 두 서한의 입장 재확인, 일방적 중단 반대, 합의 성사와 장기 유지에 대한 낮은 전망, 그럼에도 시도해야 한다는 판단, 여러 조치를 통한 세계적 감속이 더 현실적이라는 설명은 모두 게시물 본문에 근거하며 직접 인용과 구분되어 있습니다.",
+  "quoteDigest": "0403ac4ed242f59d85aa69e41ffb55cd9f5465e9346f7169c219951773c032b5"
+}
