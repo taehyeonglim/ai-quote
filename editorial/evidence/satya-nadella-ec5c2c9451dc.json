@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-09T06:39:11.257141+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "사티아 나델라가 지정된 X 게시물에서 첨단 프런티어 모델에 정부 평가를 포함한 안전 규제를 도입하자고 직접 썼다. 인용문은 게시물의 두 번째 항목이며, 날짜는 UTC 기준 게시일이다. 같은 날 공개된 마이크로소프트 공식 블로그에서도 해당 정책 제안의 배경을 확인할 수 있다.",
+      "inputHash": "4819d44db8ff83841b678a555a49026f4c1ec4ed830b66fd3819ef950b21fb82",
+      "outputHash": "1bcc3dcee48f95db657563d16144b6042e7ab41308be4137011c76361f31becc"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "사티아 나델라의 공식 X 게시물 본문에 인용문이 다섯 가지 제안 중 두 번째 항목으로 그대로 실려 있다. 공유 URL은 같은 게시물로 연결되며, 게시 시각은 2026년 12월 8일 14:29:53 UTC로 확인된다. 브래드 스미스의 별도 마이크로소프트 블로그 글에도 같은 문구가 실려 있다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "9368d777ce81bac8d9615075b474ad5913f44d28ba0f14cc6fbfcd6a7e69ebbb",
+      "outputHash": "41d7f55e6c85db5ce78daa41692b2354a33baf9a3831bdb3b66dca90b0ff4e95"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "2533137e520134fe620cecdf416f9e28566ccdd89298c61002a32042059892a9",
+      "outputHash": "acbb8680820146d0f2358d7a8f0eb0c8551a73d484362e71f56824a0ab8c6480"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 고도화된 프런티어 모델을 대상으로 정부 평가를 포함한 안전 규제를 도입하라는 원문의 촉구를 정확히 전달합니다. 문맥에 적힌 게시일과 다섯 가지 조치 중 두 번째라는 설명은 X 게시물과 일치합니다. 브래드 스미스가 같은 날 마이크로소프트 공식 블로그에서 미국 의회에 2027년 상반기 중 초당적으로 포괄적인 AI 안전 법안을 통과시킬 것을 촉구한다는 목표를 밝혔다는 설명도 원문에 근거합니다.",
+      "inputHash": "8549db9fb49840d6919bca2cc97761e0a63ff21a19df07bc02c8d0b3a2500683",
+      "outputHash": "7ec0a3cec8f2cd743f9e81ba9e0c34190311c07b44dc1480d4a4f257e739e0f9"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/satyanadella/status/2130308889682063790",
+      "fetchedUrl": "https://x.com/satyanadella/status/2130308889682063790",
+      "checkedAt": "2026-12-09T06:38:41.987164+00:00",
+      "status": "ok",
+      "sha256": "378c5b7e80c2257bafa136c14a1b2968fb78294a9ae307ee9ffb69a50048ab3f",
+      "excerpt": "e most dangerous AI capabilities • Adopt safety regulation, including government evaluations, for advanced frontier models • Mobilize the broader tech ecosys",
+      "locator": "사티아 나델라(@satyanadella)의 2026년 12월 8일 X 게시물 본문, 다섯 가지 제안 중 두 번째 항목. https://x.com/satyanadella/status/2130308889682063790",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Satya Nadella (@satyanadella)",
+      "sourceAuthor": "Satya Nadella (@satyanadella)",
+      "sourcePublishedAt": "2026-12-08T14:29:53.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://twitter.com/satyanadella/status/2130308889682063790",
+      "fetchedUrl": "https://x.com/satyanadella/status/2130308889682063790",
+      "checkedAt": "2026-12-09T06:38:41.987298+00:00",
+      "status": "ok",
+      "sha256": "81cdabb0e7ce048317b962709320ebf341dcdeda0174d88b8fcc5c9e95ec94ed",
+      "excerpt": "AI safety can’t wait. That’s why today we’re calling for action on five fronts to help address it: • Place legal limits on the development and use of the most dangerous AI capabilities • Adopt safety regulation, includin",
+      "locator": "X full note 2130308889682063790",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Satya Nadella (@satyanadella)",
+      "sourceAuthor": "Satya Nadella (@satyanadella)",
+      "sourcePublishedAt": "2026-12-08T14:29:53.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "fetchedUrl": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "checkedAt": "2026-12-09T06:38:41.987380+00:00",
+      "status": "ok",
+      "sha256": "b951239424b68e5b09eeb7f4af5a367206d06002ab26c20b77533a54aa34d05d",
+      "excerpt": "AI safety can't wait—We need bold action now to protect the public - The Official Microsoft Blog Brad Smith 2026-12-08 AI safety can’t wait —We need bold action now to protect the public Dec 8, 2026 | Brad Smith - Presid",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "AI safety can't wait—We need bold action now to protect the public - The Official Microsoft Blog",
+      "sourceAuthor": "Brad Smith",
+      "sourcePublishedAt": "2026-12-08",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "satya-nadella-ec5c2c9451dc",
+  "decision": "verified",
+  "reason": "번역은 고도화된 프런티어 모델을 대상으로 정부 평가를 포함한 안전 규제를 도입하라는 원문의 촉구를 정확히 전달합니다. 문맥에 적힌 게시일과 다섯 가지 조치 중 두 번째라는 설명은 X 게시물과 일치합니다. 브래드 스미스가 같은 날 마이크로소프트 공식 블로그에서 미국 의회에 2027년 상반기 중 초당적으로 포괄적인 AI 안전 법안을 통과시킬 것을 촉구한다는 목표를 밝혔다는 설명도 원문에 근거합니다.",
+  "quoteDigest": "53a07df18b28853f921016c5f32b0229dd3fd3e0f2fb7835588b1bc97a5317ab"
+}
