@@ -1,0 +1,64 @@
+{
+  "quoteId": "satya-nadella-ec5c2c9451dc",
+  "quoteDigest": "53a07df18b28853f921016c5f32b0229dd3fd3e0f2fb7835588b1bc97a5317ab",
+  "evidenceDigest": "2348fc9d6be09931a7c75c9797ba2f9e8ff32496d3aca1eafabf3a27976e1dd5",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-09T07:30:15.029720+00:00",
+  "familyId": "family-e0f81fa31ab9ae44",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "나델라는 첨단 AI 모델에 대한 정부 평가를 제안했다. 평가에서 세계 재현의 정확성이나 행동 결과를 예측하는 능력을 살펴야 한다는 기준은 제시하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -1,
+      "rationale": "나델라는 첨단 AI 모델을 정부가 평가하도록 하고, 같은 안전 대책의 별도 항목에서 가장 위험한 AI 능력의 개발과 사용에 법적 한도를 두자고 했다. 평가 결과를 개발이나 공개 결정에 어떻게 반영할지는 밝히지 않았다.",
+      "excerpt": "Place legal limits on the development and use of the most dangerous AI capabilities • Adopt safety regulation, including government evaluations, for advanced frontier models",
+      "sourceUrl": "https://x.com/satyanadella/status/2130308889682063790",
+      "locator": "X full note 2130308889682063790 · 같은 저자의 인접 본문"
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-bc45dd62b24b",
+    "quoteDigest": "0403ac4ed242f59d85aa69e41ffb55cd9f5465e9346f7169c219951773c032b5",
+    "reason": "두 사람 모두 첨단 AI 개발을 제도적으로 관리하는 방안을 제안한다. 나델라는 정부 평가를 포함한 안전 규제를 요구했고, 아모데이는 중국이 참여하고 이행을 검증할 수 있는 세계적 합의가 성립하면 개발을 일시 중단하자고 했다."
+  },
+  "source": {
+    "url": "https://x.com/satyanadella/status/2130308889682063790",
+    "fetchedUrl": "https://x.com/satyanadella/status/2130308889682063790",
+    "checkedAt": "2026-12-09T07:30:02.808040+00:00",
+    "sha256": "931fcc6bca6ea776b54e6addf68fdcf3ae46a51a8f65e15a3e2444bc7f1ddbfb",
+    "reviewHash": "9373470ea2e08d2b2fee7fe32ce88ba301633f58f60946df687f6b7db84f64f4",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "context",
+        "locator": "X full note 2130308889682063790 · 같은 저자의 인접 본문",
+        "excerptHash": "b1e23e88221075ac5efc584e96eb249ecd4583dcafd508a037e27166141a8f9a",
+        "offset": 101,
+        "speakerId": "satya-nadella",
+        "checkedAt": "2026-12-09T07:30:02.808040+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e0d5e8b4a62cf4eece54e2358724ebd6c54f3a486a96ee846aa207e9c5086fa6",
+      "outputHash": "bda4b16df5df3a626155fe5f04d7425db443e1a5097895e68a08fde9a9368884",
+      "decision": "proposed",
+      "reason": "같은 안전 대책에 담긴 법적 한도 제안은 위험한 AI 능력의 개발을 제한하려는 방향을 보여 준다. 인용된 정부 평가 제안은 평가 결과가 실제 개발 결정에 어떻게 이어지는지까지 정하지 않는다."
+    },
+    "review": {
+      "inputHash": "20232a28ede26db305e1e7dfc9cd58161e7e2dd6c459e3ac0a8c6c0669d3566a",
+      "outputHash": "35ed0cdb2764f23365361c4ac3de3608c92051dd4aecc6a465798692103715d9",
+      "decision": "approved",
+      "reason": "정부 평가 제안에는 세계를 얼마나 정확히 재현하는지나 행동의 결과를 얼마나 잘 예측하는지에 관한 기준이 없다. 인용문은 같은 안전 대책에 담긴 위험한 AI 능력의 개발에 법적 한도를 두자는 제안까지 뒷받침한다. 평가 결과를 개발이나 공개 결정에 어떻게 반영할지는 밝히지 않아 제한적으로 해당한다. 중국이 참여하고 이행을 검증할 수 있을 때 개발을 일시 중단하자는 아모데이와의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "37fe776f482ebd5ce5d960e736fe33eb70025160016272573a3ecb9aefa9a3e1"
+}
