@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-08T15:29:02.911107+00:00",
+  "checkedAt": "2026-12-10T15:57:32.999434+00:00",
   "stages": {
     "research": {
       "decision": "access_limited",
-      "reason": "ITV는 해당 문구를 머스크의 직접 발언으로 인용했고, AP는 대담 장소가 런던 랭커스터 하우스였다고 보도했다. 대담일은 2023-11-02이며, 수낙의 유튜브 게시일은 2023-11-03이다. 제공된 X 기록에서 @elonmusk가 2023-11-02에 @RishiSunak의 영상을 공유한 사실을 확인했다. 공개 법원 제출 자료에 실린 해당 게시물의 화면에는 재생 길이가 51분 16초로 표시된다. 다만 X 영상을 직접 재생할 수 없어 유튜브 원본과 시작·끝이 일치하는지는 확인하지 못했다. 제공된 전사 기록에서 인용문을 포함한 자막은 15:38에 시작하고 다음 문장의 자막은 15:46에 시작해, 등록된 946초가 인용문의 실제 발화 시작과 어긋날 가능성이 있다. 기존 필드는 유지했다. 유튜브 원본의 15:38~15:48을 청취해 발화 시작점을 확인하고, X 영상의 첫 장면과 마지막 장면을 원본과 대조하면 남은 항목을 검증할 수 있다.",
-      "inputHash": "82b9a09cfa33425e901b10a8403f526257bdfc4e2419e5a380c8cfa1c6efd10e",
-      "outputHash": "585869361ef3a5fb51c65fc9d65ea0e9b84f8350fa47ee7cfbfb70bf154a1f07"
+      "reason": "영국 총리실 현장 사진과 ITV 보도는 2023년 11월 2일 런던 대담을 확인하며, ITV 본문은 머스크의 발언을 기록과 같은 문구로 인용한다. 제공된 X 게시물 기록에 따르면 머스크는 같은 날 수낙이 올린 대담 전체 영상을 공유했다. 수낙의 유튜브 영상은 11월 3일에 게시됐다. 제3자 전사본은 발췌 시작을 946.48초로 표시하지만, 수낙의 유튜브 원본 음성과 자막에 접근할 수 없어 946초 지점은 독립적으로 확인하지 못했다. 원본의 15분 46초 전후를 재생해 발췌 시작과 ‘where’를 확인할 필요가 있다.",
+      "inputHash": "351b4898d3fd8329f867e759be77aaa8d9d0f74a365c26428c6b5503e9eb6f46",
+      "outputHash": "7ac027299771fb45da75813411def5a8d4b4158b18884d6737507231784466ff"
     },
     "verify": {
-      "decision": "access_limited",
-      "reason": "AP 현장 사진 설명은 대담이 2023년 11월 2일 런던에서 열렸음을 확인한다. 머스크의 X 게시물은 같은 날 수낙과의 AI 대담을 소개하며 수낙이 올린 영상으로 연결된다. 제3자 전사본에는 머스크가 AI가 모든 일을 할 수 있게 되는 미래를 전망하며 해당 문구를 말한 것으로 기록돼 있다. 수낙의 유튜브 원본에서 확인할 수 있었던 자료는 게시 메타데이터에 한정돼 발화자, 정확한 영문 문구, 15분 46초 지점을 1차 자료로 검증하지 못했다.",
+      "decision": "hold",
+      "reason": "영국 총리실의 사진 기록은 2023년 11월 2일 런던에서 열린 대담을 확인한다. 머스크의 X 게시물은 같은 날(UTC) 수낙 계정의 해당 대담 영상을 공유했다. 제3자 전사본은 인용문을 머스크의 발언으로 기록하며, AI가 모든 일을 할 수 있게 되는 미래를 전망하면서 그 시점은 특정하기 어렵다고 말한 맥락을 담고 있다. 공식 영상 자료에는 제목과 게시 정보만 있어 실제 발화자, 정확한 영어 문구, 15분 46초 지점의 발화를 1차 자료에서 확인할 수 없다.",
       "checks": {
         "speaker": "unknown",
         "wording": "unknown",
@@ -17,19 +17,19 @@
         "sharing": "pass",
         "timestamp": "unknown"
       },
-      "inputHash": "7e2d3ffc88a264c4d9dc525281d89d458e94fa35cc3c035218023d8ba61db28c",
-      "outputHash": "024625a1c5aec46571394af3cda18f08cfa1e337b648779047cfb7d3a228ead1"
+      "inputHash": "0bb4208bdbec3348e33b5c9b74e1660b1adb40b23ac306cc6d36332dc5fdab02",
+      "outputHash": "3c9407588869811b86ae2fe440ce99b6b2be4d440da1804251aa91af4d26dddc"
     }
   },
   "sources": [
     {
       "url": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
       "fetchedUrl": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
-      "checkedAt": "2026-12-08T15:28:39.319896+00:00",
+      "checkedAt": "2026-12-10T15:57:09.808922+00:00",
       "status": "ok",
-      "sha256": "3afd10158dad055cda3c1a20a3e6d432ac6f2d8a436e54880c431d9b47b6d3ec",
+      "sha256": "3c0db7ec407ce154ad08befb5785c304b760a8ef3244c9c1d7d624204c2bc4b3",
       "excerpt": "ctly what that moment is, but. But there will come a point where no job is needed. You can have a job if you want to ",
-      "locator": "제3자 전사본의 15분 40.76초부터 시작하는 머스크 발언 구간에 인용문이 있으며, 전사본상 인용 시작점은 15분 46.48초다. 수낙의 유튜브 원본에서 이 지점의 발화는 미확인 상태다. https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s",
+      "locator": "대담일은 영국 총리실 Flickr 사진 설명에서 확인된다. 공유 대상과 게시일은 머스크의 X 게시물에서 확인된다. 인용문은 제3자 전사본의 940.76초부터 시작하는 머스크 발언 구간에 있으며, 전사본은 인용문 시작점을 946.48초로 표시한다.",
       "intermediary": true,
       "via": "HTML",
       "sourceTitle": "In Conversation with Rishi Sunak – Full transcript",
@@ -40,9 +40,9 @@
     {
       "url": "https://x.com/elonmusk/status/1720188083780370481",
       "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1720188083780370481&token=1&lang=en",
-      "checkedAt": "2026-12-08T15:28:39.320182+00:00",
+      "checkedAt": "2026-12-10T15:57:09.809078+00:00",
       "status": "ok",
-      "sha256": "d99acc3fd4960e67904e01f02543160d35d038e155f7ef7013472bad4cd113c1",
+      "sha256": "6c6ea3f690d7f751e2624e1aa1a9ffa61d6c7c0b802cfdd3b1bf5d414a358b25",
       "excerpt": "X post by Elon Musk (@elonmusk) Elon Musk (@elonmusk) 2023-11-02T21:16:13.000Z AI discussion with @RishiSunak https://t.co/f5FHGQzE4r [This post includes attached video.] X post by Elon Musk (@elonmusk)",
       "locator": "X status 1720188083780370481",
       "intermediary": false,
@@ -55,9 +55,9 @@
     {
       "url": "https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s",
       "fetchedUrl": "https://www.youtube.com/watch?v=R2meHtrO1n8",
-      "checkedAt": "2026-12-08T15:28:39.320294+00:00",
+      "checkedAt": "2026-12-10T15:57:09.809165+00:00",
       "status": "ok",
-      "sha256": "cbcb73af6fa537f665f7ffbdccc823d45432f43e93d57cc1c055b749e68f6528",
+      "sha256": "d520fee63da33ec37b47cae8faad784b284e0467e1ae724c0d94ca306a7b4aed",
       "excerpt": "Rishi Sunak & Elon Musk: Talk AI, Tech & the Future Rishi Sunak Video published: 2023-11-03T03:25:36-07:00 Rishi Sunak & Elon Musk: Talk AI, Tech & the Future",
       "locator": "YouTube video metadata; no transcript or timestamp verification",
       "intermediary": false,
@@ -68,9 +68,24 @@
       "accessDetail": ""
     },
     {
+      "url": "https://www.flickr.com/photos/number10gov/53305867439",
+      "fetchedUrl": "https://www.flickr.com/photos/number10gov/53305867439",
+      "checkedAt": "2026-12-10T15:57:09.809298+00:00",
+      "status": "ok",
+      "sha256": "ecc0c8487860405d54cf45135584b661aa95750b130ceeb8dc76bf3ad97d8975",
+      "excerpt": "The Prime Minister talks to Elon Musk Explore What’s New Recent Photos Trending Events The Commons Flickr Galleries World Map Camera Finder Flickr Blog Log In Sign Up Log In Explore What’s New Recent Photos Trending Even",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "The Prime Minister talks to Elon Musk",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    },
+    {
       "url": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed",
       "fetchedUrl": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed",
-      "checkedAt": "2026-12-08T15:28:39.320395+00:00",
+      "checkedAt": "2026-12-10T15:57:10.286834+00:00",
       "status": "unavailable",
       "sha256": "",
       "excerpt": "",
@@ -83,38 +98,23 @@
       "accessDetail": "HTML: The read operation timed out"
     },
     {
-      "url": "https://apnews.com/article/9e01b9d35ec1541755a273c07dfa4c71",
-      "fetchedUrl": "https://apnews.com/article/artificial-intelligence-risks-uk-summit-kamala-harris-9e01b9d35ec1541755a273c07dfa4c71",
-      "checkedAt": "2026-12-08T15:28:39.913642+00:00",
+      "url": "https://www.youtube.com/watch?v=AjdVlmBjRCA",
+      "fetchedUrl": "https://www.youtube.com/watch?v=AjdVlmBjRCA",
+      "checkedAt": "2026-12-10T15:57:10.422894+00:00",
       "status": "ok",
-      "sha256": "3ad3be0e441b94321f29bda84cc5949bb7d1a944f923d8a050cff6c52afb1103",
-      "excerpt": "Sunak says agreements at UK summit tip the balance in favor of humanity in fight against AI threats https://apnews.com/author/jill-lawless 2023-11-02T09:26:20 Sunak says agreements at UK summit tip the balance in favor o",
-      "locator": "article text",
+      "sha256": "7c0affdb7216e3d40bb190e8b40d4e74dee4547e60fcaa6ac0bfe4513f93881d",
+      "excerpt": "Elon Musk & Rishi Sunak Interview IN FULL 10 Downing Street Video published: 2023-11-03T04:16:48-07:00 Elon Musk & Rishi Sunak Interview IN FULL",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
       "intermediary": false,
-      "via": "HTML",
-      "sourceTitle": "Sunak says agreements at UK summit tip the balance in favor of humanity in fight against AI threats",
-      "sourceAuthor": "https://apnews.com/author/jill-lawless",
-      "sourcePublishedAt": "2023-11-02T09:26:20",
+      "via": "YouTube watch metadata",
+      "sourceTitle": "Elon Musk & Rishi Sunak Interview IN FULL",
+      "sourceAuthor": "10 Downing Street",
+      "sourcePublishedAt": "2023-11-03T04:16:48-07:00",
       "accessDetail": ""
-    },
-    {
-      "url": "https://www.rcfp.org/wp-content/uploads/2025/06/2025-06-13-Jigsaw-v.-SEC-Gunita-Singh-declaration.pdf#page=39",
-      "fetchedUrl": "https://www.rcfp.org/wp-content/uploads/2025/06/2025-06-13-Jigsaw-v.-SEC-Gunita-Singh-declaration.pdf#page=39",
-      "checkedAt": "2026-12-08T15:28:40.352743+00:00",
-      "status": "unavailable",
-      "sha256": "",
-      "excerpt": "",
-      "locator": "HTML: Unsupported content type: application/pdf",
-      "intermediary": false,
-      "via": "HTML",
-      "sourceTitle": "",
-      "sourceAuthor": "",
-      "sourcePublishedAt": "",
-      "accessDetail": "HTML: Unsupported content type: application/pdf"
     }
   ],
   "quoteId": "a-future-without-jobs",
   "decision": "rechecking",
-  "reason": "AP 현장 사진 설명은 대담이 2023년 11월 2일 런던에서 열렸음을 확인한다. 머스크의 X 게시물은 같은 날 수낙과의 AI 대담을 소개하며 수낙이 올린 영상으로 연결된다. 제3자 전사본에는 머스크가 AI가 모든 일을 할 수 있게 되는 미래를 전망하며 해당 문구를 말한 것으로 기록돼 있다. 수낙의 유튜브 원본에서 확인할 수 있었던 자료는 게시 메타데이터에 한정돼 발화자, 정확한 영문 문구, 15분 46초 지점을 1차 자료로 검증하지 못했다.",
-  "quoteDigest": "4553f78c0afc21c9cf31748e63b7b529a2e86a47a6d3e372f582377119e697e9"
+  "reason": "영국 총리실 현장 사진과 ITV 보도는 2023년 11월 2일 런던 대담을 확인하며, ITV 본문은 머스크의 발언을 기록과 같은 문구로 인용한다. 제공된 X 게시물 기록에 따르면 머스크는 같은 날 수낙이 올린 대담 전체 영상을 공유했다. 수낙의 유튜브 영상은 11월 3일에 게시됐다. 제3자 전사본은 발췌 시작을 946.48초로 표시하지만, 수낙의 유튜브 원본 음성과 자막에 접근할 수 없어 946초 지점은 독립적으로 확인하지 못했다. 원본의 15분 46초 전후를 재생해 발췌 시작과 ‘where’를 확인할 필요가 있다.",
+  "quoteDigest": "0597509f3fcbb4daf8016f027d1ad34f4bbf99c3e87c1a537a8588be8eb9580f"
 }
