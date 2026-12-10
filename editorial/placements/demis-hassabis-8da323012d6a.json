@@ -1,0 +1,54 @@
+{
+  "quoteId": "demis-hassabis-8da323012d6a",
+  "quoteDigest": "168cc3653d49a68a1f8030cb251816335081ba62d0b2603832cf30aa69d39899",
+  "evidenceDigest": "711e9997301f7129445b57338e13f7fd24d8cc77f369cecc6cf5af51f45a573f",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-10T17:03:24.153264+00:00",
+  "familyId": "family-2e6435bed09a735b",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI 결과물이 현실을 얼마나 충실하게 재현하는지, 또는 AI가 환경에 작용하거나 행동의 결과를 예측할 수 있는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "재귀적 자기 개선을 포함한 AI 기술에 인간의 감독과 통제가 필요하다고 말한다. 개발이나 공개에 어떤 조건을 둘지, AI의 어떤 행동을 어떻게 감시하거나 제지할지는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-76e54a7e79f3",
+    "quoteDigest": "7478fd2216ad1fbe9160d1845ac045e9f0359209b9002409cbf6d1d1c1a05c85",
+    "reason": "두 발언 모두 AI를 감독하는 문제를 다룬다. 이 발언은 재귀적 자기 개선까지 인간이 감독해야 한다는 원칙을 밝히고, 비교 발언은 별도의 감독 AI가 다른 에이전트들이 안전 범위 안에서 움직이는지 살피는 방안을 제안한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2130305683853906053",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2130305683853906053&token=1&lang=en",
+    "checkedAt": "2026-12-10T17:03:14.521342+00:00",
+    "sha256": "a2c07f71fd13ccfeab11eea2c2943caff8fb392e3763242c37524e722f23d20a",
+    "reviewHash": "a2c07f71fd13ccfeab11eea2c2943caff8fb392e3763242c37524e722f23d20a",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "18471102f5c6f0cf4d944b78c8ab51caf6b5a4958c3f5200daf2bd2a88b8f0ac",
+      "outputHash": "e44d5f72a09aed2432e8435b1d0ab5ef9a57e7a827e827b3092aa18b598b7ef1",
+      "decision": "proposed",
+      "reason": "발언의 핵심은 재귀적 자기 개선에도 인간의 감독과 통제가 필요하다는 것이다. 구체적인 개입 방식이나 세계를 재현하고 그 안에서 행동하는 AI의 능력에 관한 설명은 없다."
+    },
+    "review": {
+      "inputHash": "3b3f6a1c6bef6b8596a4ed316e62822756e0b37e582104b95b9e145360b74898",
+      "outputHash": "c24f066368580ca404e49c4a4ff4dd2ecd5deb3c1016cc368cc5e33fd148c335",
+      "decision": "approved",
+      "reason": "현실을 얼마나 충실히 재현하는지나 환경에서 무엇을 할 수 있는지는 다루지 않는다. 재귀적 자기 개선에도 인간의 감독과 통제가 필요하다고 말하지만, 개발·공개 조건이나 구체적인 감시·제지 방법은 제시하지 않는다. 별도의 감독 AI를 두자는 발언과 비교해 이 차이를 정확히 짚었다."
+    }
+  },
+  "placementDigest": "26e4ae01a1e7d2f6da0692755bcbb58b455662859d8b070d8991f2d674df0037"
+}
