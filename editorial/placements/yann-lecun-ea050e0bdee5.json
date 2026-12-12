@@ -1,0 +1,64 @@
+{
+  "quoteId": "yann-lecun-ea050e0bdee5",
+  "quoteDigest": "f621c310c3977de909ae7e3513ab171c3fc2a8e7f294a628bf7964542c6db844",
+  "evidenceDigest": "856d010b37b4fe85d6a39cf8f97160aa463670de1c77ef94ca44164ce54905bd",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-12T17:38:44.046334+00:00",
+  "familyId": "family-d735eb3705b58179",
+  "axes": {
+    "axis1": {
+      "score": 1,
+      "rationale": "현실 세계에서 AI가 세계 모델을 활용해 행동을 계획해야 한다고 주장한다. 어떤 행동의 결과를 어떻게 예측해 계획을 세우는지까지는 설명하지 않는다.",
+      "excerpt": "we have to use world models and planning.",
+      "sourceUrl": "https://x.com/ylecun/status/2130631437644693931",
+      "locator": "X full note 2130631437644693931"
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "세계 모델과 계획을 활용하자는 제안에는 개발·공개 조건을 조정하거나 AI의 행동과 동기를 통제하는 방안이 담겨 있지 않다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-52b4e5608290",
+    "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+    "reason": "두 발언 모두 세계 모델과 행동 계획을 연결한다. 이 발언은 현실 세계에서 둘을 함께 써야 한다고 강조하고, 비교 발언은 세계 모델로 목표 달성에 필요한 행동 순서를 짤 수 있다고 구체화한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2130631437644693931",
+    "fetchedUrl": "https://x.com/ylecun/status/2130631437644693931",
+    "checkedAt": "2026-12-12T17:38:34.663583+00:00",
+    "sha256": "66821f295f0e5d3cd83f45e13b34541ffe0cc44cb595b613187cf8ccd727811d",
+    "reviewHash": "8cf53c4f71943f734c2cf763f9b6be768252cf218a494b10ccb3b374936778e2",
+    "anchors": [
+      {
+        "axis": "axis1",
+        "kind": "quote",
+        "locator": "X full note 2130631437644693931",
+        "excerptHash": "0acdd384afe6c04bdbd0c0a31504618172a825f3fd0ed0555550151531635bce",
+        "offset": 34,
+        "speakerId": "yann-lecun",
+        "checkedAt": "2026-12-12T17:38:34.663583+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "7cef751a8e824ec1339f2d285c8373e8c4577003c7baff6d4198c41d627e383d",
+      "outputHash": "e87e1c2e27de3afd3d77ac57546f23a586c94072d47de4da261671e36563b5e4",
+      "decision": "proposed",
+      "reason": "현실 세계에서 AI가 행동을 계획하는 데 필요한 설계 방향을 제시한다. 모델이 실제로 보여 준 성과나 AI 통제 방안은 다루지 않는다."
+    },
+    "review": {
+      "inputHash": "e5262d7366991825451a73b549c1ac3df8d4ab7c398828a349bb7170e916de43",
+      "outputHash": "2e7a1ec5cf4d07704643459a4a2acd51dfc1b4825e532f6beb8d59fbaa9960b3",
+      "decision": "approved",
+      "reason": "현실 세계에서 세계 모델과 계획을 함께 활용해야 한다고 명시해 상호작용 쪽에 일부 근거가 있다. 행동의 결과를 예측하는 과정이나 AI 통제 방안은 제시하지 않는다. 비교 발언이 목표 달성을 위한 행동 순서까지 설명한다는 차이도 정확하다."
+    }
+  },
+  "placementDigest": "3bb7c7fd42ae173f2ed2b1d2651e06db242c0de651d0f01490f5bbc5426c9936"
+}
