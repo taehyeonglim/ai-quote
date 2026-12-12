@@ -1194,5 +1194,20 @@
     "ko": "우리는 RSI를 포함한 이 기술을 인간이 감독하고 통제할 필요가 있습니다.",
     "context": "데미스 허사비스는 2026년 12월 8일 X 게시물에서 AI 원칙을 제시한 영국 국왕에게 감사를 표했다. 그는 AI가 열어 주는 기회와 재귀적 자기 개선(RSI)을 포함한 AI 기술에 인간의 감독과 통제가 필요한 이유를 이야기할 기회에도 감사를 전했다.",
     "topic": "AI 규제와 감독"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "For the real world, I argued that we have to use world models and planning.",
+    "date": "2026-12-09",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2130631437644693931",
+    "source": "얀 르쿤 X 게시물 · 2016년 강연 회고",
+    "sharedUrl": "https://x.com/ylecun/status/2130631437644693931",
+    "sharedDate": "2026-12-09",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-ea050e0bdee5",
+    "ko": "저는 현실 세계에서는 세계 모델과 계획 수립을 활용해야 한다고 주장했습니다.",
+    "context": "얀 르쿤은 2026년 12월 9일 X에서 2016년 강연을 회고하며, 당시 로봇을 훈련하기에 강화학습은 표본 효율이 지나치게 낮아 학습의 대부분을 자기지도학습으로 해야 한다고 주장했다고 설명했다.",
+    "topic": "세계 모델"
   }
 ]

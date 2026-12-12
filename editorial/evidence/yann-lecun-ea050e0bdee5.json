@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-12T16:29:57.735495+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "지정된 X 게시물에서 얀 르쿤이 직접 작성한 문장을 확인했다. 2016년 강연을 회고한 글이므로 날짜는 강연일이 아닌 게시일을 적용했다. 발견 경로의 후속 게시물과도 구분했다.",
+      "inputHash": "ef5b8311a0aa3291a047e1f6e06470c72ca786665cc73c9549b8501afd227beb",
+      "outputHash": "0da763c53f66a6a58679a163cf53d9a053378a0ef22da0e4415dd0d356c2af95"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "얀 르쿤 본인의 X 게시물에서 인용문이 연속된 원문과 정확히 일치한다. 2016년 강연을 회고한 글이며, 게시일은 공식 게시물의 메타데이터에서 2026년 12월 9일로 확인된다. 공유 링크도 같은 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "102840ea541ae3cde43bfbc4e2780167a07728580b4c17655741552a519db2d9",
+      "outputHash": "2a924e98cde9e6e62b268f81562120fc8e71ad9b6fb7e61a605a137b5e38df84"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "095bf56dd06c4d7f5cc8597d33d534027ba75b078dea699f83f8b803b1a015ff",
+      "outputHash": "567304282467ad1503a026ee3f4866d6a074dd3aa21ca0f65991629e522961fd"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 과거 시제와 필요성을 정확히 옮겼습니다. 게시일과 2016년 강연 시점이 구분되며, 강화학습의 낮은 표본 효율과 자기지도학습의 필요성에 관한 설명도 원문에 근거합니다.",
+      "inputHash": "dfb8efc6951831588a377ae528bd2aef0bf104bfb5e7f3e7991de7a7546b6079",
+      "outputHash": "8cd7799e42221288736b2d470ac8c68aca8330051a176358d6c721072dde673e"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/2130631437644693931",
+      "fetchedUrl": "https://x.com/ylecun/status/2130631437644693931",
+      "checkedAt": "2026-12-12T16:29:30.950857+00:00",
+      "status": "ok",
+      "sha256": "5f1abc91f5b08c24d8a2be0df9e80220a851d6bbfcde5e9f08367418caca4155",
+      "excerpt": "M pretraining is self-supervised). For the real world, I argued that we have to use world models and planning. The objective function (the \"rewar",
+      "locator": "얀 르쿤(@ylecun)의 X 게시물 본문 중 LLM 사전학습을 언급한 문단 바로 다음 문단의 첫 문장",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Yann LeCun (@ylecun)",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2026-12-09T11:51:34.000Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-ea050e0bdee5",
+  "decision": "verified",
+  "reason": "인용문은 원문의 과거 시제와 필요성을 정확히 옮겼습니다. 게시일과 2016년 강연 시점이 구분되며, 강화학습의 낮은 표본 효율과 자기지도학습의 필요성에 관한 설명도 원문에 근거합니다.",
+  "quoteDigest": "f621c310c3977de909ae7e3513ab171c3fc2a8e7f294a628bf7964542c6db844"
+}
