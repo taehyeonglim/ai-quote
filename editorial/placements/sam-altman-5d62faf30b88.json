@@ -1,0 +1,54 @@
+{
+  "quoteId": "sam-altman-5d62faf30b88",
+  "quoteDigest": "832102269edcd6ddd8d60cc3d7d32f7f7607ca6941ca99f748f49adce91f9109",
+  "evidenceDigest": "fa7c898f45aad8c850e03874677785176db6391d7c4c3b33fa73cca89d450cbc",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:20:03.682242+00:00",
+  "familyId": "family-28341b80d6d4262a",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "특이점이 임박했다고 전망하지만, AI가 현실을 얼마나 정확히 재현하거나 행동의 결과를 예측할 수 있는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "기술 발전의 시점에 관한 전망으로, 개발 속도나 공개 조건을 조정하거나 AI의 행동을 통제하는 방안을 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "a-prediction-for-2025",
+    "quoteDigest": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6",
+    "reason": "두 발언 모두 AI 발전의 전환점이 가깝다고 본다. 올트먼은 특이점이 임박했다고 말하고, 비교 발언은 내년에 AI가 어떤 개인보다도 똑똑해질 가능성이 크다고 시점과 능력 기준을 구체화한다."
+  },
+  "source": {
+    "url": "https://www.youtube.com/watch?v=oXqDllZfe5g&t=2139s",
+    "fetchedUrl": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+    "checkedAt": "2026-12-13T22:19:52.645727+00:00",
+    "sha256": "ebbc1cabc4a6f6433a2516a1162445e2e9434ac6f0005222067d04f1e9ce361d",
+    "reviewHash": "ebbc1cabc4a6f6433a2516a1162445e2e9434ac6f0005222067d04f1e9ce361d",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "4ecd99547edfbb71495b364999821543771edeaace94f725cd075666119103b1",
+      "outputHash": "d75cfc642467a5527ecce05ba64320f066e8a5ea44f7aa2ebb3343adce9888bb",
+      "decision": "proposed",
+      "reason": "특이점의 도래 시점에 관한 전망만으로는 세계를 재현하거나 세계와 상호작용하는 능력도, AI 통제 방안도 판단하기 어렵다."
+    },
+    "review": {
+      "inputHash": "45c7e11c86458ab5bcc3bbe91137c3a1b04c172da5d5c2a7606e8c1d5c6e1787",
+      "outputHash": "cfa0b2d764a90a0a4a63d027052fc2659331822016ed4001c28183c4a737a0cb",
+      "decision": "approved",
+      "reason": "특이점이 임박했다는 전망만으로는 현실 재현이나 행동 결과 예측 능력, 구체적인 통제 방안을 판단할 수 없다. 비교 발언이 시점과 지능 기준을 더 구체적으로 제시한다는 설명도 정확하다."
+    }
+  },
+  "placementDigest": "d68fd0a937e247aea1009c9dd7b30771af8cef7c58246690df6edde0c407b360"
+}

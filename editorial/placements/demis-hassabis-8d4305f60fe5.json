@@ -1,0 +1,54 @@
+{
+  "quoteId": "demis-hassabis-8d4305f60fe5",
+  "quoteDigest": "73c8b9eaeaa6ee7e88d184cb70cbc27be70fa76650efd69e7a0ff856b26ab81c",
+  "evidenceDigest": "509c0dbb3dd303bf6a7bdb7533558b96bceffe322c1f2309afaec00b1e5f185f",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:20:04.261522+00:00",
+  "familyId": "family-38706c4770601088",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "현장 스포츠와 행사를 예로 들어 사람끼리 교류하는 경험의 가치를 전망한다. AI가 세계를 묘사하거나 환경에 작용하는 능력은 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "사람 사이의 유대가 더 중요해질 것이라는 전망에서 AI 개발·공개 조건을 조정하거나 AI 행동을 감독하자는 제안은 나오지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-febbc85f123d",
+    "quoteDigest": "7246b15563377ca22a47d5499c47df56a38055c6d865e103da25b50b0de976be",
+    "reason": "두 발언 모두 기술이 삶에 깊이 들어올 때 중요해지는 인간적 가치를 다룬다. 하사비스는 사람 사이의 유대가 더 중요해질 것으로 보고, 올트먼은 사람이 AI에 판단을 맡기는 일을 안전 문제로 본다."
+  },
+  "source": {
+    "url": "https://www.youtube.com/watch?v=G7MF3xXwti8&t=2355s",
+    "fetchedUrl": "https://www.youtube.com/watch?v=G7MF3xXwti8",
+    "checkedAt": "2026-12-13T22:19:53.464043+00:00",
+    "sha256": "a82434bf835d67234a43eb60a527948f62ca1641a60abf8767d46b52cd98010f",
+    "reviewHash": "a82434bf835d67234a43eb60a527948f62ca1641a60abf8767d46b52cd98010f",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "6f5b0f66b9335c83238cc070dfa1cda5b5422f1fc0abe8638a2f0e403b9a2f70",
+      "outputHash": "42efe297cdc65d5eea895d8d3ef1a9268c2fc695d7b0c53e56ade6115b81166e",
+      "decision": "proposed",
+      "reason": "디지털화가 진행되는 가운데 사람 사이의 유대가 더욱 중요해질 것이라는 개인적 전망이다. AI의 능력이나 통제 방안에 관한 주장은 없다."
+    },
+    "review": {
+      "inputHash": "d66c8555d38495f20274e1926d84e3b9702c0d3e785eba248363bee90f840671",
+      "outputHash": "0fc9e25c8ce52ff3dcbbc7b18d23937c4a15bf7350c44e37f0f195417a19815c",
+      "decision": "approved",
+      "reason": "현장 스포츠와 행사를 예로 들어 사람 사이의 유대가 중요해질 것으로 전망한다. AI의 세계 재현·상호작용 능력이나 통제 방안은 다루지 않는다. 인간의 판단을 AI에 맡기는 일을 우려한 올트먼과의 비교도 적절하다."
+    }
+  },
+  "placementDigest": "9cc0e2e62fa9432c948f9e942a3be1d59188136d47361cc9e67840df4160d994"
+}

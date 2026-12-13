@@ -1,0 +1,54 @@
+{
+  "quoteId": "yann-lecun-cffb5391f866",
+  "quoteDigest": "c4792e6bd7d3028667ddd2189fde2c38e5daf0031a79970cac56350dfb10ae24",
+  "evidenceDigest": "e8c6865a41b7dc296996ce4063cab3bff37835fad88e5dfb629f3e9614462f4d",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:20:03.682343+00:00",
+  "familyId": "family-698dd691ec26e9c9",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "모델 내부의 계수와 학습 자료의 역할을 구분하지만, 모델이 세계를 재현하는 정확도나 환경에 작용하는 능력은 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "학습 과정에서 계수가 조정된다는 설명에는 개발·공개 조건을 정하거나 특정 행동과 동기를 제어하자는 제안이 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "andrew-ng-db620e066b9e",
+    "quoteDigest": "a6a2a1483bab1bf19d8f55fb408f9f9857d09a9081ad1575d9020a87bd06dc27",
+    "reason": "두 발언 모두 AI 학습에 쓰이는 데이터를 설명한다. 르쿤은 데이터와 모델 내부 계수의 차이를 밝히고, 응은 필요한 데이터를 체계적으로 설계하는 연구 분야를 정의한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1706545305762582580",
+    "fetchedUrl": "https://x.com/ylecun/status/1706545305762582580",
+    "checkedAt": "2026-12-13T22:19:53.471647+00:00",
+    "sha256": "f5e8f7f21506a9f6fa94dd23e0f2177e359b96235e20a6c30502989bfa8d2281",
+    "reviewHash": "5d98760ec88fc35d901ad615932d80cdde54a5e75f57150b7a16de006bea349d",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "4ecd99547edfbb71495b364999821543771edeaace94f725cd075666119103b1",
+      "outputHash": "43d08c78ff349da2b17ab35b59dcb94ecf4bcf3391d68ab9400584881d228a11",
+      "decision": "proposed",
+      "reason": "학습 과정에서 매개변수와 데이터가 각각 어떤 역할을 하는지 설명하는 발언으로, 두 축에서 다루는 능력이나 통제 조치에 관한 주장은 없다."
+    },
+    "review": {
+      "inputHash": "45c7e11c86458ab5bcc3bbe91137c3a1b04c172da5d5c2a7606e8c1d5c6e1787",
+      "outputHash": "5691b9dd46c32a90a9525271013a3e55d1fed27d26cea10bf1e9172f0574ca94",
+      "decision": "approved",
+      "reason": "매개변수와 학습 데이터의 역할을 구분하는 설명에는 세계를 재현하거나 환경에 작용하는 능력, AI 통제 방안에 관한 근거가 없다. 데이터 설계 분야를 정의한 비교 발언과의 차이도 정확히 짚었다."
+    }
+  },
+  "placementDigest": "100df4771176966746fa7518422a54a16ea60adee3651c05cb0587b1bb010fd1"
+}

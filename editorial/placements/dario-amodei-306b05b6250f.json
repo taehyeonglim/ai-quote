@@ -1,0 +1,54 @@
+{
+  "quoteId": "dario-amodei-306b05b6250f",
+  "quoteDigest": "7140f4f276727ce9a4c7c45dc6fdd6f0d89a5fc2540eaf5a3e1d3ed2a1b09d4e",
+  "evidenceDigest": "a72e142e5b138167a86676e3fe4a9c6128bbf986bb95efae16513aa821bad775",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:20:04.261276+00:00",
+  "familyId": "family-a137273815278d2b",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "차세대 AI를 안전하게 개발할 수 있다는 견해로, 세계를 재현하거나 행동의 결과를 예측하는 능력은 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "개발자가 스스로 더 높은 기준을 지켜야 한다고 말하지만, 그 기준이 개발 속도나 공개 조건을 어떻게 바꾸는지, AI의 행동이나 동기를 어떻게 통제하는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-84084e1a08c0",
+    "quoteDigest": "b8ef4d2b137bb64f9ea0ca79b2c408dd55b99b626899f7aa55ae3f4a5a5545bf",
+    "reason": "두 발언 모두 안전한 AI를 만들 수 있다고 본다. 아모데이는 개발자가 더 높은 기준을 지켜야 한다는 조건을 달고, 르쿤은 인간이 통제할 수 있는 AI를 만드는 것도 가능하다고 말한다."
+  },
+  "source": {
+    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+    "fetchedUrl": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+    "checkedAt": "2026-12-13T22:19:53.238023+00:00",
+    "sha256": "83f89fdfa0063d5efde0c3de50d7b88dc812e6ee8684251c0638c853cdd99c82",
+    "reviewHash": "83f89fdfa0063d5efde0c3de50d7b88dc812e6ee8684251c0638c853cdd99c82",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "6f5b0f66b9335c83238cc070dfa1cda5b5422f1fc0abe8638a2f0e403b9a2f70",
+      "outputHash": "a91bef3a5ada1eaaa1d2d92b2bdc70e1aeb178fa6a65c050ab217a76e3bffd43",
+      "decision": "proposed",
+      "reason": "더 높은 기준을 지키면 차세대 AI를 안전하게 만드는 방법을 안다고 본다. 구체적인 통제 조치나 세계를 다루는 능력에 관한 설명은 없다."
+    },
+    "review": {
+      "inputHash": "d66c8555d38495f20274e1926d84e3b9702c0d3e785eba248363bee90f840671",
+      "outputHash": "6d49cfad72bbf37243e94d515831f0f3e7dfea5ed34a39ec3bb66c66796e0d17",
+      "decision": "approved",
+      "reason": "더 높은 기준을 지키면 안전한 개발이 가능하다고 보지만, 구체적인 개발·공개 조건이나 행동 통제 방안은 밝히지 않는다. 세계 재현이나 상호작용 능력도 다루지 않는다. 르쿤의 발언과 비교한 설명도 정확하다."
+    }
+  },
+  "placementDigest": "d5443608548c7e116dc724780446d1276b78fd506c901482b5bfeb757e9edbe3"
+}
