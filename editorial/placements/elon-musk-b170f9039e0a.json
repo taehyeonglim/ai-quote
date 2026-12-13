@@ -1,0 +1,54 @@
+{
+  "quoteId": "elon-musk-b170f9039e0a",
+  "quoteDigest": "1b02f4498d4a02a8d6fc3157d35ae2438931bdc0882fdc1ba69bb95a9d391996",
+  "evidenceDigest": "028074d6b71b46a15645e0f334112a90f7eac1f9dd3fe65af663f9e114f34495",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:08:26.897610+00:00",
+  "familyId": "family-875793a452afd2f5",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "디지털 초지능이 등장하면 국가를 둘러싼 우려가 무의미해질 수 있다고 전망한다. 세계를 재현하거나 행동의 결과를 예측하는 능력은 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "국가를 둘러싼 우려의 의미가 달라질 가능성을 언급할 뿐, 초지능의 개발 조건을 조정하거나 행동을 감독하는 방안을 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "elon-musk-8f7d49879d3d",
+    "quoteDigest": "2db83fe2b4d7f1873ce97964deb0de7bb613b9916fe4570c6bda75a5864716c7",
+    "reason": "두 발언 모두 초지능이 기존 질서에 미칠 영향을 다룬다. 여기서는 국가를 둘러싼 우려가 무의미해질 가능성을 열어 두고, 비교 발언에서는 기업의 소프트웨어 경쟁 우위가 사라진다고 단언한다."
+  },
+  "source": {
+    "url": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1440s",
+    "fetchedUrl": "https://www.youtube.com/watch?v=-c2zvob2TN0",
+    "checkedAt": "2026-12-13T22:08:15.260804+00:00",
+    "sha256": "71e59a0a12573cbcb06fbca21b9b5eb5aa8929b6b7537b0978a7523fa9d5902a",
+    "reviewHash": "71e59a0a12573cbcb06fbca21b9b5eb5aa8929b6b7537b0978a7523fa9d5902a",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "ff425a81f0dfcf870c25352f10b8de960bd2ce06c18d77f211433332d474e501",
+      "outputHash": "ed30e791332fc70df606727fd83f010e0dd742c050a0fb303523f3f16f51ea0a",
+      "decision": "proposed",
+      "reason": "초지능의 등장으로 국가에 관한 논의가 의미를 잃을 수 있다는 전망이다. 구체적인 AI 능력이나 통제 방안은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "3a8899ce31ee5ce837b97529f987b2e0dd8aeaaa7fb807cb2c0ae1fa98d2996e",
+      "outputHash": "2bea4bb1a677678b697d02c731e571dc26d1c41273443a7f54f48575482e0e56",
+      "decision": "approved",
+      "reason": "초지능이 등장하면 국가를 둘러싼 우려가 무의미해질 수 있다는 전망으로, 세계 재현이나 상호작용 능력과 구체적인 통제 방안은 드러나지 않는다. 기업의 소프트웨어 경쟁 우위에 관한 발언과의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "b5310159c2652bfb7309050695b425d9fb3b4e966cb183f3c5e612ae373c2973"
+}

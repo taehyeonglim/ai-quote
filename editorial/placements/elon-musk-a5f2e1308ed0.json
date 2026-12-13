@@ -1,0 +1,54 @@
+{
+  "quoteId": "elon-musk-a5f2e1308ed0",
+  "quoteDigest": "881ae83c5d22878266536891c72e0b9bede393a17d48cdace474f10d224d7464",
+  "evidenceDigest": "ca5549992b8460c0c52b99c63ea19c7c292d49d6cb991beae8ec8f38c0ac21cd",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:08:27.960061+00:00",
+  "familyId": "family-d226bd413ded233b",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "세계 최대 규모라는 표현은 건설하려는 반도체 공장을 가리킨다. AI가 세계를 묘사하거나 환경에 작용하는 능력에 관한 설명은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "반도체 생산 시설을 짓겠다는 목표만으로는 AI 개발 속도나 허용할 능력 수준, 공개 조건을 어떻게 정할지 알 수 없다. AI의 행동을 감독하는 방안도 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "geoffrey-hinton-440f6f5683a3",
+    "quoteDigest": "6f4b9ac7301490317c90a5ab052863a2dd70548a499b5500479af04bfbd486e8",
+    "reason": "두 발언 모두 컴퓨팅 자원과 관련된 계획의 규모를 다룬다. 머스크는 세계 최대 규모의 첨단 반도체 공장 건설을 목표로 제시하고, 힌턴은 기업들이 18개월 안에 현재 최첨단 모델의 100배에 달하는 연산량으로 모델을 훈련할 계획이라고 전한다."
+  },
+  "source": {
+    "url": "https://www.youtube.com/watch?v=DY8clym2-jQ&t=1887s",
+    "fetchedUrl": "https://www.youtube.com/watch?v=DY8clym2-jQ",
+    "checkedAt": "2026-12-13T22:08:16.696180+00:00",
+    "sha256": "03a0abd64cd21cedb5f0d0ebda013817431a5f02a6dac94aa9eb72f0b17609f6",
+    "reviewHash": "03a0abd64cd21cedb5f0d0ebda013817431a5f02a6dac94aa9eb72f0b17609f6",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "c99cbf0f2e35cd6297bbdfc81aef2391991ba89a248421515167f9c5c14ed725",
+      "outputHash": "a568af631fea992667b81f8a41dd5e84eed9fe82aaf2127d534d47d8686bd28b",
+      "decision": "proposed",
+      "reason": "머스크가 밝힌 목표는 세계에서 가장 크고 기술적으로 앞선 반도체 공장을 짓는 것이다. 이 발언만으로는 AI의 구체적인 능력이나 통제 방안을 판단할 수 없다."
+    },
+    "review": {
+      "inputHash": "a0e37ba8dc11a99881db6937083c333bf85788772fae530b1b37b643cf4bdd04",
+      "outputHash": "f1c34f349ef9874347a2f463ca6f1ba9d36887a73bab8e024d433846e33a7a49",
+      "decision": "approved",
+      "reason": "반도체 공장의 규모와 기술 수준에 관한 목표만 제시해 AI의 세계 재현·상호작용 능력이나 통제 방안을 판단할 수 없다. 힌턴이 전한 모델 훈련 계획과의 차이도 정확히 설명했다."
+    }
+  },
+  "placementDigest": "fad409ee47b8cbbdb72bf1e7fa8d17dcbbcf0fa0698eed9d8400d54da3447dd4"
+}
