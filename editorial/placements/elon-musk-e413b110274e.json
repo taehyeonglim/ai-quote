@@ -1,0 +1,54 @@
+{
+  "quoteId": "elon-musk-e413b110274e",
+  "quoteDigest": "474968936a0698c928c3e345d7494b1d325fc9c276d4041cbd8c20e7a47ea76c",
+  "evidenceDigest": "46755d8aa7d01b44fc0f885f475f4b773458aada8f51d50f1a6699c1927465c0",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:08:26.897951+00:00",
+  "familyId": "family-df190f209e32a5a5",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI에 가치를 심어 주자는 제안으로, 현실을 얼마나 충실히 묘사하는지 또는 환경에 어떻게 작용하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI에 가치를 심어 주자고 하지만, 어떤 가치를 뜻하는지 주어진 발언에서 확인되지 않는다. 예방하려는 행동이나 동기, 행동을 감시하거나 제지할 방법도 명시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "research-on-control",
+    "quoteDigest": "a0d01684a0165dcd0266f3da1bcdb6c39adfde90ae9805d072cbb6a70f0276e6",
+    "reason": "두 발언 모두 AI가 어떤 동기를 갖게 될지에 관여하려는 취지를 담고 있다. 여기서는 가치를 심어 주자고만 하고, 비교 발언에서는 AI가 통제권을 쥐려는 욕구를 갖지 않도록 하는 연구를 구체적으로 요구한다."
+  },
+  "source": {
+    "url": "https://www.youtube.com/watch?v=-c2zvob2TN0&t=1537s",
+    "fetchedUrl": "https://www.youtube.com/watch?v=-c2zvob2TN0",
+    "checkedAt": "2026-12-13T22:08:16.033198+00:00",
+    "sha256": "71e59a0a12573cbcb06fbca21b9b5eb5aa8929b6b7537b0978a7523fa9d5902a",
+    "reviewHash": "71e59a0a12573cbcb06fbca21b9b5eb5aa8929b6b7537b0978a7523fa9d5902a",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "ff425a81f0dfcf870c25352f10b8de960bd2ce06c18d77f211433332d474e501",
+      "outputHash": "586be99fecd04e0815181d508110e3520932287a9da0c54f464b75d1042f12c4",
+      "decision": "proposed",
+      "reason": "AI에 가치를 심어 주자는 방향은 분명하지만, 그 가치가 어떤 행동이나 동기를 겨냥하는지 알 수 없어 구체적인 통제 방안으로 분류하기 어렵다."
+    },
+    "review": {
+      "inputHash": "3a8899ce31ee5ce837b97529f987b2e0dd8aeaaa7fb807cb2c0ae1fa98d2996e",
+      "outputHash": "209c66ae404c6fa1e2f8c6f67ace1636a79238b8ce7b02d117ee23f92015475c",
+      "decision": "approved",
+      "reason": "AI에 가치를 심어 주자는 제안이지만, 어떤 가치와 행동을 겨냥하는지 확인되지 않는다. 세계 재현이나 상호작용 능력도 언급하지 않는다. 통제권을 쥐려는 욕구의 예방을 명시한 발언과의 차이를 적절히 설명했다."
+    }
+  },
+  "placementDigest": "a75817768b9b48fb898de1971d24521fae4f866442be69727f3393ac8eea16e1"
+}

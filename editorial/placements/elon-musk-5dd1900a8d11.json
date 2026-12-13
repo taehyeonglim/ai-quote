@@ -1,0 +1,54 @@
+{
+  "quoteId": "elon-musk-5dd1900a8d11",
+  "quoteDigest": "297a1db49489e1eeca7dd793422c6591d0cf327167d403a2710a2045a8bc8f8c",
+  "evidenceDigest": "363046b23f67052f493480457b663cde5b9f6c1eff9b3ff486e70a1498ce0a29",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T22:08:27.959977+00:00",
+  "familyId": "family-3ffb12f091223e7b",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "그록 3의 추론 능력이 뛰어나다고 평가하지만, 시험에서 현실을 얼마나 정확히 재현했는지나 행동의 결과를 예측해 계획을 세웠는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "기존에 공개된 모델을 성능 비교 대상으로 언급할 뿐, 개발이나 공개에 조건을 두거나 AI의 행동과 동기를 통제하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sundar-pichai-fc2f7bcfbcd1",
+    "quoteDigest": "c7e20f40eb4efafb8c43d5439fe816c7cddeee3527036c2bc4b752fe0454a9b1",
+    "reason": "두 발언 모두 자사 모델의 성능을 평가한다. 머스크는 그록 3의 추론 능력을 강조하며 지금까지 시험한 결과를 근거로 들고, 피차이는 제미나이 1.0이 자사 모델 중 능력과 범용성에서 가장 앞선다고 소개한다."
+  },
+  "source": {
+    "url": "https://www.youtube.com/watch?v=34jrkiYRzMY&t=992s",
+    "fetchedUrl": "https://www.youtube.com/watch?v=34jrkiYRzMY",
+    "checkedAt": "2026-12-13T22:08:16.035630+00:00",
+    "sha256": "781be80fe3db6839651d2b8101d76928b27be48b223a74d4218222d43fce9115",
+    "reviewHash": "781be80fe3db6839651d2b8101d76928b27be48b223a74d4218222d43fce9115",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "c99cbf0f2e35cd6297bbdfc81aef2391991ba89a248421515167f9c5c14ed725",
+      "outputHash": "1dba6b79b26b043506faa610f16f9a417084c0d3b26e6451e2134fc468c6c9ff",
+      "decision": "proposed",
+      "reason": "머스크는 자체 시험에서 그록 3가 자신이 아는 공개 모델들을 앞섰다고 말한다. 시험 과제의 구체적인 내용이나 AI 통제 방안은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "a0e37ba8dc11a99881db6937083c333bf85788772fae530b1b37b643cf4bdd04",
+      "outputHash": "257dc3be813b47a222a04d309a1923ad29fd86998f88c5f52b2ef21372cf4bae",
+      "decision": "approved",
+      "reason": "그록 3의 추론 성능과 시험 결과만으로는 세계 재현이나 행동 계획 능력을 판단할 수 없다. 개발·공개 조건이나 행동 통제 방안도 제시하지 않는다. 피차이의 모델 성능 소개와 비교한 설명도 정확하다."
+    }
+  },
+  "placementDigest": "9d08f2b51dfa4e6b8620ccf87d1c1909d13bd062f338ec50e936ff63398da705"
+}
