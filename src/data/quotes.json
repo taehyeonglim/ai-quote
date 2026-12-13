@@ -1269,5 +1269,20 @@
     "ko": "오늘날 모든 운전 보조 시스템은 하나같이 합성곱 신경망(ConvNet)을 사용합니다. 모빌아이(2014년부터), 엔비디아, 테슬라를 비롯해 거의 모든 업체가 그렇습니다.",
     "context": "얀 르쿤은 2024년 5월 28일 X에서 연구 성과를 ‘그저 논문일 뿐’이라고 평가하는 이들에게 답하며, 1989년 논문에서 소개된 합성곱 신경망이 당시 운전 보조 시스템에 널리 쓰이는 사례를 들어 논문을 통한 과학 지식 공유의 중요성을 강조했다.",
     "topic": "합성곱 신경망과 운전 보조 시스템"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "Open research and open source accelerate progress.",
+    "date": "2026-11-26",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2126099761803760093",
+    "source": "얀 르쿤 X 게시물",
+    "sharedUrl": "https://x.com/ylecun/status/2126099761803760093",
+    "sharedDate": "2026-11-26",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-89df36d52ab6",
+    "ko": "공개 연구와 오픈소스는 발전을 가속한다.",
+    "context": "얀 르쿤은 2026년 11월 26일 X에 올린 글에서 앤트로픽과 오픈AI를 지목하며, 이들이 다른 사람들의 기술을 흡수하면서도 아무것도 돌려주지 않는다고 비판했다.",
+    "topic": "AI 연구 공개"
   }
 ]
