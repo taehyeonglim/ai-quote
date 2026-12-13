@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-13T22:10:30.046132+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 맥거번 연구소 원본 영상의 영어 자동 자막에서 허사비스의 발언을 확인했다. 인간 간 유대의 중요성과 라이브 공연·스포츠 사례가 Threads 게시물의 내용과 일치한다. MIT 공식 일정에 따라 행사일은 2026년 12월 3일이며, 영상 공개일은 12월 8일이다. 공유일은 후보 제목의 12월 12일과 달리 Threads 공식 임베드에 표시된 12월 11일을 적용했다. 2355초는 해당 답변의 시작 시점이다.",
+      "inputHash": "85c72e1413f8a73186d8b86193aa6357044c6a120c386fb8c45f9818b738eda8",
+      "outputHash": "2d1a284d701cade998d8aa65d69d9a55d6e955677ea9e2407b75e40fe5b980e1"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "맥거번 연구소 공식 영상의 39분 15초 발언 구간에서 데미스 하사비스의 발언과 영어 인용문이 연속으로 일치한다. MIT 공식 행사 안내에서 주최 기관과 대담 상대, 행사일인 2026년 12월 3일을 확인했다. 영상 공개일은 12월 8일이다. 12월 11일자 Threads 게시물은 인간 간 유대에 관한 전망과 라이브 공연·스포츠 사례를 함께 요약해 해당 발언을 공유했음이 확인된다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "be2ac9741fe6d2cd165afbbaa7b2884d8dbc3c8fc2a016b2746b6d8e28db6ab2",
+      "outputHash": "36ccfb8a36ee20efa07d00b90c693d7db7de491cf306b3f4a9d7515535539a14"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "d602fa8dcf344773aee8dd06ba1db18a5ec204027d14e6a5f9c925307fae70e2",
+      "outputHash": "36c9525f7e70b92700414063b67d34fa6f670ec55281a8f74f743776ce87df1f"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 미래 전망과 ‘그 어느 때보다’라는 강조를 정확히 전달합니다. 행사 날짜, 주최 기관, 대담 상대는 MIT 공식 안내와 일치하며, 개인적 견해라는 설명과 인류의 다음 단계에 관한 전망, 음악가의 사례도 원본 영상 자막에서 확인됩니다.",
+      "inputHash": "3032ee439875a8f81dc1288f3322043a145bdd79bd2183edcb083236847f7971",
+      "outputHash": "c76e408ee62a3064acd84bab5157970af9bf7554cec86f1fb8dae59238658cce"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=G7MF3xXwti8&t=2355s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=G7MF3xXwti8",
+      "checkedAt": "2026-12-13T22:10:05.726945+00:00",
+      "status": "ok",
+      "sha256": "a82434bf835d67234a43eb60a527948f62ca1641a60abf8767d46b52cd98010f",
+      "excerpt": "my personal belief is that uh, the human human connection is going to be more important than ever in the next uh, phase of humanity,",
+      "locator": "맥거번 연구소 공식 YouTube 영상 G7MF3xXwti8의 39분 15초부터 시작하는 하사비스 발언 구간, MIT 뇌인지과학과 행사 안내의 Event Details, Threads @choi.openai 게시물 Dg1nC8rgcyh 본문",
+      "intermediary": false,
+      "via": "YouTube original video and English automatic captions (en-orig)",
+      "sourceTitle": "Demis Hassabis in Conversation with MIT President Sally Kornbluth (December, 2026)",
+      "sourceAuthor": "McGovern Institute",
+      "sourcePublishedAt": "2026-12-08T09:57:52-08:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.threads.com/@choi.openai/post/Dg1nC8rgcyh",
+      "fetchedUrl": "https://www.threads.com/@choi.openai/post/Dg1nC8rgcyh/embed",
+      "checkedAt": "2026-12-13T22:10:05.727129+00:00",
+      "status": "ok",
+      "sha256": "07af41e27043b3afb4faad5d44402c25f1581a23c811fdb82bce9869a423d8d9",
+      "excerpt": "Threads post by @choi.openai 2026-12-11 구글 딥마인드 CEO 데미스 하사비스(Demis Hassabis)는 AI가 인간처럼 의인화되면서 인간관계의 대체재로 쓰이는 현상을 경계하며, 미래에는 오히려 ‘인간과 인간 사이의 유대(human-human connection)’와 인문학의 가치가 그 어느 때보다 중요해질 것이라고 강조했습니다. 그는 스트리밍 시대에도 가수",
+      "locator": "Threads official embed Dg1nC8rgcyh",
+      "intermediary": false,
+      "via": "Threads official embed",
+      "sourceTitle": "Threads post by @choi.openai",
+      "sourceAuthor": "@choi.openai",
+      "sourcePublishedAt": "2026-12-11",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://bcs.mit.edu/events/demis-hassabis-conversation-mit-president-sally-kornbluth",
+      "fetchedUrl": "https://bcs.mit.edu/events/demis-hassabis-conversation-mit-president-sally-kornbluth",
+      "checkedAt": "2026-12-13T22:10:05.727267+00:00",
+      "status": "ok",
+      "sha256": "70e0e566d998db7accc710d49dd653e78c051a37787632117570389433c8bf28",
+      "excerpt": "Demis Hassabis in Conversation with MIT President Sally Kornbluth | Brain and Cognitive Sciences 2026-12-03T10:00:00+00:00/2026-12-03T11:00:00+00:00 McGovern Institute for Brain Research Demis Hassabis in Conversation wi",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Demis Hassabis in Conversation with MIT President Sally Kornbluth | Brain and Cognitive Sciences",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-03T10:00:00+00:00/2026-12-03T11:00:00+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://calendar.mit.edu/event/demis-hassabis-in-conversation-with-MIT-president-sally-kornbluth",
+      "fetchedUrl": "https://calendar.mit.edu/event/demis-hassabis-in-conversation-with-MIT-president-sally-kornbluth",
+      "checkedAt": "2026-12-13T22:10:05.727362+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: HTTP 503",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: HTTP 503"
+    }
+  ],
+  "quoteId": "demis-hassabis-8d4305f60fe5",
+  "decision": "verified",
+  "reason": "인용문은 원문의 미래 전망과 ‘그 어느 때보다’라는 강조를 정확히 전달합니다. 행사 날짜, 주최 기관, 대담 상대는 MIT 공식 안내와 일치하며, 개인적 견해라는 설명과 인류의 다음 단계에 관한 전망, 음악가의 사례도 원본 영상 자막에서 확인됩니다.",
+  "quoteDigest": "73c8b9eaeaa6ee7e88d184cb70cbc27be70fa76650efd69e7a0ff856b26ab81c"
+}

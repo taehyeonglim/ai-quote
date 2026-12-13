@@ -1314,5 +1314,22 @@
     "ko": "우리가 스스로에게 더 높은 기준을 적용한다면 차세대 AI 기술을 어떻게 안전하게 개발할 수 있을지 알고 있다고 생각합니다.",
     "context": "2026년 12월 10일 공개된 타임의 ‘올해의 인물’ 선정 인터뷰에서 다리오 아모데이는 더 높은 기준을 스스로 지킨다는 전제 아래 바로 다음 세대의 AI를 두고 이렇게 말했다. 그다음 세대에 대해서는 다시 안전하게 개발할 수 있을지 자문하겠다고 덧붙였다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "human human connection is going to be more important than ever",
+    "date": "2026-12-03",
+    "dateKind": "event",
+    "url": "https://www.youtube.com/watch?v=G7MF3xXwti8&t=2355s",
+    "source": "MIT 맥거번 뇌연구소 주최 샐리 콘블루스 MIT 총장과의 대담",
+    "sharedUrl": "https://www.threads.com/@choi.openai/post/Dg1nC8rgcyh",
+    "sharedDate": "2026-12-11",
+    "sharedLabel": "Threads @choi.openai",
+    "video": "https://www.youtube.com/watch?v=G7MF3xXwti8&t=2355s",
+    "seconds": 2355,
+    "id": "demis-hassabis-8d4305f60fe5",
+    "ko": "사람과 사람 사이의 유대가 그 어느 때보다 중요해질 것입니다.",
+    "context": "2026년 12월 3일 MIT 맥거번 뇌연구소가 주최한 샐리 콘블루스 MIT 총장과의 대담에서 데미스 하사비스는 인류가 다음 단계로 접어들면 사람 간의 유대가 더욱 중요해질 것이라는 개인적 견해를 밝혔다. 그는 음악가들이 스트리밍 서비스로 이름을 알리고 라이브 공연에서 수익을 올리며 팬들과 교감하는 사례를 들었다.",
+    "topic": "AI 시대의 인간관계"
   }
 ]
