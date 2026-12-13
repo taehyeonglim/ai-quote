@@ -1,0 +1,54 @@
+{
+  "quoteId": "yann-lecun-2568ffcbea8e",
+  "quoteDigest": "9da4019841ac923c6542687d155e15f687f6170d11030983fed75f705a6a057d",
+  "evidenceDigest": "53d2d2f8299080dbc2633b30e50d7ef5686b9c54af4f88c44e2aa8faa6453bb5",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T18:06:54.384684+00:00",
+  "familyId": "family-09c5feaab26d5ab9",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "모든 운전 보조 시스템이 합성곱 신경망을 쓴다고 말한다. 도로 상황을 얼마나 정확히 파악하는지, 차량의 움직임을 어떻게 계획하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "운전 보조 기술에 연구 성과가 널리 쓰인다는 설명이다. AI 개발이나 공개에 조건을 달거나 AI의 행동을 감시하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-89df36d52ab6",
+    "quoteDigest": "637ab23b6bc19df227b99938c1e373ea1d9894ee85735ebd4f35abe49fbd8b01",
+    "reason": "두 발언 모두 연구 성과의 공유가 기술 발전에 기여한다고 본다. 여기서는 논문으로 소개된 합성곱 신경망이 운전 보조 시스템 전반에 쓰인다는 사례를 들고, 비교 발언은 공개 연구와 오픈 소스가 발전을 앞당긴다고 포괄적으로 말한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1795393908886712425",
+    "fetchedUrl": "https://x.com/ylecun/status/1795393908886712425",
+    "checkedAt": "2026-12-13T18:06:36.064281+00:00",
+    "sha256": "0e14afa3201019fa075da155d9796b30701251ad36fbae76e64b991b60716fd3",
+    "reviewHash": "01444c056b74b3292151a56c203638b3b48403d4c9a695e0abdb3534deb4d52c",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "de9a1f1c93bc7effc18210a1d8a179c040891b81d9fbb565c4e5c48721fb80c5",
+      "outputHash": "ca0ac25cfe353f8a04b0c810f93b5f194a195816cf83d98a74120bac60149be2",
+      "decision": "proposed",
+      "reason": "운전 보조 시스템을 예로 들어 합성곱 신경망의 보급 범위를 강조한다. 구체적인 운전 수행 능력이나 AI 통제 방식까지 설명하지는 않는다."
+    },
+    "review": {
+      "inputHash": "63cfc3ac8e6cc1a5d70a852f41871e74e968fcebe0ee5ab29323a93f8c77d99f",
+      "outputHash": "f214748a8a066f35c7c64215cb58c46092c7358faaf62dde637f5a45f1566c3d",
+      "decision": "approved",
+      "reason": "운전 보조 시스템에 합성곱 신경망이 널리 쓰인다는 설명만으로는 현실 재현이나 행동 계획 능력을 판단할 수 없다. 구체적인 AI 통제 방안도 없다. 연구 성과 공유의 효과를 다룬 비교는 인접 본문과 일치한다."
+    }
+  },
+  "placementDigest": "e52d46dabaa2d321888143024af67141b6f56c612df7a749adb25dedfebed0dc"
+}

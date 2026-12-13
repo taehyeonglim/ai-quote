@@ -1,0 +1,64 @@
+{
+  "quoteId": "dario-amodei-1b19671b41a8",
+  "quoteDigest": "b2b0ee7ff96f712e88173d3592e6333fd575cab324ffee921686e6b258224736",
+  "evidenceDigest": "56d40e581371a927f9b79ae8a06b3b75789ff4944729bcfab619436263fb5afa",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T18:06:54.384375+00:00",
+  "familyId": "family-ee59547f4c2a9549",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI를 후속 모델 개선에 활용하는 시점을 다룬다. 세계를 재현하거나 행동에 따른 결과를 예측하는 능력에 관한 설명은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -2,
+      "rationale": "기존 AI를 후속 AI 개선에 쓰기 전에 일정 기간 기다리도록 하는 법안의 취지를 명시적으로 지지한다. 개발 과정에서 AI를 언제부터 쓸 수 있는지 제한하는 조치다.",
+      "excerpt": "a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support.",
+      "sourceUrl": "https://x.com/DarioAmodei/status/2130409054237298715",
+      "locator": "X full note 2130409054237298715"
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-bcdc50fffce3",
+    "quoteDigest": "44d074412834ae57746a51137254cb4c6c9851f8739fe52852d3529791d8cd82",
+    "reason": "두 발언 모두 후속 모델 개발 일정을 늦추는 조치를 다룬다. 여기서는 AI를 후속 모델 개선에 쓰기 전 대기 기간을 두는 법안을 지지하고, 비교 발언에서는 실제로 다음 모델의 사전 학습을 최소 6주 미뤘다고 밝힌다."
+  },
+  "source": {
+    "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+    "fetchedUrl": "https://x.com/DarioAmodei/status/2130409054237298715",
+    "checkedAt": "2026-12-13T18:06:34.941924+00:00",
+    "sha256": "8238d1a245fec53083d1395b041785e0769a97f9f2c2404de807c40ff913b958",
+    "reviewHash": "9f6aec56bb045e7f892ec48bca288f5fe579306a5bc1303b43c449cd1c3293b5",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "quote",
+        "locator": "X full note 2130409054237298715",
+        "excerptHash": "594af7ef0aa16cb4fe93516defb83da95af385a6552461d0323a5e20aa14fe2f",
+        "offset": 18,
+        "speakerId": "dario-amodei",
+        "checkedAt": "2026-12-13T18:06:34.941924+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "de9a1f1c93bc7effc18210a1d8a179c040891b81d9fbb565c4e5c48721fb80c5",
+      "outputHash": "e81efb0bb3106b7020bb3a9bb4a9a8c98beb68277a1cbb59ad9cd874fb83706a",
+      "decision": "proposed",
+      "reason": "후속 AI 개발에 기존 AI를 투입할 수 있는 시점에 제한을 두자는 구체적인 입장이다. 대기 기간의 길이나 도입 이유는 밝히지 않았다."
+    },
+    "review": {
+      "inputHash": "63cfc3ac8e6cc1a5d70a852f41871e74e968fcebe0ee5ab29323a93f8c77d99f",
+      "outputHash": "b29d11f0d1304e615f86b20b5bb226ac18f9a505ae6c99eb20f6a427c262a9a9",
+      "decision": "approved",
+      "reason": "후속 AI 개선에 기존 AI를 사용하기 전 대기 기간을 두자는 법안을 명시적으로 지지한다. 개발 시점을 제한하는 근거가 분명하며 세계 재현이나 상호작용 능력은 다루지 않는다. 실제 사전 학습 연기 사례와의 비교도 적절하다."
+    }
+  },
+  "placementDigest": "3791a982370d885b3d0055731cb5e49a067a3cbc7a9a860bd31cdf0d8edbc143"
+}

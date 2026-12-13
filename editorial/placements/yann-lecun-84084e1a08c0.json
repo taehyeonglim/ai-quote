@@ -1,0 +1,54 @@
+{
+  "quoteId": "yann-lecun-84084e1a08c0",
+  "quoteDigest": "b8ef4d2b137bb64f9ea0ca79b2c408dd55b99b626899f7aa55ae3f4a5a5545bf",
+  "evidenceDigest": "c91c7b568bd791cdeb65a8a4d5ea2af348db6f2d1cbda4b7537eece038d5e5bf",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T18:06:54.384963+00:00",
+  "familyId": "g28",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "사람이 통제할 수 있는 안전한 AI를 만들 수 있다고 주장한다. 현실을 묘사하거나 환경에 작용하는 AI의 능력은 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "안전한 AI를 통제할 수 있다고 확신하며 구체적인 제안을 한 적이 있다고 말한다. 이 대목에는 개발·공개에 어떤 조건을 두거나 AI의 행동과 동기에 어떻게 개입할지 나와 있지 않다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-8da323012d6a",
+    "quoteDigest": "168cc3653d49a68a1f8030cb251816335081ba62d0b2603832cf30aa69d39899",
+    "reason": "두 발언 모두 인간이 AI를 통제하는 문제를 다룬다. 얀 르쿤은 인간의 통제 아래 있는 안전한 AI를 만들 수 있다고 보고, 데미스 허사비스는 재귀적 자기 개선까지 인간이 감독하고 통제해야 한다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1718670073391378694",
+    "fetchedUrl": "https://x.com/ylecun/status/1718670073391378694",
+    "checkedAt": "2026-12-13T18:06:37.221098+00:00",
+    "sha256": "421b66c9ad2563e98628524891f1de9329bac867dbab23b7585a0c119408a53f",
+    "reviewHash": "f37d6d845c90e3b10314d91ea9ad15099d334dd4093700ec71f9b280bc963e23",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "de9a1f1c93bc7effc18210a1d8a179c040891b81d9fbb565c4e5c48721fb80c5",
+      "outputHash": "408f6afbaaefdc0ab5fe5b6a9c159e8b85a55a4f94e96788033fe975ea2abda0",
+      "decision": "proposed",
+      "reason": "인간이 안전하게 통제할 수 있는 AI를 만드는 일이 가능하다는 판단이다. 구체적인 통제 수단은 이 발언만으로 확인할 수 없다."
+    },
+    "review": {
+      "inputHash": "63cfc3ac8e6cc1a5d70a852f41871e74e968fcebe0ee5ab29323a93f8c77d99f",
+      "outputHash": "75f93c683f01da2d87c64ee16a2694b18d1c2cc4493ad685eba2b834b7828095",
+      "decision": "approved",
+      "reason": "안전하고 통제 가능한 AI를 만들 수 있다고 주장하지만 구체적인 통제 수단이나 세계를 다루는 능력은 설명하지 않는다. 통제 가능성에 대한 확신과 재귀적 자기 개선까지 감독해야 한다는 주장을 정확히 구분했다."
+    }
+  },
+  "placementDigest": "783aac3b862173156be088a5b373cc0e0d6393ed148c6987e8852d5b5e6b9e11"
+}
