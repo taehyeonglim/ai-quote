@@ -4,7 +4,7 @@ import { projectAnalysis } from "./analysis.mjs";
 export type Passage = {excerpt:string; sourceUrl:string; locator:string};
 export type Axis = Passage & {score:number | null; rationale:string; also?:Passage};
 export type Comparison = {quoteId: string; quoteDigest: string; reason: string};
-export type PublicAnalysis = {quoteId: string; analyzedAt: string; axes: Record<string,Axis>; familyId: string; editionId: string; comparison: Comparison | null};
+export type PublicAnalysis = {perspective?:{x:string;y:string;reason:string;quoteDigest:string};quoteId: string; analyzedAt: string; axes: Record<string,Axis>; familyId: string; editionId: string; comparison: Comparison | null};
 export type EditionAxis = {id:string; title:string; question:string; low:string; high:string; lowRule:string; highRule:string; boundary:string; exclusions:string;
   representatives:Record<"low"|"high"|"boundary"|"counterexample",string[]>};
 export type Edition = {id:string; createdAt:string; quoteCount:number; corpusDigest:string; editionDigest:string; axes:EditionAxis[];

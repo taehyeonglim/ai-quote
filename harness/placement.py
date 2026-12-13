@@ -639,6 +639,7 @@ def place_quotes(
     existing=None,
     workers=3,
     batch_size=4,
+    perspective=False,
     agent=run_agent,
     fetch=fetch_source,
 ):
@@ -696,6 +697,16 @@ def place_quotes(
             result = done.result()
             outcomes.update(result)
             for qid, item in result.items():
+                if perspective and item["status"] == "approved":
+                    from .perspective import classify
+                    data, reason = classify(catalog[qid], workdir, agent)
+                    if data is None:
+                        item = outcomes[qid] = _held(reason)
+                    else:
+                        record = item["record"]
+                        record["perspective"] = data
+                        record.pop("placementDigest")
+                        record["placementDigest"] = digest(record)
                 checkpoint(workdir / "outcomes" / (qid + ".json"), item)
     return outcomes
 

@@ -149,7 +149,7 @@ def placements_for(snapshot, quotes, evidence, edition, targets, state, workers,
             work.mkdir(parents=True, exist_ok=True)
             try:
                 results = place_quotes(edition, list(quotes.values()), evidence, work,
-                                       target_ids=sorted(group), existing=existing, workers=workers, batch_size=4)
+                                       target_ids=sorted(group), existing=existing, workers=workers, batch_size=4, perspective=True)
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as error:
                 outcomes.update({key: {"state": "error", "reason": str(error)[:1200]} for key in group})
                 continue

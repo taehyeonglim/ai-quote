@@ -1,0 +1,500 @@
+{
+  "a-prediction-for-2025": {
+    "quoteDigest": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6",
+    "x": "-2",
+    "y": "2",
+    "reason": "인간 한 명을 넘어설 지능을 예측한다."
+  },
+  "open-source-diversity": {
+    "quoteDigest": "96f86b5f642e122e039af633727b2b322a64e04d0705cbe1903a758c566328e3",
+    "x": "1",
+    "y": "2",
+    "reason": "공개 기술이 다양성을 넓히는 효과를 말한다."
+  },
+  "grounded-intelligence": {
+    "quoteDigest": "5522a990a133dfb2be4d59f61446cc8fbdd147c990d50b9a054597a42e4dc15b",
+    "x": "-2",
+    "y": "-1",
+    "reason": "지능이 출현하려면 현실에 기반해야 한다는 조건을 짚는다."
+  },
+  "generation-and-prediction": {
+    "quoteDigest": "daaeb23a4dea631d923636c1e7054626f32f85c8269cdb8ea3318de549e727c6",
+    "x": "-2",
+    "y": "-1",
+    "reason": "생성과 인과 예측을 같은 능력으로 볼 수 없다고 구분한다."
+  },
+  "estimating-risk": {
+    "quoteDigest": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984",
+    "x": "2",
+    "y": "-2",
+    "reason": "대화에서 규제 부재 시 인류 멸종 확률을 추정한다."
+  },
+  "research-on-control": {
+    "quoteDigest": "a0d01684a0165dcd0266f3da1bcdb6c39adfde90ae9805d072cbb6a70f0276e6",
+    "x": "-1",
+    "y": "-2",
+    "reason": "AI의 통제 욕구를 막는 연구가 시급하다고 본다."
+  },
+  "the-intelligence-age": {
+    "quoteDigest": "df3cb633311867498b2f1ca9ee5c32b9c4009fa88794c96cd3c2d48452ca0f6f",
+    "x": "2",
+    "y": "2",
+    "reason": "사람들이 새로 할 수 있게 될 일에 주목한다."
+  },
+  "the-price-of-intelligence": {
+    "quoteDigest": "0d15d4d24cce877c36f537973d2df8aa773bfa10b09976269dd60df54652aa9d",
+    "x": "-1",
+    "y": "2",
+    "reason": "같은 성능을 사용하는 비용의 급격한 하락을 제시한다."
+  },
+  "worlds-from-a-photo": {
+    "quoteDigest": "e017c86c0f9d8bbcc7f1e403a11d0608bbb94e8c55bb579c9446c17a2447c1df",
+    "x": "-1",
+    "y": "2",
+    "reason": "사진이나 문장으로 생성한 공간과 상호작용하는 경험을 말한다."
+  },
+  "spatial-north-star": {
+    "quoteDigest": "1af8c567f735b2f1c37e24b7e58000ff86626593e9495c7ba84c6ce2e9db6036",
+    "x": "-2",
+    "y": "1",
+    "reason": "시각·공간 지능을 연구 목표로 제시한다."
+  },
+  "the-world-and-words": {
+    "quoteDigest": "4225afb212e448b6f0dfe61bedcd95b32508088163dada95103e7ab5e5c65998",
+    "x": "-2",
+    "y": "-1",
+    "reason": "언어만으로는 세계를 포괄하지 못함을 짚는다."
+  },
+  "alphago-first-game": {
+    "quoteDigest": "a23af092952b45ee773c597f3ca7d6d5a9bf5eaa94a262a40c7e2d432472485e",
+    "x": "-2",
+    "y": "2",
+    "reason": "알파고의 대국 승리라는 성과를 알린다."
+  },
+  "open-alphafold": {
+    "quoteDigest": "f18fe4fbba45141ce17b957bb136c2eaf2cfabcff02fddc77f83b70b85f22f2b",
+    "x": "2",
+    "y": "2",
+    "reason": "과학계가 무료로 접근할 수 있는 기회를 강조한다."
+  },
+  "measuring-ai-risk": {
+    "quoteDigest": "a3c7699edd7f928da128e08471ed32f4552829aff140b15af51a86600749cf0b",
+    "x": "?",
+    "y": "-2",
+    "reason": "알려진 위험도 정량화하기 어렵다고 본다."
+  },
+  "sam-altman-b68bf73e6380": {
+    "quoteDigest": "4054e05867c9cdd1247d27860fca6abf0acf50c8c9919dc2c7b0976ea77020e6",
+    "x": "-1",
+    "y": "1",
+    "reason": "여러 AI가 악의적 행위를 막을 가능성에 주목한다."
+  },
+  "demis-hassabis-42c47260caff": {
+    "quoteDigest": "bd00ccd90ba295e614a7f0dba22773090da1ae2a3f15d2549cf8f7328234f4ca",
+    "x": "-2",
+    "y": "2",
+    "reason": "영상 모델이 액체를 재현하는 성능을 평가한다."
+  },
+  "sam-altman-2b718102a227": {
+    "quoteDigest": "171e65a36cbc85b6a0aa3d310e187482fd369df67b3c9281e897c3c69714da0b",
+    "x": "-1",
+    "y": "-1",
+    "reason": "인간과 비교한 초지능의 능력에 상한을 제안한다."
+  },
+  "demis-hassabis-9712670e04c2": {
+    "quoteDigest": "68161a1203af55419fe241bd7234d8503bc0d7fb87619537905db65c1e23f15a",
+    "x": "-2",
+    "y": "1",
+    "reason": "AI 집단을 감시하는 모델의 유용성을 제안한다."
+  },
+  "demis-hassabis-76e54a7e79f3": {
+    "quoteDigest": "7478fd2216ad1fbe9160d1845ac045e9f0359209b9002409cbf6d1d1c1a05c85",
+    "x": "-2",
+    "y": "1",
+    "reason": "다른 에이전트의 안전한 행동을 돕는 감시 AI를 제안한다."
+  },
+  "demis-hassabis-8ca9ed5612f3": {
+    "quoteDigest": "66546c975219ce43c0e130980a677f49518d749becda62d98c93375dc039e16a",
+    "x": "-2",
+    "y": "1",
+    "reason": "AI 집단을 지켜볼 별도 AI의 쓰임을 말한다."
+  },
+  "elon-musk-8cf410029a92": {
+    "quoteDigest": "48e5cae35043c30527ae2430f96ff6715ee08e8cdb65036051dced5f335c146e",
+    "x": "-2",
+    "y": "?",
+    "reason": "초지능의 행동 특성을 측정할 평가 방법을 제안한다."
+  },
+  "sam-altman-28a4fde8dec4": {
+    "quoteDigest": "7fcee8e8fb001f0741cdf8b77952f48a21df273f7b66d22e3e76cb66170125b3",
+    "x": "1",
+    "y": "?",
+    "reason": "제품 제공 범위와 디자인 변경을 공지한다."
+  },
+  "yann-lecun-200016634064": {
+    "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+    "x": "1",
+    "y": "2",
+    "reason": "개방을 통해 인간의 지식과 문화를 반영할 수 있다고 본다."
+  },
+  "andrej-karpathy-d87aaf23688e": {
+    "quoteDigest": "4b6088c367654e0b9a5896119c8645ff1202c52a141b643516d107da07313fa8",
+    "x": "2",
+    "y": "?",
+    "reason": "프로그래머의 기여 방식 변화를 설명하며 가치 판단은 유보한다."
+  },
+  "andrew-ng-ff1fda2d3fff": {
+    "quoteDigest": "567096981bb4bf1c1449792ce63c6f1bcf57612eaae0f47dff4407479bb5c266",
+    "x": "1",
+    "y": "?",
+    "reason": "개발 중단 요구에 반대하지만 구체적인 효과는 제시하지 않는다."
+  },
+  "dario-amodei-9fa7351486be": {
+    "quoteDigest": "58e482793f92f87772b169b012b2e2a1869aa85c9efa647c652268c8b0eb8623",
+    "x": "-2",
+    "y": "2",
+    "reason": "신경망 용량이 늘면 복잡한 패턴도 학습한다고 본다."
+  },
+  "jensen-huang-801f656a4614": {
+    "quoteDigest": "2c9b78daff592bc00a1fefc9f46902a069c7147ab4dbab2cae32d4c722917124",
+    "x": "1",
+    "y": "2",
+    "reason": "여러 AI를 팀으로 사용하는 방식을 전망한다."
+  },
+  "jensen-huang-cb75b9e9690b": {
+    "quoteDigest": "810984a0227fe0fe70d78b2c636f1795785d0d72e5affba8563a987682b70795",
+    "x": "-1",
+    "y": "1",
+    "reason": "에이전트 시스템 보급의 전환점을 짚는다."
+  },
+  "joy-buolamwini-d83ba58fb2eb": {
+    "quoteDigest": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763",
+    "x": "2",
+    "y": "-2",
+    "reason": "개인정보를 기업의 학습에 무상으로 쓰는 문제를 지적한다."
+  },
+  "satya-nadella-8a6320fd1de0": {
+    "quoteDigest": "d6d7912d3edb3164325d017d6acfd1858e6b75ec4978882734f049b67ca59fcf",
+    "x": "1",
+    "y": "2",
+    "reason": "효율과 접근성 개선에 따른 사용 확대를 전망한다."
+  },
+  "sundar-pichai-fc2f7bcfbcd1": {
+    "quoteDigest": "c7e20f40eb4efafb8c43d5439fe816c7cddeee3527036c2bc4b752fe0454a9b1",
+    "x": "-2",
+    "y": "2",
+    "reason": "새 모델의 성능과 범용성을 강조한다."
+  },
+  "yoshua-bengio-1a2e7728438f": {
+    "quoteDigest": "a147a1df3a4f5932df786bd6395e83c838d953dddaf4a9ddecf131949696bb8d",
+    "x": "-2",
+    "y": "-2",
+    "reason": "시스템의 자기 보존과 기만 행동이 심화될 것으로 본다."
+  },
+  "andrej-karpathy-b8eb7d5c4a8e": {
+    "quoteDigest": "b854b478156dc09bd91adee4cd6be05b581e5c948634057c23d5288bdc6f1ea1",
+    "x": "1",
+    "y": "1",
+    "reason": "새로운 코딩 실천을 소개한다."
+  },
+  "andrew-ng-db620e066b9e": {
+    "quoteDigest": "a6a2a1483bab1bf19d8f55fb408f9f9857d09a9081ad1575d9020a87bd06dc27",
+    "x": "-2",
+    "y": "1",
+    "reason": "학습 데이터의 체계적 설계를 개발 방법으로 제시한다."
+  },
+  "dario-amodei-f8bd4ac9b82f": {
+    "quoteDigest": "d87b9ef44d8d454a4cbe77f50332b3581de4adb92a375461b513b75d0250e673",
+    "x": "-1",
+    "y": "-1",
+    "reason": "모델 역량을 높이는 속도를 제한하자고 제안한다."
+  },
+  "demis-hassabis-9403a7d4b20b": {
+    "quoteDigest": "da0d72cdfe2283a2735bbc92d40e6d892b5813b52109e96b07de246ef8c2e1c0",
+    "x": "-2",
+    "y": "2",
+    "reason": "원자 수준의 단백질 구조 예측 성능을 설명한다."
+  },
+  "elon-musk-f7b875a5e6a9": {
+    "quoteDigest": "7a585f17f62df9579f443a0c5024b9d0a6f607f2b4587df2fa9fa6eb27d18d26",
+    "x": "-1",
+    "y": "?",
+    "reason": "모델 공개 일정만 알린다."
+  },
+  "fei-fei-li-a99e1c116fd2": {
+    "quoteDigest": "5b7c4f3163af8c79a7e1eeb622fbb8ad1e582415a7048c2cb12151059e6e941a",
+    "x": "-2",
+    "y": "1",
+    "reason": "공간 지능의 범위를 세계와의 상호작용까지 넓힌다."
+  },
+  "geoffrey-hinton-440f6f5683a3": {
+    "quoteDigest": "6f4b9ac7301490317c90a5ab052863a2dd70548a499b5500479af04bfbd486e8",
+    "x": "-2",
+    "y": "?",
+    "reason": "훈련 연산량 확대 계획을 전한다."
+  },
+  "jensen-huang-932251c83956": {
+    "quoteDigest": "ee3aa4ba408bd23364fc056e61a14cfc6b36212cf804c6832530dfa7158a432b",
+    "x": "1",
+    "y": "2",
+    "reason": "개방형 모델이 혁신과 주권 확보에 기여한다고 본다."
+  },
+  "joy-buolamwini-03698c746389": {
+    "quoteDigest": "9b89de3813330b6fbef6795c25a85357579bf3c3507d11728b9ec1dcc6a993d3",
+    "x": "2",
+    "y": "-2",
+    "reason": "사회의 한계가 학습된 기계에 반영됨을 경고한다."
+  },
+  "sam-altman-ce6b6d2a51d3": {
+    "quoteDigest": "bcd985e6903d32c4ccb4e3004ffcd191b916cc0b601b799432a899189908849f",
+    "x": "0",
+    "y": "0",
+    "reason": "활용 기대와 가중치 공개의 비가역성을 함께 말한다."
+  },
+  "satya-nadella-3ca8918424fd": {
+    "quoteDigest": "2e0e37cdb8f49e32c1fcf3c1f4c94fbb8eefc9ce8d05bd3231db7b8a227bc535",
+    "x": "1",
+    "y": "2",
+    "reason": "가중치 공개가 생태계를 건강하게 만든다고 본다."
+  },
+  "sundar-pichai-3e686b9529ef": {
+    "quoteDigest": "03fc2f70d8bb7e094ff0810491598aecfd09c77d7dfd95e19b36e7031da53b3c",
+    "x": "-1",
+    "y": "2",
+    "reason": "의료에 활용할 공개 모델의 성능을 강조한다."
+  },
+  "yann-lecun-52b4e5608290": {
+    "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+    "x": "-2",
+    "y": "2",
+    "reason": "세계 모델을 통한 목표 지향적 계획 능력을 설명한다."
+  },
+  "yoshua-bengio-7f96c959b2de": {
+    "quoteDigest": "e0858f2f57004197df879cbca9addcd8dffac6a21183f50de59741811316512f",
+    "x": "-2",
+    "y": "1",
+    "reason": "세계를 종합적으로 이해하는 모델을 구상한다."
+  },
+  "dario-amodei-bcdc50fffce3": {
+    "quoteDigest": "44d074412834ae57746a51137254cb4c6c9851f8739fe52852d3529791d8cd82",
+    "x": "-1",
+    "y": "?",
+    "reason": "사전학습 일정의 변경을 설명한다."
+  },
+  "yann-lecun-3dae0b8b318c": {
+    "quoteDigest": "b1fcb1b83d8761bd632654b3295ae49578949cb915422c69104a6aba8ba6fd09",
+    "x": "2",
+    "y": "-1",
+    "reason": "연구 기관 사이의 정보 공개 차이를 비판한다."
+  },
+  "sam-altman-42e9395b7cb7": {
+    "quoteDigest": "fa34963001390c3fd5a9552706fd33170035d04f358af4c255ce7e33b32d277e",
+    "x": "2",
+    "y": "2",
+    "reason": "질병 치료의 발전을 기대한다."
+  },
+  "demis-hassabis-9f23041cc7e0": {
+    "quoteDigest": "9be85abb37fca22f7ef57c1b27c85e990b620e5742b652186d7b8ba75539ea9d",
+    "x": "-2",
+    "y": "1",
+    "reason": "기존 시스템을 새로운 모델 유형의 선례로 든다."
+  },
+  "dario-amodei-d94f12be6c26": {
+    "quoteDigest": "1ef251196b1c7579fdf0d7dbb947272a28d9ea55398485c9c9768bdd92f4ea4c",
+    "x": "2",
+    "y": "?",
+    "reason": "민주적 의사결정의 필요성을 강조한다."
+  },
+  "demis-hassabis-f77e1f6ef7a0": {
+    "quoteDigest": "7db05c212a50740583f8bee40ce3ed8824c04485ac6c8694e4b440c544a1ae79",
+    "x": "-2",
+    "y": "?",
+    "reason": "범용인공지능을 개인의 연구 목표로 언급한다."
+  },
+  "elon-musk-8f7d49879d3d": {
+    "quoteDigest": "2db83fe2b4d7f1873ce97964deb0de7bb613b9916fe4570c6bda75a5864716c7",
+    "x": "2",
+    "y": "-2",
+    "reason": "기업의 소프트웨어 경쟁 우위 상실을 전망한다."
+  },
+  "sam-altman-b20999a971c6": {
+    "quoteDigest": "17e4e406a2a6ac04ce7ca545db0bd41e3a8b1715385ee53f5b13174c942022b0",
+    "x": "-2",
+    "y": "2",
+    "reason": "범용인공지능을 구현할 방법을 안다고 밝힌다."
+  },
+  "demis-hassabis-e74c5d99c230": {
+    "quoteDigest": "8581b923653e0aaf59960bb09beff28033ee2804f9c52e5f88d0754fa91e455b",
+    "x": "1",
+    "y": "0",
+    "reason": "인간 감독과 안전 기준으로 위험 관리와 잠재력 실현을 함께 추구한다."
+  },
+  "sam-altman-9e026196b8b5": {
+    "quoteDigest": "7090eedc670d6b1d20a85acaea81d52c998fa648a01347d781fb78319f8d8e7c",
+    "x": "?",
+    "y": "?",
+    "reason": "지분 귀속만 언급한다."
+  },
+  "sam-altman-2aa50be4e80a": {
+    "quoteDigest": "9f36216b5e9077556cfe3a6c16797d881592b3ab22a273cd404bbe25714ff7c8",
+    "x": "2",
+    "y": "-1",
+    "reason": "인간이 통제권을 유지하도록 제한을 제안한다."
+  },
+  "jensen-huang-511d54da1f8a": {
+    "quoteDigest": "8feb1743d8e3bcc0f66e1a7caab9c5697a9255ed894ab9d41a298ea84dcbce5c",
+    "x": "-2",
+    "y": "2",
+    "reason": "범용인공지능에 이미 도달했다고 판단한다."
+  },
+  "elon-musk-a5f2e1308ed0": {
+    "quoteDigest": "881ae83c5d22878266536891c72e0b9bede393a17d48cdace474f10d224d7464",
+    "x": "?",
+    "y": "?",
+    "reason": "반도체 시설 규모만으로 AI에 대한 관점을 판단하기 어렵다."
+  },
+  "elon-musk-b170f9039e0a": {
+    "quoteDigest": "1b02f4498d4a02a8d6fc3157d35ae2438931bdc0882fdc1ba69bb95a9d391996",
+    "x": "2",
+    "y": "?",
+    "reason": "디지털 초지능이 국가의 의미를 바꿀 가능성을 거론한다."
+  },
+  "elon-musk-5dd1900a8d11": {
+    "quoteDigest": "297a1db49489e1eeca7dd793422c6591d0cf327167d403a2710a2045a8bc8f8c",
+    "x": "-2",
+    "y": "2",
+    "reason": "강력한 추론 성능을 평가한다."
+  },
+  "elon-musk-e413b110274e": {
+    "quoteDigest": "474968936a0698c928c3e345d7494b1d325fc9c276d4041cbd8c20e7a47ea76c",
+    "x": "0",
+    "y": "?",
+    "reason": "인간의 가치를 AI에 반영하는 과제를 제시한다."
+  },
+  "elon-musk-7cd8a6303482": {
+    "quoteDigest": "c200e2c389c7445a569981446743ce1f745d44e3ff3315e2385b0aded6cb7e54",
+    "x": "-1",
+    "y": "-2",
+    "reason": "거짓말을 학습시키는 방식의 위험을 경고한다."
+  },
+  "elon-musk-c3c7544b5be7": {
+    "quoteDigest": "0cb8aefeb5720d4d664e0d9391aab02533ffd6713a1ec8842ba615030b283412",
+    "x": "2",
+    "y": "?",
+    "reason": "규제 기관의 감독을 요구한다."
+  },
+  "sam-altman-7504e5cd2a24": {
+    "quoteDigest": "de957f4b502b6375aea44bfb8a7a2736357b2f90a8880dbaf6134c441b23dfe4",
+    "x": "0",
+    "y": "-1",
+    "reason": "서비스 수요가 수용 능력을 넘어선 상황을 설명한다."
+  },
+  "sam-altman-febbc85f123d": {
+    "quoteDigest": "7246b15563377ca22a47d5499c47df56a38055c6d865e103da25b50b0de976be",
+    "x": "2",
+    "y": "-2",
+    "reason": "인간의 판단을 모델에 넘기는 일을 안전 문제로 본다."
+  },
+  "sam-altman-38116c289f77": {
+    "quoteDigest": "2884e7f1960fea598b33da3bbf78029df38c5d10d405c891c230263631b120e4",
+    "x": "2",
+    "y": "-2",
+    "reason": "초지능에 통제권을 넘길 위험을 들어 발전에 제약을 요구한다."
+  },
+  "sam-altman-b80411b49a13": {
+    "quoteDigest": "e686fbeef3a3e99ef76c980b92389cf168f5cc4c9ec46ba825294bc0af019920",
+    "x": "2",
+    "y": "2",
+    "reason": "상시 작동하는 AI로 사람이 시간을 확보할 수 있다고 본다."
+  },
+  "sam-altman-8dd6ae193ca5": {
+    "quoteDigest": "037d8588121ef0e961b332f4062d14d53d92b39fb0ef4b9cce4c6b5a8fbfaafb",
+    "x": "?",
+    "y": "?",
+    "reason": "개인의 지분과 이사회 대응에 관한 발언이다."
+  },
+  "dario-amodei-bc45dd62b24b": {
+    "quoteDigest": "0403ac4ed242f59d85aa69e41ffb55cd9f5465e9346f7169c219951773c032b5",
+    "x": "2",
+    "y": "-1",
+    "reason": "검증 가능한 국제적 개발 중단을 조건부로 지지한다."
+  },
+  "sam-altman-db355e9eaaa1": {
+    "quoteDigest": "db9b3e62d77b8398e5f300dd741a62d44f2ca387b8aefa60c0fe7cf9e496752e",
+    "x": "2",
+    "y": "-2",
+    "reason": "다른 사용자의 대화 제목이 노출된 사고를 설명한다."
+  },
+  "satya-nadella-ec5c2c9451dc": {
+    "quoteDigest": "53a07df18b28853f921016c5f32b0229dd3fd3e0f2fb7835588b1bc97a5317ab",
+    "x": "1",
+    "y": "-1",
+    "reason": "정부 평가를 포함한 안전 규제를 요구한다."
+  },
+  "demis-hassabis-8da323012d6a": {
+    "quoteDigest": "168cc3653d49a68a1f8030cb251816335081ba62d0b2603832cf30aa69d39899",
+    "x": "1",
+    "y": "-1",
+    "reason": "재귀적 자기 개선 기술에 인간의 감독이 필요하다고 본다."
+  },
+  "yann-lecun-ea050e0bdee5": {
+    "quoteDigest": "f621c310c3977de909ae7e3513ab171c3fc2a8e7f294a628bf7964542c6db844",
+    "x": "-2",
+    "y": "1",
+    "reason": "현실에서 쓸 수 있는 방법으로 세계 모델과 계획을 제시한다."
+  },
+  "yann-lecun-84084e1a08c0": {
+    "quoteDigest": "b8ef4d2b137bb64f9ea0ca79b2c408dd55b99b626899f7aa55ae3f4a5a5545bf",
+    "x": "-1",
+    "y": "1",
+    "reason": "통제 가능한 안전한 시스템을 만들 수 있다고 본다."
+  },
+  "dario-amodei-1b19671b41a8": {
+    "quoteDigest": "b2b0ee7ff96f712e88173d3592e6333fd575cab324ffee921686e6b258224736",
+    "x": "1",
+    "y": "-1",
+    "reason": "차세대 AI 개선에 앞서 법적 대기 기간을 두는 방안을 지지한다."
+  },
+  "andrew-ng-49d37fa16283": {
+    "quoteDigest": "3a869e7daf98698b7217f91a3f72161fd95f9d727d84a348887a2e00ec509dca",
+    "x": "1",
+    "y": "2",
+    "reason": "모델 성능 향상만큼 인간의 역량 강화에도 투자하자고 제안한다."
+  },
+  "yann-lecun-2568ffcbea8e": {
+    "quoteDigest": "9da4019841ac923c6542687d155e15f687f6170d11030983fed75f705a6a057d",
+    "x": "-1",
+    "y": "2",
+    "reason": "운전 보조 기술에서 합성곱 신경망의 쓰임을 설명한다."
+  },
+  "yann-lecun-89df36d52ab6": {
+    "quoteDigest": "637ab23b6bc19df227b99938c1e373ea1d9894ee85735ebd4f35abe49fbd8b01",
+    "x": "0",
+    "y": "2",
+    "reason": "개방형 연구와 오픈소스가 발전을 촉진한다고 본다."
+  },
+  "yann-lecun-cffb5391f866": {
+    "quoteDigest": "c4792e6bd7d3028667ddd2189fde2c38e5daf0031a79970cac56350dfb10ae24",
+    "x": "-2",
+    "y": "?",
+    "reason": "모델 내부 계수와 훈련 데이터의 차이를 설명한다."
+  },
+  "dario-amodei-306b05b6250f": {
+    "quoteDigest": "7140f4f276727ce9a4c7c45dc6fdd6f0d89a5fc2540eaf5a3e1d3ed2a1b09d4e",
+    "x": "-1",
+    "y": "1",
+    "reason": "더 높은 기준을 조건으로 안전한 기술 개발 가능성을 제시한다."
+  },
+  "demis-hassabis-8d4305f60fe5": {
+    "quoteDigest": "73c8b9eaeaa6ee7e88d184cb70cbc27be70fa76650efd69e7a0ff856b26ab81c",
+    "x": "2",
+    "y": "?",
+    "reason": "인간관계의 중요성을 전망한다."
+  },
+  "sam-altman-5d62faf30b88": {
+    "quoteDigest": "832102269edcd6ddd8d60cc3d7d32f7f7607ca6941ca99f748f49adce91f9109",
+    "x": "?",
+    "y": "?",
+    "reason": "특이점의 시점만으로 영향의 방향을 판단하기 어렵다."
+  }
+}

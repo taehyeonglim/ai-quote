@@ -10,7 +10,7 @@
   justify-content: space-between;
   gap: 16px;
 }
-.analysis-head h1 {
+.analysis-head h2 {
   margin: 0;
   font-size: clamp(38px, 4.4vw, 64px);
   letter-spacing: -0.063em;

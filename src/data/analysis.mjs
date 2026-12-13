@@ -1,3 +1,4 @@
+import {validatePerspective} from "./perspectives.mjs";
 import assert from "node:assert/strict";
 import { isCardEligible } from "./card.mjs";
 import { digest, normalized } from "./editorial-evidence.mjs";
@@ -121,7 +122,19 @@ export function currentPlacement(q, evidence, record, edition) {
 
 export function validatePlacement(q, evidence, record, edition) {
   assert(currentPlacement(q, evidence, record, edition), "Placement belongs to an ineligible quote or an older revision");
-  fields(record, ["quoteId","quoteDigest","evidenceDigest","editionId","editionDigest","methodVersion","familyId","analyzedAt","axes","comparison","stages","source","placementDigest"], "placement");
+  fields(record, ["quoteId","quoteDigest","evidenceDigest","editionId","editionDigest","methodVersion","familyId","analyzedAt","axes","comparison","stages","source","placementDigest", ...(Object.hasOwn(record,"perspective") ? ["perspective"] : [])], "placement");
+  if (Object.hasOwn(record,"perspective")) {
+    const p = record.perspective;
+    fields(p, ["x","y","reason","quoteDigest","proposal","review","verdict","binding"], "perspective");
+    fields(p.verdict, ["decision","reason"], "perspective verdict");
+    validatePerspective(p);
+    const {binding, ...data} = p;
+    assert.equal(binding, digest(data), "Changed perspective");
+    assert.equal(p.quoteDigest, digest(q));
+    assert.equal(p.verdict.decision, "approved");
+    korean(p.verdict.reason,"perspective review");
+    assert(sha.test(p.proposal) && sha.test(p.review) && p.proposal!==p.review);
+  }
   const {placementDigest, ...payload} = record;
   assert.equal(placementDigest, digest(payload), "Placement changed after review");
   assert(sha.test(record.methodVersion), "Missing placement method version");
@@ -250,10 +263,10 @@ export function projectAnalysis(quotes, evidence, definition, placements) {
     corpusDigest:definition.corpusDigest, editionDigest:definition.editionDigest, axes:publicAxes,
     method:{version,dependenceGroups,summary,changeSummary,limitations,rivalReading}};
   const analysisRecords = eligible.filter(q => approved.has(q.id)).map(quote => {
-    const {quoteId, analyzedAt, axes, familyId, editionId, comparison} = approved.get(quote.id);
+    const {quoteId, analyzedAt, axes, familyId, editionId, comparison, perspective} = approved.get(quote.id);
     const compared = approved.get(comparison.quoteId);
     const liveComparison = compared && compared.quoteDigest === comparison.quoteDigest && compared.familyId !== familyId;
-    return {quote, analysis:{quoteId, analyzedAt, axes, familyId, editionId, comparison:liveComparison ? comparison : null}};
+    return {quote, analysis:{quoteId, analyzedAt, axes, familyId, editionId, ...(perspective ? {perspective} : {}), comparison:liveComparison ? comparison : null}};
   });
   return {edition, analysisRecords, pendingQuotes:eligible.filter(q => !approved.has(q.id))};
 }
