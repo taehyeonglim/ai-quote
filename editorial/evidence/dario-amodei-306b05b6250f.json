@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-13T22:12:55.067312+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "TIME의 빌리 페리고 기자가 직접 취재한 기사 말미에서 아모데이의 발언 전문을 확인했다. 차세대 AI를 안전하게 개발하려면 스스로 더 높은 기준을 적용해야 한다는 조건이 명시되어 있다. 해당 발언의 정확한 인터뷰 일자는 특정할 수 없어 기사 발행일을 사용했다. Reddit의 Walpole2019 게시물이 이 기사를 직접 공유한 것도 확인했다.",
+      "inputHash": "bd703c3f036582ced77c658b7a9c16b10d95b7bb9a1faed40d19e56973e14902",
+      "outputHash": "1d68bf91af3d695bdacc6e8f736d29d5dec8e1c38f099473f5d2a463c2e4c51a"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "TIME 원문에서 다리오 아모데이의 직접 발언임을 확인했다. 영어 인용문은 원문과 정확히 일치하며, 더 높은 기준을 적용해야 한다는 조건도 유지했다. 2026년 12월 10일은 기사 발행일이다. 같은 날 Reddit r/neoliberal에서 u/Walpole2019가 해당 기사의 원본 URL을 공유한 사실과 게시 시각도 확인했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "f505b6c60e7ad0be90774918c51ee8e87558cc5c6a0ef343ee8a9ebccb7f422d",
+      "outputHash": "4a14a50e1fe75ece7856c54a411335e4e01f012fc5f011c791611f80a18bcb15"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "80204eb1631412a1a8dae93ab72e6c4c0f13af7057b34aa13a4d9cc3bc656341",
+      "outputHash": "5823bbba323c41365b37e600ca4296a6cabef076a4adae1f065c74756cbed9f9"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 조건과 판단의 강도를 정확히 반영합니다. 공개일, 발언자, 올해의 인물 선정 사실이 원문과 일치하며, 바로 다음 세대와 그다음 세대의 안전성에 관한 발언을 구분한 맥락 설명도 근거가 충분합니다.",
+      "inputHash": "d6cdd20b863258d259eb814c82f512e83a5e0ab12add1d9643c8b93ae3cfea4a",
+      "outputHash": "3f7a0831fbf724b4c9b9ecafce1d04a27070b5de1e23c22fe20cbe43101501bb"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+      "fetchedUrl": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+      "checkedAt": "2026-12-13T22:12:32.606705+00:00",
+      "status": "ok",
+      "sha256": "937863e38a6aba0a1ec8a9abd4a1a829ab3ed6fc1158d64445be41646b6fc621",
+      "excerpt": "g ahead into uncharted territory. “I think we know how to build the next generation of the technology safely if we hold ourselves to higher standards,” he says. “And then after that, we",
+      "locator": "TIME 기사 말미의 “Despite the mounting risks, Amodei expects”로 시작하는 문단과 Reddit 게시물 상단의 작성자·게시 시각·공유 링크",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Dario Amodei Is TIME’s 2026 Person of the Year",
+      "sourceAuthor": "Billy Perrigo",
+      "sourcePublishedAt": "2026-12-10T12:38:02.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.reddit.com/r/neoliberal/comments/1yhhz4f/dario_amodei_is_times_person_of_the_year_for_2026/",
+      "fetchedUrl": "https://embed.reddit.com/r/neoliberal/comments/1yhhz4f/dario_amodei_is_times_person_of_the_year_for_2026/",
+      "checkedAt": "2026-12-13T22:12:32.606922+00:00",
+      "status": "ok",
+      "sha256": "bd43681dec059757a8bb6873363cb5973a3af2627fedd02cf41add3d0656e3e4",
+      "excerpt": "Dario Amodei is TIME's Person of the Year for 2026 Walpole2019 2026-12-10T12:51:21.483000+0000 https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/ Reddit - The heart of the internet Skip to main con",
+      "locator": "Reddit embedded submission 1yhhz4f",
+      "intermediary": false,
+      "via": "Reddit embedded post",
+      "sourceTitle": "Dario Amodei is TIME's Person of the Year for 2026",
+      "sourceAuthor": "Walpole2019",
+      "sourcePublishedAt": "2026-12-10T12:51:21.483000+0000",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-306b05b6250f",
+  "decision": "verified",
+  "reason": "번역은 원문의 조건과 판단의 강도를 정확히 반영합니다. 공개일, 발언자, 올해의 인물 선정 사실이 원문과 일치하며, 바로 다음 세대와 그다음 세대의 안전성에 관한 발언을 구분한 맥락 설명도 근거가 충분합니다.",
+  "quoteDigest": "7140f4f276727ce9a4c7c45dc6fdd6f0d89a5fc2540eaf5a3e1d3ed2a1b09d4e"
+}
