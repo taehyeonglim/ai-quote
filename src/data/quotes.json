@@ -1299,5 +1299,20 @@
     "ko": "매개변수는 학습 과정에서 조정되는 모델 내부의 계수입니다. 데이터셋은 모델을 학습시키는 데 사용하는 데이터의 집합입니다.",
     "context": "얀 르쿤은 2023년 9월 26일 X에서 기자들에게 PaLM 2와 GPT-4를 비교할 때 모델의 매개변수 수와 학습 데이터의 양을 혼동하는 표현을 지적하며 두 개념의 차이를 설명했다.",
     "topic": "AI 모델의 매개변수와 학습 데이터"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "I think we know how to build the next generation of the technology safely if we hold ourselves to higher standards,",
+    "date": "2026-12-10",
+    "dateKind": "publication",
+    "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/",
+    "source": "TIME 2026년 올해의 인물 선정 인터뷰",
+    "sharedUrl": "https://www.reddit.com/r/neoliberal/comments/1yhhz4f/dario_amodei_is_times_person_of_the_year_for_2026/",
+    "sharedDate": "2026-12-10",
+    "sharedLabel": "Reddit r/neoliberal · u/Walpole2019",
+    "id": "dario-amodei-306b05b6250f",
+    "ko": "우리가 스스로에게 더 높은 기준을 적용한다면 차세대 AI 기술을 어떻게 안전하게 개발할 수 있을지 알고 있다고 생각합니다.",
+    "context": "2026년 12월 10일 공개된 타임의 ‘올해의 인물’ 선정 인터뷰에서 다리오 아모데이는 더 높은 기준을 스스로 지킨다는 전제 아래 바로 다음 세대의 AI를 두고 이렇게 말했다. 그다음 세대에 대해서는 다시 안전하게 개발할 수 있을지 자문하겠다고 덧붙였다.",
+    "topic": "AI 안전"
   }
 ]
