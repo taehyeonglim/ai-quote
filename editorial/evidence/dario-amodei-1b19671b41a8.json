@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-13T16:43:06.096285+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 게시물 수집본에서 다리오 아모데이가 AI를 활용한 차세대 AI 개발 전 대기기간 도입을 지지한 문장을 확인했다. 게시물 ID에서 산출한 UTC 게시 시각도 수집본과 일치한다. X 원문 직접 재접속은 제한됐다.",
+      "inputHash": "9b1859feb5b46977ce8686e9ec935d20a31b6461244de8daf308e75b74271f78",
+      "outputHash": "54ebe49e867575b7ea579b4138135e5b26e8e87a9a16be407d798cbf0c28a83d"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "다리오 아모데이의 공식 X 게시물에서 인용문 전체가 정확히 일치한다. 게시 시각은 2026년 12월 8일 21시 07분 54초(UTC)이며, 공유 링크도 동일한 원문으로 연결된다. 법안 전체에 대한 입장은 유보하면서 대기기간 도입 개념을 지지한다는 문맥도 일치한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "5b1e41c2b840cb68b8e6ea052a23b858941feba4875a56b7100e560f16fe5a54",
+      "outputHash": "c40b678a5c702ed6d80603b0d0a9bb4c0b64ada22f4baa4d9e009a19923ab81e"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "7bf6658ec7b86ecdc5b7ff29631d9b22747ee44247b0a69adb8394c87d4d9e9a",
+      "outputHash": "7a010af9fe8ae2c8969ac994c84315394c239185eeb676147b9bd3ac1abbbfab"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 대기 기간의 적용 대상과 에세이의 네 번째 원칙, 해당 방안에 대한 지지 의사를 정확히 전달합니다. 게시일과 법안 발표 시점도 원문과 일치하며, 법안 전체에 대한 입장 유보와 개별 조항에 대한 긍정적 평가를 맥락 설명에서 명확히 구분했습니다.",
+      "inputHash": "95d1b936c160a51073e57105283046ac09bb6d1428e46bebfa3008b9ae09e295",
+      "outputHash": "3f3c945fa9bb81f7cb8c37ff9dcdca2a18ce86d03da4ab2bf25a246133e55823"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+      "fetchedUrl": "https://x.com/DarioAmodei/status/2130409054237298715",
+      "checkedAt": "2026-12-13T16:42:41.475317+00:00",
+      "status": "ok",
+      "sha256": "abd7833545e9bb8755153c7edad7865770d1e2ccd71faba6429799475676c031",
+      "excerpt": " liability — we agree with this. • One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support. • Multiple bills include the abili",
+      "locator": "@DarioAmodei의 X 게시물 2130409054237298715 본문에서 법안의 긍정적 요소를 열거한 목록의 다섯 번째 항목",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Dario Amodei (@DarioAmodei)",
+      "sourceAuthor": "Dario Amodei (@DarioAmodei)",
+      "sourcePublishedAt": "2026-12-08T21:07:54.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/darioamodei/status/2130409054237298715",
+      "fetchedUrl": "https://x.com/DarioAmodei/status/2130409054237298715",
+      "checkedAt": "2026-12-13T16:42:41.475558+00:00",
+      "status": "ok",
+      "sha256": "d12dbc6ee48584bc55b13d0cc0df22faffd7fa9e909bd2c37cc10565f1cda59f",
+      "excerpt": "We’re starting to see state AI safety bills this week, and I expect we’ll see movement on serious efforts in Congress starting next month. Anthropic is very glad to see these efforts. Yesterday, several bills were announ",
+      "locator": "X full note 2130409054237298715",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Dario Amodei (@DarioAmodei)",
+      "sourceAuthor": "Dario Amodei (@DarioAmodei)",
+      "sourcePublishedAt": "2026-12-08T21:07:54.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news21.cz/en/article/2026-12-09-top-1/",
+      "fetchedUrl": "https://news21.cz/en/article/2026-12-09-top-1/",
+      "checkedAt": "2026-12-13T16:42:41.475697+00:00",
+      "status": "ok",
+      "sha256": "ba75303f7f8e2aacea2ef275ba8a8428a174c5f8ef000686d02022a6d6ec6aed",
+      "excerpt": "Microsoft asks Congress for a binding AI safety law, and Anthropic welcomes California's bills · NEWS21 Photo: Microsoft Labs & modelsPolicy Microsoft asks Congress for a binding AI safety law, and Anthropic welcomes Cal",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Microsoft asks Congress for a binding AI safety law, and Anthropic welcomes California's bills · NEWS21",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-1b19671b41a8",
+  "decision": "verified",
+  "reason": "인용문은 대기 기간의 적용 대상과 에세이의 네 번째 원칙, 해당 방안에 대한 지지 의사를 정확히 전달합니다. 게시일과 법안 발표 시점도 원문과 일치하며, 법안 전체에 대한 입장 유보와 개별 조항에 대한 긍정적 평가를 맥락 설명에서 명확히 구분했습니다.",
+  "quoteDigest": "b2b0ee7ff96f712e88173d3592e6333fd575cab324ffee921686e6b258224736"
+}

@@ -1224,5 +1224,20 @@
     "ko": "또한 저는 안전하고 우리가 통제할 수 있는 AI 시스템을 만드는 것이 가능하다는 사실을 알고 있습니다.",
     "context": "2023년 10월 29일, 얀 르쿤은 AI 규제와 오픈소스를 둘러싼 X 답글에서 개방형 AI 플랫폼을 지지하는 이유를 밝혔다. 그는 강력한 AI 시스템이 인간이 설정한 안전장치를 포함한 목표에 따라 작동한다면 안전하고 통제 가능할 것이라고 주장했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "One bill includes a waiting period for using AI to improve future AI (principle 4 in my essay), a concept we support.",
+    "date": "2026-12-08",
+    "dateKind": "posted",
+    "url": "https://x.com/DarioAmodei/status/2130409054237298715",
+    "source": "다리오 아모데이 X 게시물 · 캘리포니아 AI 안전 법안에 대한 초기 의견",
+    "sharedUrl": "https://x.com/darioamodei/status/2130409054237298715",
+    "sharedDate": "2026-12-08",
+    "sharedLabel": "X · @DarioAmodei",
+    "id": "dario-amodei-1b19671b41a8",
+    "ko": "한 법안에는 차세대 AI를 개선하는 데 AI를 사용하기 전에 대기 기간을 두는 조항이 포함돼 있습니다(제 에세이의 네 번째 원칙). 저희는 이런 방안을 지지합니다.",
+    "context": "다리오 아모데이는 2026년 12월 8일 X에서 전날 캘리포니아주에서 발표된 AI 안전 법안들에 대한 첫인상을 밝혔다. 앤트로픽이 법안들에 대한 입장을 정하기에는 아직 이르다면서도, 긍정적으로 평가한 조항 중 하나로 이 대기 기간을 꼽았다.",
+    "topic": "AI 규제와 감독"
   }
 ]
