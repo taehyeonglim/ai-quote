@@ -1254,5 +1254,20 @@
     "ko": "기업들은 AI를 사람보다 더 똑똑하게 만들기 위해 수십억 달러를 쓰고 있습니다. AI로 사람을 더 똑똑하게 만드는 데도 그만큼의 노력을 기울여야 합니다.",
     "context": "앤드루 응은 2026년 12월 10일 X에 올린 글에서 인간의 역량 개발을 연구하는 LearnVector를 설립하는 이유를 설명했다.",
     "topic": "AI를 활용한 인간의 역량 개발"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "Every single driving assistance system today uses ConvNets. That includes MobilEye (since 2014), Nvidia, Tesla, and just about everyone else.",
+    "date": "2024-05-28",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/1795393908886712425",
+    "source": "얀 르쿤 X 게시물",
+    "sharedUrl": "https://x.com/ylecun/status/1795393908886712425",
+    "sharedDate": "2024-05-28",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-2568ffcbea8e",
+    "ko": "오늘날 모든 운전 보조 시스템은 하나같이 합성곱 신경망(ConvNet)을 사용합니다. 모빌아이(2014년부터), 엔비디아, 테슬라를 비롯해 거의 모든 업체가 그렇습니다.",
+    "context": "얀 르쿤은 2024년 5월 28일 X에서 연구 성과를 ‘그저 논문일 뿐’이라고 평가하는 이들에게 답하며, 1989년 논문에서 소개된 합성곱 신경망이 당시 운전 보조 시스템에 널리 쓰이는 사례를 들어 논문을 통한 과학 지식 공유의 중요성을 강조했다.",
+    "topic": "합성곱 신경망과 운전 보조 시스템"
   }
 ]
