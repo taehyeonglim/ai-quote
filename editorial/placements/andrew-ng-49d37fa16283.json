@@ -1,0 +1,54 @@
+{
+  "quoteId": "andrew-ng-49d37fa16283",
+  "quoteDigest": "3a869e7daf98698b7217f91a3f72161fd95f9d727d84a348887a2e00ec509dca",
+  "evidenceDigest": "024b50950c624ce1de71e6586454c6e5b51062349fcbbcbfa492ae73125cf236",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T18:06:54.383995+00:00",
+  "familyId": "family-160aac6be9721752",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI를 활용해 사람의 지적 능력을 높이자는 제안이다. AI가 현실을 얼마나 정확히 묘사하거나 행동의 결과를 어떻게 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "사람의 역량을 키우는 데에도 같은 노력을 기울이자고 한다. AI 개발 속도나 능력에 제한을 두거나 AI의 행동과 동기를 통제하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "a-prediction-for-2025",
+    "quoteDigest": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6",
+    "reason": "두 발언 모두 인간과 AI의 지적 능력을 비교한다. 비교 발언은 이듬해에 AI가 어느 개인보다도 똑똑해질 가능성이 크다고 전망하고, 앤드루 응은 AI로 사람을 더 똑똑하게 만드는 데에도 힘을 쏟자고 제안한다."
+  },
+  "source": {
+    "url": "https://x.com/andrewyng/status/2131164355777700156",
+    "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2131164355777700156&token=1&lang=en",
+    "checkedAt": "2026-12-13T18:06:34.352583+00:00",
+    "sha256": "2362efb515df5eaac8513f3aa89d633d3bf92efa50ec27a7566cf0cd2899c89e",
+    "reviewHash": "2362efb515df5eaac8513f3aa89d633d3bf92efa50ec27a7566cf0cd2899c89e",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "de9a1f1c93bc7effc18210a1d8a179c040891b81d9fbb565c4e5c48721fb80c5",
+      "outputHash": "d2fc6d0cf88137b3ef07b574e199d85103ab6ff7e90539d6936ec8e6cdeed12b",
+      "decision": "proposed",
+      "reason": "기업이 AI의 지능을 높이는 데 쏟는 만큼 사람의 역량 향상에도 힘을 기울이자는 주장이다. 세계를 다루는 AI의 능력이나 AI 통제 방안은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "63cfc3ac8e6cc1a5d70a852f41871e74e968fcebe0ee5ab29323a93f8c77d99f",
+      "outputHash": "2bc55723afd32db4a13e9c351d247b606f9dda3c9d014cfcf97a30c242f04506",
+      "decision": "approved",
+      "reason": "AI를 활용해 사람의 역량을 높이자는 제안이다. 세계 재현이나 행동 예측 능력, AI 통제 방안은 언급하지 않는다. 인간과 AI의 지능을 비교한 전망과 역량 향상 제안의 차이도 정확히 짚었다."
+    }
+  },
+  "placementDigest": "4e13253e6475673f0745581f5a6decbc616a8e32247e7fff408ddbe7d99eb5a9"
+}

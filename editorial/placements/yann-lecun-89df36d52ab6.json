@@ -1,0 +1,54 @@
+{
+  "quoteId": "yann-lecun-89df36d52ab6",
+  "quoteDigest": "637ab23b6bc19df227b99938c1e373ea1d9894ee85735ebd4f35abe49fbd8b01",
+  "evidenceDigest": "52e6e00560e6f7a7a9e9cb910d6529d313baba31edf2a8addcb26a7548ff38ca",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-13T18:07:15.511834+00:00",
+  "familyId": "family-a5950efc79682066",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "연구와 소스 코드의 공개가 기술 발전에 미치는 영향을 말하며, AI가 세계를 얼마나 정확히 재현하거나 행동의 결과를 예측하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "공개 연구와 오픈소스가 발전을 앞당긴다고 주장하지만, 개발 속도나 공개 조건을 어떻게 조정할지 제안하지 않는다. AI의 행동이나 동기에 개입하는 방안도 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "jensen-huang-932251c83956",
+    "quoteDigest": "ee3aa4ba408bd23364fc056e61a14cfc6b36212cf804c6832530dfa7158a432b",
+    "reason": "두 발언 모두 개방이 기술 발전을 촉진한다고 본다. 르쿤은 연구와 소스 코드의 공개를 함께 거론하고, 황은 공개 모델이 혁신과 기술 확산을 앞당기고 안전과 사이버 보안도 강화한다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2126099761803760093",
+    "fetchedUrl": "https://x.com/ylecun/status/2126099761803760093",
+    "checkedAt": "2026-12-13T18:07:06.574395+00:00",
+    "sha256": "eba1208d10c71eeb86dd2216fba6bb785d129ecec82b41664e85d3676bc2e828",
+    "reviewHash": "567e1c35146bc747cb8592e6add7b40d8196d7e94eac7acac5c94ef1e6b5154e",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "c5f4cc8d0369dcacf1944cd9c3d99c025e3e41a785c6e4d6f6a35a64b14bbb71",
+      "outputHash": "a55fb639773ae463d55c10f17956894c8720661451024a2f5248e9c266ca8c51",
+      "decision": "proposed",
+      "reason": "연구와 소스 코드를 공개하면 기술 발전이 빨라진다는 주장이다. 세계를 재현하거나 환경에 작용하는 AI의 능력과 구체적인 통제 방안은 다루지 않는다."
+    },
+    "review": {
+      "inputHash": "1f1b52e287528832af165dbc462d4610307d5a23b90e3e2bfc52a9aac6a94564",
+      "outputHash": "e31959146ac206c651dc501defb5e52caffe935e4cb6a6cf1056917beb2013fd",
+      "decision": "approved",
+      "reason": "연구와 소스 코드의 공개가 기술 발전을 앞당긴다는 주장이다. 세계를 재현하거나 환경과 상호작용하는 능력은 다루지 않으며, 개발 속도나 공개 조건을 조정하거나 AI의 행동과 동기에 개입하는 방안도 제시하지 않는다. 황의 발언과 개방의 효과를 비교한 설명도 정확하다."
+    }
+  },
+  "placementDigest": "8a1541f0e775ddcd0cb654fa795f2cb2ceb752fb17dbaea1ca2ca521c10c32b6"
+}
