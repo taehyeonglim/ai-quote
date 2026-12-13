@@ -1,7 +1,7 @@
 .analysis-page {
-  --chart-ink: #edf3e8;
-  --chart-dim: #9fac9c;
-  --chart-line: #364534;
+  --chart-ink: #eeeeee;
+  --chart-dim: #a4a4a4;
+  --chart-line: #3d3d3d;
 }
 .analysis-head {
   margin: clamp(32px, 4.4vw, 62px) 0 22px;
@@ -48,8 +48,8 @@
   color: var(--lime);
 }
 .analysis-byline > .entry-topic {
-  color: #b8ceae;
-  border: 1px solid #42553c;
+  color: #c0c0c0;
+  border: 1px solid #4a4a4a;
   border-radius: 3px;
   padding: 1px 5px;
 }
@@ -71,12 +71,12 @@
   margin: 0;
   border: 1px solid var(--chart-line);
   border-radius: 5px;
-  background: #101711;
+  background: #131313;
 }
 .analysis-plot {
   padding: 20px 22px 16px;
   background:
-    radial-gradient(ellipse at 68% 36%, #18271b, transparent 68%), #0e1510;
+    radial-gradient(ellipse at 68% 36%, #202020, transparent 68%), #121212;
 }
 .analysis-plot figcaption,
 .analysis-panel-heading,
@@ -105,12 +105,12 @@
 .matrix-plane {
   position: relative;
   height: clamp(300px, 26vw, 385px);
-  border: 1px solid #4b5b49;
-  background-color: #101a13;
+  border: 1px solid #525252;
+  background-color: #151515;
   background-image:
-    radial-gradient(#7b967b2d 0.7px, transparent 1px),
-    linear-gradient(90deg, #101a13a6 50%, #2a412924 50%),
-    linear-gradient(0deg, #182b2308 50%, #527b3a21 50%);
+    radial-gradient(#8888882d 0.7px, transparent 1px),
+    linear-gradient(90deg, #151515a6 50%, #35353524 50%),
+    linear-gradient(0deg, #24242408 50%, #60606021 50%);
   background-size:
     10px 10px,
     100% 100%,
@@ -125,24 +125,24 @@
 .grid-x {
   top: 0;
   bottom: 0;
-  border-left: 1px dashed #8e9f822b;
+  border-left: 1px dashed #9393932b;
 }
 .grid-y {
   left: 0;
   right: 0;
-  border-top: 1px dashed #8e9f822b;
+  border-top: 1px dashed #9393932b;
 }
 .grid-x.zero {
-  border-left: 1px solid #9eb9908c;
+  border-left: 1px solid #a8a8a88c;
 }
 .grid-y.zero {
-  border-top: 1px solid #9eb9908c;
+  border-top: 1px solid #a8a8a88c;
 }
 .tick-x,
 .tick-y {
   position: absolute;
   font: 10px var(--mono);
-  color: #adbdac;
+  color: #b4b4b4;
   pointer-events: none;
 }
 .tick-x {
@@ -163,7 +163,7 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   isolation: isolate;
-  color: #e5f7dd;
+  color: #ececec;
   font: 600 14px var(--mono);
 }
 .matrix-point:before {
@@ -172,8 +172,8 @@
   z-index: -1;
   inset: 3px;
   border-radius: 50%;
-  background: #2d472f;
-  border: 1px solid #8bb886;
+  background: #3a3a3a;
+  border: 1px solid #a0a0a0;
 }
 .matrix-point:hover:before,
 .matrix-point[aria-current]:before {
@@ -182,10 +182,10 @@
 }
 .matrix-point:hover,
 .matrix-point[aria-current] {
-  color: #15200f;
+  color: #191919;
 }
 .matrix-point[aria-current] {
-  box-shadow: 0 0 0 1px #aaff7766;
+  box-shadow: 0 0 0 1px #c7c7c766;
 }
 .plot-legend {
   display: flex;
@@ -200,8 +200,8 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  border: 1px solid #8bb886;
-  background: #2d472f;
+  border: 1px solid #a0a0a0;
+  background: #3a3a3a;
   flex: none;
 }
 .analysis-panel {
@@ -221,7 +221,7 @@
   justify-content: start;
   gap: 6px;
   margin: 2px 0 8px;
-  color: #bcdfac;
+  color: #c9c9c9;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
@@ -232,7 +232,7 @@
 .point-group > h3 i {
   height: 10px;
   margin: 0 5px;
-  border-left: 1px solid #42513f;
+  border-left: 1px solid #484848;
 }
 .point-group > h3 > span {
   margin-left: auto;
@@ -300,8 +300,8 @@
 .analysis-original {
   margin: 0 0 6px;
   padding-left: 10px;
-  border-left: 2px solid #86a680;
-  color: #dbe6d5;
+  border-left: 2px solid #949494;
+  color: #dfdfdf;
   font:
     italic 16px/1.45 Georgia,
     serif;
@@ -329,16 +329,16 @@
   margin: 5px 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #b4c2b1;
+  color: #bababa;
   overflow-wrap: anywhere;
 }
 .axis-evidence blockquote {
-  border-left: 2px solid #51644c;
+  border-left: 2px solid #595959;
   padding-left: 9px;
   font:
     14px/1.52 Georgia,
     serif;
-  color: #d4e0cc;
+  color: #d8d8d8;
   word-break: normal;
 }
 .axis-source,
@@ -356,7 +356,7 @@
 }
 .passage-label {
   font-size: 11px;
-  color: #afc2a8;
+  color: #b6b6b6;
 }
 .analysis-locator {
   display: block;
@@ -424,7 +424,7 @@
   .analysis-enhanced .analysis-panel {
     max-height: clamp(460px, 39vw, 590px);
     overflow: auto;
-    scrollbar-color: #566750 #172018;
+    scrollbar-color: #5d5d5d #1b1b1b;
   }
 }
 @media (max-width: 820px) {
@@ -481,7 +481,7 @@
   display: flex;
   gap: 6px;
   align-items: center;
-  color: #cdddc7;
+  color: #d3d3d3;
   font-size: 13px;
 }
 .axis-keys b,
@@ -492,10 +492,10 @@
   width: 22px;
   height: 22px;
   font: 650 12px var(--mono);
-  border: 1px solid #596c56;
+  border: 1px solid #616161;
   border-radius: 3px;
   color: var(--lime);
-  background: #1e3022;
+  background: #282828;
 }
 .atlas-chart {
   position: relative;
@@ -511,7 +511,7 @@
   gap: 8px;
   justify-content: space-between;
   font-size: 12px;
-  color: #dae6d4;
+  color: #dedede;
 }
 .vertical-poles {
   flex-direction: column;
@@ -547,8 +547,8 @@
 .one-dimensional .matrix-plane {
   height: 96px;
   background:
-    radial-gradient(#8da78433 0.8px, transparent 0.9px) 0 0/9px 9px,
-    #142317;
+    radial-gradient(#97979733 0.8px, transparent 0.9px) 0 0/9px 9px,
+    #1c1c1c;
 }
 .one-dimensional .matrix-plane::before {
   content: "";
@@ -556,25 +556,25 @@
   top: 50%;
   left: 0;
   right: 0;
-  border-top: 1px solid #889c81;
+  border-top: 1px solid #909090;
 }
 .one-dimensional .grid-x {
   top: 37%;
   bottom: 36%;
 }
 .matrix-point[data-muted]::before {
-  background: #18251c;
-  border-color: #62735f;
+  background: #1f1f1f;
+  border-color: #696969;
 }
 .matrix-point[data-muted] {
-  color: #b2c4ac;
+  color: #b9b9b9;
 }
 .matrix-point[data-matching] {
   outline: 2px solid var(--lime);
   outline-offset: 1px;
 }
 .analysis-entry[data-matching] {
-  background: #1e2e1c;
+  background: #252525;
   box-shadow: inset 3px 0 var(--lime);
   padding-left: 10px;
   padding-right: 6px;
@@ -598,12 +598,12 @@
   gap: 5px 8px;
 }
 .chart-examples b {
-  color: #b8c8b3;
+  color: #bebebe;
   font-weight: 600;
 }
 .chart-examples a {
-  color: #d6e6ce;
-  border-bottom: 1px solid #53694e;
+  color: #dcdcdc;
+  border-bottom: 1px solid #5c5c5c;
 }
 .chart-examples a span {
   margin-right: 3px;
@@ -628,7 +628,7 @@
 }
 .method-notes {
   margin: 12px 0;
-  color: #c5d6bf;
+  color: #cccccc;
   font-size: 14px;
 }
 .method-notes dl,
@@ -644,7 +644,7 @@
 .criterion {
   min-width: 0;
   border: 1px solid var(--chart-line);
-  background: #111912;
+  background: #151515;
   border-radius: 4px;
 }
 .criterion > summary {
@@ -701,7 +701,7 @@
 .comparison a,
 .pending-section li a {
   font-size: 13px;
-  color: #c4d5bc;
+  color: #cacaca;
   line-height: 1.5;
 }
 .representatives a b,
@@ -773,14 +773,14 @@
 .marginal-rail {
   margin-top: 11px;
   padding: 9px 12px;
-  border: 1px solid #374a38;
+  border: 1px solid #404040;
   border-radius: 3px;
-  background: #122016;
+  background: #1a1a1a;
 }
 .marginal-rail h4 {
   margin: 0;
   font-size: 13px;
-  color: #d7e6d0;
+  color: #dcdcdc;
 }
 .marginal-rail h4 b {
   margin-right: 3px;
@@ -801,7 +801,7 @@
   left: 10%;
   right: 10%;
   top: 21px;
-  border-top: 1px solid #7e9377;
+  border-top: 1px solid #868686;
 }
 .marginal-rail li {
   position: relative;
@@ -815,11 +815,11 @@
   left: 50%;
   top: 17px;
   height: 8px;
-  border-left: 1px solid #a5b3a0;
+  border-left: 1px solid #aaaaaa;
 }
 .marginal-rail li small {
   font: 10px var(--mono);
-  color: #b4c4ae;
+  color: #bababa;
 }
 .marginal-rail .rail-point {
   top: 21px;
@@ -829,7 +829,7 @@
 }
 .rail-poles {
   margin-top: 4px;
-  color: #c7d7c1;
+  color: #cdcdcd;
   font-size: 11px;
 }
 .rail-poles span:last-child {

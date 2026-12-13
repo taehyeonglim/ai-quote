@@ -1,7 +1,7 @@
 .workflow-page {
-  --wire: #698465;
-  --edge: #354634;
-  --board: #111912;
+  --wire: #757575;
+  --edge: #3d3d3d;
+  --board: #151515;
   margin: clamp(32px, 4vw, 64px) 0 54px;
 }
 .workflow-head {
@@ -54,8 +54,8 @@
 }
 .workflow-map {
   background:
-    radial-gradient(ellipse at 57% 40%, #1a2c1c77, transparent 76%),
-    radial-gradient(circle, #84957729 0.8px, transparent 1px), #0e1610;
+    radial-gradient(ellipse at 57% 40%, #23232377, transparent 76%),
+    radial-gradient(circle, #89898929 0.8px, transparent 1px), #121212;
   background-size:
     auto,
     12px 12px,
@@ -77,7 +77,7 @@
   line-height: 1.25;
 }
 .workflow-map-head > span {
-  color: #a8b8a5;
+  color: #afafaf;
   font-size: 12px;
 }
 .flow-lanes {
@@ -91,7 +91,7 @@
 }
 .flow-lane h3 {
   font-size: 12px;
-  color: #c5d8bf;
+  color: #cdcdcd;
   line-height: 1.4;
   margin: 0;
 }
@@ -120,10 +120,10 @@
   padding: 8px 4px;
   min-height: 40px;
   height: 100%;
-  border: 1px solid #596d51;
+  border: 1px solid #616161;
   border-radius: 3px;
-  background: #172318;
-  color: #e7f3e0;
+  background: #1d1d1d;
+  color: #ebebeb;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
@@ -134,8 +134,8 @@
 .flow-node[aria-current] {
   background: var(--lime);
   border-color: var(--lime);
-  color: #172412;
-  box-shadow: 0 0 16px #b2ff7610;
+  color: #1c1c1c;
+  box-shadow: 0 0 16px #c9c9c910;
 }
 .flow-lane.inputs li::after {
   content: "";
@@ -171,7 +171,7 @@
   position: absolute;
   top: -24px;
   left: 50%;
-  color: #9cb198;
+  color: #a5a5a5;
   font: 18px/22px var(--mono);
   transform: translateX(-50%);
 }
@@ -185,17 +185,17 @@
   transform: translateY(-50%);
   text-align: center;
   line-height: 1;
-  color: #afc3a9;
+  color: #b7b7b7;
 }
 .analysis-lane .flow-node {
   border-style: dashed;
 }
 .workflow-inspector {
-  background: linear-gradient(155deg, #18251a, #111812 65%);
+  background: linear-gradient(155deg, #1f1f1f, #141414 65%);
 }
 .workflow-inspector-title {
   align-items: center;
-  background: #111a13;
+  background: #161616;
 }
 .workflow-inspector-title h2 {
   font-size: 17px;
@@ -228,7 +228,7 @@
 }
 .workflow-step p {
   margin: 0;
-  color: #c6d3c3;
+  color: #cbcbcb;
   font-size: 15px;
   line-height: 1.7;
 }
@@ -249,7 +249,7 @@
   font-size: 13px;
 }
 .workflow-step dt {
-  color: #a1b09c;
+  color: #a7a7a7;
   font-size: 12px;
   margin-bottom: 3px;
 }
@@ -272,7 +272,7 @@
 .step-case h4 {
   margin: 0 0 3px;
   font-size: 12px;
-  color: #b9c9b5;
+  color: #c0c0c0;
   font-weight: 650;
 }
 .step-case > div {
@@ -289,13 +289,13 @@
 }
 .back-to-flow {
   margin-top: 14px;
-  color: #b5c4b2;
+  color: #bbbbbb;
   font-size: 12px;
 }
 .workflow-case {
   margin-top: 28px;
   padding: clamp(16px, 2vw, 28px);
-  background: linear-gradient(120deg, #18221a, #101611 60%);
+  background: linear-gradient(120deg, #1d1d1d, #131313 60%);
 }
 .case-header {
   display: flex;
@@ -315,7 +315,7 @@
 .case-excerpt {
   margin: 18px 0 0;
   padding-left: 14px;
-  border-left: 2px solid #718e63;
+  border-left: 2px solid #7c7c7c;
 }
 .case-excerpt blockquote {
   margin: 0;
@@ -325,7 +325,7 @@
 }
 .case-excerpt > p {
   margin: 3px 0 9px;
-  color: #b6c5b3;
+  color: #bcbcbc;
   font:
     italic 16px/1.5 Georgia,
     serif;
@@ -345,7 +345,7 @@
   margin: 20px 0 0;
 }
 .case-history li {
-  border-top: 1px solid #53674f;
+  border-top: 1px solid #5c5c5c;
   padding: 10px 0 0;
 }
 .case-history a {
@@ -361,14 +361,14 @@
   margin-top: 16px;
 }
 .case-results a {
-  border: 1px solid #4b6247;
+  border: 1px solid #555555;
   border-radius: 3px;
   padding: 6px 9px;
   color: var(--lime);
   font-size: 13px;
 }
 .case-results a span {
-  color: #b7c7b3;
+  color: #bebebe;
 }
 .workflow-status {
   margin-top: 28px;
@@ -381,7 +381,7 @@
   font-size: 14px;
 }
 .workflow-status dt {
-  color: #d4dece;
+  color: #d7d7d7;
   font-weight: 650;
 }
 .workflow-status dd {

@@ -14,29 +14,37 @@ const picture = path("cards/" + q.id + ".png");
   data-date={q.date}
   aria-labelledby={"card-" + q.id}
 >
-  <h2 class="sr" id={"card-" + q.id}>
-    {person.name} · {q.date}
-  </h2>
-  <figure>
-    <img
-      src={picture}
-      width="1080"
-      height="1350"
-      alt={q.ko}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-    />
-    <figcaption class="sr">
-      <span lang="en">{q.en}</span>
-      <span>
-        {dateLabel(q.dateKind)} <time datetime={q.date}>{q.date}</time> ·{" "}
-        {q.source}
-      </span>
-    </figcaption>
-  </figure>
+  <a class="story" href={path("quotes/" + q.id + "/")}>
+    <div class="cover">
+      <img
+        src={path("portraits/" + person.id + ".webp")}
+        alt=""
+        loading={eager ? "eager" : "lazy"}
+      />
+      <h2 id={"card-" + q.id}>
+        {person.name}
+        <small lang="en">{person.english}</small>
+      </h2>
+    </div>
+    <blockquote>{q.ko}</blockquote>
+    <p lang="en">{q.en}</p>
+    <div class="credit">
+      <time datetime={q.date}>
+        {dateLabel(q.dateKind)} {q.date.replaceAll("-", ".")}
+      </time>{" "}
+      · {q.source}
+    </div>
+  </a>
   <div class="card-actions">
-    <button class="card-heart" type="button" disabled aria-pressed="false" aria-label="하트 수 확인 중">
-      <Icon name="heart" size={17} /><span data-hearts>—</span>
+    <button
+      class="card-heart"
+      type="button"
+      disabled
+      aria-pressed="false"
+      aria-label="하트 수 확인 중"
+    >
+      <Icon name="heart" size={17} />
+      <span data-hearts>—</span>
     </button>
     <button class="card-save" type="button" hidden>
       <Icon name="copy" size={16} />

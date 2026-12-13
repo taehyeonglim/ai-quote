@@ -1,0 +1,119 @@
+---
+import { cardQuotes } from "../data/card-records";
+import { path, profile, displayDate, type Quote } from "../data/archive";
+import { dateLabel } from "../data/date-label.mjs";
+import Icon from "./Icon.astro";
+
+const picks = [
+  "demis-hassabis-8d4305f60fe5",
+  "sam-altman-2b718102a227",
+  "yann-lecun-89df36d52ab6",
+  "dario-amodei-f8bd4ac9b82f",
+  "elon-musk-8f7d49879d3d",
+];
+const slides: Quote[] = [];
+for (const q of [
+  ...picks.map((id) => cardQuotes.find((q) => q.id === id)),
+  ...cardQuotes,
+]) {
+  if (q && !slides.some((s) => s.person === q.person)) slides.push(q);
+  if (slides.length === 5) break;
+}
+---
+
+<section class="feature" aria-label="주목할 발언">
+  <div aria-live="polite">
+    {slides.map((q, i) => {
+      const p = profile(q.person);
+      return (
+        <article hidden={i !== 0} class="scene">
+          <div class="still">
+            <img
+              src={path("portraits/" + p.id + ".webp")}
+              fetchpriority={i === 0 ? "high" : "auto"}
+              loading={i === 0 ? "eager" : "lazy"}
+              alt=""
+            />
+          </div>
+          <div class="lead">
+            <div class="edition">
+              <i aria-hidden="true"></i> FEATURED QUOTE
+            </div>
+            <blockquote class:list={{ long: q.ko.length > 36 }}>
+              {q.ko}
+            </blockquote>
+            <p lang="en">{q.en}</p>
+            <div class="signature">
+              <a href={path("people/" + p.id + "/")}>{p.name}</a>
+              <span>{p.role}</span>
+            </div>
+            <div class="reference">
+              <a href={path("quotes/" + q.id + "/")}>
+                발언·출처 보기 <Icon name="outside" size={17} />
+              </a>
+              <time datetime={q.date}>
+                {dateLabel(q.dateKind)} {displayDate(q.date)}
+              </time>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  {slides.length > 1 && (
+    <div class="reel" hidden>
+      <span class="mono">01</span>
+      <div>
+        <b style={"width:" + 100 / slides.length + "%"}></b>
+      </div>
+      <small class="mono">{String(slides.length).padStart(2, "0")}</small>
+      <button aria-label="이전 발언">
+        <Icon name="back" size={21} />
+      </button>
+      <button aria-label="다음 발언">
+        <Icon name="arrow" size={21} />
+      </button>
+    </div>
+  )}
+</section>
+<script>
+  const feature = document.querySelector<HTMLElement>(".feature");
+  const reel = feature?.querySelector<HTMLElement>(".reel");
+  if (feature && reel) {
+    reel.hidden = false;
+    const slides = feature.querySelectorAll<HTMLElement>(".scene");
+    let index = 0;
+    function move(step: number) {
+      slides[index].hidden = true;
+      index = (index + step + slides.length) % slides.length;
+      slides[index].hidden = false;
+      reel!.querySelector("span")!.textContent = String(index + 1).padStart(
+        2,
+        "0",
+      );
+      reel!.querySelector("b")!.style.width =
+        ((index + 1) * 100) / slides.length + "%";
+    }
+    reel
+      .querySelectorAll("button")
+      .forEach((b, i) => (b.onclick = () => move(i ? 1 : -1)));
+    let start: Touch | undefined;
+    feature.addEventListener(
+      "touchstart",
+      (e) => {
+        start = e.touches.length === 1 ? e.touches[0] : undefined;
+      },
+      { passive: true },
+    );
+    feature.addEventListener("touchend", (e) => {
+      if (!start) return;
+      const end = e.changedTouches[0],
+        dx = end.clientX - start.clientX;
+      if (
+        Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY) * 2)
+      )
+        move(dx < 0 ? 1 : -1);
+      start = undefined;
+    });
+  }
+</script>

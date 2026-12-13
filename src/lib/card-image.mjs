@@ -57,11 +57,13 @@ function paintProfile(ctx, photo, p) {
   ctx.drawImage(photo, W - photo.width, TOP);
   const fade = Math.min(285, Math.round(photo.width * .43));
   const gradient = ctx.createLinearGradient(W - photo.width, 0, W - photo.width + fade, 0);
-  gradient.addColorStop(0, PALETTE.section); gradient.addColorStop(.52, "#10241be0"); gradient.addColorStop(1, "#10241b00");
+  gradient.addColorStop(0, PALETTE.section); gradient.addColorStop(.52, "#101010e0"); gradient.addColorStop(1, "#10101000");
   ctx.fillStyle = gradient; ctx.fillRect(W - photo.width, TOP, fade, h);
-  // The bright bracket sits outside the face and frames the photographic field.
-  rule(ctx, W - 68, TOP + 28, 40, PALETTE.lime, 2);
-  ctx.fillRect(W - 30, TOP + 28, 2, 39);
+  const shadow = ctx.createLinearGradient(0, TOP + h * .55, 0, TOP + h);
+  shadow.addColorStop(0, "#08080800");
+  shadow.addColorStop(1, PALETTE.black);
+  ctx.fillStyle = shadow;
+  ctx.fillRect(0, TOP, W, h);
   const base = TOP + h * .67;
   text(ctx, p.english.toUpperCase(), PAD, base - 70, "Archive Bold", 28, PALETTE.lime);
   let nameSize = 76;
@@ -72,14 +74,14 @@ function paintProfile(ctx, photo, p) {
   const roleText = ctx.measureText(p.role).width > 514 ? p.role.replace(" · ", "\n") : p.role;
   const role = block(ctx, roleText, 514, "Archive Sans", 26, 31);
   drawBlock(ctx, role, PAD, base + 48, PALETTE.silver);
-  rule(ctx, 0, TOP + h - 1, W, PALETTE.line);
+
 }
 
 function paintContent(ctx, card, q, p) {
   const {bodyTop: y, ko, en, source, sourceY, dateY} = card;
   text(ctx, "“", PAD - 3, y + 106, "Archive Bold", 116, PALETTE.lime);
   drawBlock(ctx, ko, PAD - 2, y + 104 + ko.size * .81, PALETTE.white);
-  drawBlock(ctx, en, PAD, y + 104 + ko.height + 28 + en.size * .79, "#b7cab9");
+  drawBlock(ctx, en, PAD, y + 104 + ko.height + 28 + en.size * .79, PALETTE.silver);
   rule(ctx, PAD, dateY - 39, CONTENT, PALETTE.line, 2);
   const date = q.date.replaceAll("-", ".");
   text(ctx, dateLabel(q.dateKind), PAD, dateY + 4, "Archive Bold", 22, PALETTE.lime);
@@ -89,7 +91,7 @@ function paintContent(ctx, card, q, p) {
   rule(ctx, PAD, H - 85, CONTENT, PALETTE.line);
   // Use the photographer's English credit when Wikimedia supplies two scripts.
   const artist = p.artist.split(" / ").at(-1);
-  const credit = "Photo  " + artist + "   ·   " + p.license + "   ·   Cropped & toned";
+  const credit = "Photo  " + artist + "   ·   " + p.license + "   ·   Cropped & B/W";
   let size = 21;
   font(ctx, "Archive Sans", size);
   while (ctx.measureText(credit).width > CONTENT && size > 15) font(ctx, "Archive Sans", --size);
@@ -107,6 +109,6 @@ export async function renderCard(q, person) {
   return metadata(await canvas.encode("png"), {
     quote: q.id, digest: digest(q), source: q.url, page: "https://" + SITE + "quotes/" + q.id + "/",
     photo: person.photoSource, artist: person.artist, license: person.licenseUrl,
-    adaptation: "Cropped, green-toned and overlaid with scan lines and glyphs.",
+    adaptation: "Cropped, converted to grayscale and contrast adjusted.",
   });
 }

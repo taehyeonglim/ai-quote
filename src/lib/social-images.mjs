@@ -43,7 +43,7 @@ function brandLine(ctx) {
 }
 
 function bottom(ctx, credits = "") {
-  rule(ctx, PAD, H - 68, W - 2 * PAD, "#4b614f");
+  rule(ctx, PAD, H - 68, W - 2 * PAD, "#404040");
   text(ctx, SITE, PAD, H - 30, "Archive Sans", 24, P.silver);
   if (credits) {
     ctx.textAlign = "right";
@@ -53,7 +53,7 @@ function bottom(ctx, credits = "") {
 }
 
 function photoInfo(p) {
-  return {photo: p.photoSource, artist: p.artist, license: p.licenseUrl, adaptation: "Cropped and green-toned."};
+  return {photo: p.photoSource, artist: p.artist, license: p.licenseUrl, adaptation: "Cropped and converted to grayscale with adjusted contrast."};
 }
 
 export async function renderArchivePreview(kind, people) {
@@ -71,7 +71,7 @@ export async function renderArchivePreview(kind, people) {
       ctx.drawImage(await portrait(api, p.id, h, w, p.id === "fei-fei-li" ? 1.4 : 1), x, y);
       rule(ctx, x, y - 4, w, P.lime, 2);
       const fade = ctx.createLinearGradient(0, y + h * .73, 0, y + h);
-      fade.addColorStop(0, "#09160e00"); fade.addColorStop(1, "#09160ee8");
+      fade.addColorStop(0, "#08080800"); fade.addColorStop(1, "#080808e8");
       ctx.fillStyle = fade; ctx.fillRect(x, y + h * .73, w, h * .27);
       text(ctx, p.name, x + 10, y + h - 14, "Archive Bold", 20, P.white);
     }
@@ -83,11 +83,11 @@ export async function renderArchivePreview(kind, people) {
   }
   // The general archive image contains no person's likeness or quote content.
   const glow = ctx.createRadialGradient(902, 268, 15, 902, 268, 390);
-  glow.addColorStop(0, "#244930"); glow.addColorStop(1, P.black);
+  glow.addColorStop(0, "#222222"); glow.addColorStop(1, P.black);
   ctx.fillStyle = glow; ctx.fillRect(520, 0, 680, H - 80);
   for (let x = 692; x < 1140; x += 18) {
     for (let y = 65; y < 498; y += 18) {
-      ctx.fillStyle = (x / 18 + y / 18) % 4 < 1 ? "#8cd89c42" : "#4d7d5940";
+      ctx.fillStyle = (x / 18 + y / 18) % 4 < 1 ? "#bbbbbb42" : "#88888840";
       ctx.fillRect(x, y, 2, 2);
     }
   }
@@ -104,10 +104,10 @@ export async function renderQuotePreview(q, p) {
   const photo = await portrait(api, p.id, 538, w);
   ctx.drawImage(photo, W - w, 0);
   const fade = ctx.createLinearGradient(W - w, 0, W - w + 110, 0);
-  fade.addColorStop(0, P.black); fade.addColorStop(1, "#0b110f00");
+  fade.addColorStop(0, P.black); fade.addColorStop(1, "#08080800");
   ctx.fillStyle = fade; ctx.fillRect(W - w, 0, 111, 539);
   const foot = ctx.createLinearGradient(0, 455, 0, 539);
-  foot.addColorStop(0, "#0b110f00"); foot.addColorStop(1, P.black);
+  foot.addColorStop(0, "#08080800"); foot.addColorStop(1, P.black);
   ctx.fillStyle = foot; ctx.fillRect(W - w, 455, w, 85);
   brandLine(ctx);
   const available = W - w - PAD + 6;

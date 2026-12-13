@@ -8,8 +8,8 @@ const FONTS = [
   ["SourceSerif4-Italic.ttf", "Archive Serif"],
 ];
 export const PALETTE = {
-  black: "#0b110f", section: "#10241b", lime: "#b1fb75",
-  white: "#f1f3ea", silver: "#b8c5b9", faint: "#8ea395", line: "#37463b",
+  black: "#080808", section: "#101010", lime: "#c5ff38",
+  white: "#f5f5f0", silver: "#cacaca", faint: "#a1a1a1", line: "#333333",
 };
 const FACE_Y = {
   "elon-musk": .28, "yann-lecun": .27, "geoffrey-hinton": .31,
@@ -99,22 +99,9 @@ export async function portrait(api, pid, height, w = Math.min(716, Math.round(he
   for (let i = 0; i < pixels.data.length; i += 4) {
     const v = Math.max(0, Math.min(1, ((pixels.data[i] * .299 +
       pixels.data[i + 1] * .587 + pixels.data[i + 2] * .114) / 255 - .04) * 1.16));
-    pixels.data[i] = 7 + 167 * v;
-    pixels.data[i + 1] = 22 + 183 * v;
-    pixels.data[i + 2] = 17 + 143 * v;
+    pixels.data[i] = pixels.data[i+1] = pixels.data[i+2] = 255 * v;
   }
   ctx.putImageData(pixels, 0, 0);
-  for (let y = 0; y < height; y += 5) rule(ctx, 0, y, w, "#06170c23");
-  const glyphs = "010110100111010";
-  font(ctx, "Archive Sans", 14);
-  for (let col = 0; col < 12; col++) {
-    const left = col < 7 ? col * 24 : w - (col - 6) * 19;
-    for (let row = 0; row < 13; row++) {
-      const top = (col * 47 + row * 20) % height;
-      ctx.fillStyle = row === 12 ? "#b6fdb78a" : "#a8ebb93b";
-      ctx.fillText(glyphs[(col + row) % glyphs.length], left, top);
-    }
-  }
   return result;
 }
 
