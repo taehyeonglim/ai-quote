@@ -1209,5 +1209,20 @@
     "ko": "저는 현실 세계에서는 세계 모델과 계획 수립을 활용해야 한다고 주장했습니다.",
     "context": "얀 르쿤은 2026년 12월 9일 X에서 2016년 강연을 회고하며, 당시 로봇을 훈련하기에 강화학습은 표본 효율이 지나치게 낮아 학습의 대부분을 자기지도학습으로 해야 한다고 주장했다고 설명했다.",
     "topic": "세계 모델"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "I also know that producing AI systems that are safe and under our control is possible.",
+    "date": "2023-10-29",
+    "dateKind": "publication",
+    "url": "https://x.com/ylecun/status/1718670073391378694",
+    "source": "얀 르쿤의 X 게시물 · AI 규제와 오픈소스에 관한 답글",
+    "sharedUrl": "https://x.com/ylecun/status/1718670073391378694",
+    "sharedDate": "2023-10-29",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-84084e1a08c0",
+    "ko": "또한 저는 안전하고 우리가 통제할 수 있는 AI 시스템을 만드는 것이 가능하다는 사실을 알고 있습니다.",
+    "context": "2023년 10월 29일, 얀 르쿤은 AI 규제와 오픈소스를 둘러싼 X 답글에서 개방형 AI 플랫폼을 지지하는 이유를 밝혔다. 그는 강력한 AI 시스템이 인간이 설정한 안전장치를 포함한 목표에 따라 작동한다면 안전하고 통제 가능할 것이라고 주장했다.",
+    "topic": "AI 안전"
   }
 ]

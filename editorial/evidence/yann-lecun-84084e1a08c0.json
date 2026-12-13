@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-13T16:42:56.993563+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "지정된 X 게시물은 얀 르쿤이 직접 작성한 글이다. 샘 올트먼과 데미스 허사비스는 글에서 언급된 인물이다. 기존 수록 구절과 겹치지 않도록 AI의 안전성과 통제 가능성에 관한 문장을 선정했다.",
+      "inputHash": "408bd5a660afb6f4316efd77c867749d0d0a2a0e5db3836338f4974358a00d99",
+      "outputHash": "80a8fd8f22da987eb7b310c21d216bb80ceb320ee159e2d2f0ae03d551d9b983"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "얀 르쿤의 공식 X 게시물에서 인용문이 연속된 원문과 정확히 일치한다. 르쿤 본인의 견해이며, 안전하고 통제 가능한 AI의 구현 가능성을 주장하는 문맥과도 부합한다. 게시 시각은 2023년 10월 29일 16시 44분 11초(UTC)로 확인되며, 공유 링크도 동일한 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "f7b829a61a57231320a26a0d23b6c0c33bfe8040d17567720c9437743c17b354",
+      "outputHash": "ca254392279b9927fe266e7601c03f20923aa4cbeef7381e47c6194bc40dd0b0"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "400d469bbd9a12e94e56286162844ed057274ba89f3a3c35491ea6ea01795bce",
+      "outputHash": "8a792e17b61958158b71dcd3d59e0afc8f2abfe4bef58f77da49c9e715efee11"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문의 가능성과 확신의 정도가 원문에 충실하며, 게시일과 발언자도 일치합니다. 맥락 설명의 개방형 AI 플랫폼 지지와 안전성·통제 가능성에 관한 조건부 주장도 원문에서 확인됩니다.",
+      "inputHash": "2087fe83777617d6c9ac0879469701270c3d30fc29b8bdf2554dbd6fb76f1893",
+      "outputHash": "1c32dbf685a39634f2bb87f11cc6ae065e3782f2b3cd8bc124aaeaa6cfaf0229"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/1718670073391378694",
+      "fetchedUrl": "https://x.com/ylecun/status/1718670073391378694",
+      "checkedAt": "2026-12-13T16:42:33.360418+00:00",
+      "status": "ok",
+      "sha256": "c89fb2681c291632f7b209a8bd298b1b801e88f4b3374c8e6fd09ac5050f0017",
+      "excerpt": "t forces, and product regulations. I also know that producing AI systems that are safe and under our control is possible. I've made concrete proposals to th",
+      "locator": "얀 르쿤(@ylecun)의 X 게시물 1718670073391378694, 네 번째 문단에서 개방형 AI 플랫폼을 지지하는 이유를 설명한 직후",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Yann LeCun (@ylecun)",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2023-10-29T16:44:11.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=38060856",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/38060856.json",
+      "checkedAt": "2026-12-13T16:42:33.360928+00:00",
+      "status": "ok",
+      "sha256": "1bb66cfb7192477d9f5b75955e3d2063d170554c038fb3815708273aa1f54077",
+      "excerpt": "Yann LeCun on how lobbying for AI regulation is abused 2023-10-29T17:40:28+00:00 https://twitter.com/ylecun/status/1718670073391378694 Yann LeCun on how lobbying for AI regulation is abused",
+      "locator": "Hacker News item 38060856",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Yann LeCun on how lobbying for AI regulation is abused",
+      "sourceAuthor": "kken",
+      "sourcePublishedAt": "2023-10-29T17:40:28+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-84084e1a08c0",
+  "decision": "verified",
+  "reason": "인용문의 가능성과 확신의 정도가 원문에 충실하며, 게시일과 발언자도 일치합니다. 맥락 설명의 개방형 AI 플랫폼 지지와 안전성·통제 가능성에 관한 조건부 주장도 원문에서 확인됩니다.",
+  "quoteDigest": "b8ef4d2b137bb64f9ea0ca79b2c408dd55b99b626899f7aa55ae3f4a5a5545bf"
+}
