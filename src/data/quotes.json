@@ -1331,5 +1331,22 @@
     "ko": "사람과 사람 사이의 유대가 그 어느 때보다 중요해질 것입니다.",
     "context": "2026년 12월 3일 MIT 맥거번 뇌연구소가 주최한 샐리 콘블루스 MIT 총장과의 대담에서 데미스 하사비스는 인류가 다음 단계로 접어들면 사람 간의 유대가 더욱 중요해질 것이라는 개인적 견해를 밝혔다. 그는 음악가들이 스트리밍 서비스로 이름을 알리고 라이브 공연에서 수익을 올리며 팬들과 교감하는 사례를 들었다.",
     "topic": "AI 시대의 인간관계"
+  },
+  {
+    "person": "sam-altman",
+    "en": "I think the SF crowd is right that we are on the eve of the singularity.",
+    "date": "2026-12-06",
+    "dateKind": "publication",
+    "url": "https://www.youtube.com/watch?v=oXqDllZfe5g&t=2139s",
+    "source": "a16z 쇼 샘 올트먼 인터뷰",
+    "sharedUrl": "https://x.com/drnhj/status/2129720489140736127",
+    "sharedDate": "2026-12-06",
+    "sharedLabel": "X · 루팡(@DrNHJ)",
+    "video": "https://www.youtube.com/watch?v=oXqDllZfe5g&t=2139s",
+    "seconds": 2139,
+    "id": "sam-altman-5d62faf30b88",
+    "ko": "저는 우리가 특이점의 전야에 있다는 샌프란시스코 AI 업계 사람들의 말이 맞다고 생각합니다.",
+    "context": "2026년 12월 6일 공개된 a16z 쇼 인터뷰에서 샘 올트먼이 벤 호로위츠, 에릭 토렌버그와 AI의 미래를 논하며 한 말이다. 이 발언에서는 특이점이 도래할 구체적인 시점을 밝히지 않았다.",
+    "topic": "기술적 특이점의 도래"
   }
 ]
