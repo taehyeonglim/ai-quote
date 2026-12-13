@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-12-13T22:11:21.941417+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "루팡(@DrNHJ)의 공유 글 2번 항목과 a16z 공식 영상의 샘 올트먼 영어 자막이 일치한다. 해당 답변은 35분 39초에 시작하며, 공식 인터뷰 공개일과 X 게시일은 모두 2026년 12월 6일이다.",
+      "inputHash": "30b2c0c9fe92b1110efb408e369eb7ca259fd6e6f72ca3c37f59ddaf185bc12a",
+      "outputHash": "2df39101d1f04273c3f3872f158f13a6fdb64b1134221177eda1e3c6e9addf2b"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "a16z 공식 유튜브 영상의 2139초 구간에서 샘 올트먼의 발언과 인용문이 정확히 일치한다. 공식 에피소드 소개도 해당 발언을 올트먼에게 귀속하며, 영상과 공식 페이지 모두 2026년 12월 6일 공개를 확인해 준다. 루팡(@DrNHJ)의 X 게시물은 같은 날(UTC) 게시됐으며, 제목과 제2항에서 해당 발언을 한국어로 요약했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "pass"
+      },
+      "inputHash": "08bdf534d5b8cdeb11f2ec2fa052da0677fd8de1f5ee0e78e2deb214449f3ed8",
+      "outputHash": "e7eba3a5de504c917d37af36c4be8ac3254f20e9a071eabe1be1273bf51d0603"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "31145293c59795d1bb111967287d6ec9ffc41080a61c03cd0123d5d0b4bcb520",
+      "outputHash": "cf6c934b7d5946234820747a837a987c2dde917229b24f5e60a027c63ad74373"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 판단과 특이점 도래의 임박성을 정확히 옮겼으며, ‘SF crowd’의 번역도 제공된 자료와 부합합니다. 공개일, 출연자, 대화 주제는 공식 자료로 확인되며, 구체적인 도래 시점을 밝히지 않았다는 설명도 해당 발언에 한정해 정확합니다.",
+      "inputHash": "0157cd20520070ea9fdaf5f5930960c521a1deabc0a7e1c1c54347a708d5ed83",
+      "outputHash": "eab0566e8b0f4d22e0b21ee3b692314d1c4f8a4d19711ce6b2277282b6da1d6d"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "31145293c59795d1bb111967287d6ec9ffc41080a61c03cd0123d5d0b4bcb520",
+      "outputHash": "cf6c934b7d5946234820747a837a987c2dde917229b24f5e60a027c63ad74373"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "원문의 판단과 특이점 도래의 임박성을 정확히 옮겼으며, ‘SF crowd’의 번역도 제공된 자료와 부합합니다. 공개일, 출연자, 대화 주제는 공식 자료로 확인되며, 구체적인 도래 시점을 밝히지 않았다는 설명도 해당 발언에 한정해 정확합니다.",
+      "inputHash": "0157cd20520070ea9fdaf5f5930960c521a1deabc0a7e1c1c54347a708d5ed83",
+      "outputHash": "eab0566e8b0f4d22e0b21ee3b692314d1c4f8a4d19711ce6b2277282b6da1d6d"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=oXqDllZfe5g&t=2139s",
+      "fetchedUrl": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+      "checkedAt": "2026-12-13T22:10:48.609205+00:00",
+      "status": "ok",
+      "sha256": "ebbc1cabc4a6f6433a2516a1162445e2e9434ac6f0005222067d04f1e9ce361d",
+      "excerpt": "you just said that I can point to. I think the SF crowd is right that we are on the eve of the singularity. OpenAI CEO on Where AI Takes Us Ne",
+      "locator": "a16z 공식 유튜브 영상 「OpenAI CEO on Where AI Takes Us Next」 35분 39초(2139초) 샘 올트먼 발언 구간. 공식 에피소드 소개 첫 문단 및 루팡(@DrNHJ) X 게시물 제2항 「특이점의 도래와 과학적 발견의 가속화」 첫 번째 항목.",
+      "intermediary": false,
+      "via": "YouTube original video and English automatic captions (en-orig)",
+      "sourceTitle": "OpenAI CEO on Where AI Takes Us Next",
+      "sourceAuthor": "a16z",
+      "sourcePublishedAt": "2026-12-06T08:13:59-08:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/drnhj/status/2129720489140736127",
+      "fetchedUrl": "https://x.com/DrNHJ/status/2129720489140736127",
+      "checkedAt": "2026-12-13T22:10:48.609450+00:00",
+      "status": "ok",
+      "sha256": "bfa4419b67c77ff5517e16651f44496d8f7c4e418871dec9129a854f7e14c909",
+      "excerpt": "샘 올트먼 @sama 인터뷰: 우리는 특이점(Singularity)의 전야에 있다 -a16z 1. AI의 암호체계 위협과 양자내성암호(PQC) $PANW, $TENB, $ANT, $RMBS • AI 모델의 수학적 능력이 매우 빠르게 발전하고 있으며, 앞으로 전 세계의 많은 AI 모델이 기존 암호체계에서 심각한 취약점을 발견할 것으로 예상. • 당장 임박한 위기를 알고 있는 것은 아니지만, 암",
+      "locator": "X full note 2129720489140736127",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by 루팡 (@DrNHJ)",
+      "sourceAuthor": "루팡 (@DrNHJ)",
+      "sourcePublishedAt": "2026-12-06T23:31:47.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/",
+      "fetchedUrl": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/",
+      "checkedAt": "2026-12-13T22:10:48.609573+00:00",
+      "status": "ok",
+      "sha256": "2d8ffe2ba03c7bebeebc8959310b9ed29a1ccf0b52ec1362409f087d02e6949e",
+      "excerpt": "OpenAI CEO on Where AI Takes Us Next | Andreessen Horowitz General OpenAI CEO on Where AI Takes Us Next Sam Altman, Ben Horowitz, and Erik Torenberg Posted December 6, 2026 Subscribe Share Share Email X LinkedIn Facebook",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "OpenAI CEO on Where AI Takes Us Next | Andreessen Horowitz",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-5d62faf30b88",
+  "decision": "verified",
+  "reason": "원문의 판단과 특이점 도래의 임박성을 정확히 옮겼으며, ‘SF crowd’의 번역도 제공된 자료와 부합합니다. 공개일, 출연자, 대화 주제는 공식 자료로 확인되며, 구체적인 도래 시점을 밝히지 않았다는 설명도 해당 발언에 한정해 정확합니다.",
+  "quoteDigest": "832102269edcd6ddd8d60cc3d7d32f7f7607ca6941ca99f748f49adce91f9109"
+}
