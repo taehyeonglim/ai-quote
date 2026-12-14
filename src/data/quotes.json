@@ -1348,5 +1348,21 @@
     "ko": "저는 우리가 특이점의 전야에 있다는 샌프란시스코 AI 업계 사람들의 말이 맞다고 생각합니다.",
     "context": "2026년 12월 6일 공개된 a16z 쇼 인터뷰에서 샘 올트먼이 벤 호로위츠, 에릭 토렌버그와 AI의 미래를 논하며 한 말이다. 이 발언에서는 특이점이 도래할 구체적인 시점을 밝히지 않았다.",
     "topic": "기술적 특이점의 도래"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "And I, I don't think they understand the nature of these systems, that there's, there's no one specific bug. The, the issue is that this is a more complex and unpredictable technology.",
+    "date": "2026-12-09",
+    "dateKind": "event",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 〈60 Minutes〉 다리오 아모데이 인터뷰",
+    "sharedUrl": "https://x.com/tesla_teslaway/status/2131184766779290016",
+    "sharedDate": "2026-12-11",
+    "sharedLabel": "X · 스케치 (@Tesla_Teslaway)",
+    "video": "https://x.com/60Minutes/status/2131120636642615546/video/1",
+    "id": "dario-amodei-159963d96160",
+    "ko": "그리고 저는 그들이 이런 시스템의 본질을 이해하고 있다고 생각하지 않습니다. 문제의 원인으로 딱 집어낼 수 있는 특정 버그 하나가 있는 게 아니라는 거죠. 문제는 이 기술이 더 복잡하고 예측하기 어렵다는 점입니다.",
+    "context": "2026년 12월 9일 CBS 뉴스 〈60 Minutes〉 인터뷰에서 다리오 아모데이는 9월 백악관 회의에서 AI의 예측 불가능성을 설명하려 했다고 회고했다. 진행자가 반도체와 일반 소프트웨어 업계 인사의 예로 젠슨 황과 마크 저커버그를 들자, 아모데이는 그런 사람들이 AI가 안전하지 않으면 개발을 멈추거나 버그를 찾아 고치면 된다고 생각하는 것 같다고 말했다.",
+    "topic": "AI 안전"
   }
 ]

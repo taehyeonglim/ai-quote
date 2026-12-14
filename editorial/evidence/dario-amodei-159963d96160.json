@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-14T17:04:27.903397+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 CBS 공식 대본에서 다리오 아모데이의 발언을 확인했다. 지정된 X 게시물의 한국어 번역과 일치하며, 게시물은 60 Minutes 공식 영상에 연결된다. 젠슨 황은 인터뷰어가 언급한 인물이다. 인터뷰 날짜는 12월 13일자 대본의 ‘지난 수요일’에 근거한다. 원문 사이트 재접속은 제한됐다.",
+      "inputHash": "3ff90f89f5dac9cf0cda2e9bd201dd3738d95255ea526d2d00adf6e93c5f5e6d",
+      "outputHash": "cd88b5f30d5f6e7a96cdb63b0fd7ff1a4495f16803a201460ba02f4e0f12d1ea"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "CBS 공식 인터뷰 전문에서 다리오 아모데이의 발언과 인용문이 연속으로 정확히 일치한다. 2026년 12월 13일 게재된 전문은 인터뷰가 직전 수요일에 진행됐다고 명시하므로 인터뷰 날짜는 12월 9일이다. 12월 11일 스케치의 X 게시물은 해당 발언을 한국어로 번역하고 같은 대목을 소개하는 〈60 Minutes〉 공식 영상에 연결한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "f82a8a4c170e80651d2488008da079bbabcd82fc99d5a143f6a699f42930b971",
+      "outputHash": "0c443d029416fc3fd938739216bdb9dc9474a7be366ed73c90e3f6892d892259"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "9cb4d612476dbe29ededa817141323b27804767fedda3e869f5996ef643a768e",
+      "outputHash": "cbf5f0771d7e9e77e048a71a1cf3dc3ee473a667041b5b2cdd5ba75ba9bab3ed"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 부정과 판단의 강도, 특정 버그 하나로 설명할 수 없다는 취지를 정확히 반영합니다. 인터뷰 날짜는 12월 13일자 CBS 기사에서 언급한 ‘지난 수요일’과 일치합니다. 백악관 회의와 두 인물의 언급, 아모데이의 추정도 원문에 근거하며 발언 주체가 명확합니다.",
+      "inputHash": "59110694949ab10b770f89dd7b3fac649765b8b00e762ab194510d46d8152b87",
+      "outputHash": "73ed6a43fde4cc2a5edc895f3b218ebf075ff0446e1aae0cc402dcbc7ac6dd14"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+      "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+      "checkedAt": "2026-12-14T17:04:01.787053+00:00",
+      "status": "ok",
+      "sha256": "53172a3ac41fb4b7fa4dc62ee45120afeba1388f0749378181fba365dd05f63e",
+      "excerpt": "fix the bug. What's the challenge? And I, I don't think they understand the nature of these systems, that there's, there's no one specific bug. The, the issue is that this is a more complex and unpredictable technology. Ross Douthat: Do you think the pre",
+      "locator": "CBS 〈60 Minutes〉 공식 전문 초반부, 젠슨 황과 마크 저커버그를 언급한 뒤 아모데이가 버그 수정에 관해 설명하는 답변의 마지막 두 문장. 인터뷰 날짜는 앞부분의 ‘We met Amodei last Wednesday’에서 확인된다.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-13T19:00:00-0500",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/tesla_teslaway/status/2131184766779290016",
+      "fetchedUrl": "https://x.com/Tesla_Teslaway/status/2131184766779290016",
+      "checkedAt": "2026-12-14T17:04:01.787378+00:00",
+      "status": "ok",
+      "sha256": "ee96c5a61c78699c064d2264e1a71cdc8421e9b35efe5b6f7e33b6d2ea04a862",
+      "excerpt": "다리오 아모데이 최신인터뷰 젠슨황, 저커버그 등 빅테크 개무시하네;; 아모데이: 아시겠지만, 칩 업계에 있는 사람들이나, 페이스북 같은 일반적인 소프트웨어를 만드는 업계 사람들을 보면 말이죠 인터뷰어: 그러니까 젠슨 황이나 마크 저커버그 같은 사람들을 말씀하시는 거죠? 아모데이 : 네, 그런 사람들이요 그들은 이런 관점에서 접근하는 것 같아요 만약 우리가 만드는 게 안전하지 않으면 그냥 멈추",
+      "locator": "X full note 2131184766779290016",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by 스케치 (@Tesla_Teslaway)",
+      "sourceAuthor": "스케치 (@Tesla_Teslaway)",
+      "sourcePublishedAt": "2026-12-11T00:30:18.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/60Minutes/status/2131120636642615546/video/1",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2131120636642615546&token=1&lang=en",
+      "checkedAt": "2026-12-14T17:04:01.787616+00:00",
+      "status": "ok",
+      "sha256": "f9b70865b6bacce7ebf3672b3b83be11e1571cdcf7c2acc1ccf2154423a3eda2",
+      "excerpt": "X post by 60 Minutes (@60Minutes) 60 Minutes (@60Minutes) 2026-12-10T20:15:28.000Z Anthropic CEO Dario Amodei says people like Jensen Huang and Mark Zuckerberg don’t understand the complexity of AI systems; that when som",
+      "locator": "X status 2131120636642615546",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by 60 Minutes (@60Minutes)",
+      "sourceAuthor": "60 Minutes (@60Minutes)",
+      "sourcePublishedAt": "2026-12-10T20:15:28.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/60Minutes/status/2131120636642615546",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2131120636642615546&token=1&lang=en",
+      "checkedAt": "2026-12-14T17:04:01.787884+00:00",
+      "status": "ok",
+      "sha256": "f9b70865b6bacce7ebf3672b3b83be11e1571cdcf7c2acc1ccf2154423a3eda2",
+      "excerpt": "X post by 60 Minutes (@60Minutes) 60 Minutes (@60Minutes) 2026-12-10T20:15:28.000Z Anthropic CEO Dario Amodei says people like Jensen Huang and Mark Zuckerberg don’t understand the complexity of AI systems; that when som",
+      "locator": "X status 2131120636642615546",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by 60 Minutes (@60Minutes)",
+      "sourceAuthor": "60 Minutes (@60Minutes)",
+      "sourcePublishedAt": "2026-12-10T20:15:28.000Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-159963d96160",
+  "decision": "verified",
+  "reason": "인용문은 원문의 부정과 판단의 강도, 특정 버그 하나로 설명할 수 없다는 취지를 정확히 반영합니다. 인터뷰 날짜는 12월 13일자 CBS 기사에서 언급한 ‘지난 수요일’과 일치합니다. 백악관 회의와 두 인물의 언급, 아모데이의 추정도 원문에 근거하며 발언 주체가 명확합니다.",
+  "quoteDigest": "6d6024bfc47d7458564e9575bda8b50026145caf9957b9789c5f7da8deccfdd1"
+}
