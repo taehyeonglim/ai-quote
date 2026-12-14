@@ -1,0 +1,54 @@
+{
+  "quoteId": "dario-amodei-159963d96160",
+  "quoteDigest": "6d6024bfc47d7458564e9575bda8b50026145caf9957b9789c5f7da8deccfdd1",
+  "evidenceDigest": "c2c03c7cf9eb7b7afeea0a2f1f10dd93d7c70a662a04554dc814482556949fd1",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-14T17:40:35.568011+00:00",
+  "familyId": "family-1517b3cb4ddb1b4f",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI 기술 자체가 복잡해 예측하기 어렵다는 설명이다. AI가 세계를 얼마나 정확히 재현하는지, 행동의 결과를 내다볼 수 있는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "문제를 특정 결함 하나로 설명할 수 없다고 지적하지만, 개발·공개 조건을 조정하거나 AI의 행동과 동기에 개입하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yoshua-bengio-1a2e7728438f",
+    "quoteDigest": "a147a1df3a4f5932df786bd6395e83c838d953dddaf4a9ddecf131949696bb8d",
+    "reason": "두 발언 모두 현재 AI 시스템의 문제를 짚는다. 아모데이는 기술 전반의 복잡성과 예측하기 어려운 특성을 강조하고, 벤지오는 자기보존과 기만 행동의 징후를 구체적으로 든다."
+  },
+  "source": {
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "checkedAt": "2026-12-14T17:40:27.231189+00:00",
+    "sha256": "53172a3ac41fb4b7fa4dc62ee45120afeba1388f0749378181fba365dd05f63e",
+    "reviewHash": "53172a3ac41fb4b7fa4dc62ee45120afeba1388f0749378181fba365dd05f63e",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "20ffe5063a3dd4bbfe0848107b4eb8174f2fe2ece3d43ecbe475719645bf90b3",
+      "outputHash": "9d70f628ed665614eb4789172d2413a35942e1beff92b3cb01769a35a80f1302",
+      "decision": "proposed",
+      "reason": "아모데이는 AI의 문제를 단일 결함으로 설명하기 어려운 이유를 기술의 복잡성과 불확실성에서 찾는다. 세계를 재현하거나 세계와 상호작용하는 능력에 대한 평가도, 구체적인 통제 방안도 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "462087f45ee547ec7b4027c1b99f7ff41177bc6de4b6d6eae4d973a8d0b307a0",
+      "outputHash": "da0847821651a21368a986e4085199910955aff86a88b94bf7489404ebe827e7",
+      "decision": "approved",
+      "reason": "아모데이는 AI 기술이 복잡해 예측하기 어렵다고 설명한다. AI가 세계를 재현하거나 행동의 결과를 예측하는 능력은 평가하지 않으며, 구체적인 통제 방안도 제시하지 않는다. 자기보존과 기만 행동의 징후를 짚은 벤지오와의 비교도 정확하다."
+    }
+  },
+  "placementDigest": "630d73be0e59398b3b262bb2d5b613c5ea438fd360a4c3c95c494b312a696c58"
+}
