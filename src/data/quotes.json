@@ -1394,5 +1394,20 @@
     "ko": "저는 우리가 중국에 계속 앞서 있어야 한다고 굳게 믿습니다.",
     "context": "2026년 12월 13일 공개된 CBS 뉴스 《60분》 인터뷰에서 다리오 아모데이는 미국의 대중국 반도체 수출과 미·중 AI 개발 경쟁에 관한 질문에 이렇게 답했다. 그는 독재 정권이 AI를 자국민 대규모 감시 등에 악용할 수 있다며 우려를 표했다.",
     "topic": "미·중 AI 개발 경쟁"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "AI can cure disease. And we are now, I'm so excited about it, we are now at the point where we can actually make progress on biology.",
+    "date": "2026-12-13",
+    "dateKind": "publication",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 《60 Minutes》 다리오 아모데이 인터뷰 공식 녹취록",
+    "sharedUrl": "https://x.com/60minutes/status/2132281463550968006",
+    "sharedDate": "2026-12-14",
+    "sharedLabel": "X · 60 Minutes (@60Minutes)",
+    "id": "dario-amodei-8bd7a9ca1c54",
+    "ko": "AI는 질병을 치료할 수 있습니다. 그리고 이제 우리는, 저는 이게 정말 가슴 설레는데요, 이제 우리는 생물학 연구에서 실질적인 진전을 이룰 수 있는 단계에 와 있습니다.",
+    "context": "2026년 12월 13일 CBS 뉴스가 공개한 《60 Minutes》 인터뷰에서 다리오 아모데이는 AI가 질병 치료에 기여할 가능성을 이야기했다. 그는 이 발언에 이어 유전자 편집과 복구에 관여할 수 있는 새로운 메커니즘을 발견했다고 말했다.",
+    "topic": "AI와 질병 치료"
   }
 ]
