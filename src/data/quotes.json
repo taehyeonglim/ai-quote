@@ -1409,5 +1409,20 @@
     "ko": "AI는 질병을 치료할 수 있습니다. 그리고 이제 우리는, 저는 이게 정말 가슴 설레는데요, 이제 우리는 생물학 연구에서 실질적인 진전을 이룰 수 있는 단계에 와 있습니다.",
     "context": "2026년 12월 13일 CBS 뉴스가 공개한 《60 Minutes》 인터뷰에서 다리오 아모데이는 AI가 질병 치료에 기여할 가능성을 이야기했다. 그는 이 발언에 이어 유전자 편집과 복구에 관여할 수 있는 새로운 메커니즘을 발견했다고 말했다.",
     "topic": "AI와 질병 치료"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "We don't know how they work, right? It's a little bit more like growing a plant than it is like designing a bridge.",
+    "date": "2026-12-13",
+    "dateKind": "publication",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 《60분》 다리오 아모데이 인터뷰 공식 녹취록",
+    "sharedUrl": "https://news.ycombinator.com/item?id=50901637",
+    "sharedDate": "2026-12-15",
+    "sharedLabel": "해커뉴스 areoform의 인터뷰 전문 공유",
+    "id": "dario-amodei-782afe7a82c8",
+    "ko": "우리는 이 모델들이 어떻게 작동하는지 모르잖아요? AI 모델을 만드는 일은 다리를 설계하는 것보다는 식물을 키우는 것에 조금 더 가깝습니다.",
+    "context": "2026년 12월 13일 CBS 뉴스가 공개한 《60분》 인터뷰에서 다리오 아모데이는 AI 업계 전반에서 모델에 대량의 데이터를 제공하면 모델이 스스로 내부 구조를 형성하며 학습한다고 설명했다. 그는 모델 내부에서 무슨 일이 일어나는지 모른다는 점이 AI의 안전성을 우려하는 이유 중 하나라고 말했다.",
+    "topic": "AI 안전"
   }
 ]
