@@ -1364,5 +1364,20 @@
     "ko": "그리고 저는 그들이 이런 시스템의 본질을 이해하고 있다고 생각하지 않습니다. 문제의 원인으로 딱 집어낼 수 있는 특정 버그 하나가 있는 게 아니라는 거죠. 문제는 이 기술이 더 복잡하고 예측하기 어렵다는 점입니다.",
     "context": "2026년 12월 9일 CBS 뉴스 〈60 Minutes〉 인터뷰에서 다리오 아모데이는 9월 백악관 회의에서 AI의 예측 불가능성을 설명하려 했다고 회고했다. 진행자가 반도체와 일반 소프트웨어 업계 인사의 예로 젠슨 황과 마크 저커버그를 들자, 아모데이는 그런 사람들이 AI가 안전하지 않으면 개발을 멈추거나 버그를 찾아 고치면 된다고 생각하는 것 같다고 말했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "No. My view is the chance is much lower than that. And, two, I don't think probabilities are the right way to think about this, right.",
+    "date": "2026-12-13",
+    "dateKind": "publication",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 〈60분〉 다리오 아모데이 인터뷰 공식 전사본",
+    "sharedUrl": "https://x.com/60minutes/status/2132268299794755920",
+    "sharedDate": "2026-12-14",
+    "sharedLabel": "X · 60 Minutes (@60Minutes)",
+    "id": "dario-amodei-b37d3df614d0",
+    "ko": "아니요. 저는 그 가능성이 그보다 훨씬 낮다고 봅니다. 그리고 두 번째로, 저는 이 문제를 확률로 따져 보는 게 적절한 접근법이라고 생각하지 않습니다.",
+    "context": "2026년 12월 13일 공개된 CBS 〈60분〉 인터뷰에서 진행자 로스 다우샛은 앤트로픽 연구원 에번 휴빙거가 향후 10년 안에 AI가 인류를 멸종시킬 확률을 10% 넘게 본다고 쓴 글을 인용한 뒤, 아모데이도 그 확률을 10%로 보는지 물었다. 아모데이는 이렇게 답한 뒤, AI 개발 과정에서 매 단계마다 재앙을 초래할 가능성이 0%에 매우 가깝다고 판단할 수 있도록 하는 것이 자신들의 역할이라고 설명했다.",
+    "topic": "AI 안전"
   }
 ]
