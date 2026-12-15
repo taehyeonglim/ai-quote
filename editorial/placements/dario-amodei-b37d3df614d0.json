@@ -1,0 +1,54 @@
+{
+  "quoteId": "dario-amodei-b37d3df614d0",
+  "quoteDigest": "5e122e4d6845d1901f0677a4b379c1913a877b9a158af37503896a0998a3be75",
+  "evidenceDigest": "bc04240b2a3d562ebb09aab26539dfe5b258013979e0f2ce29e3f2f3ee8780c1",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-15T17:11:09.952260+00:00",
+  "familyId": "family-1517b3cb4ddb1b4f",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "화자가 어떤 일이 일어날 가능성을 평가하는 대목이다. AI 자체가 세계를 재현하거나 행동에 따른 결과를 예측하는 능력은 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "앞서 제시된 확률이 높다고 보고 확률로 접근하는 방식에도 의문을 제기하지만, 개발을 제한하거나 AI의 행동을 제지하는 조치는 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "estimating-risk",
+    "quoteDigest": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984",
+    "reason": "두 발언 모두 발생 가능성을 확률로 표현하는 문제를 다룬다. 아모데이는 확률로 접근하는 방식 자체에 의문을 제기하고, 비교 발언의 화자는 자신의 현재 추정치를 10%로 제시한다."
+  },
+  "source": {
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "checkedAt": "2026-12-15T17:10:52.086297+00:00",
+    "sha256": "2f30160de1c7447c41097c97876cbac9a347a7f7a278c8e760479b1b0866c5f4",
+    "reviewHash": "2f30160de1c7447c41097c97876cbac9a347a7f7a278c8e760479b1b0866c5f4",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "9730b5fd11f6c328e5a28cf88c76a879a637a25292b0e9a65da6aa461ff5615a",
+      "outputHash": "77fd700052791685631f96c4e677beacbc853a334bfeea7e7fd2621e2231fc6f",
+      "decision": "proposed",
+      "reason": "발생 가능성이 앞서 제시된 값보다 훨씬 낮다는 견해와 확률 평가 방식에 대한 회의가 핵심이다. 인용문만으로는 평가 대상이 무엇인지도 확인하기 어렵다."
+    },
+    "review": {
+      "inputHash": "14b9e2c3bfc86f2855e3dd4a7bb9610356c861fed10fb98429239eb942415b0f",
+      "outputHash": "c29f9f692c3ce555e4d599021e9686a51567118831f3e31ddca148f4c1a8f8ee",
+      "decision": "approved",
+      "reason": "화자가 발생 가능성을 더 낮게 보고 확률로 판단하는 방식에 의문을 제기한다. AI의 재현·예측 능력이나 통제 조치는 언급하지 않는다. 평가 대상을 단정하지 않고 추정치를 직접 제시한 발언과 비교한 점도 적절하다."
+    }
+  },
+  "placementDigest": "0fc70080ae2e133b97fe18d91c8d5911a2517c9e6ff5ed12955dead3a7fa8ce1"
+}
