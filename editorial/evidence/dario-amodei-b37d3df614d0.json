@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-15T16:15:05.097543+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "CBS 공식 전사본에서 향후 10년 안에 AI가 인류를 멸종시킬 확률이 10%인지 묻는 질문에 대한 아모데이의 답변을 확인했다. 제공된 @60Minutes 공식 X 게시물의 인용문과도 일치한다. 전사본 공개일은 미국 동부시간 12월 13일이며, X 게시일은 UTC 기준 12월 14일이다. 발언 시각은 확인되지 않았다.",
+      "inputHash": "0c795f9d5af9ef9f5f61f4c1b13a358c6c5b2bad5ec92f88878bb9a6446a8ce9",
+      "outputHash": "c47e77344b235b8b9e5e4bfbe1ffd10e56c9b457f7b5da6ef6e76dd3cdb495b3"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "CBS 공식 전사본에서 다리오 아모데이의 발언과 인용문이 정확히 일치한다. 향후 10년 내 AI가 인류 전체를 죽일 확률이 10%인지 묻는 질문에 대한 답변이며, 아모데이는 그보다 훨씬 낮다고 보면서 확률 중심의 접근에도 이의를 제기했다. 전사본 게시일은 2026년 12월 13일이며, 60 Minutes 공식 X 게시물은 같은 문답을 직접 인용하고 12월 14일 UTC 게시 시각을 명시한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "01a7d7014973b9ac3ceec6ba11f2b4e76b2aeb8368df26c6a6773fb8f6c8a49c",
+      "outputHash": "1ddd6c08fc0203219bd52991c6c483a1246a4b57bd9696e6f9252a288590a3b7"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "aeb41c0f686d363352f1d7f05b1cddbbc07e80175363c0b3b3e2f76bba9e6b33",
+      "outputHash": "2aaccdd5fd56d43ea6fd903012e7e82a46f3976cf46f5643ccd2a70ad9341aee"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 아모데이의 부정과 확률에 대한 견해를 정확히 전달합니다. 맥락 설명도 휴빙거의 ‘10% 초과’와 진행자의 ‘10%’를 구분하며, 향후 10년이라는 기간과 개발 단계별 위험 판단을 원문에 맞게 반영했습니다. 공개일과 발언 귀속도 출처와 일치합니다.",
+      "inputHash": "528131dc3e0f29a1f6e5c9fe68f265988db0cba75504c6e9f0f71dcc9def6827",
+      "outputHash": "5a607be331c3029704c795fe557db5644ecc05493a9c75515b872cfca012bbe1"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+      "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+      "checkedAt": "2026-12-15T16:14:35.935005+00:00",
+      "status": "ok",
+      "sha256": "2f30160de1c7447c41097c97876cbac9a347a7f7a278c8e760479b1b0866c5f4",
+      "excerpt": " in the next decade? Dario Amodei: No. My view is the chance is much lower than that. And, two, I don't think probabilities are the right way to think about this, right. If I said, \"It's 1% or it's 0.1%,\"",
+      "locator": "CBS 〈60분〉 공식 전사본 중 로스 다우섯이 에번 허빙거의 발언을 소개한 뒤 향후 10년 내 인류 멸종 확률이 10%인지 묻는 대목 바로 다음의 아모데이 답변. 공식 X 게시물 본문에도 같은 질문과 답변이 실려 있다.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-13T19:00:00-0500",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/60minutes/status/2132268299794755920",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=2132268299794755920&token=1&lang=en",
+      "checkedAt": "2026-12-15T16:14:35.935290+00:00",
+      "status": "ok",
+      "sha256": "21ea3c7fb8acb5853053cdb585cadc28dd22fdd32d30794f33d5470f54a69792",
+      "excerpt": "X post by 60 Minutes (@60Minutes) 60 Minutes (@60Minutes) 2026-12-14T00:15:52.000Z Does Dario Amodei believe there is a >10% chance that AI kills all humans in the next decade, as one Anthropic employee has said?? The An",
+      "locator": "X status 2132268299794755920",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by 60 Minutes (@60Minutes)",
+      "sourceAuthor": "60 Minutes (@60Minutes)",
+      "sourcePublishedAt": "2026-12-14T00:15:52.000Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-b37d3df614d0",
+  "decision": "verified",
+  "reason": "인용문은 아모데이의 부정과 확률에 대한 견해를 정확히 전달합니다. 맥락 설명도 휴빙거의 ‘10% 초과’와 진행자의 ‘10%’를 구분하며, 향후 10년이라는 기간과 개발 단계별 위험 판단을 원문에 맞게 반영했습니다. 공개일과 발언 귀속도 출처와 일치합니다.",
+  "quoteDigest": "5e122e4d6845d1901f0677a4b379c1913a877b9a158af37503896a0998a3be75"
+}
