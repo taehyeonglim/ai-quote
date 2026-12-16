@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2026-12-16T15:36:51.820275+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "얀 르쿤 본인의 X 게시물에서 AI 데이터센터의 입지와 원자력 발전에 관한 연속된 두 문장을 확인했다. 게시 계정과 UTC 기준 게시일도 일치한다.",
+      "inputHash": "014260747fc2a6820dc5bc3ccff6ebef8af76f1733c21d628be7e9c4bb8a1b49",
+      "outputHash": "80910c1c1b8d63a82e8a3d92c8eff9178079b77442cbd70156e325607af05b05"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 신디케이션 원문에서 작성자가 얀 르쿤(@ylecun)임을 확인했다. 인용문은 게시물 첫 두 문장과 정확히 일치하며, 전력 생산 조건도 온전히 포함한다. 원문과 공유 게시물은 동일하며 게시 시각은 2024년 9월 22일 15:22:09 UTC로 확인된다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "9c5a7063835c82734065347fea0c416de3ca3ea2a0799fc5aa5fbc7c39c37b61",
+      "outputHash": "697026527b6f032520537e085cc6f35c3de4f4978f96ced462c633527f993ef6"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "0112365996fd540d2846b98a7af7acb3369bf5a4cc7500761687b70bd04a2940",
+      "outputHash": "515a31f893e4e9a87d09f564d414211b48f5b2810d8627f8b5de5d3640e26b25"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 전망과 발전 조건, 기가와트 규모, 원자력발전소에 대한 언급이 정확히 번역되었습니다. 게시일과 발언자도 일치하며, 장거리 송전의 비용과 낭비에 관한 설명은 같은 게시물의 후속 문장에 근거합니다.",
+      "inputHash": "c096b79e6934cdf066241d528f0c584b66672d3aa49b5709b25b7441c722e0dc",
+      "outputHash": "e354bb174b918a6b580207bfb204ef7fc6aa2b420872d47dbbe281bcf8b69a22"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "0112365996fd540d2846b98a7af7acb3369bf5a4cc7500761687b70bd04a2940",
+      "outputHash": "515a31f893e4e9a87d09f564d414211b48f5b2810d8627f8b5de5d3640e26b25"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "원문의 전망과 발전 조건, 기가와트 규모, 원자력발전소에 대한 언급이 정확히 번역되었습니다. 게시일과 발언자도 일치하며, 장거리 송전의 비용과 낭비에 관한 설명은 같은 게시물의 후속 문장에 근거합니다.",
+      "inputHash": "c096b79e6934cdf066241d528f0c584b66672d3aa49b5709b25b7441c722e0dc",
+      "outputHash": "e354bb174b918a6b580207bfb204ef7fc6aa2b420872d47dbbe281bcf8b69a22"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/1837875035270263014",
+      "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1837875035270263014&token=1&lang=en",
+      "checkedAt": "2026-12-16T15:36:09.061571+00:00",
+      "status": "ok",
+      "sha256": "669adb94559b3c68c996300dbcc863f495238da586fdc610a95eca58eb7bbc6a",
+      "excerpt": "cun) 2024-09-22t15:22:09.000z ai datacenters will be built next to energy production sites that can produce gigawatt-scale, low-cost, low-emission electricity continuously. basically, next to nuclear power plants. the advantage is that there i",
+      "locator": "얀 르쿤의 X 게시물 1837875035270263014, 본문 첫 두 문장 및 게시 시각 정보",
+      "intermediary": false,
+      "via": "X syndication",
+      "sourceTitle": "X post by Yann LeCun (@ylecun)",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2024-09-22T15:22:09.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=41621097",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/41621097.json",
+      "checkedAt": "2026-12-16T15:36:09.061896+00:00",
+      "status": "ok",
+      "sha256": "d5801d10e92d73a1e477eca7d0624cb710d8e695600c3164ffff4459dcfaae38",
+      "excerpt": "Yann LeCun on Nuclear Power 2024-09-22T23:50:32+00:00 https://twitter.com/ylecun/status/1837875035270263014 Yann LeCun on Nuclear Power",
+      "locator": "Hacker News item 41621097",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Yann LeCun on Nuclear Power",
+      "sourceAuthor": "atomic128",
+      "sourcePublishedAt": "2024-09-22T23:50:32+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-5c0fa5f82914",
+  "decision": "verified",
+  "reason": "원문의 전망과 발전 조건, 기가와트 규모, 원자력발전소에 대한 언급이 정확히 번역되었습니다. 게시일과 발언자도 일치하며, 장거리 송전의 비용과 낭비에 관한 설명은 같은 게시물의 후속 문장에 근거합니다.",
+  "quoteDigest": "93d91da62fc07695262cbd5f04438ec3a757264951213536b89ee33abf810251"
+}
