@@ -1424,5 +1424,20 @@
     "ko": "우리는 이 모델들이 어떻게 작동하는지 모르잖아요? AI 모델을 만드는 일은 다리를 설계하는 것보다는 식물을 키우는 것에 조금 더 가깝습니다.",
     "context": "2026년 12월 13일 CBS 뉴스가 공개한 《60분》 인터뷰에서 다리오 아모데이는 AI 업계 전반에서 모델에 대량의 데이터를 제공하면 모델이 스스로 내부 구조를 형성하며 학습한다고 설명했다. 그는 모델 내부에서 무슨 일이 일어나는지 모른다는 점이 AI의 안전성을 우려하는 이유 중 하나라고 말했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "AI datacenters will be built next to energy production sites that can produce gigawatt-scale, low-cost, low-emission electricity continuously.\nBasically, next to nuclear power plants.",
+    "date": "2024-09-22",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/1837875035270263014",
+    "source": "얀 르쿤 X 게시물",
+    "sharedUrl": "https://x.com/ylecun/status/1837875035270263014",
+    "sharedDate": "2024-09-22",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-5c0fa5f82914",
+    "ko": "AI 데이터센터는 기가와트 규모의 전력을 낮은 비용으로, 배출량을 적게 유지하면서 끊임없이 생산할 수 있는 발전 시설 옆에 지어질 것이다.\n쉽게 말해 원자력발전소 옆이다.",
+    "context": "얀 르쿤은 2024년 9월 22일 X에 올린 글에서 AI 데이터센터의 입지를 전망했다. 그는 발전소 옆에 데이터센터를 지으면 비용이 많이 들고 낭비가 따르는 장거리 송전이 필요 없다는 점을 장점으로 꼽았다.",
+    "topic": "AI 데이터센터의 입지와 원자력발전"
   }
 ]
