@@ -1,35 +1,35 @@
 {
-  "checkedAt": "2026-12-11T16:14:27.085891+00:00",
+  "checkedAt": "2026-12-16T17:56:23.225516+00:00",
   "stages": {
     "research": {
       "decision": "access_limited",
-      "reason": "영국 총리실 사진은 2023-11-02 런던 랭커스터 하우스 대담을 뒷받침하고, ITV 본문은 머스크의 발언을 기록과 같은 문구로 인용한다. 제공된 X 배포 기록은 @elonmusk가 같은 날 21:16 UTC에 수낙의 대담 영상을 공유했음을 뒷받침한다. 수낙의 유튜브 전체 영상 게시일은 2023-11-03이다. 제3자 전사본은 해당 문장이 포함된 구간의 시작을 15:40, 인용문 시작을 15:46.48로 표시한다. 원본 음성과 자막을 확인할 수 없어 946초가 인용문 첫 단어에 맞는지는 미확인이다. 수낙 채널 영상의 15:40–15:50을 재생해 시작 위치와 ‘where’를 확인해야 한다.",
-      "inputHash": "fd7d17475b060699bcedf6dc58da5e878a7a651399e4497fd5c2a8d44bd923a2",
-      "outputHash": "c707c100f957c887c6d88fd79e8f9a9973c557f7fe7febf068845c7409527da5"
+      "reason": "2023년 11월 2일 ITV의 당일 보도는 해당 문장을 머스크의 발언으로 직접 인용한다. 머스크의 X 게시물도 같은 날 수낙의 대담 영상으로 연결되며, 아카이브 전사본은 인용문 시작 시각을 946.48초로 기록한다. 다만 공식 유튜브 영상의 음성과 자막에 접근하지 못해 15분 46초의 발언을 원본과 독립적으로 대조하지 못했다. 기존 기록과 명백히 상충하는 증거는 발견되지 않았다.",
+      "inputHash": "c85fc61db90bbe26da9bd3b6b2bf04f29747659c34428995e4d8c1532e391055",
+      "outputHash": "83f6eef76f547647a48990f8fdaec4f953fe42d9ca53f7ba97086235706fed0e"
     },
     "verify": {
-      "decision": "access_limited",
-      "reason": "머스크의 X 게시물은 수낙이 2023년 11월 2일에 올린 머스크 대담 원본 영상으로 연결된다. 이날은 대담일이며, 11월 3일은 유튜브 게시일이다. 아카이브 전사본은 해당 문장을 머스크의 발언으로 기록하며, AI가 모든 일을 할 수 있게 되는 시점을 전제로 한 전망이라는 문맥도 담고 있다. 공식 영상은 메타데이터만 열람할 수 있어 원본 음성에서 화자, 정확한 문구, 15분 46초의 재생 위치를 확인하지 못했다.",
+      "decision": "hold",
+      "reason": "머스크와 수낙의 X 원문에서 해당 대담 영상의 공유와 게시일은 확인된다. 제3자 전사본에는 인용문이 머스크의 발언으로 946.48초에 표시되지만, 수낙의 공식 유튜브 자료는 영상 제목과 채널 정보만 제공한다. 공식 전사본이나 원본 영상의 발화 내용을 확인할 수 없어 발언자, 정확한 문구, 대담일 및 타임스탬프의 독립 검증을 보류한다.",
       "checks": {
         "speaker": "unknown",
         "wording": "unknown",
-        "date": "pass",
+        "date": "unknown",
         "sharing": "pass",
         "timestamp": "unknown"
       },
-      "inputHash": "38d5d034493637a9b75bb0574040403beec0ab23764679bfcfdee8f771e0ded2",
-      "outputHash": "1b7bbe7a0fa34cfa552d9e768882b1827bf14331202d5815a2698bfeebc86429"
+      "inputHash": "58fbc89cd4ff933450dbf467dc74c0541a64d830868da17d9c59b0884ec15d6f",
+      "outputHash": "78b5da1f61f889be4e93765fda4fcbcc1c5ee9022c7ebb831e503e2e71513817"
     }
   },
   "sources": [
     {
       "url": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
       "fetchedUrl": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
-      "checkedAt": "2026-12-11T16:14:03.989186+00:00",
+      "checkedAt": "2026-12-16T17:56:06.756157+00:00",
       "status": "ok",
-      "sha256": "ea8e965877c2533f5b5f7b480270fafc9a4c304f841ffa0f6d3187389b03bb54",
+      "sha256": "f94023266dfee361f941e57bbb4e81ae522bc7a6788fb7b4bc9965eb50770308",
       "excerpt": "ctly what that moment is, but. But there will come a point where no job is needed. You can have a job if you want to ",
-      "locator": "수낙 공식 유튜브 영상 R2meHtrO1n8의 15분 46초 지점. 아카이브 전사본에서는 940.76초에 시작하는 머스크 발언 구간이다. 머스크의 X 게시물 1720188083780370481은 수낙의 게시물 1720187297558065441에 첨부된 영상으로 연결된다.",
+      "locator": "제3자 전사본 940.76~965.44초 구간, 인용문 시작 15분 46.48초. 머스크의 X 게시물은 2023년 11월 2일 21시 16분 13초(UTC)에 수낙의 대담 영상을 공유했다.",
       "intermediary": true,
       "via": "HTML",
       "sourceTitle": "In Conversation with Rishi Sunak – Full transcript",
@@ -40,9 +40,9 @@
     {
       "url": "https://x.com/elonmusk/status/1720188083780370481",
       "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1720188083780370481&token=1&lang=en",
-      "checkedAt": "2026-12-11T16:14:03.989434+00:00",
+      "checkedAt": "2026-12-16T17:56:06.756440+00:00",
       "status": "ok",
-      "sha256": "4cbf1727accc3450d8ea3f4526097ae0d2f240b27dd3ebb29be58e4d152b9cca",
+      "sha256": "a420ac127504bbf2192c9ffa71d259b34eb3fe4ed9b197de35278671a84ed829",
       "excerpt": "X post by Elon Musk (@elonmusk) Elon Musk (@elonmusk) 2023-11-02T21:16:13.000Z AI discussion with @RishiSunak https://t.co/f5FHGQzE4r [This post includes attached video.] X post by Elon Musk (@elonmusk)",
       "locator": "X status 1720188083780370481",
       "intermediary": false,
@@ -54,38 +54,23 @@
     },
     {
       "url": "https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s",
-      "fetchedUrl": "https://www.youtube.com/watch?v=R2meHtrO1n8",
-      "checkedAt": "2026-12-11T16:14:03.989666+00:00",
+      "fetchedUrl": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DR2meHtrO1n8%26t%3D946s&format=json",
+      "checkedAt": "2026-12-16T17:56:06.756573+00:00",
       "status": "ok",
-      "sha256": "2b19a27133e00e15695ec72be53e0d36e4e51dbf48f3c6a3d211d55eb71a8873",
-      "excerpt": "Rishi Sunak & Elon Musk: Talk AI, Tech & the Future Rishi Sunak Video published: 2023-11-03T03:25:36-07:00 Rishi Sunak & Elon Musk: Talk AI, Tech & the Future",
-      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "sha256": "961eeba842d0ca9fb75810fe7d632457d532e5de8495b559efde285606f7f654",
+      "excerpt": "Rishi Sunak & Elon Musk: Talk AI, Tech & the Future Video channel: Rishi Sunak Rishi Sunak & Elon Musk: Talk AI, Tech & the Future",
+      "locator": "YouTube metadata only; no verified timestamp or transcript",
       "intermediary": false,
-      "via": "YouTube watch metadata",
+      "via": "YouTube oEmbed",
       "sourceTitle": "Rishi Sunak & Elon Musk: Talk AI, Tech & the Future",
       "sourceAuthor": "Rishi Sunak",
-      "sourcePublishedAt": "2023-11-03T03:25:36-07:00",
-      "accessDetail": ""
-    },
-    {
-      "url": "https://www.flickr.com/photos/number10gov/albums/72177720312406613/",
-      "fetchedUrl": "https://www.flickr.com/photos/number10gov/albums/72177720312406613/",
-      "checkedAt": "2026-12-11T16:14:03.989890+00:00",
-      "status": "ok",
-      "sha256": "1f123391bbd5a8b7f0d606e1bc58111f9777ba19c28e562cb7f8da5fef51cc87",
-      "excerpt": "The Prime Minister talks to Elon Musk https://www.flickr.com/photos/number10gov/ Explore What’s New Recent Photos Trending Events The Commons Flickr Galleries World Map Camera Finder Flickr Blog Log In Sign Up Log In Exp",
-      "locator": "article text",
-      "intermediary": false,
-      "via": "HTML",
-      "sourceTitle": "The Prime Minister talks to Elon Musk",
-      "sourceAuthor": "https://www.flickr.com/photos/number10gov/",
       "sourcePublishedAt": "",
       "accessDetail": ""
     },
     {
       "url": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed",
       "fetchedUrl": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed",
-      "checkedAt": "2026-12-11T16:14:04.690563+00:00",
+      "checkedAt": "2026-12-16T17:56:06.756705+00:00",
       "status": "unavailable",
       "sha256": "",
       "excerpt": "",
@@ -100,9 +85,9 @@
     {
       "url": "https://x.com/RishiSunak/status/1720187297558065441",
       "fetchedUrl": "https://cdn.syndication.twimg.com/tweet-result?id=1720187297558065441&token=1&lang=en",
-      "checkedAt": "2026-12-11T16:14:04.824212+00:00",
+      "checkedAt": "2026-12-16T17:56:07.318933+00:00",
       "status": "ok",
-      "sha256": "94e1469c02ffb9e94eb13d332ad32baef5b0d187715d96ba9a8e3b16e4b64dbc",
+      "sha256": "3bd32df90def6350eb2b357341367dc0944d7047ce1a999f22b7109dd9184ba1",
       "excerpt": "X post by Rishi Sunak (@RishiSunak) Rishi Sunak (@RishiSunak) 2023-11-02T21:13:05.000Z My conversation with @elonmusk 👇 https://t.co/rn21pB6rlT [This post includes attached video.] X post by Rishi Sunak (@RishiSunak)",
       "locator": "X status 1720187297558065441",
       "intermediary": false,
@@ -111,10 +96,25 @@
       "sourceAuthor": "Rishi Sunak (@RishiSunak)",
       "sourcePublishedAt": "2023-11-02T21:13:05.000Z",
       "accessDetail": ""
+    },
+    {
+      "url": "https://elonmuskarchive.org/elon-musk-quotes-ai-a-time-when-no-job-is-needed",
+      "fetchedUrl": "https://elonmuskarchive.org/elon-musk-quotes-ai-a-time-when-no-job-is-needed",
+      "checkedAt": "2026-12-16T17:56:07.586289+00:00",
+      "status": "ok",
+      "sha256": "ec270d10851ce5743251e49383724c7149ff1bfc8e4716a438fca5b1ce97cfa6",
+      "excerpt": "Elon Musk Archive — The Reference Archive of Elon Musk 2023-11-02 Elon Musk about AI Elon Musk about AI — Quote “There will come a point where no job is needed. You can have a job if you want to have a job for sort of pe",
+      "locator": "article text",
+      "intermediary": true,
+      "via": "HTML",
+      "sourceTitle": "Elon Musk Archive — The Reference Archive of Elon Musk",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2023-11-02",
+      "accessDetail": ""
     }
   ],
   "quoteId": "a-future-without-jobs",
   "decision": "rechecking",
-  "reason": "머스크의 X 게시물은 수낙이 2023년 11월 2일에 올린 머스크 대담 원본 영상으로 연결된다. 이날은 대담일이며, 11월 3일은 유튜브 게시일이다. 아카이브 전사본은 해당 문장을 머스크의 발언으로 기록하며, AI가 모든 일을 할 수 있게 되는 시점을 전제로 한 전망이라는 문맥도 담고 있다. 공식 영상은 메타데이터만 열람할 수 있어 원본 음성에서 화자, 정확한 문구, 15분 46초의 재생 위치를 확인하지 못했다.",
-  "quoteDigest": "c308a6cd10e95f4f85ec60bf688c49355466a018b735ed80e2bbb00b8bb68d44"
+  "reason": "2023년 11월 2일 ITV의 당일 보도는 해당 문장을 머스크의 발언으로 직접 인용한다. 머스크의 X 게시물도 같은 날 수낙의 대담 영상으로 연결되며, 아카이브 전사본은 인용문 시작 시각을 946.48초로 기록한다. 다만 공식 유튜브 영상의 음성과 자막에 접근하지 못해 15분 46초의 발언을 원본과 독립적으로 대조하지 못했다. 기존 기록과 명백히 상충하는 증거는 발견되지 않았다.",
+  "quoteDigest": "ded4bc96d112c9b76aa61cf9f7ff58b84b33f61912d918003955995f858e4cec"
 }
