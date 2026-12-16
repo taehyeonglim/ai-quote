@@ -1455,5 +1455,21 @@
     "ko": "그리고 제가 보기엔 그들은 이런 관점에서 접근하는 것 같아요. 우리가 만들고 있는 게 안전하지 않으면 그냥 개발을 멈추면 된다거나, 아니면 그저 공학적인 문제일 뿐이라는 거죠.",
     "context": "2026년 12월 13일 CBS 뉴스가 공개한 〈60 Minutes〉 인터뷰에서 다리오 아모데이는 반도체나 일반 소프트웨어 업계 사람들이 AI 안전 문제를 어떻게 바라보는지에 대해 자신의 견해를 밝혔다. 진행자가 젠슨 황과 마크 저커버그를 예로 들자 아모데이는 그런 사람들을 뜻한다고 답했다. 이어 AI는 더 복잡하고 예측하기 어려워 특정 버그 하나를 찾아 고치는 식으로는 안전 문제를 해결하기 어렵다고 설명했다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "this thing really starts to snowball where the faster a thing is, the faster it makes the next thing.",
+    "date": "2026-12-13",
+    "dateKind": "published",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 〈60분〉 로스 다우댓의 다리오 아모데이 인터뷰",
+    "sharedUrl": "https://www.threads.com/@choi.openai/post/Dg6zniVj4QS",
+    "sharedDate": "2026-12-13",
+    "sharedLabel": "Threads · @choi.openai",
+    "video": "https://www.youtube.com/watch?v=drOg1MMECHI",
+    "id": "dario-amodei-9a6aa8660dd2",
+    "ko": "이 효과가 정말 눈덩이처럼 커지기 시작합니다. 지금 모델이 빠를수록 다음 모델을 더 빨리 만들어 내는 거죠.",
+    "context": "2026년 12월 13일 CBS 뉴스 〈60분〉이 공개한 로스 다우댓과의 인터뷰에서 다리오 아모데이는 AI를 활용해 다음 세대 AI를 만드는 ‘재귀적 자기개선’을 설명했다. 그는 AI 덕분에 다음 모델의 개발 속도가 빨라지는 폭이 인터뷰 시점 기준으로 2년 전에는 약 5%, 1년 전에는 약 10%, 6개월 전에는 20~30% 정도였을 수 있다는 예를 들었다.",
+    "topic": "AI의 재귀적 자기개선과 개발 속도"
   }
 ]
