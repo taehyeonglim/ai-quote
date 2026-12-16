@@ -1,0 +1,54 @@
+{
+  "quoteId": "yann-lecun-95dad60d7605",
+  "quoteDigest": "ff2f1bf84a2a44104f1193dc935a14fbf53a55a32bb47a52ae3a70dc4b4edfc4",
+  "evidenceDigest": "7cfa830fa9e022d6086ae5d5f6110a04ad89be6dc9fbed449762a880579292b5",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-16T16:46:24.749224+00:00",
+  "familyId": "family-3e77ddf4bddf0724",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "아직 시도하지 않은 연구와 성공 가능성이 있는 접근법을 가려내는 능력은 사람에게 필요한 자질로 제시된다. AI가 행동의 결과를 내다보는 능력에 관한 설명은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI가 발전할수록 연구 방향을 판단할 수 있는 사람이 더 필요해진다고 전망한다. 이들에게 AI 개발 한도를 정하거나 행동을 감독하는 역할을 부여하지는 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "andrej-karpathy-d87aaf23688e",
+    "quoteDigest": "4b6088c367654e0b9a5896119c8645ff1202c52a141b643516d107da07313fa8",
+    "reason": "두 발언 모두 AI 발전에 따라 사람이 맡는 일이 어떻게 달라지는지 다룬다. 여기서는 연구 방향을 정하는 사람의 수요가 늘 것으로 전망하고, 비교 발언에서는 프로그래머가 직접 작성하는 코드의 비중이 줄면서 이미 직업이 크게 바뀌고 있다고 말한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2132167442856300956",
+    "fetchedUrl": "https://x.com/ylecun/status/2132167442856300956",
+    "checkedAt": "2026-12-16T16:46:06.756376+00:00",
+    "sha256": "278df0be9ed18783d5060721a82c3fbcf1c1f0fb2c20a8614d7ea3f121142a78",
+    "reviewHash": "6bcf96c8d68a71235bcc380e54115e961c6f9c353de46970e03ff07f7a76cac6",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "90172c162a5424d43711dc491cfe5f5f6d8af2d34f8ccce6e1375347b13b9bb0",
+      "outputHash": "78448d0eb278d1343693784ca6623f07a70e03fda633082e938385a11e8176d8",
+      "decision": "proposed",
+      "reason": "화자가 전망한 변화는 연구 안목과 판단력을 갖춘 사람에 대한 수요 증가다. AI의 세계 이해 능력이나 통제 방식은 평가하지 않는다."
+    },
+    "review": {
+      "inputHash": "35eb966b94f2d988f646ee377f78ce4feb71d33be4ba61e67d9d4ff86953516a",
+      "outputHash": "2f9df846db776f7c7e6f1fa7722a4bd9a710aad0925c63148e2c183ce50087f4",
+      "decision": "approved",
+      "reason": "연구의 가능성을 판단하는 능력을 사람에게 필요한 자질로 설명하며, AI의 세계 재현·상호작용 능력이나 통제 방안은 언급하지 않는다. 프로그래머의 업무 변화와 비교한 설명도 타당하다."
+    }
+  },
+  "placementDigest": "518a724e744baf4d0b600d0bcc765e8be5dfd71e747974d2cc2b9f955f7498aa"
+}
