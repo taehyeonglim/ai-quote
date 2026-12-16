@@ -1471,5 +1471,20 @@
     "ko": "이 효과가 정말 눈덩이처럼 커지기 시작합니다. 지금 모델이 빠를수록 다음 모델을 더 빨리 만들어 내는 거죠.",
     "context": "2026년 12월 13일 CBS 뉴스 〈60분〉이 공개한 로스 다우댓과의 인터뷰에서 다리오 아모데이는 AI를 활용해 다음 세대 AI를 만드는 ‘재귀적 자기개선’을 설명했다. 그는 AI 덕분에 다음 모델의 개발 속도가 빨라지는 폭이 인터뷰 시점 기준으로 2년 전에는 약 5%, 1년 전에는 약 10%, 6개월 전에는 20~30% 정도였을 수 있다는 예를 들었다.",
     "topic": "AI의 재귀적 자기개선과 개발 속도"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "As AI makes progress, the need for people with a vision, with a taste and ability for research, and an ability to know what has not been done and what can work will increase.",
+    "date": "2026-12-13",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2132167442856300956",
+    "source": "얀 르쿤 X 게시물 · 박사과정 중퇴와 AI 시대의 연구 인재 수요",
+    "sharedUrl": "https://x.com/ylecun/status/2132167442856300956",
+    "sharedDate": "2026-12-13",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-95dad60d7605",
+    "ko": "AI가 발전할수록 비전이 있고, 연구에 대한 흥미와 역량을 갖추고, 아직 무엇이 시도되지 않았고 무엇이 효과를 낼 수 있는지 판단할 수 있는 사람에 대한 수요가 늘어날 것입니다.",
+    "context": "얀 르쿤은 2026년 12월 13일 X에 올린 글에서 박사과정을 중도에 그만두면 5년 뒤에는 거의 틀림없이 후회할 것이라고 조언했다. 이어 AI가 발전할수록 연구 역량을 갖춘 인재에 대한 수요가 늘어날 것으로 전망했다.",
+    "topic": "AI 시대의 연구 인재 수요"
   }
 ]
