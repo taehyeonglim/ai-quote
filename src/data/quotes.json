@@ -1439,5 +1439,21 @@
     "ko": "AI 데이터센터는 기가와트 규모의 전력을 낮은 비용으로, 배출량을 적게 유지하면서 끊임없이 생산할 수 있는 발전 시설 옆에 지어질 것이다.\n쉽게 말해 원자력발전소 옆이다.",
     "context": "얀 르쿤은 2024년 9월 22일 X에 올린 글에서 AI 데이터센터의 입지를 전망했다. 그는 발전소 옆에 데이터센터를 지으면 비용이 많이 들고 낭비가 따르는 장거리 송전이 필요 없다는 점을 장점으로 꼽았다.",
     "topic": "AI 데이터센터의 입지와 원자력발전"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "And I think they come at this from the perspective of, if we're building something that isn't safe, you know, we can just stop or it's just an engineering problem.",
+    "date": "2026-12-13",
+    "dateKind": "publication",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 〈60 Minutes〉 다리오 아모데이 인터뷰 전문",
+    "sharedUrl": "https://x.com/60minutes/status/2131120636642615546",
+    "sharedDate": "2026-12-10",
+    "sharedLabel": "X · 60 Minutes (@60Minutes)",
+    "video": "https://x.com/60Minutes/status/2131120636642615546/video/1",
+    "id": "dario-amodei-e87eb492e1a6",
+    "ko": "그리고 제가 보기엔 그들은 이런 관점에서 접근하는 것 같아요. 우리가 만들고 있는 게 안전하지 않으면 그냥 개발을 멈추면 된다거나, 아니면 그저 공학적인 문제일 뿐이라는 거죠.",
+    "context": "2026년 12월 13일 CBS 뉴스가 공개한 〈60 Minutes〉 인터뷰에서 다리오 아모데이는 반도체나 일반 소프트웨어 업계 사람들이 AI 안전 문제를 어떻게 바라보는지에 대해 자신의 견해를 밝혔다. 진행자가 젠슨 황과 마크 저커버그를 예로 들자 아모데이는 그런 사람들을 뜻한다고 답했다. 이어 AI는 더 복잡하고 예측하기 어려워 특정 버그 하나를 찾아 고치는 식으로는 안전 문제를 해결하기 어렵다고 설명했다.",
+    "topic": "AI 안전"
   }
 ]
