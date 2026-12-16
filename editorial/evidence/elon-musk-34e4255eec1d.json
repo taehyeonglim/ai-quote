@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-16T16:50:10.691519+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 게시물 원문에서 일론 머스크가 Grok 봇의 역할 전문화와 관리자 봇의 업무 조율을 직접 설명한 연속된 두 문장을 확인했다. 게시 시각은 UTC 기준 2026년 11월 27일이며, NEWS21도 동일한 게시물을 원출처로 연결한다.",
+      "inputHash": "9dd2a500a9b758c69d540283fae8c007754dca5a7f762c7911de716eb6499854",
+      "outputHash": "ec0d0cdc7af48444addb932167da26f9a0d97766443b7c8762fbb818c2432278"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "일론 머스크의 공식 X 게시물에서 인용문 전체가 연속된 두 문장으로 정확히 일치한다. 게시 시각은 2026년 11월 27일 20시 32분 32초(UTC)이며, 공유 링크와 원문 링크가 동일하다. 작성자와 게시일 모두 확인된다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "206fce5c64959ae49dceae1c8f3bb14301a81d398c054298dfc4491fbd1151b4",
+      "outputHash": "0a7fb804fae0c8a3d071d5ddd2ebdb622652ef60c5a74372757ab08fbae28f04"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "a043e00273c107834f9850e04721a2c08fd98a5742cc99fd470dab75bf2ed138",
+      "outputHash": "6c1b8a6956ff2b7e86eb3280f3510240a66bdc930dbbdc37063054193acaa77f"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 원문의 권고와 가능성 표현을 정확히 반영합니다. 게시일과 발언자도 원문 정보와 일치하며, 한 봇에 과도하게 다양한 업무를 맡길 때 일부 업무를 놓친다는 설명은 같은 게시물의 후속 문장에 근거합니다.",
+      "inputHash": "8e79ea91e23eecf3d0156a392a6728edd203291acb74e0ccf4bc063eb4d3fb52",
+      "outputHash": "5c6f3c77a7c9016b2c1a3b251786325aa2f3b372f689b8c5112f39d7402e3cf2"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2126413886576590925",
+      "fetchedUrl": "https://x.com/elonmusk/status/2126413886576590925",
+      "checkedAt": "2026-12-16T16:49:46.038497+00:00",
+      "status": "ok",
+      "sha256": "71b905c09eb3d50ec263e54dd963a63e3684ff8e904b86faf28c6cd3f700690d",
+      "excerpt": "When using Grok Bots, it is important to create Bots with specialized roles, just like a human company. You can then have a manager bot oversee and coordinate their work. Just like a human employee, if you",
+      "locator": "일론 머스크(@elonmusk)의 X 게시물 2126413886576590925, 본문 첫 번째 문단 전체",
+      "intermediary": false,
+      "via": "X syndication + official permalink",
+      "sourceTitle": "X post by Elon Musk (@elonmusk)",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-11-27T20:32:32.000Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news21.cz/en/article/2026-11-28-people-1/",
+      "fetchedUrl": "https://news21.cz/en/article/2026-11-28-people-1/",
+      "checkedAt": "2026-12-16T16:49:46.038769+00:00",
+      "status": "ok",
+      "sha256": "7f6111d9fd4752a3dfb70422b38a6d369d7c0cc779e5ff03cadfd0d259dacfc5",
+      "excerpt": "Elon Musk · NEWS21 Labs & modelsEnterprise Elon Musk Saturday, 28 November 2026No. 131 min read on Grok Bots: create bots “with specialized roles, just like a human company,” with “a manager bot” coordinating them. On mo",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Elon Musk · NEWS21",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-34e4255eec1d",
+  "decision": "verified",
+  "reason": "한국어 인용문은 원문의 권고와 가능성 표현을 정확히 반영합니다. 게시일과 발언자도 원문 정보와 일치하며, 한 봇에 과도하게 다양한 업무를 맡길 때 일부 업무를 놓친다는 설명은 같은 게시물의 후속 문장에 근거합니다.",
+  "quoteDigest": "79dd08d3a671a6ae4b600b50998bb913acb2b5e91af496b250e307d882a64df8"
+}
