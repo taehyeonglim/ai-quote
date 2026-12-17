@@ -1,0 +1,54 @@
+{
+  "quoteId": "dario-amodei-5cd4c2047844",
+  "quoteDigest": "2b48ffd1ba16748cc694693761e477e04f8f27077e1809113ef434ac837723e5",
+  "evidenceDigest": "da8bfcfd5e900ac5650b181061b4dfc873a2986650579283ee51f310585cb0ee",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-17T02:51:39.795374+00:00",
+  "familyId": "family-1517b3cb4ddb1b4f",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "어떤 사건의 가능성을 말하는지 드러나지 않아 AI의 현실 재현 능력이나 행동 결과 예측 능력을 평가한 발언인지 알 수 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "앞서 제시된 것보다 확률이 훨씬 낮다고만 답했으며, 개발·공개 조건을 조정하거나 AI의 행동과 동기에 개입하는 방안은 제시하지 않았다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "estimating-risk",
+    "quoteDigest": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984",
+    "reason": "두 발언 모두 확률에 대한 판단을 밝힌다. 아모데이는 앞서 언급된 추정치보다 훨씬 낮다고만 답한 반면, 비교 발언은 현재 추정치를 10%로 제시한다."
+  },
+  "source": {
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "checkedAt": "2026-12-17T02:51:29.342117+00:00",
+    "sha256": "7cc45ddcbd3bc2174ef9f533d54b3aec30fedee7f2ef75166a239b5c69872060",
+    "reviewHash": "7cc45ddcbd3bc2174ef9f533d54b3aec30fedee7f2ef75166a239b5c69872060",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "0818383edba3c96d207a69efb4898102194fb487b2924150a5f3a18b680994fc",
+      "outputHash": "22983e00ab45a5660d5c90ba126a1173ca5c8d7d19c33a9050e6c08a412096cb",
+      "decision": "proposed",
+      "reason": "확률에 대한 상대적 판단만 담겨 있다. 주어진 문장만으로는 추정 대상이나 AI의 구체적인 능력, 통제 방안을 확인할 수 없다."
+    },
+    "review": {
+      "inputHash": "309d7c29ca95be0aa316b94938539752e9d7345510c3c086b404fdc7a4a6107e",
+      "outputHash": "8388ce4cf8988dc9b403eb37bd45d775ae4af329661d6ca89172886f69d54e88",
+      "decision": "approved",
+      "reason": "확률이 앞서 제시된 값보다 훨씬 낮다고만 답해 추정 대상이나 AI의 구체적인 능력을 확인할 수 없다. 통제 방안도 제시하지 않았다. 비교 발언이 추정치를 10%로 명시한다는 차이도 정확히 짚었다."
+    }
+  },
+  "placementDigest": "9fed2ceb39b4aefa9675b19d68864005251846aca86b382ccc21bc36b0b240ae"
+}
