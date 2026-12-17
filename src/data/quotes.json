@@ -1516,5 +1516,21 @@
     "ko": "네온은 특히 유망해 보이지만, 오퍼스도 대부분의 경우에 뛰어납니다.",
     "context": "일론 머스크는 2026년 11월 27일 X에 올린 글에서 모델마다 장단점이 있으며, 그록 봇은 사용자가 맡긴 작업을 가장 잘 수행하는 모델을 골라 쓰는 것을 목표로 한다고 설명한 뒤 네온과 오퍼스를 평가했다.",
     "topic": "AI 모델 네온과 오퍼스에 대한 평가"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "No. My view is the chance is much lower than that.",
+    "date": "2026-12-13",
+    "dateKind": "publication",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 〈60분〉 다리오 아모데이 인터뷰 공식 녹취록",
+    "sharedUrl": "https://x.com/60Minutes/status/2132268299794755920",
+    "sharedDate": "2026-12-14",
+    "sharedLabel": "CBS 〈60분〉 공식 X 계정(@60Minutes)",
+    "video": "https://www.youtube.com/watch?v=drOg1MMECHI",
+    "id": "dario-amodei-5cd4c2047844",
+    "ko": "아니요. 저는 그 확률이 그보다 훨씬 낮다고 봅니다.",
+    "context": "2026년 12월 13일 공개된 CBS 〈60분〉 인터뷰에서 진행자 로스 다우댓은 앤트로픽 연구원 에번 후빙어가 AI가 향후 10년 안에 인류를 멸종시킬 확률을 10% 넘게 본다고 밝힌 글을 인용했다. 이어 아모데이도 그 확률을 10%로 보는지 묻자 이렇게 답했다. 아모데이는 이어 이 문제를 확률로 판단하는 방식 자체가 적절하지 않다고 덧붙였다.",
+    "topic": "AI 안전"
   }
 ]
