@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-18T16:19:49.041817+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "CBS의 60 Minutes 인터뷰에서 아모데이가 바이오·제약 업계의 안전 의식을 언급한 직후 해당 문장을 말한 사실을 확인했다. 칩 제조업계와 소프트웨어의 버그에 관한 비유도 Threads 게시물과 일치한다. 인터뷰는 12월 9일 촬영됐으며, 10일 예고편 공개 후 13일 본방송이 방영됐다. 날짜는 실제 인터뷰일을 적용했다.",
+      "inputHash": "77d971524d2411ca59bed4eba57a45fbcca9153e8e2afec9db7064365e69a0b5",
+      "outputHash": "9084270b8353d934620b3b8fd986ade5c584b03f309a9e80e1bc09c44cd5c752"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "CBS가 해당 문장을 다리오 아모데이의 발언으로 직접 인용했으며 영어 원문이 정확히 일치한다. 12월 10일자 CBS 예고 기사에서 인터뷰가 수요일에 진행됐다고 밝혀 행사일은 2026년 12월 9일로 확인된다. 12월 13일은 방송 및 기사 공개일이다. 12월 11일자 Threads 공식 게시물은 바이오·제약 업계의 안전 의식을 AI 분야에도 정착시켜야 한다는 해당 발언을 구체적으로 요약했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "0103eff2f79f603b451c3e47c18046e3a64e4334dbce4c6536e24f9b64488e11",
+      "outputHash": "2d684a0dffc80c3f0217b6d7782a95457aa3440f7cc822bf1ea00f5c5f54e7ff"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "77d5590d13ef2f3f26acdf751b1b7387c8772001d1dfcdc30cad39cdefff5b4a",
+      "outputHash": "59a1fb93708a04b31f2dcfd391c7c1cbc8a815bdfaaa56ce0a2b9afcd0e10949"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 필요성과 ‘그런 문화’의 의미를 충실히 전달합니다. 인터뷰 상대와 AI의 복잡성·예측 불가능성, 바이오·제약 업계의 안전 의식에 관한 설명도 CBS 기사에 근거합니다. 인터뷰일인 2026년 12월 9일은 CBS 예고 기사의 수요일이라는 설명과 일치하며, 방송일과도 구분됩니다.",
+      "inputHash": "fb7c4cd50f4a0e6504f85dbf603b0e7150f17731db49b9c227861fc20d8b790c",
+      "outputHash": "d0ba02cb7489e0f9b2dfb53b95361771a1a05f3cac2291673a7a75e031412dc7"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/",
+      "fetchedUrl": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/",
+      "checkedAt": "2026-12-18T16:19:23.032961+00:00",
+      "status": "ok",
+      "sha256": "7e38a656c558764df9ad088a81d1f34eb97e8a5824301ba1d65205e4b88e7376",
+      "excerpt": " about doing things the right way. And we need to develop that ethos in the world of AI.\" Trump and Amodei At times, Amodei",
+      "locator": "CBS 인터뷰 요약 기사의 ‘What the \"traditional technology world\" gets wrong about AI’ 절 마지막 문단. 인터뷰 날짜는 12월 10일자 CBS 예고 기사의 샌프란시스코 본사 인터뷰 설명 문단. Threads 게시물 본문 세 번째 문장.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "9 takeaways from Anthropic CEO Dario Amodei's 60 Minutes interview: AI promise, risk, and what some tech firms get wrong",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-13T19:27:16-0500",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.threads.com/@choi.openai/post/Dg0G_3Ck53T",
+      "fetchedUrl": "https://www.threads.com/@choi.openai/post/Dg0G_3Ck53T/embed",
+      "checkedAt": "2026-12-18T16:19:23.033290+00:00",
+      "status": "ok",
+      "sha256": "c69ae8acdc4dfe8a8eb4d4e535b2f6cee69aff8c97bed6828d3dd91095fdf262",
+      "excerpt": "Threads post by @choi.openai 2026-12-11 앤트로픽 CEO 다리오 아모데이(Dario Amodei)는 칩 제조나 일반 소프트웨어 업계 인사들이 AI를 기존 공학 문제처럼 단순하게 바라본다고 지적했습니다. 기존 소프트웨어는 문제가 생기면 내부를 들여다보고 버그를 고치거나 중단하면 되지만, AI는 특정 버그 하나로 설명할 수 없는 훨씬 복잡하고 예측하기 어려운 기술이",
+      "locator": "Threads official embed Dg0G_3Ck53T",
+      "intermediary": false,
+      "via": "Threads official embed",
+      "sourceTitle": "Threads post by @choi.openai",
+      "sourceAuthor": "@choi.openai",
+      "sourcePublishedAt": "2026-12-11",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=drOg1MMECHI",
+      "fetchedUrl": "https://www.youtube.com/watch?v=drOg1MMECHI",
+      "checkedAt": "2026-12-18T16:19:23.033532+00:00",
+      "status": "ok",
+      "sha256": "7c2182f269ab6142cf8d22bb041d72c54906765568e3bf3892a6452213c65e0e",
+      "excerpt": "Extended Interview: Anthropic CEO Dario Amodei 60 Minutes Video published: 2026-12-13T16:35:49-08:00 Extended Interview: Anthropic CEO Dario Amodei",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "intermediary": false,
+      "via": "YouTube watch metadata",
+      "sourceTitle": "Extended Interview: Anthropic CEO Dario Amodei",
+      "sourceAuthor": "60 Minutes",
+      "sourcePublishedAt": "2026-12-13T16:35:49-08:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.cbsnews.com/news/sunday-60-minutes-dario-amodei/",
+      "fetchedUrl": "https://www.cbsnews.com/news/sunday-60-minutes-dario-amodei/",
+      "checkedAt": "2026-12-18T16:19:23.033753+00:00",
+      "status": "ok",
+      "sha256": "5e568698961bd157b5fb1bd7c3dc7f942862224a11087587b24eae50c5566248",
+      "excerpt": "Dario Amodei: AI is \"more complex and unpredictable\" than other tech 2026-12-10T20:10:00-0500 60 Minutes Preview Dario Amodei: AI is \"more complex and unpredictable\" than other tech Updated on: December 10, 2026 / 8:10 P",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Dario Amodei: AI is \"more complex and unpredictable\" than other tech",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-10T20:10:00-0500",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.fidelity.com/news/article/company-news/202612102052RTRSNEWSCOMBINED_L4N47M02Y_1",
+      "fetchedUrl": "https://www.fidelity.com/news/article/company-news/202612102052RTRSNEWSCOMBINED_L4N47M02Y_1",
+      "checkedAt": "2026-12-18T16:19:23.876815+00:00",
+      "status": "ok",
+      "sha256": "bd972f0a4289f1e3303616b99dd950d330b2b0bda7cf6ecec3510f420e5ffe01",
+      "excerpt": "Print Email Email Send to (Separate multiple email addresses with commas) Please enter a valid email address Your email address Please enter a valid email address Message (Optional) Important legal information about the ",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-60be130994b9",
+  "decision": "verified",
+  "reason": "번역은 원문의 필요성과 ‘그런 문화’의 의미를 충실히 전달합니다. 인터뷰 상대와 AI의 복잡성·예측 불가능성, 바이오·제약 업계의 안전 의식에 관한 설명도 CBS 기사에 근거합니다. 인터뷰일인 2026년 12월 9일은 CBS 예고 기사의 수요일이라는 설명과 일치하며, 방송일과도 구분됩니다.",
+  "quoteDigest": "16bbed6440c9c7b2f45582c21b3973daec951ffb5473b04add9df94781983ea3"
+}

@@ -1532,5 +1532,21 @@
     "ko": "아니요. 저는 그 확률이 그보다 훨씬 낮다고 봅니다.",
     "context": "2026년 12월 13일 공개된 CBS 〈60분〉 인터뷰에서 진행자 로스 다우댓은 앤트로픽 연구원 에번 후빙어가 AI가 향후 10년 안에 인류를 멸종시킬 확률을 10% 넘게 본다고 밝힌 글을 인용했다. 이어 아모데이도 그 확률을 10%로 보는지 묻자 이렇게 답했다. 아모데이는 이어 이 문제를 확률로 판단하는 방식 자체가 적절하지 않다고 덧붙였다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "And we need to develop that ethos in the world of AI.",
+    "date": "2026-12-09",
+    "dateKind": "event",
+    "url": "https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview/",
+    "source": "CBS 〈60 Minutes〉 로스 다우댓과의 인터뷰",
+    "sharedUrl": "https://www.threads.com/@choi.openai/post/Dg0G_3Ck53T",
+    "sharedDate": "2026-12-11",
+    "sharedLabel": "Threads · @choi.openai",
+    "video": "https://www.youtube.com/watch?v=drOg1MMECHI",
+    "id": "dario-amodei-60be130994b9",
+    "ko": "그리고 우리는 AI 분야에도 그런 문화를 뿌리내려야 합니다.",
+    "context": "다리오 아모데이는 CBS 〈60 Minutes〉에서 로스 다우댓과 인터뷰하며 AI가 기존 기술보다 복잡하고 예측하기 어렵다고 설명했다. 그가 말한 ‘그런 문화’는 바이오·제약 업계에서 안전과 올바른 방식으로 일하는 것을 매우 중요하게 여기는 풍토를 가리킨다.",
+    "topic": "AI 안전"
   }
 ]
