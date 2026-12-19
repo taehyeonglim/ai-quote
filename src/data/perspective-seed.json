@@ -496,5 +496,83 @@
     "x": "?",
     "y": "?",
     "reason": "특이점의 시점만으로 영향의 방향을 판단하기 어렵다."
+  },
+  "dario-amodei-159963d96160": {
+    "quoteDigest": "6d6024bfc47d7458564e9575bda8b50026145caf9957b9789c5f7da8deccfdd1",
+    "x": "-2",
+    "y": "-2",
+    "reason": "AI의 복잡성과 예측 불가능성 때문에 문제를 단일 버그로 설명하기 어렵다고 본다."
+  },
+  "dario-amodei-b37d3df614d0": {
+    "quoteDigest": "5e122e4d6845d1901f0677a4b379c1913a877b9a158af37503896a0998a3be75",
+    "x": "2",
+    "y": "-1",
+    "reason": "인류 멸종 위험을 질문에 나온 수치보다 낮게 보면서 확률로 접근하는 방식의 한계도 지적한다."
+  },
+  "dario-amodei-85b7785c3ec8": {
+    "quoteDigest": "a60bb747a566b56619a012d4330f603bbb33f76d3f96e37c2a1443649a934773",
+    "x": "2",
+    "y": "?",
+    "reason": "미국이 중국보다 앞서야 한다는 국가 간 경쟁의 목표를 밝히며, 이 문장에서는 구체적인 효과를 설명하지 않는다."
+  },
+  "dario-amodei-8bd7a9ca1c54": {
+    "quoteDigest": "4401eee7abe58f7cf9ba6f3dcd7cb2d11259f65bee495bd7fc18a9c2bd835589",
+    "x": "2",
+    "y": "2",
+    "reason": "AI로 질병을 치료하고 생물학 연구에 진전을 이룰 가능성을 강조한다."
+  },
+  "dario-amodei-782afe7a82c8": {
+    "quoteDigest": "251c540e777e4968ae01b7f15a072bc2fe158bb188ba6112dbb43a68f5bc7c7c",
+    "x": "-2",
+    "y": "-2",
+    "reason": "모델의 작동 원리를 충분히 이해하지 못한다는 한계를 식물 재배에 빗대어 설명한다."
+  },
+  "yann-lecun-5c0fa5f82914": {
+    "quoteDigest": "93d91da62fc07695262cbd5f04438ec3a757264951213536b89ee33abf810251",
+    "x": "-1",
+    "y": "1",
+    "reason": "AI 데이터센터의 전력 공급 방안으로 저비용·저배출 전력을 지속해서 생산하는 원전 인근 입지를 제시한다."
+  },
+  "dario-amodei-e87eb492e1a6": {
+    "quoteDigest": "b4efc7fcce29ee6e21954d32fc5c3a87ebf025b6ed5f5786d6984f030adc3670",
+    "x": "-1",
+    "y": "?",
+    "reason": "AI 안전을 공학 문제로 보는 다른 사람들의 관점을 소개해 이 구절만으로 화자 본인의 위험 판단을 정하기 어렵다."
+  },
+  "dario-amodei-9a6aa8660dd2": {
+    "quoteDigest": "9b4992cd81da259e3f87375cb9cfd66c94e1ed7e634e1260c8a681a7a59435f7",
+    "x": "-2",
+    "y": "1",
+    "reason": "현재 모델의 속도가 다음 모델 개발을 가속하는 효과를 설명한다."
+  },
+  "yann-lecun-95dad60d7605": {
+    "quoteDigest": "ff2f1bf84a2a44104f1193dc935a14fbf53a55a32bb47a52ae3a70dc4b4edfc4",
+    "x": "2",
+    "y": "1",
+    "reason": "AI 발전과 함께 연구 방향을 판단할 역량을 갖춘 사람에 대한 수요가 늘 것으로 전망한다."
+  },
+  "elon-musk-34e4255eec1d": {
+    "quoteDigest": "79dd08d3a671a6ae4b600b50998bb913acb2b5e91af496b250e307d882a64df8",
+    "x": "-1",
+    "y": "2",
+    "reason": "전문화된 봇의 작업을 관리자 봇이 조율하도록 구성하는 활용법을 제안한다."
+  },
+  "elon-musk-cec9edc2a52c": {
+    "quoteDigest": "1e2dd97150a9960b091fa7318edc555a52c6ef70be7849ecbf35784efa0c160d",
+    "x": "-2",
+    "y": "1",
+    "reason": "네온의 잠재력과 오퍼스의 전반적인 성능을 긍정적으로 평가한다."
+  },
+  "dario-amodei-5cd4c2047844": {
+    "quoteDigest": "2b48ffd1ba16748cc694693761e477e04f8f27077e1809113ef434ac837723e5",
+    "x": "2",
+    "y": "-1",
+    "reason": "인류 멸종 위험에 관한 질문에 제시된 확률보다 훨씬 낮게 추정한다고 답한다."
+  },
+  "dario-amodei-60be130994b9": {
+    "quoteDigest": "16bbed6440c9c7b2f45582c21b3973daec951ffb5473b04add9df94781983ea3",
+    "x": "2",
+    "y": "-1",
+    "reason": "AI 업계에도 안전을 중시하는 바이오·제약 분야의 문화를 정착시켜야 한다고 본다."
   }
 }
