@@ -1,115 +1,52 @@
 ---
 import Spotlight from "../components/Spotlight.astro";
 import Icon from "../components/Icon.astro";
-import { people, path } from "../data/archive";
+import ViewSwitch from "../components/ViewSwitch.astro";
+import { quotes, path } from "../data/archive";
 import Layout from "../components/Layout.astro";
 import ShareCard from "../components/ShareCard.astro";
-
-import { cardQuotes as cards } from "../data/card-records";
-const speakers = people.filter((p) => cards.some((q) => q.person === p.id));
+import { cardQuotes } from "../data/card-records";
+import { slides } from "../data/spotlight";
+import { recommendations } from "../data/collection.mjs";
+const cards = recommendations(cardQuotes, slides);
 ---
 
 <Layout active="home">
   <h1 class="sr">AI 발언 카드</h1>
-  <Spotlight />
-  {cards.length > 0 ? (
-    <>
-      <div class="gallery-toolbar">
-        <h2>발언 컬렉션</h2>
-        <div class="gallery-order">
-          <p class="gallery-summary" role="status" aria-atomic="true">
-            <strong data-count>{cards.length}</strong>건
-          </p>
-          <fieldset class="sort-filter" hidden>
-            <legend class="sr">카드 정렬</legend>
-            <label>
-              <input class="sr" type="radio" name="sort" value="hearts" />
-              <span>하트순</span>
-            </label>
-            <label>
-              <input
-                class="sr"
-                type="radio"
-                name="sort"
-                value="latest"
-                checked
-              />
-              <span>최신순</span>
-            </label>
-          </fieldset>
-        </div>
-        <div class="speaker-row">
-          <fieldset id="speakers" class="speaker-filter" hidden>
-            <legend class="sr">카드에 표시할 인물</legend>
-            <label>
-              <input type="radio" class="sr" name="speaker" value="" checked />
-              <span>전체</span>
-            </label>
-            {speakers.map((p) => (
-              <label>
-                <input type="radio" class="sr" name="speaker" value={p.id} />
-                <span>
-                  <img
-                    src={path("portraits/" + p.id + ".webp")}
-                    alt=""
-                    width="25"
-                    height="25"
-                  />
-                  {p.name}
-                </span>
-              </label>
-            ))}
-          </fieldset>
-          <button
-            hidden
-            aria-label="인물 목록 펼치기"
-            aria-controls="speakers"
-            aria-expanded="false"
-          >
-            <Icon name="right" />
-          </button>
-        </div>
-      </div>
-      <p class="engagement-status" role="status" aria-live="polite"></p>
-      <section class="share-grid" aria-label="인물별 AI 발언 카드">
-        {cards.map((q, index) => (
-          <ShareCard q={q} eager={index < 3} />
-        ))}
-      </section>
-    </>
+  {slides.length > 0 && <Spotlight />}
+  <div class="collection-bar">
+    <h2>
+      주목할 발언 <strong data-count>{cards.length}</strong>
+    </h2>
+    <ViewSwitch />
+    <a id="archive-link" href={path("archive/")}>
+      전체 보기 <Icon name="arrow" size={16} />
+    </a>
+  </div>
+  <p class="engagement-status" role="status" aria-live="polite"></p>
+  {cards.length ? (
+    <section class="share-grid" aria-label="추천 발언">
+      {cards.map((q, i) => (
+        <ShareCard q={q} eager={i < 3} />
+      ))}
+    </section>
   ) : (
     <p class="gallery-empty">공개할 검증 카드가 아직 없습니다.</p>
   )}
+  <a class="archive-cta" href={path("archive/")}>
+    전체 발언 {quotes.length}건 둘러보기 <Icon name="arrow" />
+  </a>
 </Layout>
 <script>
   import { initGallery } from "../lib/gallery-engagement";
-  initGallery();
-  const toggle = document.querySelector<HTMLButtonElement>(
-    ".speaker-row button",
-  );
-  const speakers = document.querySelector<HTMLElement>("#speakers");
-  if (toggle && speakers) {
-    const showSelection = () =>
-      speakers
-        .querySelector("input:checked")
-        ?.parentElement?.scrollIntoView({
-          block: "nearest",
-          inline: "nearest",
-        });
-    toggle.hidden = speakers.scrollWidth <= speakers.clientWidth;
-    toggle.onclick = () => {
-      const expanded = speakers.classList.toggle("expanded");
-      toggle.setAttribute("aria-expanded", String(expanded));
-      toggle.setAttribute(
-        "aria-label",
-        expanded ? "인물 목록 접기" : "인물 목록 펼치기",
-      );
-      if (!expanded) showSelection();
-    };
-    const selected =
-      speakers.querySelector<HTMLElement>("input:checked")?.parentElement;
-    if (selected)
-      speakers.scrollLeft =
-        selected.offsetLeft - speakers.getBoundingClientRect().left - 5;
-  }
+  const params = new URLSearchParams(location.search);
+  if (params.has("person") || params.has("sort")) {
+    const target = new URL(
+      document.querySelector<HTMLAnchorElement>("#archive-link")!.href,
+    );
+    if (!params.has("sort")) params.set("sort", "hearts");
+    if (!params.has("view")) params.set("view", "cards");
+    target.search = params.toString();
+    location.replace(target);
+  } else initGallery();
 </script>

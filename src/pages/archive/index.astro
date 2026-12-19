@@ -1,6 +1,7 @@
 ---
 import Layout from "../../components/Layout.astro";
-import Entries from "../../components/Entries.astro";
+import ShareCard from "../../components/ShareCard.astro";
+import ViewSwitch from "../../components/ViewSwitch.astro";
 import Icon from "../../components/Icon.astro";
 import { publishedPeople, quotes, latest } from "../../data/archive";
 ---
@@ -42,55 +43,38 @@ import { publishedPeople, quotes, latest } from "../../data/archive";
     </label>
     <button type="reset">초기화</button>
   </form>
-  <p class="result" role="status">
-    발언 <b id="total">{quotes.length}</b>건 · 최신순
-  </p>
-  <Entries items={latest(quotes)} />
+  <div class="collection-bar archive-bar" tabindex="-1">
+    <div class="result">
+      <p role="status">
+        발언 <b id="total">{quotes.length}</b>건 <span id="range"></span>
+      </p>
+      <select id="page-jump" hidden aria-label="결과 페이지 바로 이동"></select>
+    </div>
+    <fieldset class="sort-filter" hidden>
+      <legend class="sr">발언 정렬</legend>
+      <label>
+        <input class="sr" type="radio" name="sort" value="latest" checked />
+        <span>최신순</span>
+      </label>
+      <label>
+        <input class="sr" type="radio" name="sort" value="hearts" disabled />
+        <span>하트순</span>
+      </label>
+    </fieldset>
+    <ViewSwitch />
+  </div>
+  <p class="engagement-status" role="status"></p>
+  <section class="share-grid is-list" aria-label="발언 검색 결과">
+    {latest(quotes).map((q, i) => (
+      <ShareCard q={q} archive eager={i < 3} />
+    ))}
+  </section>
   <p id="empty" hidden>
     검색 결과가 없습니다. 검색어나 필터를 바꿔 보세요.
   </p>
+  <nav class="pager" aria-label="검색 결과 페이지" hidden></nav>
 </Layout>
 <script>
-  const form = document.querySelector<HTMLFormElement>(".filters")!;
-  const input = form.elements.namedItem("q") as HTMLInputElement;
-  const person = form.elements.namedItem("person") as HTMLSelectElement;
-  const topic = form.elements.namedItem("topic") as HTMLSelectElement;
-  const params = new URLSearchParams(location.search);
-  for (const field of [input, person, topic])
-    field.value = params.get(field.name) || "";
-  function filter() {
-    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    let count = 0;
-    for (const el of document.querySelectorAll<HTMLElement>("[data-entry]")) {
-      el.hidden = !(
-        terms.every((word) => el.dataset.search!.includes(word)) &&
-        (!person.value || person.value === el.dataset.person) &&
-        (!topic.value || topic.value === el.dataset.topic)
-      );
-      if (!el.hidden) count++;
-    }
-    document.querySelector("#total")!.textContent = String(count);
-    document.getElementById("empty")!.hidden = count !== 0;
-    const query = new URLSearchParams();
-    for (const field of [input, person, topic])
-      if (field.value) query.set(field.name, field.value);
-    history.replaceState(
-      null,
-      "",
-      location.pathname + (query.size ? "?" + query : ""),
-    );
-  }
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    filter();
-  });
-  form.addEventListener("input", filter);
-  form.addEventListener("reset", (event) => {
-    event.preventDefault();
-    input.value = "";
-    person.value = "";
-    topic.value = "";
-    filter();
-  });
-  filter();
+  import { initGallery } from "../../lib/gallery-engagement";
+  initGallery();
 </script>

@@ -123,7 +123,12 @@ test("only verified quotes appear as share cards and other records retain their 
   assert.ok(home.includes("/quotes/" + published.id + "/"));
   assert.match(home, /data-count>1<\/strong>/);
   assert.match(home, /class="card-heart"[^>]*aria-pressed="false"/);
-  assert.match(home, /name="sort" value="hearts"/);
+  assert.doesNotMatch(home, /name="sort"/);
+  assert.match(archive, /name="sort" value="hearts"/);
+  assert.equal(archive.match(/class="card-heart"/g)?.length, 1);
+  assert.ok(archive.includes("/cards/" + published.id + ".png"));
+  for (const q of [withdrawn, rechecking, held])
+    assert.ok(!archive.includes("/cards/" + q.id + ".png"));
   for (const html of [home, archive, profile]) {
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] || "";
     assert.match(footer, /data-visit-today/);

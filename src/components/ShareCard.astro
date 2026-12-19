@@ -1,8 +1,14 @@
 ---
 import Icon from "./Icon.astro";
 import { dateLabel } from "../data/date-label.mjs";
-import { path, profile, type Quote } from "../data/archive";
-const { q, eager } = Astro.props as { q: Quote; eager: boolean };
+import { path, profile, pendingReviewIssue, type Quote } from "../data/archive";
+import { cardIds } from "../data/card-records";
+const {
+  q,
+  eager,
+  archive = false,
+} = Astro.props as { q: Quote; eager: boolean; archive?: boolean };
+const eligible = cardIds.has(q.id);
 const person = profile(q.person);
 const picture = path("cards/" + q.id + ".png");
 ---
@@ -11,7 +17,14 @@ const picture = path("cards/" + q.id + ".png");
   class="share-card"
   data-speaker={q.person}
   data-slug={q.id}
-  data-date={q.date}
+  data-search={
+    archive
+      ? [q.ko, q.en, q.topic, q.source, q.context, person.name, person.english]
+          .join(" ")
+          .toLowerCase()
+      : undefined
+  }
+  data-topic={q.topic}
   aria-labelledby={"card-" + q.id}
 >
   <a class="story" href={path("quotes/" + q.id + "/")}>
@@ -26,6 +39,17 @@ const picture = path("cards/" + q.id + ".png");
         <small lang="en">{person.english}</small>
       </h2>
     </div>
+    <div class="row-meta">
+      {person.name} <span>{q.topic}</span>{" "}
+      <time datetime={q.date}>{q.date.replaceAll("-", ".")}</time>
+    </div>
+    {q.status === "rechecking" ? (
+      <span class="review-label">출처 재확인 중</span>
+    ) : (
+      pendingReviewIssue(q.id) && (
+        <span class="review-label">편집 검토 보류</span>
+      )
+    )}
     <blockquote>{q.ko}</blockquote>
     <p lang="en">{q.en}</p>
     <div class="credit">
@@ -36,28 +60,32 @@ const picture = path("cards/" + q.id + ".png");
     </div>
   </a>
   <div class="card-actions">
-    <button
-      class="card-heart"
-      type="button"
-      disabled
-      aria-pressed="false"
-      aria-label="하트 수 확인 중"
-    >
-      <Icon name="heart" size={17} />
-      <span data-hearts>—</span>
-    </button>
-    <button class="card-save" type="button" hidden>
-      <Icon name="copy" size={16} />
-      이미지 복사
-    </button>
-    <a
-      class="card-download"
-      href={picture}
-      download={"ai-quote-" + q.id + ".png"}
-    >
-      <Icon name="download" size={16} />
-      이미지 다운로드
-    </a>
+    {eligible && (
+      <>
+        <button
+          class="card-heart"
+          type="button"
+          disabled
+          aria-pressed="false"
+          aria-label="하트 수 확인 중"
+        >
+          <Icon name="heart" size={17} />
+          <span data-hearts>—</span>
+        </button>
+        <button class="card-save" type="button" hidden>
+          <Icon name="copy" size={16} />
+          이미지 복사
+        </button>
+        <a
+          class="card-download"
+          href={picture}
+          download={"ai-quote-" + q.id + ".png"}
+        >
+          <Icon name="download" size={16} />
+          이미지 다운로드
+        </a>
+      </>
+    )}
     <a class="card-open" href={path("quotes/" + q.id + "/")}>
       발언·출처 보기 <Icon name="arrow" size={16} />
     </a>
@@ -74,7 +102,8 @@ const picture = path("cards/" + q.id + ".png");
       ClipboardItem.supports("image/png"));
   if (canCopyImage) {
     for (const card of document.querySelectorAll<HTMLElement>(".share-card")) {
-      const button = card.querySelector<HTMLButtonElement>(".card-save")!;
+      const button = card.querySelector<HTMLButtonElement>(".card-save");
+      if (!button) continue;
       const download = card.querySelector<HTMLAnchorElement>(".card-download")!;
       const feedback = card.querySelector<HTMLElement>(".share-feedback")!;
       button.hidden = false;

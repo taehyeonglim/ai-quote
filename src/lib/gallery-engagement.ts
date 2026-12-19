@@ -7,80 +7,24 @@ import {
   type Voter,
 } from "./engagement-client";
 
+import { initCollection } from "./collection-ui";
+
 export function initGallery() {
   const grid = document.querySelector<HTMLElement>(".share-grid");
   if (!grid) return;
-  const cards = Array.from(grid.querySelectorAll<HTMLElement>(".share-card"));
-  const speakers =
-    document.querySelector<HTMLFieldSetElement>(".speaker-filter")!;
-  const sort = document.querySelector<HTMLFieldSetElement>(".sort-filter")!;
-  const popular = sort.querySelector<HTMLInputElement>('[value="hearts"]')!;
-  const latest = sort.querySelector<HTMLInputElement>('[value="latest"]')!;
-  const count = document.querySelector<HTMLElement>("[data-count]")!;
-  const status = document.querySelector<HTMLElement>(".engagement-status")!;
+  const cards = Array.from(
+    grid.querySelectorAll<HTMLElement>(".share-card"),
+  ).filter((card) => card.querySelector(".card-heart"));
   const values = new Map<string, Heart>();
+  const render = initCollection(grid, values);
+  if (!cards.length) return;
+  const status = document.querySelector<HTMLElement>(".engagement-status")!;
   const pending = new Set<string>();
   const revision = new Map<string, number>();
   const counts = new Intl.NumberFormat("ko-KR", { notation: "compact" });
-  const url = new URL(location.href);
   let voter: Voter | undefined;
-  let preferredSort =
-    url.searchParams.get("sort") === "latest" ? "latest" : "hearts";
   let loaded = false;
   let refreshing = false;
-  const radios = Array.from(
-    speakers.querySelectorAll<HTMLInputElement>("input"),
-  );
-  let speaker =
-    radios.find((option) => option.value === url.searchParams.get("person")) ??
-    radios[0];
-  speaker.checked = true;
-
-  function writeURL() {
-    if (speaker.value) url.searchParams.set("person", speaker.value);
-    else url.searchParams.delete("person");
-    if (preferredSort === "latest") url.searchParams.set("sort", "latest");
-    else url.searchParams.delete("sort");
-    history.replaceState(null, "", url);
-  }
-  function filter() {
-    let visible = 0;
-    for (const card of cards) {
-      card.hidden =
-        Boolean(speaker.value) && card.dataset.speaker !== speaker.value;
-      if (!card.hidden) visible++;
-    }
-    count.textContent = String(visible);
-  }
-  function reorder() {
-    const focused = grid!.contains(document.activeElement)
-      ? (document.activeElement as HTMLElement)
-      : null;
-    const keyboardFocus = focused?.matches(":focus-visible");
-    // Start from the server's latest-first order. A stable sort preserves that order for tied counts.
-    const ranking = [...cards];
-    if (loaded && preferredSort === "hearts")
-      ranking.sort(
-        (a, b) =>
-          (values.get(b.dataset.slug!)?.count ?? -1) -
-          (values.get(a.dataset.slug!)?.count ?? -1),
-      );
-    ranking.forEach((card, i) => {
-      const at = grid!.children[i];
-      if (at !== card) grid!.insertBefore(card, at);
-    });
-    if (focused && document.activeElement !== focused)
-      focused.focus({ preventScroll: true });
-    if (focused && keyboardFocus) {
-      const rect = focused.getBoundingClientRect();
-      if (rect.top < 0 || rect.bottom > window.innerHeight) {
-        focused.scrollIntoView({ block: "nearest", inline: "nearest" });
-      }
-    }
-    popular.disabled = !loaded;
-    popular.checked = loaded && preferredSort === "hearts";
-    latest.checked = !popular.checked;
-  }
   function renderHeart(card: HTMLElement) {
     const slug = card.dataset.slug!;
     const value = values.get(slug);
@@ -129,7 +73,7 @@ export function initGallery() {
       pending.delete(slug);
       revision.set(slug, (revision.get(slug) || 0) + 1);
       renderHeart(card);
-      reorder();
+      render(loaded);
     }
   }
   async function refresh() {
@@ -160,33 +104,16 @@ export function initGallery() {
     } catch {
       loaded = false;
       values.clear();
-      status.textContent =
-        "하트 집계에 연결할 수 없어 발언일 최신순으로 표시합니다.";
+      status.textContent = document.querySelector(".sort-filter")
+        ? "하트 집계에 연결할 수 없어 최신순으로 표시합니다."
+        : "현재 하트 집계에 연결할 수 없습니다.";
     } finally {
       refreshing = false;
       cards.forEach(renderHeart);
-      reorder();
+      render(loaded);
     }
   }
 
-  speakers.hidden = false;
-  sort.hidden = false;
-  filter();
-  reorder();
-  if (engagementConfigured)
-    status.textContent = "하트 집계를 불러오는 중입니다.";
-  speakers.addEventListener("change", (event) => {
-    if (!(event.target instanceof HTMLInputElement)) return;
-    speaker = event.target;
-    filter();
-    writeURL();
-  });
-  sort.addEventListener("change", (event) => {
-    if (!(event.target instanceof HTMLInputElement)) return;
-    preferredSort = event.target.value;
-    reorder();
-    writeURL();
-  });
   cards.forEach((card) =>
     card
       .querySelector(".card-heart")!

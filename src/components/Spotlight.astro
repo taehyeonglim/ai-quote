@@ -1,24 +1,9 @@
 ---
-import { cardQuotes } from "../data/card-records";
-import { path, profile, displayDate, type Quote } from "../data/archive";
+import { slides } from "../data/spotlight";
+import { path, profile, displayDate } from "../data/archive";
 import { dateLabel } from "../data/date-label.mjs";
 import Icon from "./Icon.astro";
 
-const picks = [
-  "demis-hassabis-8d4305f60fe5",
-  "sam-altman-2b718102a227",
-  "yann-lecun-89df36d52ab6",
-  "dario-amodei-f8bd4ac9b82f",
-  "elon-musk-8f7d49879d3d",
-];
-const slides: Quote[] = [];
-for (const q of [
-  ...picks.map((id) => cardQuotes.find((q) => q.id === id)),
-  ...cardQuotes,
-]) {
-  if (q && !slides.some((s) => s.person === q.person)) slides.push(q);
-  if (slides.length === 5) break;
-}
 ---
 
 <section class="feature" aria-label="주목할 발언">

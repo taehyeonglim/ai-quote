@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import "../styles/collection.css";
+---
+
+<div class="layout-toggle" role="group" aria-label="보기 방식" hidden>
+  <button type="button" data-view="cards">
+    <Icon name="grid" size={16} />
+    카드
+  </button>
+  <button type="button" data-view="list">
+    <Icon name="list" size={16} />
+    목록
+  </button>
+</div>
