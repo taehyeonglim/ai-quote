@@ -1,54 +1,67 @@
 {
   "quoteId": "dario-amodei-b37d3df614d0",
   "quoteDigest": "5e122e4d6845d1901f0677a4b379c1913a877b9a158af37503896a0998a3be75",
-  "evidenceDigest": "bc04240b2a3d562ebb09aab26539dfe5b258013979e0f2ce29e3f2f3ee8780c1",
+  "evidenceDigest": "1b272619cbab5525b961fe0d7af95c5261dd4ef3b8ca5c71970c3782539d646f",
   "editionId": "corpus-e2aab8f9e384",
   "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
   "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
-  "analyzedAt": "2026-12-15T17:11:09.952260+00:00",
+  "analyzedAt": "2026-12-20T17:48:49.820255+00:00",
   "familyId": "family-1517b3cb4ddb1b4f",
   "axes": {
     "axis1": {
       "score": null,
-      "rationale": "화자가 어떤 일이 일어날 가능성을 평가하는 대목이다. AI 자체가 세계를 재현하거나 행동에 따른 결과를 예측하는 능력은 언급하지 않는다.",
+      "rationale": "화자가 어떤 일이 일어날 가능성을 판단하는 대목으로, AI가 현실을 묘사하거나 행동의 결과를 예측하는 능력에 관한 언급은 없다.",
       "excerpt": "",
       "sourceUrl": "",
       "locator": ""
     },
     "axis2": {
       "score": null,
-      "rationale": "앞서 제시된 확률이 높다고 보고 확률로 접근하는 방식에도 의문을 제기하지만, 개발을 제한하거나 AI의 행동을 제지하는 조치는 제안하지 않는다.",
+      "rationale": "확률로 이 문제를 따지는 방식에 의문을 제기할 뿐, 개발·공개 조건을 바꾸거나 AI의 행동과 동기에 개입하자는 제안은 없다.",
       "excerpt": "",
       "sourceUrl": "",
       "locator": ""
     }
   },
   "comparison": {
-    "quoteId": "estimating-risk",
-    "quoteDigest": "c3dd2b318ffb98a32a3d34798e0701768ec54c7c99409bf88296f11c226f4984",
-    "reason": "두 발언 모두 발생 가능성을 확률로 표현하는 문제를 다룬다. 아모데이는 확률로 접근하는 방식 자체에 의문을 제기하고, 비교 발언의 화자는 자신의 현재 추정치를 10%로 제시한다."
+    "quoteId": "measuring-ai-risk",
+    "quoteDigest": "a3c7699edd7f928da128e08471ed32f4552829aff140b15af51a86600749cf0b",
+    "reason": "두 발언 모두 가능성을 수치로 평가하는 문제를 다룬다. 여기서는 앞서 거론된 것보다 가능성이 훨씬 낮다고 보면서 확률로 접근하는 방식 자체에 의문을 제기한다. 비교 발언에서는 존재를 알면서도 수치로 나타내기 어려운 위험이 있다고 말한다."
   },
   "source": {
     "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
     "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
-    "checkedAt": "2026-12-15T17:10:52.086297+00:00",
-    "sha256": "2f30160de1c7447c41097c97876cbac9a347a7f7a278c8e760479b1b0866c5f4",
-    "reviewHash": "2f30160de1c7447c41097c97876cbac9a347a7f7a278c8e760479b1b0866c5f4",
+    "checkedAt": "2026-12-20T17:48:37.549103+00:00",
+    "sha256": "2b401d6ec8f8f595e51f58616df43fddd50dd26c742b730b222b9f5b8ecd6623",
+    "reviewHash": "2b401d6ec8f8f595e51f58616df43fddd50dd26c742b730b222b9f5b8ecd6623",
     "anchors": []
   },
   "stages": {
     "placement": {
-      "inputHash": "9730b5fd11f6c328e5a28cf88c76a879a637a25292b0e9a65da6aa461ff5615a",
-      "outputHash": "77fd700052791685631f96c4e677beacbc853a334bfeea7e7fd2621e2231fc6f",
+      "inputHash": "13b5995ebe1272c291d484545223625aa0c8b3361bcd1b2c2bae236e9e3847d1",
+      "outputHash": "0a08f755d95de5835225bd5fe059f07bb54b32420ea38bcc5b73538b6578f222",
       "decision": "proposed",
-      "reason": "발생 가능성이 앞서 제시된 값보다 훨씬 낮다는 견해와 확률 평가 방식에 대한 회의가 핵심이다. 인용문만으로는 평가 대상이 무엇인지도 확인하기 어렵다."
+      "reason": "화자는 앞서 제시된 가능성의 크기와 확률을 중심으로 판단하는 방식 모두에 이의를 제기한다. 인용문만으로는 어떤 사건을 가리키는지 알 수 없으며, AI의 구체적인 능력이나 통제 조치도 언급하지 않는다."
     },
     "review": {
-      "inputHash": "14b9e2c3bfc86f2855e3dd4a7bb9610356c861fed10fb98429239eb942415b0f",
-      "outputHash": "c29f9f692c3ce555e4d599021e9686a51567118831f3e31ddca148f4c1a8f8ee",
+      "inputHash": "ddcca884089631f8a61ff6745a013cc57b07913880ff530e37a2fabc4630b611",
+      "outputHash": "a050a0c167f57a34e058f1085c4549246e8f82299d35fbbf858ba245e2164e9f",
       "decision": "approved",
-      "reason": "화자가 발생 가능성을 더 낮게 보고 확률로 판단하는 방식에 의문을 제기한다. AI의 재현·예측 능력이나 통제 조치는 언급하지 않는다. 평가 대상을 단정하지 않고 추정치를 직접 제시한 발언과 비교한 점도 적절하다."
+      "reason": "화자는 앞서 제시된 가능성이 과대평가됐다고 보고 확률로 판단하는 방식에도 의문을 제기한다. 어떤 사건인지조차 명시되지 않아 AI의 능력이나 통제 방안을 판단할 수 없다. 위험을 수치화하기 어렵다는 비교 발언과의 차이도 분명하다."
     }
   },
-  "placementDigest": "0fc70080ae2e133b97fe18d91c8d5911a2517c9e6ff5ed12955dead3a7fa8ce1"
+  "perspective": {
+    "x": "2",
+    "y": "-1",
+    "reason": "AI로 인한 인류 멸종이라는 사회적 영향을 다루며, 그 위험을 언급하지만 발생 가능성을 훨씬 낮게 보고 확률로 접근하는 방식에도 의문을 제기한다.",
+    "quoteDigest": "5e122e4d6845d1901f0677a4b379c1913a877b9a158af37503896a0998a3be75",
+    "proposal": "e5f9f9d04c7d88aa1ea4eaa24d80b9ec2ac556991ba159f2f27c7e762144db17",
+    "review": "beb376c20796d1dc002d19794a2baf59330f9f2883277aae80e29080d11fd9ca",
+    "verdict": {
+      "decision": "approved",
+      "reason": "문맥상 ‘그 확률’은 AI로 인한 인류 멸종 가능성을 가리키므로 인류 전체에 미치는 영향에 초점을 둔 X=+2가 타당하다. 위험을 다루면서도 발생 가능성을 훨씬 낮게 평가하고 확률 중심의 접근에도 의문을 제기하므로 Y=-1도 적절하다. 한국어 설명은 이러한 발언의 취지를 정확히 반영한다."
+    },
+    "binding": "53fbd746fdc6278fd9ebb53d8c031ca81344a7ae379e9a4ebbd95aa7b3b8c1d6"
+  },
+  "placementDigest": "e86d53a0c2d21b893374cc2fc038883baa4c577615252c59c0c6874cfbca2da3"
 }

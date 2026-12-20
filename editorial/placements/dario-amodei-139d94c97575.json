@@ -1,0 +1,67 @@
+{
+  "quoteId": "dario-amodei-139d94c97575",
+  "quoteDigest": "3491cc4fc25c0456fa65647a8d4585dd77a8096c1c7050f91f7e5e5d0939ae12",
+  "evidenceDigest": "4a82a44a17fb959ec7acd2e2ca75804ab07810eaa1cb11e4db906f4895bad9f3",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-20T17:48:49.819589+00:00",
+  "familyId": "family-1517b3cb4ddb1b4f",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI가 다음 세대의 AI를 설계할 가능성을 언급하지만, 세계를 얼마나 정확히 재현하는지나 행동의 결과를 예측해 계획을 세우는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "세대를 거듭할수록 사람이 AI를 이해하기 어려워질 수 있다고 경고하지만, 개발 속도를 조절하거나 AI의 행동을 감독하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-1b19671b41a8",
+    "quoteDigest": "b2b0ee7ff96f712e88173d3592e6333fd575cab324ffee921686e6b258224736",
+    "reason": "두 발언 모두 AI가 후속 AI를 개발하는 상황을 다룬다. 여기서는 세대가 거듭될수록 사람이 설계를 이해하기 어려워질 가능성을 짚고, 비교 발언에서는 후속 AI 개선에 AI를 쓰기 전에 대기 기간을 두는 방안을 지지한다."
+  },
+  "source": {
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "checkedAt": "2026-12-20T17:48:36.143137+00:00",
+    "sha256": "2b401d6ec8f8f595e51f58616df43fddd50dd26c742b730b222b9f5b8ecd6623",
+    "reviewHash": "2b401d6ec8f8f595e51f58616df43fddd50dd26c742b730b222b9f5b8ecd6623",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "13b5995ebe1272c291d484545223625aa0c8b3361bcd1b2c2bae236e9e3847d1",
+      "outputHash": "47f38323ea3f2420a4a3d220191553f1d6358970c910c6a40f514e676c377868",
+      "decision": "proposed",
+      "reason": "사람이 이미 이해하기 어려운 AI가 더 이해하기 어려운 후속 AI를 설계하는 과정이 여러 세대에 걸쳐 이어질 수 있다는 전망이다. 세계를 재현하거나 환경과 상호작용하는 능력도, 구체적인 통제 방안도 다루지 않는다."
+    },
+    "review": {
+      "inputHash": "ddcca884089631f8a61ff6745a013cc57b07913880ff530e37a2fabc4630b611",
+      "outputHash": "d07902b5842a8446840adb07dab4c3455b0bce955eab3e05f4bd98237fbc03e4",
+      "decision": "approved",
+      "reason": "후속 시스템을 거듭 설계할수록 사람이 이해하기 어려워질 가능성을 말한다. 세계를 재현하거나 행동의 결과를 예측하는 능력과 구체적인 통제 조치는 언급하지 않는다. 후속 AI 개발에 대기 기간을 두자는 발언과의 차이도 정확히 짚었다."
+    }
+  },
+  "perspective": {
+    "x": "-1",
+    "y": "-2",
+    "reason": "모델이 다음 세대 모델을 설계하는 기술적 과정에 초점을 두면서, 세대가 거듭될수록 인간이 모델을 이해하기 어려워지는 한계를 강조한다.",
+    "quoteDigest": "3491cc4fc25c0456fa65647a8d4585dd77a8096c1c7050f91f7e5e5d0939ae12",
+    "proposal": "c5794f701654cd111fa55e9c04b7ea63f7db9e0f9b537e38def407fd2e326051",
+    "review": "4642e3c33aef7bb62fa7b431dc6310f5786ef0d577e3d234a5c04be8860e20e2",
+    "verdict": {
+      "decision": "approved",
+      "reason": "모델이 다음 세대 모델을 설계하는 기술적 과정이 중심이지만 인간의 이해 한계도 함께 다루므로 X=-1이 타당하다. 세대가 거듭될수록 이해하기 어려워지는 위험을 집중적으로 강조하므로 Y=-2도 타당하다. 한국어 설명은 이러한 강조점을 정확히 반영한다."
+    },
+    "binding": "ff3942deb23e4a9414e7292d83b192ebbee766edf6230b178523e7579cd6781e"
+  },
+  "placementDigest": "c24d04cb025257f12f8636c6bf39d49786566813a770be202c4eda6e29258c88"
+}
