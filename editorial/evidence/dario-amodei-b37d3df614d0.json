@@ -185,6 +185,110 @@
         "reason": "번역은 아모데이의 부정과 주관적 판단, 확률로 접근하는 데 대한 유보를 정확히 전달합니다. 맥락도 공식 녹취록에 근거해 후빙어의 ‘10% 초과’와 인터뷰 질문의 ‘10%’를 구분했으며, 향후 10년이라는 기간과 공개일, 발언 주체가 모두 정확합니다.",
         "quoteDigest": "a74b96bf1ae3329212640f255bb7a7849058b7c8ba5bfa21d08a75d5d3c93bf1"
       }
+    },
+    {
+      "quote": {
+        "person": "dario-amodei",
+        "en": "No. My view is the chance is much lower than that. And, two, I don't think probabilities are the right way to think about this, right.",
+        "date": "2026-12-13",
+        "dateKind": "publication",
+        "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+        "source": "CBS 뉴스 〈60 Minutes〉 다리오 아모데이 인터뷰 전문",
+        "sharedUrl": "https://x.com/cointelegraph/status/2132286956310499600",
+        "sharedDate": "2026-12-14",
+        "sharedLabel": "X · 코인텔레그래프(@Cointelegraph)",
+        "id": "dario-amodei-b37d3df614d0",
+        "ko": "아니요. 저는 그 가능성이 그보다 훨씬 낮다고 봅니다. 그리고 두 번째로, 이 문제를 확률로 접근하는 게 적절하다고 생각하지 않습니다.",
+        "context": "2026년 12월 13일 CBS 뉴스가 공개한 〈60 Minutes〉 인터뷰에서 진행자는 앤트로픽 연구원 에번 후빙거가 향후 10년 안에 AI가 인류를 멸종시킬 확률을 10% 넘게 본다고 한 글을 인용한 뒤, 아모데이도 그 확률을 10%로 보는지 물었다. 아모데이는 이어 AI 개발 과정에서 결정을 내릴 때마다 그 결정이 그런 재앙을 초래할 가능성이 0%에 매우 가깝다고 확신할 수 있어야 한다고 설명했다.",
+        "topic": "AI 안전"
+      },
+      "evidence": {
+        "checkedAt": "2026-12-20T16:44:14.790842+00:00",
+        "stages": {
+          "research": {
+            "decision": "found",
+            "reason": "CBS 공식 인터뷰 전문에서 향후 10년 내 AI로 인한 인류 멸종 가능성이 10%인지 묻는 질문에 대한 아모데이의 답변을 확인했다. 코인텔레그래프 게시물과 60 Minutes 공식 게시물도 같은 답변을 인용한다. 기존 수록 발언과 중복되지만 지정된 공유 게시물에 정확히 대응한다. 날짜는 미국 동부시간 기준 전문 공개일이다.",
+            "inputHash": "a1915a08e3f9c948125a9accfd6d494bd8783caef5907f1e33d1c9a736a440ad",
+            "outputHash": "1c375c4b66dcb2e9241eb188cb1df3b1d9f9bafff5fe19d88bb49ef021fa90b9"
+          },
+          "verify": {
+            "decision": "pass",
+            "reason": "CBS 공식 전문에서 다리오 아모데이의 발언과 인용문이 정확히 일치한다. 향후 10년 안에 AI가 인류를 전멸시킬 확률이 10%인지 묻는 질문에 그보다 훨씬 낮다고 답하며 확률로 접근하는 방식에도 이의를 제기했다. 전문 게시일은 2026년 12월 13일이며, 코인텔레그래프는 12월 14일 같은 방송의 해당 문답을 요약·인용했다.",
+            "checks": {
+              "speaker": "pass",
+              "wording": "pass",
+              "date": "pass",
+              "sharing": "pass",
+              "timestamp": "not_applicable"
+            },
+            "inputHash": "7ec567a12232c94f431bec51b5a10d1feeb0032dae5a67b373e81c2a3f7632ba",
+            "outputHash": "af927960b780fac3c5ea8c3cf0422950ae36a04c29e304670b0d33dabbf8304e"
+          },
+          "edit": {
+            "decision": "draft",
+            "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+            "inputHash": "a0fa4f5c1c36db5e79ed2974e023d5cf30d1951654486112616a49b137c3d2cb",
+            "outputHash": "c5648211da95e393330b1cbb10a5f4f287bcf2bec206f46bc747c266946568dc"
+          },
+          "review": {
+            "decision": "pass",
+            "reason": "인용문은 원문의 부정과 확률에 대한 견해를 정확히 전달합니다. 맥락도 공개일, 향후 10년이라는 기간, 후빙거의 10% 초과 추정과 진행자의 10% 질문을 정확히 구분합니다. 각 결정의 재앙 초래 가능성이 0%에 매우 가까워야 한다는 설명도 인터뷰 전문에 근거합니다.",
+            "inputHash": "efd283fe60299f5ac86c34993aa0c601392862255a84db67f7c4f053ff9bc07a",
+            "outputHash": "d9ac76ee1c24664d5a5953c6fb7da2fee35d5ba0db403858d91859bf1607794e"
+          }
+        },
+        "sources": [
+          {
+            "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+            "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+            "checkedAt": "2026-12-20T16:43:46.090806+00:00",
+            "status": "ok",
+            "sha256": "2b401d6ec8f8f595e51f58616df43fddd50dd26c742b730b222b9f5b8ecd6623",
+            "excerpt": " in the next decade? Dario Amodei: No. My view is the chance is much lower than that. And, two, I don't think probabilities are the right way to think about this, right. If I said, \"It's 1% or it's 0.1%,\"",
+            "locator": "CBS 뉴스 〈60 Minutes〉 인터뷰 전문 후반부. 로스 다우댓이 에번 후빈저의 글을 인용한 뒤 향후 10년 내 AI가 인류를 전멸시킬 확률이 10%인지 묻는 대목 바로 다음의 아모데이 답변. 코인텔레그래프 X 게시물 본문과 하단 날짜 표기.",
+            "intermediary": false,
+            "via": "HTML",
+            "sourceTitle": "60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI",
+            "sourceAuthor": "",
+            "sourcePublishedAt": "2026-12-13T19:00:00-0500",
+            "accessDetail": ""
+          },
+          {
+            "url": "https://x.com/cointelegraph/status/2132286956310499600",
+            "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fcointelegraph%2Fstatus%2F2132286956310499600",
+            "checkedAt": "2026-12-20T16:43:46.091015+00:00",
+            "status": "ok",
+            "sha256": "b8d234448b976839f016f116d512a29d8d970a473c93e123693461b3447a2edf",
+            "excerpt": "🚨 LATEST: Anthropic CEO Dario Amodei says the chance that AI kills all humans within a decade is much lower than 10%, on 60 Minutes. He adds, “I don't think probabilities are the right way to think about this.” pic.twitt",
+            "locator": "X official embed",
+            "intermediary": false,
+            "via": "X oEmbed",
+            "sourceTitle": "",
+            "sourceAuthor": "Cointelegraph",
+            "sourcePublishedAt": "2026-12-14",
+            "accessDetail": ""
+          },
+          {
+            "url": "https://x.com/60Minutes/status/2132268299794755920",
+            "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2F60Minutes%2Fstatus%2F2132268299794755920",
+            "checkedAt": "2026-12-20T16:43:46.091162+00:00",
+            "status": "ok",
+            "sha256": "bab7629bd10fc0fc6ed7240771c844647ddacb27d42bec6a7c27c136d5e21bce",
+            "excerpt": "Does Dario Amodei believe there is a >10% chance that AI kills all humans in the next decade, as one Anthropic employee has said?? The Anthropic CEO says, “No. My view is the chance is much lower than that. And, two, I d",
+            "locator": "X official embed",
+            "intermediary": false,
+            "via": "X oEmbed",
+            "sourceTitle": "",
+            "sourceAuthor": "60 Minutes",
+            "sourcePublishedAt": "2026-12-14",
+            "accessDetail": ""
+          }
+        ],
+        "quoteId": "dario-amodei-b37d3df614d0",
+        "decision": "verified",
+        "reason": "인용문은 원문의 부정과 확률에 대한 견해를 정확히 전달합니다. 맥락도 공개일, 향후 10년이라는 기간, 후빙거의 10% 초과 추정과 진행자의 10% 질문을 정확히 구분합니다. 각 결정의 재앙 초래 가능성이 0%에 매우 가까워야 한다는 설명도 인터뷰 전문에 근거합니다.",
+        "quoteDigest": "50979dc8b1e4f30d7df5f3274d28e2ea3e32fd166e032d8e3f23a3fd4a41f071"
+      }
     }
   ]
 }
