@@ -1548,5 +1548,21 @@
     "ko": "그리고 우리는 AI 분야에도 그런 문화를 뿌리내려야 합니다.",
     "context": "다리오 아모데이는 CBS 〈60 Minutes〉에서 로스 다우댓과 인터뷰하며 AI가 기존 기술보다 복잡하고 예측하기 어렵다고 설명했다. 그가 말한 ‘그런 문화’는 바이오·제약 업계에서 안전과 올바른 방식으로 일하는 것을 매우 중요하게 여기는 풍토를 가리킨다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "dario-amodei",
+    "en": "you could have ten generations of things you don't understand designing a new level of something you don't understand even more.",
+    "date": "2026-12-13",
+    "dateKind": "publication",
+    "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+    "source": "CBS 뉴스 〈60분〉 다리오 아모데이 인터뷰 공식 녹취록",
+    "sharedUrl": "https://x.com/60minutes/status/2132299032428982285",
+    "sharedDate": "2026-12-14",
+    "sharedLabel": "X · @60Minutes",
+    "video": "https://www.youtube.com/watch?v=drOg1MMECHI",
+    "id": "dario-amodei-139d94c97575",
+    "ko": "우리가 이해하지 못하는 AI가 우리가 이해하기 더 어려운 다음 단계의 AI를 설계하는 일이 열 세대에 걸쳐 이어질 수도 있습니다.",
+    "context": "2026년 12월 13일 공개된 CBS 〈60분〉 인터뷰에서 다리오 아모데이는 AI가 다음 세대 AI의 개발을 가속하는 ‘재귀적 자기개선’에 관해 설명했다. 인간이 작동 원리를 이해하지 못하는 모델이 다음 모델을 설계하게 될 수도 있느냐는 질문에, 이런 과정이 반복되면 인간이 새 모델을 이해하기가 점점 더 어려워질 수 있다고 답했다.",
+    "topic": "AI의 재귀적 자기개선과 개발 속도"
   }
 ]

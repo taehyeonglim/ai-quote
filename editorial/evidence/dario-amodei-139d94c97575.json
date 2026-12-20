@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-20T16:43:31.573733+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "공식 @60Minutes 계정이 공유한 확장 인터뷰의 재귀적 자기 개선 주제와 일치하며, CBS 공식 녹취록에서 아모데이의 직접 발언을 확인했다. 기존 인용과 겹치지 않는 대목으로, AI가 여러 세대에 걸쳐 인간이 이해하기 어려운 후속 시스템을 설계할 위험을 설명한다. 날짜는 CBS 녹취록의 미국 동부시간 기준 공개일이며 영상 시각은 확인되지 않았다.",
+      "inputHash": "49ed2e5c697a01217b4c8901a491dacc6637e1b0acbead0d74dd640daf61fffc",
+      "outputHash": "5d19298ce9577662da8a101187dd16f7b61e08178e3d4bff93eb3d1b46f64979"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "CBS 공식 녹취록에서 다리오 아모데이의 발언과 인용문이 연속으로 정확히 일치한다. AI가 다음 세대의 AI를 설계하는 재귀적 자기개선의 위험을 설명하는 답변이다. 녹취록 게시일은 2026년 12월 13일이며, 공식 @60Minutes 계정은 12월 14일 동일 인터뷰의 확장판을 공유했다. 영상 타임스탬프는 제시되지 않았다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "fc50788d9600634f999b5d8255e708caa9f649c878309afdf206138f3a98b179",
+      "outputHash": "bd0748a6945cc61bb46b20ecb818d2f5c75674ca56ee22bcf277e7d813ac8d33"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "f6c801be1f49e39b4698c34502c2bac566f899abc27427b183c71fe7b26d3b56",
+      "outputHash": "58c19350971d4f3ae94834a7db0881fbc7a6997481440cac6c5b80625f3e507b"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 가능성 표현과 열 세대라는 수치, 세대가 거듭될수록 이해가 어려워진다는 의미가 정확히 반영됐다. 공개일과 발언자, 재귀적 자기개선에 관한 설명 및 질의응답 맥락도 CBS 공식 녹취록과 일치한다.",
+      "inputHash": "d8ee0baf3de5958cbd430c00441cc1286002f4b6596c4286e3a2cf2c76bda946",
+      "outputHash": "216ad054f550fac2829b8d259486ae45e85d8488f5e8afd2a05bd9046febfa07"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+      "fetchedUrl": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+      "checkedAt": "2026-12-20T16:43:04.193953+00:00",
+      "status": "ok",
+      "sha256": "2b401d6ec8f8f595e51f58616df43fddd50dd26c742b730b222b9f5b8ecd6623",
+      "excerpt": "xt thing you don't understand, and you could have ten generations of things you don't understand designing a new level of something you don't understand even more. And so we look at this and we say,",
+      "locator": "CBS 〈60분〉 공식 녹취록에서 재귀적 자기개선(RSI)을 설명하는 대목. 로스 다우댓이 이해하지 못하는 모델이 다음 모델을 설계하는 상황을 질문한 직후 아모데이의 답변.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "60 Minutes Transcript: Anthropic CEO Dario Amodei on the promises and perils of AI",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-13T19:00:00-0500",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/60minutes/status/2132299032428982285",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2F60minutes%2Fstatus%2F2132299032428982285",
+      "checkedAt": "2026-12-20T16:43:04.194118+00:00",
+      "status": "ok",
+      "sha256": "81365df47220220c881dd35a1f120daa3eb678ae3c8deb87d23877e711c63f6c",
+      "excerpt": "EXTENDED INTERVIEW: Dario Amodei, the man behind Anthropic's $1.5 trillion IPO, discusses AI's risks and benefits, its capacity for medical breakthroughs, and the need for guardrails to slow recursive self-improvement. p",
+      "locator": "X official embed",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "60 Minutes",
+      "sourcePublishedAt": "2026-12-14",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=drOg1MMECHI",
+      "fetchedUrl": "https://www.youtube.com/watch?v=drOg1MMECHI",
+      "checkedAt": "2026-12-20T16:43:04.194209+00:00",
+      "status": "ok",
+      "sha256": "2b8fc3a410425bbce40850b283c27543b7fb625ea93d42972eb870f9255625a0",
+      "excerpt": "Extended Interview: Anthropic CEO Dario Amodei 60 Minutes Video published: 2026-12-13T16:35:49-08:00 Extended Interview: Anthropic CEO Dario Amodei",
+      "locator": "YouTube video metadata; no transcript or timestamp verification",
+      "intermediary": false,
+      "via": "YouTube watch metadata",
+      "sourceTitle": "Extended Interview: Anthropic CEO Dario Amodei",
+      "sourceAuthor": "60 Minutes",
+      "sourcePublishedAt": "2026-12-13T16:35:49-08:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "dario-amodei-139d94c97575",
+  "decision": "verified",
+  "reason": "원문의 가능성 표현과 열 세대라는 수치, 세대가 거듭될수록 이해가 어려워진다는 의미가 정확히 반영됐다. 공개일과 발언자, 재귀적 자기개선에 관한 설명 및 질의응답 맥락도 CBS 공식 녹취록과 일치한다.",
+  "quoteDigest": "3491cc4fc25c0456fa65647a8d4585dd77a8096c1c7050f91f7e5e5d0939ae12"
+}
