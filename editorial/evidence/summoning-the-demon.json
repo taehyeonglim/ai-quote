@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-20T18:52:13.280009+00:00",
+  "checkedAt": "2026-12-21T19:01:43.331815+00:00",
   "stages": {
     "research": {
       "decision": "access_limited",
-      "reason": "MIT 공식 행사 기록과 워싱턴포스트의 당일 직접 인용에서 머스크의 발언과 강연일을 확인했다. Hacker News에서 massappeal이 같은 날 MIT 웹캐스트를 공유한 사실도 확인했다. 제공된 전사와 AI Safety Database 모두 4094초를 가리키지만, 지정된 유튜브 영상과 자막에 접근할 수 없어 정확한 시작 위치는 원음 대조가 필요하다. 오인용을 입증하는 근거는 없다.",
-      "inputHash": "a780cca3f2b7d7a694418394b6ba280de0ae9a3f1f7881ffc15b51048eb9e162",
-      "outputHash": "e654ff40dd91299db27d2f63f453e54c9af0d890fc4ae330d3761852b58c88c6"
+      "reason": "MIT 공식 행사 기록과 워싱턴포스트의 당일 보도에서 머스크의 발언과 강연일을 확인했다. Hacker News에서도 massappeal이 같은 날 MIT 웹캐스트를 공유한 사실과 해당 발언의 전사를 확인했다. 제공된 전사에서 인용구는 4094.94초에 시작해 기존 4094초와 부합한다. 다만 지정된 유튜브 영상에 직접 접근할 수 없어 해당 영상의 1시간 8분 14초 지점을 원음과 대조해야 한다. 오인용을 입증하는 근거는 없다.",
+      "inputHash": "c54e773a9292c61e837cb7719e4e8f741b801ab1f2b391544d07ce2710e97ebb",
+      "outputHash": "686a2d7b713119b0fcc4005429626f11b22970c950bafd7188e1ca9be8d9f4cc"
     },
     "verify": {
       "decision": "hold",
-      "reason": "MIT 공식 기사는 머스크의 행사 참석과 대담을 확인하지만 해당 발언을 수록하지 않았다. 제3자 전사본에는 인용문과 시각이 일치하나 공식 전사본이라는 근거가 없고, 유튜브 자료도 영상 메타데이터뿐이어서 실제 화자와 문구 및 시각을 독립적으로 검증할 수 없다. 당일 Hacker News 게시물의 인용 제목과 MIT 금요일 행사 중계 링크는 강연일과 공유 사실을 뒷받침한다.",
+      "reason": "MIT 공식 자료와 당시 Hacker News 게시물은 머스크의 행사 참석과 2014년 10월 24일 금요일 오후 행사 영상 공유를 뒷받침한다. 인용문은 제3자 전사본의 머스크 발언과 일치하지만, 공식 전사본이라는 근거가 없고 유튜브 자료에는 영상 메타데이터만 있어 해당 발언의 화자와 정확한 문구, 재생 시점을 독립적으로 검증할 수 없다.",
       "checks": {
         "speaker": "unknown",
         "wording": "unknown",
@@ -17,19 +17,19 @@
         "sharing": "pass",
         "timestamp": "unknown"
       },
-      "inputHash": "3a941b4b7a1b13ab77c43d4ed037fb902bbf807674ba61ca674d7762de5c9d91",
-      "outputHash": "88c414e23e8ed3cdc880be4cce2e48390c5618156596cdb3853ff4adfc6bcebe"
+      "inputHash": "9ce9b7ad4b9db6a846898373b9a9b315ef6e8d0e1062506b7876f1cfa1a8b1c1",
+      "outputHash": "23f1f084503c6a05383144d672313b5eefdec85156e076f492326d8ca4340b16"
     }
   },
   "sources": [
     {
       "url": "https://elonmuskarchive.org/video/mit-aeroastro-centennial-symposium-2014-10-24",
       "fetchedUrl": "https://elonmuskarchive.org/video/mit-aeroastro-centennial-symposium-2014-10-24",
-      "checkedAt": "2026-12-20T18:51:55.869009+00:00",
+      "checkedAt": "2026-12-21T19:01:26.661379+00:00",
       "status": "ok",
       "sha256": "c829dae86ece6b5e8111e54c65db45c82f6c9de30fb785c65f8275e3dc1f2d20",
       "excerpt": "ish. [4094.58s] Elon Musk: I mean, with artificial intelligence, we are summoning the demon. You know, you know all those stori",
-      "locator": "제3자 전사본 4094.58초(1시간 8분 14.58초), Hacker News 게시물 8505607의 제목 및 2014년 10월 24일 19시 56분 23초(UTC) 게시 기록, MIT News의 머스크 대담 소개 부분",
+      "locator": "제3자 전사본 4094.58초(1시간 8분 14.58초), Hacker News 게시물 8505607의 제목과 MIT 금요일 오후 웹캐스트 링크, MIT AeroAstro 2014년 11월 소식지 제6항",
       "intermediary": true,
       "via": "HTML",
       "sourceTitle": "MIT AeroAstro Centennial Symposium – Full transcript",
@@ -40,7 +40,7 @@
     {
       "url": "https://news.ycombinator.com/item?id=8505607",
       "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/8505607.json",
-      "checkedAt": "2026-12-20T18:51:55.869238+00:00",
+      "checkedAt": "2026-12-21T19:01:26.661644+00:00",
       "status": "ok",
       "sha256": "521c30fc7eb2e34afe287b204ab8fd9aaf01271e040fc22f219ebffd1bfb1cf4",
       "excerpt": "Elon Musk: ‘With artificial intelligence we are summoning the demon.’ 2014-10-24T19:56:23+00:00 http://webcast.amps.ms.mit.edu/fall2014/AeroAstro/index-Fri-PM.html Elon Musk: ‘With artificial intelligence we are summonin",
@@ -55,9 +55,9 @@
     {
       "url": "https://www.youtube.com/watch?v=4DUbiCQpw_4&t=4094s",
       "fetchedUrl": "https://www.youtube.com/watch?v=4DUbiCQpw_4",
-      "checkedAt": "2026-12-20T18:51:55.869406+00:00",
+      "checkedAt": "2026-12-21T19:01:26.661811+00:00",
       "status": "ok",
-      "sha256": "973a3c9b6b596aa1619cfd06174cf7378ce2342ce85b53914cc1ec21c75ad8cc",
+      "sha256": "4e476330ec7ab940b19876919e2fa3b52ebfbcf788152d1395a0988286caf2a1",
       "excerpt": "Elon Musk at the MIT AeroAstro Centennial Symposium Elon Musk Sound Bites Video published: 2015-07-02T03:36:38-07:00 Elon Musk at the MIT AeroAstro Centennial Symposium",
       "locator": "YouTube video metadata; no transcript or timestamp verification",
       "intermediary": false,
@@ -70,9 +70,9 @@
     {
       "url": "https://news.mit.edu/2014/aeroastro-centennial-symposium-1025",
       "fetchedUrl": "https://news.mit.edu/2014/aeroastro-centennial-symposium-1025",
-      "checkedAt": "2026-12-20T18:51:55.869548+00:00",
+      "checkedAt": "2026-12-21T19:01:26.661956+00:00",
       "status": "ok",
-      "sha256": "86b95463c68e8efcdb05daa5925f27e22aa1cd57725a1e2fbba2be12c0eb556c",
+      "sha256": "ad5a52e07a49a19ac15e35952758c7bba8e5de7923beb4fff7a8d827dde54bd9",
       "excerpt": "AeroAstro turns 100 2014-10-25T16:02:34Z Nine astronaut alumni and Elon Musk join in celebrating department’s centennial. Jennifer Chu | MIT News Office Publication Date: October 25, 2014 Press Inquiries Press Contact: K",
       "locator": "article text",
       "intermediary": false,
@@ -85,7 +85,7 @@
     {
       "url": "https://www.washingtonpost.com/news/innovations/wp/2014/10/24/elon-musk-with-artificial-intelligence-we-are-summoning-the-demon/",
       "fetchedUrl": "https://www.washingtonpost.com/news/innovations/wp/2014/10/24/elon-musk-with-artificial-intelligence-we-are-summoning-the-demon/",
-      "checkedAt": "2026-12-20T18:51:56.465869+00:00",
+      "checkedAt": "2026-12-21T19:01:27.079791+00:00",
       "status": "unavailable",
       "sha256": "",
       "excerpt": "",
@@ -98,16 +98,16 @@
       "accessDetail": "HTML: The read operation timed out"
     },
     {
-      "url": "https://aisafetydatabase.org/briefing.html?add=quote-musk-mit",
-      "fetchedUrl": "https://aisafetydatabase.org/briefing.html?add=quote-musk-mit",
-      "checkedAt": "2026-12-20T18:51:56.517495+00:00",
+      "url": "https://web.mit.edu/aeroastro/news/enews/nov2014/",
+      "fetchedUrl": "https://web.mit.edu/aeroastro/news/enews/nov2014/",
+      "checkedAt": "2026-12-21T19:01:27.405084+00:00",
       "status": "ok",
-      "sha256": "406eaa6859cd0e9368ee8a50dc5ca77d9d60f2c3df0f388e080c6148919919a8",
-      "excerpt": "Build a briefing Build a briefing Choose quotations, incidents and policies. Each item carries its original sources. Build a briefing",
+      "sha256": "d8de2b564568ed130119f482ed65391dd0fb2d68400da4c51f21d35bb6453b74",
+      "excerpt": "MIT AeroAstro News November 2014 - November 2014 In this issue: 1. Honors and awards 2. WGA^3 promotes women's involvement in aerospace 3. Dava Newman nominated as NASA deputy director 4. Newsbriefs 5. In the picture 6. ",
       "locator": "article text",
       "intermediary": false,
       "via": "HTML",
-      "sourceTitle": "Build a briefing",
+      "sourceTitle": "MIT AeroAstro News November 2014",
       "sourceAuthor": "",
       "sourcePublishedAt": "",
       "accessDetail": ""
@@ -115,6 +115,6 @@
   ],
   "quoteId": "summoning-the-demon",
   "decision": "rechecking",
-  "reason": "MIT 공식 행사 기록과 워싱턴포스트의 당일 직접 인용에서 머스크의 발언과 강연일을 확인했다. Hacker News에서 massappeal이 같은 날 MIT 웹캐스트를 공유한 사실도 확인했다. 제공된 전사와 AI Safety Database 모두 4094초를 가리키지만, 지정된 유튜브 영상과 자막에 접근할 수 없어 정확한 시작 위치는 원음 대조가 필요하다. 오인용을 입증하는 근거는 없다.",
-  "quoteDigest": "8b317425a2c6c2c3def7d47945db8b25fc6c205fe4a1b46583060de253c3e2f1"
+  "reason": "MIT 공식 행사 기록과 워싱턴포스트의 당일 보도에서 머스크의 발언과 강연일을 확인했다. Hacker News에서도 massappeal이 같은 날 MIT 웹캐스트를 공유한 사실과 해당 발언의 전사를 확인했다. 제공된 전사에서 인용구는 4094.94초에 시작해 기존 4094초와 부합한다. 다만 지정된 유튜브 영상에 직접 접근할 수 없어 해당 영상의 1시간 8분 14초 지점을 원음과 대조해야 한다. 오인용을 입증하는 근거는 없다.",
+  "quoteDigest": "7a32253652c703794772195b79540a220e56631bd447140870c17e2ef1bd9aeb"
 }

@@ -16,7 +16,7 @@
     "video": "https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s",
     "seconds": 946,
     "status": "rechecking",
-    "reviewNote": "ITV의 당일 보도에서 머스크의 발언과 인용문을 확인했다. X 게시일과 대담일은 2023년 11월 2일이며, 수낙의 유튜브 게시일은 다음 날이다. 다만 아카이브는 인용문 시작을 15분 46초로 표시하지만, Lilys 전사본은 같은 시각에 다음 문장이 시작된다고 표시한다. 공식 영상의 음성과 자막에 접근하지 못해 15분 38초부터 15분 50초까지 원본을 직접 대조해야 한다. 오인용을 확정할 근거는 없다.",
+    "reviewNote": "ITV의 당일 보도에서 머스크의 발언과 인용문을 확인했다. 대담일과 머스크의 X 게시일은 2023년 11월 2일이며 수낙의 유튜브 게시일은 11월 3일이다. 아카이브의 인용문 시작 시각은 946.48초이지만 기존 검토에서 다른 전사본과의 차이가 지적됐다. 공식 영상의 음성과 자막에 접근할 수 없어 15분 38초부터 15분 50초까지 직접 대조해야 한다. 오인용을 확정할 근거는 없다.",
     "reviewUrl": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed"
   },
   {
@@ -36,7 +36,7 @@
     "video": "https://www.youtube.com/watch?v=4DUbiCQpw_4&t=4094s",
     "seconds": 4094,
     "status": "rechecking",
-    "reviewNote": "MIT 공식 행사 기록과 워싱턴포스트의 당일 직접 인용에서 머스크의 발언과 강연일을 확인했다. Hacker News에서 massappeal이 같은 날 MIT 웹캐스트를 공유한 사실도 확인했다. 제공된 전사와 AI Safety Database 모두 4094초를 가리키지만, 지정된 유튜브 영상과 자막에 접근할 수 없어 정확한 시작 위치는 원음 대조가 필요하다. 오인용을 입증하는 근거는 없다.",
+    "reviewNote": "MIT 공식 행사 기록과 워싱턴포스트의 당일 보도에서 머스크의 발언과 강연일을 확인했다. Hacker News에서도 massappeal이 같은 날 MIT 웹캐스트를 공유한 사실과 해당 발언의 전사를 확인했다. 제공된 전사에서 인용구는 4094.94초에 시작해 기존 4094초와 부합한다. 다만 지정된 유튜브 영상에 직접 접근할 수 없어 해당 영상의 1시간 8분 14초 지점을 원음과 대조해야 한다. 오인용을 입증하는 근거는 없다.",
     "reviewUrl": "https://www.washingtonpost.com/news/innovations/wp/2014/10/24/elon-musk-with-artificial-intelligence-we-are-summoning-the-demon/"
   },
   {
