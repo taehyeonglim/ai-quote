@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-24T06:03:45.221628+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 원문에서 다리오 아모데이 본인의 계정과 해당 연속 구절을 확인했다. 게시물 ID에서 산출한 UTC 게시일도 2026-12-17로 일치한다. 과거 생물학 연구 경험을 회고한 첫 문장에서 요청한 구절만 인용하고, 일부만 공개된 두 번째 문장은 제외했다. X 게시물 직접 열람은 제한됐다.",
+      "inputHash": "0284e5feab672887cacd9b764215d35c4627bd2cd78ae76e1d9f82585717d546",
+      "outputHash": "0b282a66fb8a75b89b0474e88674df466d8516ca0a377585f378e72018a84d7b"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 다리오 아모데이 본인의 게시물임을 확인했다. 인용문은 첫 문장 중간부터 연속으로 정확히 일치하며, 조건절도 그대로 보존됐다. 게시일과 공유일은 모두 2026년 12월 17일로 확인된다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "2d7b4f02107461e48b0d06bd3ced03649c1f3982b4c1de90bbfc5bdf31f6357d",
+      "outputHash": "5930e985a29efbbd33a8feb55adc9953b9633ebfe833fea6880d8132e76ac9e0"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "73060be145e585f259a19a34bb72864c95865e41edca8e2d7ecf08007f1422f2",
+      "outputHash": "c386cea10b1e0b3e6dbebab878fe4a2384120b1b07f6326b1951621fbed05f84"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문의 조건과 가능성, 과거 회상의 의미가 정확히 반영됐습니다. 작성자와 게시일이 원문과 일치하며, 과거 생물학 연구 경력과 AI로 패턴을 찾기가 훨씬 쉬워졌다는 맥락 설명도 원문에서 확인됩니다.",
+      "inputHash": "1f095bc7bd46e746c26df70ad47dfe3b7aedff620a99ba7f47a86fcf587466b2",
+      "outputHash": "e38280e06d2a472fa5112b63600123a31bbf95c8cbda0cdc6d86d4eeb0e3de92"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/DarioAmodei/status/2133656852638634030",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FDarioAmodei%2Fstatus%2F2133656852638634030",
+      "checkedAt": "2026-12-24T06:03:09.999285+00:00",
+      "status": "ok",
+      "sha256": "0fc6c3a05f1e1f22d63a9c932f560fb8e240d06ae6e569a0b6064995771420d2",
+      "excerpt": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting patterns in the vast amount of biological data that scientists have collected. AI has made this pattern-spotting ",
+      "locator": "다리오 아모데이의 X 게시물(2133656852638634030) 공식 oEmbed 본문 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Dario Amodei (@DarioAmodei)",
+      "sourcePublishedAt": "2026-12-17",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FDarioAmodei%2Fstatus%2F2133656852638634030",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FDarioAmodei%2Fstatus%2F2133656852638634030",
+      "checkedAt": "2026-12-24T06:03:09.999351+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "dario-amodei-fbe0e458efb5",
+  "decision": "verified",
+  "reason": "인용문의 조건과 가능성, 과거 회상의 의미가 정확히 반영됐습니다. 작성자와 게시일이 원문과 일치하며, 과거 생물학 연구 경력과 AI로 패턴을 찾기가 훨씬 쉬워졌다는 맥락 설명도 원문에서 확인됩니다.",
+  "quoteDigest": "687e10695b1e48aa2f1df83d18365e25775a5ed296b12341be353c8d46574308"
+}

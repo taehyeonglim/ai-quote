@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-24T06:02:05.509180+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed 자료에서 샘 올트먼 본인 계정(@sama)의 게시물과 게시일을 확인했다. 과학적 발견과 발명에 AI를 활용하는 주제가 담긴 완결된 문장을 그대로 인용했으며, 말줄임표로 생략된 다음 문장은 제외했다.",
+      "inputHash": "0d60af7e0ddfb5a7285b340708f25c33692f12fc09da08bb14fe8211acb20837",
+      "outputHash": "786a447b556d2cc22812f91f4c299643acf988c2d2dae09e8f4344d84bc26caa"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed 자료에서 샘 올트먼(@sama)이 2026년 12월 21일 직접 게시한 글임을 확인했다. 인용문은 게시물 본문과 연속된 문장 그대로 일치하며, 공유 URL과 게시일도 원문과 동일하다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "05b75c1d80ce887bc1a985acdb9d78949096ae49b2fd5361d04536f3f655423a",
+      "outputHash": "d7727771cd75648639b5c1781e3cd9cf85a99e79ffece2be28b78f6d6e96e329"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "6e5974093687a1be91c1d4333166f0ace489735197417736973c77cde40da20f",
+      "outputHash": "3d7eb58fe833492c692111d6a204aba604cb5803d5460687ec816f6b630c1bdf"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 의지와 현재의 가능성을 정확히 전달합니다. 게시 날짜와 발언자, 새 모델에 대한 긍정적 평가를 포함한 맥락 설명도 제공된 X 게시물에서 확인됩니다.",
+      "inputHash": "42b6e05d3a2d469bb1ae413a67ea66b3477def94d80197cb3a6f13723862ab07",
+      "outputHash": "2b3e2ac45733b6413529ad13946c92f4073753fd99ce5fa55e8a7096fbaa8206"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2135018874408239401",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135018874408239401",
+      "checkedAt": "2026-12-24T06:01:41.979654+00:00",
+      "status": "ok",
+      "sha256": "a3370849a1202226987bacd90c8f161f54732f73f924e4dfd5b43d9a1f892352",
+      "excerpt": "A very, very capable new model. We want to empower people to drive the world forward with frontier AI; it can now help with scientific discovery and many kinds of invention. We will use what we learn from thi",
+      "locator": "샘 올트먼(@sama)의 X 게시물 2135018874408239401 본문 두 번째 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-12-21",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135018874408239401",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135018874408239401",
+      "checkedAt": "2026-12-24T06:01:41.979846+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "sam-altman-c706de8f9168",
+  "decision": "verified",
+  "reason": "번역은 원문의 의지와 현재의 가능성을 정확히 전달합니다. 게시 날짜와 발언자, 새 모델에 대한 긍정적 평가를 포함한 맥락 설명도 제공된 X 게시물에서 확인됩니다.",
+  "quoteDigest": "fcdb238c65f8b0f9ca365f06a4ccf64045462d579f00b9e067c23fc34e600bd3"
+}

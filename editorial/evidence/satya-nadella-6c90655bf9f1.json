@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-24T06:01:12.694609+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 원문에서 사티아 나델라 본인의 계정과 게시일을 확인했다. AI 발전과 동등한 시급성으로 안전·보안을 강화해야 한다는 첫 문장이 완결되어 있어 그대로 인용했다. 생략된 뒷부분은 사용하지 않았다.",
+      "inputHash": "bbefe672bfdbe94be32c785ec9ab3300292976a8bb930b20094197dfa7e60231",
+      "outputHash": "a20043340699b247b63babf77b0cf5060b4d90ebcba405bdecc09088a9539915"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 사티아 나델라(@satyanadella)의 게시글임을 확인했다. 첫 문장이 인용문과 정확히 일치하며, 게시일과 공유일 모두 2026년 12월 18일이다. 원문과 공유 게시글의 URL도 동일하다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "3feccc9ee82f7647e4b2bbfa80ae9ac8ceab093e832ba0cf31fadb6dda91383b",
+      "outputHash": "4cdde0dfbfacbad94ababa14b630945ffa5063107c9b6012e30a64566e059f73"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "df26be7571be046b1262c1f630cdbcb69b6df031fe90565b08c0284998cd822d",
+      "outputHash": "fdbe0b408aa376a1732cdb2e69237eef67c33b5422e6f42860df2a8ec6cd033a"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 의무와 시급성을 충실히 전달합니다. 게시일, 발언자, 2027년 말까지의 양자내성암호 전환 목표와 고객 지원에 관한 설명도 모두 원문과 일치합니다.",
+      "inputHash": "f793cdb5c70961e1916069cdbfe43aff516f0692a3efb203729dd75055fc1c89",
+      "outputHash": "47c04f1b3ebf96aee28e86b7324a9dea766d60fef2c0100afe2af1a0dd5c3f04"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/satyanadella/status/2133971370824650921",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsatyanadella%2Fstatus%2F2133971370824650921",
+      "checkedAt": "2026-12-24T06:00:49.681791+00:00",
+      "status": "ok",
+      "sha256": "5bae1125d2e58cb75fa7bc23bd1c44028f0c166bd5cd71ef3d5aa7453e9c97d4",
+      "excerpt": "As we advance the AI frontier, we must advance safety and security with equal urgency. That’s why we’re accelerating our ",
+      "locator": "사티아 나델라의 X 게시글(2133971370824650921) 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Satya Nadella (@satyanadella)",
+      "sourcePublishedAt": "2026-12-18",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "satya-nadella-6c90655bf9f1",
+  "decision": "verified",
+  "reason": "인용문은 원문의 의무와 시급성을 충실히 전달합니다. 게시일, 발언자, 2027년 말까지의 양자내성암호 전환 목표와 고객 지원에 관한 설명도 모두 원문과 일치합니다.",
+  "quoteDigest": "e8f30f7bdfa9941036cf68fa3afda98d28f782ec74f6ba7bca3779565df381ae"
+}

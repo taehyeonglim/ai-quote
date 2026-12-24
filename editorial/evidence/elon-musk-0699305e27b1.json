@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-24T05:59:28.735197+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed 원문에서 일론 머스크 본인의 계정과 게시일을 확인했다. Grok 사용 제한의 기준으로 손익분기점 달성 또는 학습용 데이터 사용 허용을 제시한 첫 문장을 그대로 인용했다.",
+      "inputHash": "c3b5c13317a7371b81d3245676a516e06dcd48ab76ea4042e66d0922ddda41ab",
+      "outputHash": "6dfccff4ad52bdfa0e0b0bedc2c6f91fe417f868b807ff8e9b05e2b2a2da4830"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed 원문에서 작성자가 일론 머스크(@elonmusk)로 확인되며, 인용문은 게시물 첫 문장과 정확히 일치한다. 두 URL 모두 동일한 게시물을 가리키며 게시일도 2026년 12월 19일로 명시되어 있다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "12f405ef895077eafdd0277c927dd79a2cfb880f801ac95d8f4fec6a7cc9c48b",
+      "outputHash": "547feef3fc4747f39f824f00ed4935d88469c25c7f7f07c403bf0cbbf3c61c63"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "8d450dad7c3d53f1909229f36ecd4a89546e46085fb24fa4ae96c3bfd3024bf2",
+      "outputHash": "9ddd5f552967090508c1cc09e3dc6662d254e96451cc683c17420b6b3933396c"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 두 가지 대안 조건과 손익분기점의 의미가 정확히 전달됐다. 게시일과 작성자가 출처와 일치하며, 맥락 설명도 원문 후속 문장에 근거한다.",
+      "inputHash": "fc98435c51f1ba775e8e0ab302fd97d95d4d333407e83d0817a3d11ddaa2de0f",
+      "outputHash": "6a8b230d50f7cdba048aeaf15d5007e900ce46f5b0ad52c47d09d3bc9e6a8b18"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2134430783687499789",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2134430783687499789",
+      "checkedAt": "2026-12-24T05:59:06.410771+00:00",
+      "status": "ok",
+      "sha256": "acc9c01861a442de5f1ea20184e9f8a659801cdd3786854310ac56e2c4e232bf",
+      "excerpt": "Regarding Grok Bot usage limits, we are operating under the principle that either revenue must be at least break even or the user must allow Grok to train on the data. Both losing money AND not being ab",
+      "locator": "일론 머스크 X 게시물(2134430783687499789) 본문 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-19",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://twitter.com/elonmusk/status/2134430783687499789",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Felonmusk%2Fstatus%2F2134430783687499789",
+      "checkedAt": "2026-12-24T05:59:06.410884+00:00",
+      "status": "ok",
+      "sha256": "acc9c01861a442de5f1ea20184e9f8a659801cdd3786854310ac56e2c4e232bf",
+      "excerpt": "Regarding Grok Bot usage limits, we are operating under the principle that either revenue must be at least break even or the user must allow Grok to train on the data. Both losing money AND not being able to train to mak",
+      "locator": "X official embed",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-19",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-0699305e27b1",
+  "decision": "verified",
+  "reason": "원문의 두 가지 대안 조건과 손익분기점의 의미가 정확히 전달됐다. 게시일과 작성자가 출처와 일치하며, 맥락 설명도 원문 후속 문장에 근거한다.",
+  "quoteDigest": "f91a2f3d5e155ae83c673147b0b48210b97ab724f5e803124126191861f55662"
+}

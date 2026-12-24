@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-24T06:02:39.875767+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 자료에서 순다르 피차이 본인 계정과 게시일을 확인했다. 게시물 ID의 UTC 날짜도 일치한다. 실시간 대화와 음성 에이전트의 발전을 설명하는 완결된 두 번째 문장을 그대로 인용했다. 원문 직접 재접속은 제한됐으며 생략된 뒷부분은 사용하지 않았다.",
+      "inputHash": "3a89f6b717d6a60c8091f00250759aa3b558322cadcbd88b4788c7dfe785afdd",
+      "outputHash": "e745127a6f58d1db7d25a39b5efae0d687cd508e14c5c1e3c8f3e1f7b7d8641e"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 순다르 피차이 본인의 게시물임을 확인했다. 인용문은 원문과 연속적으로 정확히 일치하며, 게시일과 공유일 모두 2026년 12월 16일로 확인된다. 원문과 공유 게시물도 동일하다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "a9f7ad07161e6cfaffd75071187c4614f436137ef77c957892640ad97830c131",
+      "outputHash": "9d04c67e71fdc3dbb734cf2693bdbb2cc75154e53a388b34e95d0c5ffc9657b4"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "32ecf0ce18c083ad4a8248cd0343bbd7bfaedc83b74d9dfd3270046f3a79495f",
+      "outputHash": "421e36fbad08f65fc83c58f4d4cda198cd910c433ee2ecfbfc8ef7ac66daf122"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 의미와 진행형을 충실히 반영합니다. 게시일, 발언자, 두 모델의 명칭과 당일 출시 사실도 원문에서 확인되며, 인용과 배경 설명이 명확히 구분됩니다.",
+      "inputHash": "e4a6a5c5c2cff59e1df17aae96386c549eb1b289122c6a168a6fea8a5b1ff164",
+      "outputHash": "009d170a1ad642a4f7aad53b6a28b7258ee0e491442a8f7b353ed860d0e4635e"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sundarpichai/status/2133291624889458987",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsundarpichai%2Fstatus%2F2133291624889458987",
+      "checkedAt": "2026-12-24T06:02:11.479444+00:00",
+      "status": "ok",
+      "sha256": "c5c53d62439f4a39db9f0d92c97153adcd533e4855804d09100e2d890da52165",
+      "excerpt": "i Live Duplex 1 and Gemini Live 1. These models are advancing both the frontier of natural, real-time conversation and the production voice agents developers build at scale. Together they take #1 and #3 on th",
+      "locator": "순다르 피차이(@sundarpichai)의 X 게시물 2133291624889458987, Gemini Live Duplex 1과 Gemini Live 1을 소개하는 첫 문장 바로 다음 두 번째 문장",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Sundar Pichai (@sundarpichai)",
+      "sourcePublishedAt": "2026-12-16",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsundarpichai%2Fstatus%2F2133291624889458987",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsundarpichai%2Fstatus%2F2133291624889458987",
+      "checkedAt": "2026-12-24T06:02:11.479519+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "sundar-pichai-3489f58b4076",
+  "decision": "verified",
+  "reason": "인용문은 원문의 의미와 진행형을 충실히 반영합니다. 게시일, 발언자, 두 모델의 명칭과 당일 출시 사실도 원문에서 확인되며, 인용과 배경 설명이 명확히 구분됩니다.",
+  "quoteDigest": "95b83c92fd4ead2237e54bc398b8ec04e38d1da5baff351d2b7306f6e3f22eb1"
+}

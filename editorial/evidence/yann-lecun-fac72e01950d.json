@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-24T06:00:04.784483+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "얀 르쿤이 2026년 10월 17일 17시 48분(UTC) 잭 클라크의 특이점 도래 주장에 직접 남긴 X 답글을 확인했다. 12월 16일 Adnaan이 공유한 인용문과 원문이 정확히 일치한다.",
+      "inputHash": "9761ab426f81a2ab4848693d9bc3a0ca43aac3ac24758099f5d35c97a008142b",
+      "outputHash": "05f0972da61bbd631dacc973e7de9421196befe6157b57c6f028cdfb1d2607f1"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 얀 르쿤의 2026년 10월 17일 게시물과 영문 인용문 전체가 정확히 일치한다. 잭 클라크의 원문과 답글 연결을 통해 특이점이 이미 시작됐다는 주장에 대한 반박임을 확인했다. Adnaan은 2026년 12월 16일 해당 발언을 르쿤에게 귀속해 전문 그대로 인용했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "eefab7332da2677c536869fa635fed18e1810513864dd1ee69aed6b44bd39e0c",
+      "outputHash": "7a61bddb0bdc1985728280cfe2066edb1ae8cd17b46d8ffd9da3087a47608db2"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "e3e17f51c7e651b798544b1ce053dca543dd3d7a2f7ed4c61dfc3cef41977b72",
+      "outputHash": "69bb11f503f3bb5015bf10fef97f4abb17efc752291c3f4b6abf47906691d5e5"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 강한 부정과 조건절이 정확히 번역되었으며, 생략된 주어와 동사도 잭 클라크의 원문에 근거해 적절히 보완했습니다. 게시 날짜, IMF 강연 예고, 발언의 귀속과 답글 관계가 모두 자료와 일치하며, 해설도 인용문과 명확히 구분됩니다.",
+      "inputHash": "6ccb13d0cfa108339d92db389ba8f95002e71d0e2c6c175d5b3a512efc163554",
+      "outputHash": "227abe08509cdb60968481311d2488a704bcd97c01617776a196b16641a1add4"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/2111514781995741515",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2111514781995741515",
+      "checkedAt": "2026-12-24T05:59:35.286918+00:00",
+      "status": "ok",
+      "sha256": "6f7afdbf01aedc8068f8bb320307a2b48f9676b3e031560c95202b83b2bb7704",
+      "excerpt": "It really has not, though. Unless you get fooled into thinking that every point on an exponential curve is a singularity. — Yann LeCun (@ylecun) October 17,",
+      "locator": "얀 르쿤의 X 게시물 2111514781995741515 본문 전체. 잭 클라크의 게시물 2111350983465095501에 대한 답글이며, Adnaan의 게시물 2133176865179484391에서 11/13 항목으로 인용됨.",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2026-10-17",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/adnaannasir_/status/2133176865179484391",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fadnaannasir_%2Fstatus%2F2133176865179484391",
+      "checkedAt": "2026-12-24T05:59:35.287079+00:00",
+      "status": "ok",
+      "sha256": "c0fd9a6d8a3efa4ec5c077fb578e6447a1c3f509c9f6c1aaecbe07c0246d0960",
+      "excerpt": "11/13 Yann LeCun The former Meta chief AI scientist strongly disagrees. Responding to Jack Clark’s Singularity claim, he wrote: “It really has not, though. Unless you get fooled into thinking that every point on an expon",
+      "locator": "X official embed",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Adnaan (@adnaannasir_)",
+      "sourcePublishedAt": "2026-12-16",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://nitter.gq/ylecun/status/2111514781995741515",
+      "fetchedUrl": "https://nitter.gq/ylecun/status/2111514781995741515",
+      "checkedAt": "2026-12-24T05:59:35.287207+00:00",
+      "status": "ok",
+      "sha256": "8a8b6ffc8c4116da03ee60d2b6a2af4eb8f3e47a35dad6743353c9f6df45d0eb",
+      "excerpt": "Yann LeCun (@ylecun) 2026-10-17T17:48:48Z Jack Clark @jackclarkSFOct 17 I’m speaking at the IMF in an hour about the singularity and why I believe it has begun and the choices we'll need to make. Watch live here: youtube",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Yann LeCun (@ylecun)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-10-17T17:48:48Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://x.com/jackclarkSF/status/2111350983465095501",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FjackclarkSF%2Fstatus%2F2111350983465095501",
+      "checkedAt": "2026-12-24T05:59:35.287316+00:00",
+      "status": "ok",
+      "sha256": "336ee74698246f7b78c374d1389acd59143b61319624e4519085abc9e42f9ff7",
+      "excerpt": "I’m speaking at the IMF in an hour about the singularity and why I believe it has begun and the choices we'll need to make. Watch live here: https://t.co/Hj9HzcXx5h — Jack Clark (@jackclarkSF) October 17, 2026",
+      "locator": "X official embed",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Jack Clark (@jackclarkSF)",
+      "sourcePublishedAt": "2026-10-17",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://nitter.gq/jackclarkSF/status/2111350983465095501",
+      "fetchedUrl": "https://nitter.gq/jackclarkSF/status/2111350983465095501",
+      "checkedAt": "2026-12-24T05:59:36.187594+00:00",
+      "status": "ok",
+      "sha256": "7fe25ddd8baa0ea7ee552e00dd503343898e68dfccc04cb8027df43755100003",
+      "excerpt": "Jack Clark (@jackclarkSF) 2026-10-17T06:57:56Z Jack Clark @jackclarkSFOct 17 I’m speaking at the IMF in an hour about the singularity and why I believe it has begun and the choices we'll need to make. Watch live here: yo",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Jack Clark (@jackclarkSF)",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-10-17T06:57:56Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-fac72e01950d",
+  "decision": "verified",
+  "reason": "원문의 강한 부정과 조건절이 정확히 번역되었으며, 생략된 주어와 동사도 잭 클라크의 원문에 근거해 적절히 보완했습니다. 게시 날짜, IMF 강연 예고, 발언의 귀속과 답글 관계가 모두 자료와 일치하며, 해설도 인용문과 명확히 구분됩니다.",
+  "quoteDigest": "09790b52a2b39569859318e7de7f0a8574b3fb2ec952229e1203cffdeed68f3e"
+}

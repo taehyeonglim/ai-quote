@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-24T05:59:34.638986+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed 자료에서 샘 올트먼(@sama)이 2026년 12월 23일 직접 게시한 글임을 확인했다. 모델의 지능과 연방정부의 대응 필요성을 언급한 문장이 온전히 확인된다. 연방 AI 전담 기관 설립 주장은 제공된 본문에서 확인되지 않아 인용에서 제외했다.",
+      "inputHash": "ddb7fcba509a06d1b7162faec1b934827f707f8910d304b81558e1e96fd99925",
+      "outputHash": "40bd2a7db705eef57c9fe62bd5fb815d45c31d9403381e8ce568d8c07866bba2"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 샘 올트먼(@sama)이 2026년 12월 23일 직접 게시한 글임을 확인했다. 인용문은 게시글의 두 번째 문장과 정확히 일치하며, 공유 URL도 동일한 게시글을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "5644aa77bb663a58a735e5b01f72cb0d6f8b769dd252bf3b4382a223122b79dc",
+      "outputHash": "2237ba347e517227499276d01c88626da40d0dace57f9c9098d7fcfdbf3a334a"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "7887e5b6b778a2e7c4966e2a7f6cf00e38b93ba287782936f55cb3dd7a86dd78",
+      "outputHash": "5460ed136389c451aeba32c242591fc99a18a505edd2c6979239c7f8a7b91483"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 비교 범위와 연방정부의 주목이 필요하다는 의미를 정확히 전달합니다. 게시일과 발언자도 일치하며, 상황의 시급성과 규제 여부·방식에 관계없는 오픈AI의 안전 의지에 관한 해설은 원문에 근거합니다.",
+      "inputHash": "bfbebf8d8c727da62cba10268dd546678ef7b7629c86c962178be29bc1378e54",
+      "outputHash": "dc88c424ff5951352976f3e39e9a53b00e3cbca7d30459b455e9473df3255cd7"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2135841878721589325",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135841878721589325",
+      "checkedAt": "2026-12-24T05:59:08.621906+00:00",
+      "status": "ok",
+      "sha256": "1dd37dd76a6269e666548f7c10f7315ffae798b22c13ef621f2d0c7962cac126",
+      "excerpt": "This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI’s commitment t",
+      "locator": "샘 올트먼(@sama)의 X 게시글 2135841878721589325, 본문 두 번째 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-12-23",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://twitter.com/sama/status/2135841878721589325",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Fsama%2Fstatus%2F2135841878721589325",
+      "checkedAt": "2026-12-24T05:59:08.622070+00:00",
+      "status": "ok",
+      "sha256": "1dd37dd76a6269e666548f7c10f7315ffae798b22c13ef621f2d0c7962cac126",
+      "excerpt": "This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government. To be clear, OpenAI’s commitment to safet",
+      "locator": "X official embed",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-12-23",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51028863",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/51028863.json",
+      "checkedAt": "2026-12-24T05:59:08.622162+00:00",
+      "status": "ok",
+      "sha256": "83cd65f61f56135cb2c57400529ebc53599045ec2617513a1e24b16905c95d9f",
+      "excerpt": "Sam Altman Calls for Federal AI Agency as Models Surpass Human Intelligence 2026-12-23T21:03:47+00:00 https://twitter.com/sama/status/2135841878721589325 Sam Altman Calls for Federal AI Agency as Models Surpass Human Int",
+      "locator": "Hacker News item 51028863",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Sam Altman Calls for Federal AI Agency as Models Surpass Human Intelligence",
+      "sourceAuthor": "10xDev",
+      "sourcePublishedAt": "2026-12-23T21:03:47+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-4b3e3d2498d8",
+  "decision": "verified",
+  "reason": "인용문은 원문의 비교 범위와 연방정부의 주목이 필요하다는 의미를 정확히 전달합니다. 게시일과 발언자도 일치하며, 상황의 시급성과 규제 여부·방식에 관계없는 오픈AI의 안전 의지에 관한 해설은 원문에 근거합니다.",
+  "quoteDigest": "f461da5fa923f928cfedd299d7d2378c08a537827f170d4e3d685fee008919bc"
+}
