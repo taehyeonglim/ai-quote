@@ -1,0 +1,67 @@
+{
+  "quoteId": "elon-musk-0699305e27b1",
+  "quoteDigest": "f91a2f3d5e155ae83c673147b0b48210b97ab724f5e803124126191861f55662",
+  "evidenceDigest": "43d23372d3ad10e462bf5a1ea45b4da24210ac633c6564f822078c6a4cdf6f67",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:42.180383+00:00",
+  "familyId": "family-6e2c445e94544c2b",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "그록 봇의 이용 한도를 정하는 운영 원칙을 설명한다. 모델이 세계를 묘사하거나 행동을 계획하는 능력은 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "손익분기점 달성이나 사용자의 학습 데이터 이용 허락을 봇 이용 한도와 연결한다. 모델의 개발 속도나 공개 조건을 조정하거나 봇의 행동을 감독하는 조치로 제시하지는 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "joy-buolamwini-d83ba58fb2eb",
+    "quoteDigest": "d6f7d32bcede44fb154aac569ee15437509f9979803d2688ac47f83fc1cd0763",
+    "reason": "두 발언 모두 기업의 AI 학습에 사용자 데이터를 쓰는 문제를 다룬다. 머스크는 비용을 충당하지 못할 때 사용자의 허락을 요구하는 운영 원칙을 밝히고, 부올람위니는 기업이 개인 데이터를 무상으로 학습에 써서는 안 된다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2134430783687499789",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2134430783687499789",
+    "checkedAt": "2026-12-24T06:04:24.614382+00:00",
+    "sha256": "acc9c01861a442de5f1ea20184e9f8a659801cdd3786854310ac56e2c4e232bf",
+    "reviewHash": "acc9c01861a442de5f1ea20184e9f8a659801cdd3786854310ac56e2c4e232bf",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "a48cf3dab0ec7269e03a936c64cc78147819c8c1699ab9ce402bc995f28a015b",
+      "outputHash": "8ffcb191fd96d612060b35051f3d6efdb5558f0abdcccb865d49c5cb5d9a4863",
+      "decision": "proposed",
+      "reason": "서비스 이용 한도에 비용과 데이터 사용 허락을 어떻게 반영하는지 설명한 발언이다. 두 기준에서 다루는 AI 능력이나 통제 조치는 확인되지 않는다."
+    },
+    "review": {
+      "inputHash": "cba1242dcc622556fe5f437af63bbedb7fdd4da5b8135e9b84e133f3041ff1ec",
+      "outputHash": "c1f12e72b62cd91d01e43fbd8127b82f91cac02fa472e9b5dcb9a65f33ffbee1",
+      "decision": "approved",
+      "reason": "비용 충당과 데이터 학습 허락은 서비스 이용 한도를 정하는 기준이다. 세계를 재현하거나 환경에 작용하는 능력, AI 개발이나 행동에 대한 개입은 드러나지 않는다. 개인 데이터의 무상 이용을 비판한 부올람위니와의 비교도 타당하다."
+    }
+  },
+  "perspective": {
+    "x": "1",
+    "y": "-1",
+    "reason": "손익분기점 충족이나 사용자의 데이터 학습 허용을 이용 조건으로 제시해 사용자에게 적용되는 제약에 초점을 두지만, 구체적인 피해까지 언급하지는 않는다.",
+    "quoteDigest": "f91a2f3d5e155ae83c673147b0b48210b97ab724f5e803124126191861f55662",
+    "proposal": "480357c499559d4b9ffe18ae46445cb560aea425d4b741ad9bac760067f18bdd",
+    "review": "1cb792d96bcfe913a7d9aff697313c1a46d4e4937c82401fef8e338ae4f8526e",
+    "verdict": {
+      "decision": "approved",
+      "reason": "모델의 기술적 원리보다 사용자에게 적용되는 이용 조건에 초점을 두므로 X=+1이 타당하다. 손익분기점 충족 또는 데이터 학습 허용이라는 제약을 명시하지만 구체적인 위험이나 피해를 주장하지 않으므로 Y=-1도 적절하다. 초안의 설명은 원문의 범위를 벗어나지 않는다."
+    },
+    "binding": "028135ed72a047c7eb66fb60f75bbfd4724a41fff1bba490d7d0453f6135e6e3"
+  },
+  "placementDigest": "381025dcaedf02bdfe51777c23d9e5c424e586ef38d0bedd2f253ab6e3e4584d"
+}

@@ -1,0 +1,77 @@
+{
+  "quoteId": "fei-fei-li-0ce169b4227b",
+  "quoteDigest": "a392507b4050dea5b9cec8bcb8d44f551e81954f4a471ed088e16590b409a026",
+  "evidenceDigest": "309146da1ef60a9f27c252d272aa67b6772c67987df5ba0653cf7f8f54e52cc3",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:05:02.473525+00:00",
+  "familyId": "family-4efb4b78ac158878",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "블랙홀 사진을 더 선명하게 만든 사례만으로는 실제 모습을 얼마나 정확하게 재현했는지 알 수 없다. AI가 행동의 결과를 예측하거나 행동을 계획하는 능력도 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": -1,
+      "rationale": "연구소가 아직 공개하지 않은 최고 성능 모델에 과학자들의 제한적 접근을 허용하는 방안을 제시한다. 접근 범위를 조정하는 여러 선택지 중 하나로 제안한다.",
+      "excerpt": "Frontier labs might offer limited access to their most powerful unreleased models to help scientists",
+      "sourceUrl": "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must",
+      "locator": "article text · 같은 저자의 인접 본문"
+    }
+  },
+  "comparison": {
+    "quoteId": "satya-nadella-3ca8918424fd",
+    "quoteDigest": "2e0e37cdb8f49e32c1fcf3c1f4c94fbb8eefc9ce8d05bd3231db7b8a227bc535",
+    "reason": "두 발언 모두 모델 가중치 공개의 가치를 다룬다. 나델라는 건강한 AI 생태계에 가중치 공개가 필수라고 보고, 리는 가중치와 함께 학습 과정이나 데이터셋까지 공개하면 연구자가 더 깊이 있는 실험을 할 수 있다고 전망한다."
+  },
+  "source": {
+    "url": "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must",
+    "fetchedUrl": "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must",
+    "checkedAt": "2026-12-24T06:04:51.255596+00:00",
+    "sha256": "1af3eaf46101b272fa763a6146d98c42c8547793a97ed3453ecccb3c81ef7e83",
+    "reviewHash": "3cd9d0eff0b172e2a69999114af58d76b48347c07cc02ca055eb7621426677c1",
+    "anchors": [
+      {
+        "axis": "axis2",
+        "kind": "context",
+        "locator": "article text · 같은 저자의 인접 본문",
+        "excerptHash": "62cf773c4e57f68796ec984f22805c9798080590db384b711bb753e9aa5a28c4",
+        "offset": 103,
+        "speakerId": "fei-fei-li",
+        "checkedAt": "2026-12-24T06:04:51.255596+00:00"
+      }
+    ]
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "91fdc3b9935c4228893b5ec5c06ead814c21064c569971e53f3f437e51383f18",
+      "outputHash": "80a1739416e9dc266fdc81e2aeaa297b698ab59eaa44cc2feb81e813515eed7c",
+      "decision": "proposed",
+      "reason": "리는 공개하는 정보의 범위에 따라 연구자가 어떤 실험을 할 수 있을지 전망하고, 미공개 모델에 과학자들이 제한적으로 접근할 수 있게 하는 방안도 제시한다. 세계를 재현하거나 환경과 상호작용하는 AI의 능력은 판단하기 어렵다."
+    },
+    "review": {
+      "inputHash": "34419919e2cf07f8d784034bb6833f89312083285d175b6adbfd7ee08fb29e27",
+      "outputHash": "bcdda64cda2fef97851f4dabde81da871c20cf24cd723b8e5d4b65b85b132f7e",
+      "decision": "approved",
+      "reason": "블랙홀 사진을 선명하게 했다는 사례만으로는 실제 모습과의 일치도를 판단하기 어렵고, 행동의 결과 예측이나 계획도 다루지 않는다. 미공개 모델에 과학자들의 접근을 제한적으로 허용하는 방안을 여러 선택지 중 하나로 제시한다. 나델라가 강조한 생태계의 가치와 리가 설명한 실험 범위의 차이도 정확히 짚었다."
+    }
+  },
+  "perspective": {
+    "x": "-2",
+    "y": "2",
+    "reason": "모델의 가중치와 학습 과정의 세부 정보나 데이터셋을 공개하는 기술적 조건에 초점을 맞추고, 이를 통해 더 깊이 있는 실험이 가능해진다고 전망한다.",
+    "quoteDigest": "a392507b4050dea5b9cec8bcb8d44f551e81954f4a471ed088e16590b409a026",
+    "proposal": "6065cc198dc6bfb3c57643efc25fd32f23e29a896aa1f0089087dd4dc92532b4",
+    "review": "15a3e69a542eb66fd6f20b28f0497f54607be97745fdc8a7c593493dbe6fc9a3",
+    "verdict": {
+      "decision": "approved",
+      "reason": "가중치와 학습 세부 정보 또는 데이터셋의 공개라는 모델의 기술적 조건이 중심이므로 X=-2가 타당하다. 더 깊이 있는 실험이 가능해진다고 명시적으로 전망하므로 단순한 공개 발표를 넘어 역량 확대를 강조한 Y=2도 타당하다. 한국어 설명은 원문의 조건과 기대 효과를 충실히 반영한다."
+    },
+    "binding": "8f4bffd6850b0e2b746eb4396b83e4c3df4798fc852b9e59d3aec0e7f00caaf0"
+  },
+  "placementDigest": "b47b4608fcdd6655b364d0ff0784958f350eb9af105e49fa870e17d52b9d3488"
+}

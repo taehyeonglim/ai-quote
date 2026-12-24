@@ -1,0 +1,67 @@
+{
+  "quoteId": "dario-amodei-fbe0e458efb5",
+  "quoteDigest": "687e10695b1e48aa2f1df83d18365e25775a5ed296b12341be353c8d46574308",
+  "evidenceDigest": "c0223e51f20c590e8dd556387af1d8139c6afba6247384ddde9d470d5cff3efe",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:42.180270+00:00",
+  "familyId": "family-0dfeaf464c1f86cc",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "생물학 데이터에서 패턴을 더 잘 찾아낼 때 기대되는 연구 성과를 말한다. AI가 생물학적 현상을 얼마나 정확히 재현하거나 행동의 결과를 예측하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "연구의 진전 가능성을 언급하지만 AI의 개발·공개 조건이나 행동을 통제하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-9403a7d4b20b",
+    "quoteDigest": "da0d72cdfe2283a2735bbc92d40e6d892b5813b52109e96b07de246ef8c2e1c0",
+    "reason": "두 발언 모두 생물학 연구를 다룬다. 아모데이는 데이터에서 패턴을 더 잘 찾으면 연구가 진전될 가능성을 말하고, 허사비스는 알파폴드가 단백질의 입체 구조를 원자 수준의 정확도로 예측한다고 설명한다."
+  },
+  "source": {
+    "url": "https://x.com/DarioAmodei/status/2133656852638634030",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2FDarioAmodei%2Fstatus%2F2133656852638634030",
+    "checkedAt": "2026-12-24T06:04:22.838820+00:00",
+    "sha256": "0fc6c3a05f1e1f22d63a9c932f560fb8e240d06ae6e569a0b6064995771420d2",
+    "reviewHash": "0fc6c3a05f1e1f22d63a9c932f560fb8e240d06ae6e569a0b6064995771420d2",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "a48cf3dab0ec7269e03a936c64cc78147819c8c1699ab9ce402bc995f28a015b",
+      "outputHash": "12eca099d7ca809829464e5c496275a10ea5f89e20448ee9b1bcfb3264f4d723",
+      "decision": "proposed",
+      "reason": "생물학 데이터 분석의 잠재적 가치를 강조하며, AI의 구체적인 세계 재현·상호작용 능력이나 통제 방안은 밝히지 않는다."
+    },
+    "review": {
+      "inputHash": "cba1242dcc622556fe5f437af63bbedb7fdd4da5b8135e9b84e133f3041ff1ec",
+      "outputHash": "7fb4a2c5adff71920370d377ea3938050711411cd4463493e665ec21cdff3ac9",
+      "decision": "approved",
+      "reason": "생물학 데이터에서 패턴을 발견할 때 기대되는 연구 성과를 말할 뿐, AI의 재현 능력이나 행동 계획, 통제 방안은 제시하지 않는다. 단백질 구조 예측의 정확도를 밝힌 허사비스와의 비교도 적절하다."
+    }
+  },
+  "perspective": {
+    "x": "-1",
+    "y": "2",
+    "reason": "방대한 생물학 데이터에서 패턴을 찾아내는 기술적 능력에 초점을 두며, 그 능력이 향상되면 연구가 훨씬 더 진전될 수 있다는 가능성을 강조한다.",
+    "quoteDigest": "687e10695b1e48aa2f1df83d18365e25775a5ed296b12341be353c8d46574308",
+    "proposal": "57155d32d2e573a63194c5cc6342832fdc5b4f5b4b32338e18646cff97cda909",
+    "review": "898518347af92703765324fb907dad2a777d6d60af26649720e9c5af5b0a27cb",
+    "verdict": {
+      "decision": "approved",
+      "reason": "패턴 탐지 능력이라는 기술적 측면에 무게를 두면서 연구 진전이라는 효과도 언급하므로 X=-1이 타당하다. 조건부 표현이지만, 탐지 능력이 향상되면 연구가 훨씬 더 진전될 수 있다는 가능성에 강한 인상을 받았다고 명시하므로 Y=+2도 타당하다. 제시된 한국어 설명은 인용문의 범위와 강조점을 충실히 반영한다."
+    },
+    "binding": "8942ae90bdcfefa5ca859198ceebcecf02f508cae5d3c845e2c7705a11055822"
+  },
+  "placementDigest": "d5cde3d116f1ecabab355a657133e76f68b28f2b0cea0e1f3c012ec749d9fcc7"
+}

@@ -1,0 +1,67 @@
+{
+  "quoteId": "sundar-pichai-3489f58b4076",
+  "quoteDigest": "95b83c92fd4ead2237e54bc398b8ec04e38d1da5baff351d2b7306f6e3f22eb1",
+  "evidenceDigest": "61ecc502a81f6d8a45ddcb4a3baa2533ee667b8c686697a756a670e2c8005510",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:40.747918+00:00",
+  "familyId": "family-4aa2711b24705475",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "자연스러운 실시간 대화가 가능해지고 있다고 평가하지만, 세계의 현상을 얼마나 충실히 재현하는지나 환경에 어떤 행동을 취하고 그 결과를 예측하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "개발자들이 대규모로 구축하는 음성 에이전트의 발전을 소개할 뿐, 개발·공개에 조건을 두거나 에이전트의 행동을 감시·제지하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sundar-pichai-fc2f7bcfbcd1",
+    "quoteDigest": "c7e20f40eb4efafb8c43d5439fe816c7cddeee3527036c2bc4b752fe0454a9b1",
+    "reason": "두 발언 모두 모델의 성능 향상을 소개한다. 제미나이 1.0 발표는 전반적인 능력과 범용성을 강조하고, 이 발언은 자연스러운 실시간 대화와 실제 서비스에 쓰이는 음성 에이전트로 성과를 구체화한다."
+  },
+  "source": {
+    "url": "https://x.com/sundarpichai/status/2133291624889458987",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsundarpichai%2Fstatus%2F2133291624889458987",
+    "checkedAt": "2026-12-24T06:04:21.620844+00:00",
+    "sha256": "c5c53d62439f4a39db9f0d92c97153adcd533e4855804d09100e2d890da52165",
+    "reviewHash": "c5c53d62439f4a39db9f0d92c97153adcd533e4855804d09100e2d890da52165",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e80a6dec5eb6c5fc5a4360870e65de91c8ecef0ca6a7fd6c0ce1aead09c184d5",
+      "outputHash": "ce780704ed0cb875614fe65bb24c4796fbb9fd3ccc7922af22d3f8eb1a517709",
+      "decision": "proposed",
+      "reason": "피차이가 말한 성과는 대화의 자연스러움과 음성 에이전트의 실용성이다. 환경에 대한 행동이나 AI 통제 방안을 판단할 근거는 없다."
+    },
+    "review": {
+      "inputHash": "a00d6f8d51e049d652613cdd987cfe3414443c12acdccc020daf60886eaaefcb",
+      "outputHash": "e708a10ffca9c0b59cc4abbdc5d67ce6369f5f2ccbfcda8cc7204018d34e8164",
+      "decision": "approved",
+      "reason": "실시간 대화와 음성 에이전트의 발전을 소개하지만 세계 재현의 정확성이나 환경에 대한 행동, 통제 방안은 설명하지 않는다. 제미나이의 전반적인 능력을 강조한 발표와의 비교도 적절하다."
+    }
+  },
+  "perspective": {
+    "x": "-1",
+    "y": "2",
+    "reason": "모델의 자연스러운 실시간 대화 성능과 개발자의 대규모 음성 에이전트 구축이라는 기술적 응용에 초점을 두며, 두 영역 모두에서 역량이 향상되고 있다고 명시한다.",
+    "quoteDigest": "95b83c92fd4ead2237e54bc398b8ec04e38d1da5baff351d2b7306f6e3f22eb1",
+    "proposal": "40f7a21ac3c3c1625a6b42f55e2a8aadb29ef1c88f9175c2453d720b4ded7f94",
+    "review": "0ee788feb24607458236f3ebb51838915a96b4c7450b9f65f2af6becbbe46b71",
+    "verdict": {
+      "decision": "approved",
+      "reason": "모델의 실시간 대화 역량과 개발자가 대규모로 구축하는 음성 에이전트라는 기술적 응용에 초점을 두므로 X=-1이 타당하다. 두 영역 모두에서 발전을 이끌고 있다고 명시적으로 긍정하므로 단순한 출시 공지를 넘어 Y=+2가 타당하다. 한국어 설명도 인용문의 근거를 충실히 반영한다."
+    },
+    "binding": "019987b8aebf81f1b0a68d285fa8b2483d73eb4e3727f229af24ea87c0409951"
+  },
+  "placementDigest": "6b5a2ea3abb2981f26c6308f4e1532521783b8140052dd4b90cd4ff0a9a4e0d2"
+}

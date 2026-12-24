@@ -1,0 +1,67 @@
+{
+  "quoteId": "demis-hassabis-c26723549ea6",
+  "quoteDigest": "687e5b4c283e8cf166d615093814134d0177350a544ae446fb7b61c746158587",
+  "evidenceDigest": "45718d923cc65c160d45d0c66f4984939a2f70e482da134d776a9b9e63e0d292",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:42.180338+00:00",
+  "familyId": "family-8a159c03446d7aec",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "최첨단 모델과 과학 분야의 성과를 돌아보지만 어떤 현상을 재현했거나 환경과 어떻게 상호작용했는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "보안과 안전을 성과가 있었던 분야로 꼽을 뿐, 개발 일정을 조정하거나 AI의 행동을 감독한 구체적인 조치는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "satya-nadella-6c90655bf9f1",
+    "quoteDigest": "e8f30f7bdfa9941036cf68fa3afda98d28f782ec74f6ba7bca3779565df381ae",
+    "reason": "두 발언 모두 AI 기술 발전과 안전·보안을 함께 다룬다. 허사비스는 지난 한 해의 성과를 회고하고, 나델라는 기술 발전만큼 안전과 보안도 시급하게 추진해야 한다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2135155852067615217",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fdemishassabis%2Fstatus%2F2135155852067615217",
+    "checkedAt": "2026-12-24T06:04:23.721476+00:00",
+    "sha256": "7aef904ecf211db5523cad30315d5db50a24991e344cb4c4bb5cb8eb3133f757",
+    "reviewHash": "7aef904ecf211db5523cad30315d5db50a24991e344cb4c4bb5cb8eb3133f757",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "a48cf3dab0ec7269e03a936c64cc78147819c8c1699ab9ce402bc995f28a015b",
+      "outputHash": "143293cd27e96cd9ea4c1f7ebb799814ac97efe38c435b79f12cd3d0394f8199",
+      "decision": "proposed",
+      "reason": "여러 분야에서 이룬 성과를 총평한 발언으로, 개별 모델의 능력이나 안전을 확보한 방법까지는 알 수 없다."
+    },
+    "review": {
+      "inputHash": "cba1242dcc622556fe5f437af63bbedb7fdd4da5b8135e9b84e133f3041ff1ec",
+      "outputHash": "ab1b5f8cd6892c03bb6413a20ab5f9b51eda8d070be8c48f801e105ad186d50d",
+      "decision": "approved",
+      "reason": "한 해의 성과를 회고하면서 구체적인 모델 능력이나 안전 조치는 설명하지 않는다. 안전과 보안의 시급성을 강조한 나델라와의 차이도 정확히 짚었다."
+    }
+  },
+  "perspective": {
+    "x": "-1",
+    "y": "1",
+    "reason": "최첨단 모델과 과학·보안·안전 연구의 기술적 진전에 초점을 두며, 한 해 동안 이룬 여러 돌파구를 긍정적으로 평가하지만 구체적인 작동 원리나 새로 확보한 역량은 밝히지 않는다.",
+    "quoteDigest": "687e5b4c283e8cf166d615093814134d0177350a544ae446fb7b61c746158587",
+    "proposal": "d202367394a980d056edc79af1eb3a532e90cbd784a0433832ea75830a411d7e",
+    "review": "43c5395340e4ffa8c3cc3f7ea79cec25c03e9fe50bba43ff097f1d37a9bf8ed7",
+    "verdict": {
+      "decision": "approved",
+      "reason": "인간이나 사회에 미친 영향보다 최첨단 모델과 과학·보안·안전 분야의 기술적 진전에 초점을 두지만 구체적인 작동 원리까지 설명하지 않아 X=-1이 타당하다. ‘incredible’과 ‘breakthroughs’는 단순한 발표를 넘어 성과를 긍정적으로 평가하는 표현이지만, 구체적인 신규 역량이나 활용 가능성은 제시하지 않아 Y=+1이 적절하다. 한국어 설명도 원문의 강조점과 한계를 충실히 반영한다."
+    },
+    "binding": "be43e2a38bb195ea5f5c00ccac05f9679bbe358886670e84433bf2c74cdc6e07"
+  },
+  "placementDigest": "8e5877e8d6ce6315cf6005afe527ddf8b5f35db34d1ceaeec76b3afafbe79030"
+}
