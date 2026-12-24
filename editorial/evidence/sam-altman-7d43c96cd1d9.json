@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-24T06:00:10.521251+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed 원문에서 샘 올트먼(@sama)의 작성자 정보와 2026년 12월 11일 게시일을 확인했다. GPT-6.3 Astra 출시와 이전 모델에 대한 사과, 개발팀에 대한 평가가 연속된 원문에 명시되어 있다.",
+      "inputHash": "90fe154fda00d3216b6c0abb4c1f174ec6124471da0c7bab474bef73b8a1915c",
+      "outputHash": "9955e2287ee30fd0ded697c42800b385cf58e3702da711747aaacdb4407e37d2"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 샘 올트먼(@sama)이 2026년 12월 11일 게시한 원문을 확인했다. 인용문은 게시물 첫 네 문장과 정확히 일치하며 공유 링크도 동일한 원문을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "e6f95bb5a2430336d6cb15f274b9f2cf90cbe643a47b2198ba32509008da8c7e",
+      "outputHash": "fd541f8b6c0f422afd36af5ed82cf8d3e4833155c2dc233cba86a7c1fdcad7d5"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "f5c7839ebcb0a80663b93f5b6712a493445a40fe4761a36062c93296f0158109",
+      "outputHash": "d4159d745b55b116ff0c7edb5e3821ce74d134c898a579394593ac8115441e24"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 사과와 자신감, 팀에 대한 찬사를 충실히 옮겼습니다. 게시자와 날짜, 모델명, 출시 발표 및 맥락 설명도 제공된 원문과 일치합니다.",
+      "inputHash": "fb385ad570397817513de61f2ee0d3436d48bcc5135cc930545c861d858bea28",
+      "outputHash": "df6f1c1f7683c036a05a6dab4edf3ade0fc14b3345a1a0b90c658cf3073ad5db"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2131470192236515461",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2131470192236515461",
+      "checkedAt": "2026-12-24T05:59:45.478268+00:00",
+      "status": "ok",
+      "sha256": "fbc94220e2b12adee2e4d667fcb02d9c31bcdf84bcf48bb1788d8e55d847bcfd",
+      "excerpt": "GPT-6.3 Astra is here! Please forgive us for the last model. We are so back. Team really cooked. It made its own launch video and I",
+      "locator": "샘 올트먼(@sama)의 2026년 12월 11일 X 게시물(2131470192236515461) 첫 네 문장",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-12-11",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-7d43c96cd1d9",
+  "decision": "verified",
+  "reason": "인용문은 원문의 사과와 자신감, 팀에 대한 찬사를 충실히 옮겼습니다. 게시자와 날짜, 모델명, 출시 발표 및 맥락 설명도 제공된 원문과 일치합니다.",
+  "quoteDigest": "6d35ca849a37ec41f292861dd3fd1858ad38e4b2de3bde292f6926f1fc0db6bf"
+}

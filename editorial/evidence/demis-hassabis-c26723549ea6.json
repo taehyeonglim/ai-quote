@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-24T06:01:18.772016+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 임베드 원문에서 데미스 허사비스 본인 계정과 게시일을 확인했다. 게시물 ID의 UTC 날짜도 일치한다. 모델·과학·보안·안전 분야의 성과를 회고하는 두 번째 문장을 생략이나 수정 없이 인용했다.",
+      "inputHash": "ee0948153302d40f8e69592b079202d3dfad7d77233fa198ef4438df21a481a8",
+      "outputHash": "06247ea788141351b6cc66fc6996b8ebbad73c1db40db2bc85751046b6e8aebe"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed 원문에서 작성자가 데미스 허사비스(@demishassabis)로 확인되며, 인용문은 게시물의 두 번째 문장과 정확히 일치한다. 게시일은 2026년 12월 21일로 명시되어 있고 공유 URL도 동일한 본인 게시물이다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "2e03f6a2b80677beb4d828ff31c2d044957ec12db35637293ef28ab76fe8b128",
+      "outputHash": "8a7bdf19b983edfdb4893e8e506ccd21ccdf8f229dc4c2d89f6039c39d97c6a5"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "76ecac7d229323015d72faed7c4ae15f22175941254db6d85bbe51741dca74db",
+      "outputHash": "f5187e786e834813a1d4b668eb8eecc29b3b7e670dcab18e50d766635fac1f88"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문이 원문의 의미와 한 해라는 기간을 정확히 전달합니다. 게시일, 발언자, 발전 속도에 대한 놀라움과 구글 딥마인드 및 구글 구성원에 대한 자부심도 모두 원문에서 확인되며, 인용문과 해설이 명확히 구분됩니다.",
+      "inputHash": "b525966563e5ad2f791954dffafa56526a6d64f5b859cee2b43085bc8c0aa67b",
+      "outputHash": "6c8edb7888043e094d7a8af33d371ad1d22edb35fe99c9d61064ecc1302dc325"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/demishassabis/status/2135155852067615217",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fdemishassabis%2Fstatus%2F2135155852067615217",
+      "checkedAt": "2026-12-24T06:00:51.290361+00:00",
+      "status": "ok",
+      "sha256": "7aef904ecf211db5523cad30315d5db50a24991e344cb4c4bb5cb8eb3133f757",
+      "excerpt": "ess this year has been astounding. It’s incredible to reflect on how many breakthroughs we’ve made in one year with our frontier models, science, security & safety work. Very proud of everyone at @GoogleD",
+      "locator": "데미스 허사비스의 X 게시물(2135155852067615217) 공식 oEmbed 본문 두 번째 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Demis Hassabis (@demishassabis)",
+      "sourcePublishedAt": "2026-12-21",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fdemishassabis%2Fstatus%2F2135155852067615217",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fdemishassabis%2Fstatus%2F2135155852067615217",
+      "checkedAt": "2026-12-24T06:00:51.290431+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "demis-hassabis-c26723549ea6",
+  "decision": "verified",
+  "reason": "한국어 인용문이 원문의 의미와 한 해라는 기간을 정확히 전달합니다. 게시일, 발언자, 발전 속도에 대한 놀라움과 구글 딥마인드 및 구글 구성원에 대한 자부심도 모두 원문에서 확인되며, 인용문과 해설이 명확히 구분됩니다.",
+  "quoteDigest": "687e5b4c283e8cf166d615093814134d0177350a544ae446fb7b61c746158587"
+}

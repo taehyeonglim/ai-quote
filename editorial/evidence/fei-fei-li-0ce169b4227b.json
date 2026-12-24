@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-24T06:02:06.532041+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "페이페이 리가 직접 작성한 서브스택 원문에서 모델 가중치와 학습 데이터 공개가 더 깊이 있는 실험을 가능하게 한다는 본문 문장을 확인했다. 제공된 해커뉴스 공유 기록도 같은 원문을 직접 연결하며, 원문 발행일과 공유일은 UTC 기준으로 동일하다.",
+      "inputHash": "31020a3870be4a0a83ab01efeb7252481ca91a598c1a4ecc52b67ab4c74e7026",
+      "outputHash": "58fb8285c88e18aea2c6f9431e3d619bea9ba8ed29d365d67a80e718efcdeb14"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "페이페이 리가 2026년 12월 15일 발행한 서브스택 원문에서 인용문이 정확히 일치한다. 가중치와 학습 세부 정보 또는 데이터셋을 공개하는 모델이라는 조건도 보존됐다. 해커뉴스 공식 API 기록에서 thedreammachine이 같은 날 해당 원문 URL을 공유한 사실이 확인된다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "ef6b73c236be5b2fa47d65db587942020542c89049ae829cda7d083ca23ba974",
+      "outputHash": "28d9412dabd050b32c9b7b6605bf8ea98a059370d01c32e351639d28cfcf59cf"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "e3872b5372a16a081bc8828281285e6e8754522de78bd0a9cdb5135117581da5",
+      "outputHash": "5e3ae85244aaa7b15d447df383ea3705083c3ee8825df5bafe17c623ebe8fd34"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 가중치와 학습 세부 사항 또는 데이터셋을 함께 공개한다는 조건과 미래 전망을 정확히 전달합니다. 저자, 발행일, 접근성 확대 방안과 가중치 공개 모델의 활용에 관한 설명도 원문에 근거합니다.",
+      "inputHash": "9ab6516c1bc0dc57a6fa27ff69abf6346617162abc0004545f9de4787d8dc9f2",
+      "outputHash": "8e1cdb5852b14fdf72db7985ae4f2935743ecc03e99d3f4ea9fe351d8033c737"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must",
+      "fetchedUrl": "https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must",
+      "checkedAt": "2026-12-24T06:01:38.711613+00:00",
+      "status": "ok",
+      "sha256": "8d79a59f1784b8a31f320aeaa85a2900b08b7180d553136c6fdd605dd2fa786c",
+      "excerpt": "ons for a broad class of problems. And models that expose both their weights and the details or even datasets of their training will offer a deeper level of experimentation. It’s encouraging to note that alth",
+      "locator": "서브스택 원문 ‘AI is an instrument for all sciences’ 절에서 ‘A stronger public lane would cross’로 시작하는 문단의 마지막 문장. 해커뉴스 게시물 50911020의 원문 링크 및 게시 시각.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Could You Patent the Sun? Why AI Must Remain an Open Science, Especially Now",
+      "sourceAuthor": "Fei-Fei Li",
+      "sourcePublishedAt": "2026-12-15T17:55:03.152Z",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50911020",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/50911020.json",
+      "checkedAt": "2026-12-24T06:01:38.711735+00:00",
+      "status": "ok",
+      "sha256": "2b11700f0d785474bd8e3b8e38ced29c89dcbd74918d569dca9aa8579b8db7d8",
+      "excerpt": "Could You Patent the Sun? Why AI Must Remain an Open Science 2026-12-15T21:29:39+00:00 https://drfeifei.substack.com/p/could-you-patent-the-sun-why-ai-must Could You Patent the Sun? Why AI Must Remain an Open Science",
+      "locator": "Hacker News item 50911020",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Could You Patent the Sun? Why AI Must Remain an Open Science",
+      "sourceAuthor": "thedreammachine",
+      "sourcePublishedAt": "2026-12-15T21:29:39+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://hacker-news.firebaseio.com/v0/item/50911020.json",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/50911020.json",
+      "checkedAt": "2026-12-24T06:01:38.711803+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "fei-fei-li-0ce169b4227b",
+  "decision": "verified",
+  "reason": "인용문은 가중치와 학습 세부 사항 또는 데이터셋을 함께 공개한다는 조건과 미래 전망을 정확히 전달합니다. 저자, 발행일, 접근성 확대 방안과 가중치 공개 모델의 활용에 관한 설명도 원문에 근거합니다.",
+  "quoteDigest": "a392507b4050dea5b9cec8bcb8d44f551e81954f4a471ed088e16590b409a026"
+}
