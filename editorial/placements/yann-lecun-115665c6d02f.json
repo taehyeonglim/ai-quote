@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-115665c6d02f",
+  "quoteDigest": "b393c4c52503ae280fee35e4def5d641c3af82143f0df361d1709739bb47db1e",
+  "evidenceDigest": "a4fa5d7ac61713eeec873d17b28c000c83aa1daace4f0bc73717640cb1e1b855",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:40.747963+00:00",
+  "familyId": "family-277ba0cb52c352b2",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "사람들이 뉴스와 지식을 접하는 과정에서 AI 비서의 역할이 커진다는 관찰이다. 정보가 현실을 얼마나 정확히 담는지나 AI가 행동의 결과를 내다보는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI 비서가 정보 접근을 매개하는 추세를 설명하며, 개발·공개 조건이나 비서의 행동을 통제할 방법은 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-200016634064",
+    "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+    "reason": "두 발언은 AI가 사람과 지식을 연결하는 문제를 다룬다. 이 발언은 AI 비서를 통해 정보를 접하는 일이 늘고 있다고 관찰하고, 비교 발언은 AI 플랫폼이 인류의 지식과 문화를 폭넓게 담으려면 개방이 필수라고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2135107275480277207",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2135107275480277207",
+    "checkedAt": "2026-12-24T06:04:22.503319+00:00",
+    "sha256": "99135f6143536214f0d880c6a526a9e7ad3f50724f270486081e915855d6bd41",
+    "reviewHash": "99135f6143536214f0d880c6a526a9e7ad3f50724f270486081e915855d6bd41",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e80a6dec5eb6c5fc5a4360870e65de91c8ecef0ca6a7fd6c0ce1aead09c184d5",
+      "outputHash": "4849d0514573ed0cd78167c11e997e3d8d44fa34d2a0a5601fc4cd114e62edcd",
+      "decision": "proposed",
+      "reason": "정보를 접하는 경로가 달라지고 있다는 진단이다. AI가 세계를 다루는 구체적인 능력이나 이를 통제할 조치에 관한 주장은 없다."
+    },
+    "review": {
+      "inputHash": "a00d6f8d51e049d652613cdd987cfe3414443c12acdccc020daf60886eaaefcb",
+      "outputHash": "ec19c7a45aebc1df1a8a4189627e644ba237c1c9c1e56dafba8ae34aa3b77851",
+      "decision": "approved",
+      "reason": "AI 비서를 통해 정보를 접하는 일이 늘어난다는 관찰이다. 현실을 재현하거나 행동의 결과를 예측하는 능력과 통제 방법은 다루지 않는다. 지식과 문화를 폭넓게 담기 위한 개방의 필요성을 주장한 발언과의 비교도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "2",
+    "y": "?",
+    "reason": "AI 비서가 사람들의 뉴스·정보·지식 접근을 점점 더 매개하는 사회적 변화를 설명하지만, 그 변화의 위험이나 이점은 언급하지 않는다.",
+    "quoteDigest": "b393c4c52503ae280fee35e4def5d641c3af82143f0df361d1709739bb47db1e",
+    "proposal": "58884f447778d0e802a9f2ec6c9085e6fc2f60232654e365c5ae7e922d1eb9a2",
+    "review": "ffb2339deb5839f71836e54ddb05983008bd1906409c1f0a5d908b746cd2de49",
+    "verdict": {
+      "decision": "approved",
+      "reason": "인용문은 AI 비서의 기술적 작동 원리보다 사람들의 뉴스·정보·지식 접근 방식이 달라지는 사회적 변화에 초점을 두므로 X=2가 타당하다. 이러한 추세를 서술할 뿐 위험이나 이점을 평가하지 않으므로 Y=?도 타당하다. 한국어 설명은 인용문의 의미를 정확히 반영한다."
+    },
+    "binding": "df7b96f315d195d7dbf905b10a71df5c54aa85b376775950fcbc3be76ab2a8ed"
+  },
+  "placementDigest": "4f27220fd18810807a856ee0a75f0daabbe5ddce50f7a0895c96926925c72f32"
+}

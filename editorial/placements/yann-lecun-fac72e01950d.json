@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-fac72e01950d",
+  "quoteDigest": "09790b52a2b39569859318e7de7f0a8574b3fb2ec952229e1203cffdeed68f3e",
+  "evidenceDigest": "eafd308c0063930c70cf1bd2755a9c0351a883a71b7f5d96b07023d721a9c10b",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:40.748028+00:00",
+  "familyId": "family-7358f7710f9624fc",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "지수 곡선 위의 점을 특이점으로 해석하는 오류를 지적한다. AI가 세계를 묘사하거나 행동을 계획하는 능력에 대한 평가는 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "발전 추세를 어떻게 해석할지에 관한 반론이다. 개발 속도를 바꾸자는 요구나 AI의 행동·동기를 통제하자는 제안은 담겨 있지 않다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sam-altman-5d62faf30b88",
+    "quoteDigest": "832102269edcd6ddd8d60cc3d7d32f7f7607ca6941ca99f748f49adce91f9109",
+    "reason": "두 발언은 특이점에 대한 판단을 다룬다. 올트먼은 특이점이 임박했다고 보는 반면, 르쿤은 지수 곡선 위의 어느 지점이든 특이점으로 오인할 수 있다고 지적한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2111514781995741515",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2111514781995741515",
+    "checkedAt": "2026-12-24T06:04:23.362406+00:00",
+    "sha256": "6f7afdbf01aedc8068f8bb320307a2b48f9676b3e031560c95202b83b2bb7704",
+    "reviewHash": "6f7afdbf01aedc8068f8bb320307a2b48f9676b3e031560c95202b83b2bb7704",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e80a6dec5eb6c5fc5a4360870e65de91c8ecef0ca6a7fd6c0ce1aead09c184d5",
+      "outputHash": "a6d6b5a9aea958f2330dae62c6bda00062b4ff297ede2f3002538415edf33e74",
+      "decision": "proposed",
+      "reason": "르쿤은 지수적 성장만으로 특이점을 판단하는 데 이의를 제기한다. 구체적인 AI 능력이나 통제 조치에 대한 입장은 드러나지 않는다."
+    },
+    "review": {
+      "inputHash": "a00d6f8d51e049d652613cdd987cfe3414443c12acdccc020daf60886eaaefcb",
+      "outputHash": "4365de57ec5e25f901587c02a1b052e9b3528b22b3de41d83720ccda7cbc1689",
+      "decision": "approved",
+      "reason": "지수적 성장을 특이점으로 오인할 수 있다고 지적한다. 세계 재현이나 행동 계획의 능력을 평가하지 않으며 개발 속도 조정이나 행동 통제도 제안하지 않는다. 특이점이 임박했다는 올트먼의 전망과의 비교도 타당하다."
+    }
+  },
+  "perspective": {
+    "x": "-1",
+    "y": "-1",
+    "reason": "지수 곡선과 특이점의 차이라는 기술적 개념에 초점을 두며, 지수적 성장을 특이점의 도래로 오인할 위험을 지적한다.",
+    "quoteDigest": "09790b52a2b39569859318e7de7f0a8574b3fb2ec952229e1203cffdeed68f3e",
+    "proposal": "6fbd5c7d34c87cbf0e581f872025811aeb9cc8642f16304c9b753c2e2f0cd54c",
+    "review": "74c682c8e3d754609f9a2a34056e7dd610ab01a8093e2e6c656f6be8898c64f3",
+    "verdict": {
+      "decision": "approved",
+      "reason": "지수 곡선과 특이점의 개념적 구분에 초점을 두므로 X=-1이 적절하다. 지수적 성장의 한 지점을 특이점으로 오인할 위험을 지적하므로 Y=-1도 타당하다. 제시된 한국어 설명은 원문의 비판적 논지를 충실히 반영한다."
+    },
+    "binding": "01bc06d0cd98165461681597ff5be6e0c017a04c947e51c49616d60c7eb65081"
+  },
+  "placementDigest": "4714ce117e807e9b70bad08390e1a9e522a106a393bc2927a1e352cacb32e388"
+}

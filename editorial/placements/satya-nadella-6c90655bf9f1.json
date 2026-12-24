@@ -1,0 +1,67 @@
+{
+  "quoteId": "satya-nadella-6c90655bf9f1",
+  "quoteDigest": "e8f30f7bdfa9941036cf68fa3afda98d28f782ec74f6ba7bca3779565df381ae",
+  "evidenceDigest": "e61725a2cf2638b877096b87b7dc73443ec90e629e3d94ba7778b7ffe8f035d8",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:40.747842+00:00",
+  "familyId": "family-a1c186ff6ad5ab81",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI 발전과 안전·보안의 우선순위를 다루며, 세계를 재현하거나 환경에 작용하는 능력은 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "안전과 보안에도 똑같이 시급하게 힘써야 한다고 촉구하지만, 개발·공개 조건을 조정하거나 AI의 행동과 동기에 개입할 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-e74c5d99c230",
+    "quoteDigest": "8581b923653e0aaf59960bb09beff28033ee2804f9c52e5f88d0754fa91e455b",
+    "reason": "두 발언 모두 AI 발전에 발맞춰 안전을 강화해야 한다고 본다. 나델라는 안전과 보안의 시급성을 강조하고, 하사비스는 인간의 감독과 상황에 따라 바뀌는 안전·보안 기준을 구체적으로 든다."
+  },
+  "source": {
+    "url": "https://x.com/satyanadella/status/2133971370824650921",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsatyanadella%2Fstatus%2F2133971370824650921",
+    "checkedAt": "2026-12-24T06:04:20.725934+00:00",
+    "sha256": "5bae1125d2e58cb75fa7bc23bd1c44028f0c166bd5cd71ef3d5aa7453e9c97d4",
+    "reviewHash": "5bae1125d2e58cb75fa7bc23bd1c44028f0c166bd5cd71ef3d5aa7453e9c97d4",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e80a6dec5eb6c5fc5a4360870e65de91c8ecef0ca6a7fd6c0ce1aead09c184d5",
+      "outputHash": "ea9e558a1814d89589116a9ef25c08255f3b07410815b060dd78e54a97beab83",
+      "decision": "proposed",
+      "reason": "AI 발전만큼 안전과 보안도 시급하다는 원칙을 제시한다. 구체적인 통제 수단이나 세계를 다루는 능력까지 설명하지는 않는다."
+    },
+    "review": {
+      "inputHash": "a00d6f8d51e049d652613cdd987cfe3414443c12acdccc020daf60886eaaefcb",
+      "outputHash": "7df86cc5042468f637f3b56292d4ab823bbe38c18602f2cd62cca00d96a61523",
+      "decision": "approved",
+      "reason": "안전과 보안을 AI 발전만큼 시급하게 다뤄야 한다는 주장이다. 세계를 재현하거나 환경에 작용하는 능력과 구체적인 통제 조치는 언급하지 않는다. 인간의 감독과 안전 기준을 제시한 하사비스와의 비교도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "?",
+    "y": "-1",
+    "reason": "AI의 기술적 작동 원리나 사회적 영향은 명시하지 않지만, AI 발전과 같은 수준으로 안전과 보안 강화를 서둘러야 한다며 위험 관리의 필요성을 강조한다.",
+    "quoteDigest": "e8f30f7bdfa9941036cf68fa3afda98d28f782ec74f6ba7bca3779565df381ae",
+    "proposal": "d2dec263ceda68c3ff1ddcfdafc5fee71be0150183e71dcdfa248667d244f05a",
+    "review": "8d27d92d234647b6ed05ad55ecf13fbfd8ad0db2e90df7e9da870afba95fac0a",
+    "verdict": {
+      "decision": "approved",
+      "reason": "기술적 작동 원리나 인간·사회에 미치는 영향을 구체적으로 밝히지 않아 X는 ?가 타당하다. AI 발전은 배경이고 핵심 주장은 안전과 보안도 같은 긴급성으로 강화해야 한다는 것이다. 구체적인 피해를 단정하지 않으면서 위험 관리의 필요성을 강조하므로 Y는 -1이 적절하며, 한국어 설명도 원문에 부합한다."
+    },
+    "binding": "debe6e95bee4f274b6de2e2f46661aaa37b5ce717299b67b9138d3026e36ad3a"
+  },
+  "placementDigest": "65052c38b928cc8f48a4edf6b4f37aeead10cf38785d7b3425bbd8365806614f"
+}

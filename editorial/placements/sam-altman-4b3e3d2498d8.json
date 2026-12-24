@@ -1,0 +1,67 @@
+{
+  "quoteId": "sam-altman-4b3e3d2498d8",
+  "quoteDigest": "f461da5fa923f928cfedd299d7d2378c08a537827f170d4e3d685fee008919bc",
+  "evidenceDigest": "80861e7d3c6fc20b48e819b230d9638fa9b710ab152e4cf26fc5de4533ddae2c",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:38.952494+00:00",
+  "familyId": "family-b7c2b712e4fc3b39",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "현재 모델이 몇몇 중요한 면에서 사람보다 똑똑하다고 평가하지만, 어떤 현상을 재현하거나 어떤 행동을 계획할 수 있는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "연방정부가 이 변화에 주목해야 한다고 촉구하면서도 개발에 한도를 두거나 AI의 행동을 감독하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "a-prediction-for-2025",
+    "quoteDigest": "b2968b9514a82505aa99cbb38777821344d7eea4ebe2ddfc5acb92bf93fb6ea6",
+    "reason": "두 발언 모두 AI의 지능을 사람과 비교한다. 올트먼은 이미 일부 중요한 면에서 사람을 앞섰다고 평가하고, 비교 발언은 이듬해에 AI가 어떤 개인보다도 똑똑해질 가능성이 크다고 전망한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2135841878721589325",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135841878721589325",
+    "checkedAt": "2026-12-24T06:04:20.310022+00:00",
+    "sha256": "1dd37dd76a6269e666548f7c10f7315ffae798b22c13ef621f2d0c7962cac126",
+    "reviewHash": "1dd37dd76a6269e666548f7c10f7315ffae798b22c13ef621f2d0c7962cac126",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "a313d9dd3098fb058d672c9c76e7e0b2eda8f99c9b4f9c5f1855afb4de14b578",
+      "outputHash": "ca938b0d2ad89f383c9cf575d627b138d8dc1cfa7e89d066d8eb90d12902bc63",
+      "decision": "proposed",
+      "reason": "일부 영역에서 AI가 사람을 앞선 현상을 질적 변화로 보고 정부의 관심을 촉구한다. 구체적인 능력의 종류와 정부가 취할 조치는 열어 둔다."
+    },
+    "review": {
+      "inputHash": "290f66b7cdcef2c43d91b535bb9bd478453e1c6e34fc0920d8791a0c7371043c",
+      "outputHash": "d0a7dcc19e3d5e47042fcd8eb76a435c9eb62236f7eac870ffa921547129e0ef",
+      "decision": "approved",
+      "reason": "AI가 일부 측면에서 사람을 앞섰다는 평가와 정부의 관심을 촉구하는 말만으로는 구체적인 재현·상호작용 능력이나 통제 방안을 판단할 수 없다. 현재의 평가와 이듬해의 지능 전망을 구분한 비교도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "1",
+    "y": "1",
+    "reason": "모델이 일부 중요한 측면에서 인간을 능가하는 역량을 강조하면서, 이런 질적 변화에 연방정부의 관심이 필요하다는 사회적 함의도 제시한다.",
+    "quoteDigest": "f461da5fa923f928cfedd299d7d2378c08a537827f170d4e3d685fee008919bc",
+    "proposal": "d330e0b115a4eaa30ffad0e23771938ea8a04284d5fa784fe12968ffaf388cd4",
+    "review": "d9d4e649f8171bf976048c028da4c72745b2b1692abcb493590393b7ae80a18b",
+    "verdict": {
+      "decision": "approved",
+      "reason": "인간을 능가하는 모델의 역량을 언급하면서 연방정부의 관심이 필요하다는 사회적 함의를 강조하므로 X=+1이 타당하다. 일부 중요한 측면에서 역량이 향상됐다는 명시적 평가가 있으므로 Y=+1도 타당하다. 사회적 이익을 확언하거나 구체적인 위험을 지적하지 않으며, 한국어 설명도 원문의 범위를 벗어나지 않는다."
+    },
+    "binding": "a3d33ffcda0545749f135fbcee9715716deff1bddedb114faec096e3dee9e394"
+  },
+  "placementDigest": "54985ee1f6cd3390d480fe112ac122c01b29bc19b97a433ac74e620f6f048e70"
+}

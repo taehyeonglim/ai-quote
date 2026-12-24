@@ -1,0 +1,67 @@
+{
+  "quoteId": "sam-altman-c706de8f9168",
+  "quoteDigest": "fcdb238c65f8b0f9ca365f06a4ccf64045462d579f00b9e067c23fc34e600bd3",
+  "evidenceDigest": "b03c106985f26f7c411f3e297b54537659c9b06c79c753f36fdb4f38018a38bb",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T06:04:38.952719+00:00",
+  "familyId": "family-f931d358e501a715",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "첨단 AI가 현재 과학적 발견과 발명을 도울 수 있다고 말하지만, 실제 구조를 예측하거나 목표에 맞춰 행동을 계획하는 등 구체적인 능력은 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "사람들이 첨단 AI를 활용해 발전을 이끌도록 돕겠다는 목표를 밝힌다. 개발·공개 조건을 정하거나 AI의 행동과 동기에 개입하는 방법은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "dario-amodei-8bd7a9ca1c54",
+    "quoteDigest": "4401eee7abe58f7cf9ba6f3dcd7cb2d11259f65bee495bd7fc18a9c2bd835589",
+    "reason": "두 발언 모두 AI가 지금 과학 연구에 기여할 수 있다고 본다. 올트먼은 과학적 발견과 여러 종류의 발명을 폭넓게 언급하고, 아모데이는 생물학 연구와 질병 치료에 초점을 맞춘다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2135018874408239401",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135018874408239401",
+    "checkedAt": "2026-12-24T06:04:22.102351+00:00",
+    "sha256": "a3370849a1202226987bacd90c8f161f54732f73f924e4dfd5b43d9a1f892352",
+    "reviewHash": "a3370849a1202226987bacd90c8f161f54732f73f924e4dfd5b43d9a1f892352",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "a313d9dd3098fb058d672c9c76e7e0b2eda8f99c9b4f9c5f1855afb4de14b578",
+      "outputHash": "2e6b7408d9ac31f7fcc381cce591076d753a4783f2430a6246d1777225372b7c",
+      "decision": "proposed",
+      "reason": "과학과 발명에서 AI가 사람을 도울 수 있다는 현재의 가능성과 활용 목표를 제시한다. 그 도움을 가능하게 하는 구체적인 능력이나 통제 방식은 밝히지 않는다."
+    },
+    "review": {
+      "inputHash": "290f66b7cdcef2c43d91b535bb9bd478453e1c6e34fc0920d8791a0c7371043c",
+      "outputHash": "0a251ac0869f0ee4b57a78a52df25c4de77469fa219ce884fcd78cd394207a1b",
+      "decision": "approved",
+      "reason": "과학적 발견과 발명을 돕는다는 설명에는 현실을 재현하거나 행동을 계획하는 구체적인 능력과 AI 통제 방안이 드러나지 않는다. 아모데이가 생물학과 질병 치료에 초점을 둔다는 비교도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "2",
+    "y": "2",
+    "reason": "최첨단 AI로 사람들이 세상을 발전시키도록 돕겠다는 인간 중심의 목표를 강조하며, 과학적 발견과 다양한 발명에 기여할 수 있다는 구체적인 활용 가능성을 제시한다.",
+    "quoteDigest": "fcdb238c65f8b0f9ca365f06a4ccf64045462d579f00b9e067c23fc34e600bd3",
+    "proposal": "b965837b0307d061dd0f293d7f170971aa1d3c6b36189e112113b360ccf23885",
+    "review": "502e49a6c11f699dae7714cb136a19ac2a09f1fdf4e9260a960ab84eba048253",
+    "verdict": {
+      "decision": "approved",
+      "reason": "사람들이 최첨단 AI를 활용해 세상을 발전시키도록 돕는다는 목표가 중심이므로 X는 +2가 타당하다. 과학적 발견과 다양한 발명에 이미 도움을 줄 수 있다고 밝히며 그 활용 가치를 적극적으로 지지하므로 Y도 +2가 타당하다. 한국어 설명은 원문의 목표와 활용 가능성을 정확히 반영한다."
+    },
+    "binding": "e9fb2f7f46ec637b8a14275a052ecf2b4c03364948148b4f68f326855dbe3ed9"
+  },
+  "placementDigest": "98dc8a87c2db4bc807e8f09306c40c191b6032cb5b8e875cc237e13631d58a85"
+}
