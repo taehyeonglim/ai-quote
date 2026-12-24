@@ -1744,5 +1744,20 @@
     "ko": "하지만 특이점은 정말로 아직 시작되지 않았습니다. 지수 곡선 위의 모든 점이 특이점이라고 착각하지 않는 한 말이죠.",
     "context": "2026년 10월 17일 잭 클라크는 국제통화기금(IMF) 강연에서 기술적 특이점이 이미 시작됐다고 믿는 이유를 설명할 예정이라고 X에 썼다. 얀 르쿤은 이 글에 답하며 지수적 성장을 특이점의 도래로 오인할 수 있다고 지적했다.",
     "topic": "기술적 특이점의 도래"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "Built in close collaboration with the Deaf community, it’s a great example of the good that can be done with AI.",
+    "date": "2026-08-13",
+    "dateKind": "posted",
+    "url": "https://x.com/demishassabis/status/2087885303855944001",
+    "source": "데미스 허사비스 X · 수어 번역 모델 SL2T 출시 소감",
+    "sharedUrl": "https://x.com/demishassabis/status/2087885303855944001",
+    "sharedDate": "2026-08-13",
+    "sharedLabel": "X · @demishassabis",
+    "id": "demis-hassabis-e16655ac2abd",
+    "ko": "농인 공동체와 긴밀히 협력해 개발한 이 모델은 AI로 어떤 좋은 일을 할 수 있는지 보여 주는 훌륭한 사례입니다.",
+    "context": "데미스 허사비스는 2026년 8월 13일 X에서 수어를 텍스트로 변환하는 모델 SL2T의 출시를 축하하며 이렇게 말했다. 전날 구글 딥마인드는 픽셀 11에서 미국 수어를 영어 텍스트로 변환하는 기능을 시작으로, 사용자가 Gboard와 음성 자막 변환(Live Transcribe) 앱에 수어로 직접 입력할 수 있게 됐다고 밝혔다.",
+    "topic": "수어 번역 AI 모델 SL2T 출시"
   }
 ]
