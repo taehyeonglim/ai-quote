@@ -163,6 +163,29 @@ class SourcesTests(unittest.TestCase):
         with self.assertRaises(sources.Unavailable):
             sources._x(body.decode(), "wrong")
 
+    def test_x_embed_binds_author_to_returned_profile_and_requested_status(self):
+        url = "https://twitter.com/i/status/123"
+        item = {
+            "author_name": "Sam Altman",
+            "author_url": "https://x.com/sama",
+            "url": "https://x.com/Sama/status/123",
+            "html": '<blockquote><p>Example</p>— Sam Altman (@sama) '
+                    '<a href="https://x.com/sama/status/123">June 4, 2026</a></blockquote>',
+        }
+        result = sources._oembed(json.dumps(item), url, "X")
+        self.assertEqual(result["author"], "Sam Altman (@sama)")
+        self.assertEqual(result["publishedAt"], "2026-06-04")
+
+        for change in (
+            {"author_url": ""},
+            {"author_url": "https://example.org/sama"},
+            {"author_url": "https://x.com/other"},
+            {"url": "https://x.com/sama/status/1234"},
+            {"url": "https://example.org/sama/status/123"},
+        ):
+            with self.subTest(change=change), self.assertRaises(sources.Unavailable):
+                sources._oembed(json.dumps(item | change), url, "X")
+
     def test_youtube_metadata_cannot_verify_timed_claim(self):
         html = """<head><link rel="canonical" href="https://www.youtube.com/watch?v=12345678901">
         <meta property="og:title" content="An interview"><meta itemprop="datePublished" content="2024-03-18"></head>

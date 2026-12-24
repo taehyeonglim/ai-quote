@@ -838,12 +838,23 @@ def _oembed(raw, url, provider):
     item = _parse_json(raw)
     if not item.get("html") or not item.get("author_name"):
         raise Unavailable("Embed returned no attributable record")
+    author = item["author_name"]
     nodes = list(Page(item["html"]).root.nodes())
     body = next((n for n in nodes if n.tag == "blockquote"), None)
     text = _tidy(body.content()) if body else ""
     links = _url_links((n.attrs.get("href") for n in nodes if n.tag == "a"), url)
     date = ""
     if provider == "X":
+        # X resolves a post by ID even when the submitted handle is wrong.
+        # Bind its returned profile to the canonical status, never the input name.
+        profile = r"https://(?:www\.)?(?:x|twitter)\.com/([a-zA-Z0-9_]{1,15})"
+        account = re.fullmatch(profile + r"/?", item.get("author_url") or "")
+        post = re.fullmatch(profile + r"/status/([0-9]+)/?", item.get("url") or "")
+        requested = re.search(r"/status/([0-9]+)(?:/|$)", urlsplit(url).path)
+        if (not account or not post or not requested or post[2] != requested[1]
+                or account[1].casefold() != post[1].casefold()):
+            raise Unavailable("X embed profile or post ID mismatch")
+        author = f"{author} (@{account[1]})"
         for n in nodes:
             if n.tag == "a" and re.fullmatch(
                 r"[A-Za-z]+ \d{1,2}, \d{4}", _tidy(n.content())
@@ -855,7 +866,7 @@ def _oembed(raw, url, provider):
                 )
     return dict(
         title=unescape(item.get("title", "") or ""),
-        author=item["author_name"],
+        author=author,
         text=text,
         publishedAt=date,
         links=links,
