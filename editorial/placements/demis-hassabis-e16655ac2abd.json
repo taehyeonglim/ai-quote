@@ -1,0 +1,67 @@
+{
+  "quoteId": "demis-hassabis-e16655ac2abd",
+  "quoteDigest": "6cf15ee9fbceda319b0db4582e1026315b5dc5a2dbc8ad7f935903184b7bbc16",
+  "evidenceDigest": "687a767b2304ac40d24e42063114a42dd76477afc314a1f3764812dc0f072f54",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-24T17:20:56.569380+00:00",
+  "familyId": "family-2c6e1fdd555cae23",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "농인 공동체와 협력한 성과를 긍정적으로 평가하지만, AI가 어떤 현상을 얼마나 정확히 재현하거나 환경과 어떻게 상호작용하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "농인 공동체와의 협력은 개발 과정에 대한 설명이다. 개발 속도나 공개 조건을 조정하거나 AI의 행동과 동기를 통제하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "andrew-ng-49d37fa16283",
+    "quoteDigest": "3a869e7daf98698b7217f91a3f72161fd95f9d727d84a348887a2e00ec509dca",
+    "reason": "두 발언 모두 AI가 사람에게 줄 수 있는 이익을 다룬다. 하사비스는 농인 공동체와 함께 만든 사례를 높이 평가하고, 응은 AI로 사람의 역량을 키우는 데도 AI 자체의 성능 향상에 들이는 만큼 힘을 쏟자고 제안한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2087885303855944001",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fdemishassabis%2Fstatus%2F2087885303855944001",
+    "checkedAt": "2026-12-24T17:20:47.899051+00:00",
+    "sha256": "3b85d08c27a4d0c933a73f8de504468d61ccf72d53e24c0dd186751ff2770238",
+    "reviewHash": "3b85d08c27a4d0c933a73f8de504468d61ccf72d53e24c0dd186751ff2770238",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "9cda1ba9abf87e8e2e5a1180ef2675990b0f6a9cfb0ab0714766eea4a9cd4c1e",
+      "outputHash": "12b75e28e1dae958d09f179700861fe4e56b66fa6d1fd68208ec9b7353a1b511",
+      "decision": "proposed",
+      "reason": "농인 공동체와의 협업을 AI의 유익한 활용 사례로 소개한 발언이다. 구체적인 모델 능력이나 통제 방안은 언급하지 않는다."
+    },
+    "review": {
+      "inputHash": "d629f25a4f01d63fb43a8bee5dfa6dba8ca0978b130e2a70c01e8a3eff731fd5",
+      "outputHash": "023cbc0f264ebbe2c44784087ecc44cc5d4ecc40a21acd3e6a90b896b9c058a7",
+      "decision": "approved",
+      "reason": "농인 공동체와 협력한 사례의 가치를 강조하지만, AI의 재현·상호작용 능력이나 개발·공개 조건 및 행동을 통제하는 방안은 설명하지 않는다. AI로 사람의 역량을 키우자는 응의 제안과 비교한 설명도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "2",
+    "y": "2",
+    "reason": "농인 공동체와의 긴밀한 협력을 강조해 인간과 사회에 초점을 두고, AI로 좋은 일을 할 수 있음을 보여 주는 훌륭한 사례라고 평가해 긍정적 활용 가능성을 분명히 드러낸다.",
+    "quoteDigest": "6cf15ee9fbceda319b0db4582e1026315b5dc5a2dbc8ad7f935903184b7bbc16",
+    "proposal": "a445555d2b0b4f40f19e768cfdea9d3324553f63a11a30aecaacac0471997f22",
+    "review": "d707cacc6623aae04330d448f00de8801d49a2485d331b82e173e095cb3af312",
+    "verdict": {
+      "decision": "approved",
+      "reason": "농인 공동체와의 긴밀한 협력과 AI가 실현할 수 있는 선한 일을 중심에 두므로 X=+2가 타당하다. 이를 ‘훌륭한 사례’라고 명시적으로 긍정해 단순한 출시 발표를 넘어 AI의 유익한 활용 가능성을 강조하므로 Y=+2도 타당하다. 한국어 설명은 인용문에 충실하다."
+    },
+    "binding": "396644a9cae78e6218040584d5636e7b8240bb85a8daf93ee7f8187c804e8e7f"
+  },
+  "placementDigest": "8455f57ecde1689c5fea1efade3d013d873bd9651f35a434beef94d7afc3a9a3"
+}
