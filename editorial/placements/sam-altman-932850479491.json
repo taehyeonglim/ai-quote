@@ -1,0 +1,67 @@
+{
+  "quoteId": "sam-altman-932850479491",
+  "quoteDigest": "c12f075518f83a422e1029ee9cdf074a9e29b900e1f9c6a2eda06a486ed956d4",
+  "evidenceDigest": "fb992896e8dc069c76e5713fd249f254b7893848519586ef63c5be4789c511d4",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-25T03:26:04.440477+00:00",
+  "familyId": "family-b7c2b712e4fc3b39",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI가 현실을 얼마나 정확히 재현하는지, 행동의 결과를 예측하거나 계획할 수 있는지는 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "시급성을 강조하지만 개발 속도나 공개 조건을 조정하자는 제안도, AI의 행동이나 동기에 개입하자는 제안도 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "satya-nadella-6c90655bf9f1",
+    "quoteDigest": "e8f30f7bdfa9941036cf68fa3afda98d28f782ec74f6ba7bca3779565df381ae",
+    "reason": "두 발언 모두 AI와 관련해 시급성을 강조한다. 알트먼은 지금이 시급한 시점이라고만 말하고, 나델라는 AI 기술 발전과 같은 긴급성을 갖고 안전과 보안도 강화해야 한다고 구체적으로 말한다."
+  },
+  "source": {
+    "url": "https://x.com/sama/status/2135841878721589325",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135841878721589325",
+    "checkedAt": "2026-12-25T03:25:56.287538+00:00",
+    "sha256": "1dd37dd76a6269e666548f7c10f7315ffae798b22c13ef621f2d0c7962cac126",
+    "reviewHash": "1dd37dd76a6269e666548f7c10f7315ffae798b22c13ef621f2d0c7962cac126",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "05d990c3ae05e13c810590016980c7f7dfc1d1b0a344f5fa02a9ed6d697210ce",
+      "outputHash": "6d5763827344ca91f445462fdb74e8e39a229d5b88cb8ac56923d5715f1786aa",
+      "decision": "proposed",
+      "reason": "알트먼은 AI를 둘러싼 현 상황이 시급하다고 평가했지만, 어떤 능력이나 조치를 염두에 뒀는지는 밝히지 않았다."
+    },
+    "review": {
+      "inputHash": "b4a61daf9d94a30462deaf23c57dd34f3038c9f98b8db7009eea3bed5d5e6def",
+      "outputHash": "31d17dc72c93cc299cd9101e1627b9e4644aba9cd0f30adba230d5e10a6c7132",
+      "decision": "approved",
+      "reason": "알트먼은 상황의 시급성만 강조해 세계를 재현하거나 환경과 상호작용하는 능력도, 구체적인 통제 방안도 판단할 수 없다. 안전과 보안 강화까지 촉구한 나델라와의 비교도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "?",
+    "y": "?",
+    "reason": "AI와 관련해 지금이 시급한 시점이라고만 말해 기술적 원리와 사회적 영향 중 무엇을 강조하는지, 위험과 가능성 중 어느 쪽을 뜻하는지 판단할 수 없다.",
+    "quoteDigest": "c12f075518f83a422e1029ee9cdf074a9e29b900e1f9c6a2eda06a486ed956d4",
+    "proposal": "fd9ed2b51bc4217c355dbc1b5af13bd3c867e0957a418342561d8adc8efe0154",
+    "review": "58368a4a510026df1725ed341c4821e8e14e527d60a52cabd5815c9c66a2c96d",
+    "verdict": {
+      "decision": "approved",
+      "reason": "인용문은 AI와 관련한 시급성만 강조한다. 기술적 원리와 사회적 영향 중 어느 쪽에 초점을 두는지(X), 위험과 가능성 중 어느 쪽을 강조하는지(Y) 모두 확인할 수 없다. 시급성 자체가 위험을 뜻하지 않으므로 두 축의 ‘?’ 판정과 한국어 설명이 타당하다."
+    },
+    "binding": "f8aaaf82e71b62972eb254923a893058aa371afed82b203e8bf4dd358bee9504"
+  },
+  "placementDigest": "772e8d2e2a2442727bf1466a926502b57cbf8c19b02a86b6bf1b4948634041bc"
+}
