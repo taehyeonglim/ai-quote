@@ -1774,5 +1774,20 @@
     "ko": "그록 @Bot 최고다!",
     "context": "일론 머스크가 2026년 12월 24일 X 게시물에서 그록 봇(@Bot)을 짧게 칭찬했다.",
     "topic": "그록 봇에 대한 평가"
+  },
+  {
+    "person": "sam-altman",
+    "en": "This is an urgent moment for AI.",
+    "date": "2026-12-23",
+    "dateKind": "posted",
+    "url": "https://x.com/sama/status/2135841878721589325",
+    "source": "샘 올트먼 X 게시물",
+    "sharedUrl": "https://twitter.com/sama/status/2135841878721589325",
+    "sharedDate": "2026-12-23",
+    "sharedLabel": "샘 올트먼(@sama)",
+    "id": "sam-altman-932850479491",
+    "ko": "지금은 AI와 관련해 대응이 시급한 시점입니다.",
+    "context": "샘 올트먼은 2026년 12월 23일 X에 올린 글에서 AI 모델이 이제 몇 가지 중요한 측면에서 사람보다 더 똑똑해졌다며, 이런 질적 변화에 미국 연방정부가 주목해야 한다고 밝혔다.",
+    "topic": "AI 규제와 감독"
   }
 ]
