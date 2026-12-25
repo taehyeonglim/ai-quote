@@ -74,3 +74,7 @@ node --test tests/*.test.mjs
 Pages 빌드도 전체 발언의 증거 해시를 검사합니다. 첫 전수 점검에서 보류된 기존 발언 두 건은 각각의 검토 이슈와 당시 내용의 해시를 기록했습니다. 해당 번역이나 근거를 변경하려면 새 증거가 필요합니다.
 
 공개 데이터는 `src/data/quotes.json`, 발언별 검증 기록은 `editorial/evidence/`에 있습니다. 검증 기록에서 출처 URL, 조회 시각, 위치와 판정 근거를 확인할 수 있습니다. 사진 저작자와 라이선스는 [사이트 안내](https://taehyeonglim.github.io/ai-quote/about/)에 표시합니다.
+
+## 라이선스
+
+코드는 [MIT License](LICENSE)로 공개합니다. 발언 원문과 번역, 사진, 글꼴은 포함되지 않으며 각 저작자와 배포처의 조건을 따릅니다.
