@@ -1819,5 +1819,20 @@
     "ko": "이 모델들은 ‘반응형’이며 계획을 세우지도, 추론하지도 않는다.",
     "context": "얀 르쿤이 2023년 2월 13일 X에 당시의 자기회귀 대규모 언어 모델에 대한 견해를 다섯 가지로 정리해 올린 글의 두 번째 항목이다.",
     "topic": "자기회귀 대규모 언어 모델의 계획 및 추론 능력"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "LLMs (augmented with many tricks) are amazing at math, coding, and a few other things where automatic evaluation/verification applies.",
+    "date": "2026-12-19",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2134306072785563740",
+    "source": "얀 르쿤 X 게시물",
+    "sharedUrl": "https://x.com/ylecun/status/2134306072785563740",
+    "sharedDate": "2026-12-19",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-30cd41a28289",
+    "ko": "대규모 언어 모델(LLM)은 여러 가지 기법으로 보강하면 수학, 코딩을 비롯해 자동 평가나 검증이 가능한 몇몇 다른 분야에서도 놀라운 실력을 발휘합니다.",
+    "context": "얀 르쿤은 2026년 12월 19일 X에 올린 글에서 LLM이 자동 평가나 검증이 가능한 분야에서 보이는 강점을 언급한 뒤, LLM을 탑재한 휴머노이드 로봇이 식기세척기에 그릇을 넣거나 집을 청소하고 저녁 식사를 준비할 수 있겠느냐고 물었다.",
+    "topic": "대규모 언어 모델의 강점과 한계"
   }
 ]

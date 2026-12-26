@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-26T15:22:57.149986+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 응답에서 얀 르쿤의 계정과 인용문을 확인했다. 게시물 ID가 나타내는 시각은 UTC 12월 19일 15시 13분으로 한국시간 12월 20일과 일치한다. X 본문 직접 열람은 제한돼 있어 oEmbed에 온전히 표시된 문장만 인용했다.",
+      "inputHash": "f6903021f24f32b14b3961518bcc58cdfb9af5238e7ecb877bcad910b778b23f",
+      "outputHash": "ce06eebb48a0c15461f182a0862afda7f0a27bcd971a012742fc90ab917a5e29"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 작성자가 얀 르쿤(@ylecun)으로 확인되며, 게시물 첫 문장이 제시된 영어 인용문과 정확히 일치한다. 게시일과 공유일 모두 2026년 12월 19일로 확인되며, 공유 URL은 동일한 원문 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "31b7f2797de1700e14e355d2c61e03dde7301ad16f47321783fb97c3af22d977",
+      "outputHash": "1f1a06dfea938801965e1122c5956032e42366ee3704e3da876397f7ea919821"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "2e254143e3fa4f5683d14c1a8d3779323ece1d6854cce66aa5dab0b01160aab0",
+      "outputHash": "9c1ab6b4a4b28ff3fa55f4703403ac1f059a1097e594b4fe613abc6bd1862ccb"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문의 의미와 조건이 정확하게 번역됐으며, 게시 날짜와 작성자, 휴머노이드 로봇의 가사 수행 능력에 관한 질문도 모두 원문에서 확인됩니다. 인용과 맥락 설명의 구분도 명확합니다.",
+      "inputHash": "cb74070eaf5bf13bbb32d365f25841d7b2442b37a60b762e5eeb61cdb0048533",
+      "outputHash": "899ea1eb688a13bee413ea326a5998b5d9fb93a525d5d8adc7c8f2bf3efbec71"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/2134306072785563740",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2134306072785563740",
+      "checkedAt": "2026-12-26T15:22:23.370704+00:00",
+      "status": "ok",
+      "sha256": "0212757640341a25beabd3ad67ef7dc5c22be038ef84df01699e6ff487c9c1d4",
+      "excerpt": "LLMs (augmented with many tricks) are amazing at math, coding, and a few other things where automatic evaluation/verification applies. But try plugging an LLM into a hum",
+      "locator": "얀 르쿤(@ylecun)의 X 게시물 2134306072785563740 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2026-12-19",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2134306072785563740",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2134306072785563740",
+      "checkedAt": "2026-12-26T15:22:23.370992+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "yann-lecun-30cd41a28289",
+  "decision": "verified",
+  "reason": "인용문의 의미와 조건이 정확하게 번역됐으며, 게시 날짜와 작성자, 휴머노이드 로봇의 가사 수행 능력에 관한 질문도 모두 원문에서 확인됩니다. 인용과 맥락 설명의 구분도 명확합니다.",
+  "quoteDigest": "d098d4976c9492e960e4593aff94002a941f4e8b965b6c6c132b352e60ee860b"
+}
