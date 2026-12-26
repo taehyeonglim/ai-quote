@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-146cb958df6b",
+  "quoteDigest": "17b097485edb42b520d5ba1c8b19bedb2fe7ae2cb6b7dcf8621952df8856b68a",
+  "evidenceDigest": "716a647cb7bed57913ff4bc99e22ec8501bfc0755e0e250fb81cb31ed4612609",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-26T16:16:54.225136+00:00",
+  "familyId": "family-ca649837c1474006",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "반응에 그쳐 계획과 추론을 하지 못한다고 말하지만, 여기서 말하는 계획이 환경에 미칠 영향을 예측해 행동을 정하는 일인지는 알 수 없다. 세계를 얼마나 정확히 재현하는지도 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "계획과 추론 능력의 한계를 지적할 뿐, 개발·공개 조건을 조정하거나 AI의 행동과 동기에 개입하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-52b4e5608290",
+    "quoteDigest": "ce3c64ce30f06c8af337d8162f764a4073e1325f24eaf89832804b4bc762e964",
+    "reason": "두 발언 모두 AI의 계획 능력을 다룬다. 여기서는 AI가 반응만 하고 계획을 세우지 못한다고 평가한다. 비교 발언에서는 세계 모델을 갖춘 시스템이 목표를 달성하기 위해 행동 순서를 짤 수 있다고 구체적으로 설명한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1625118108082995203",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F1625118108082995203",
+    "checkedAt": "2026-12-26T16:16:42.580103+00:00",
+    "sha256": "2e99b98f8a3bb5f245f2a8ac8c614dc82dd744d049ad3905779d7bf7db0113b5",
+    "reviewHash": "2e99b98f8a3bb5f245f2a8ac8c614dc82dd744d049ad3905779d7bf7db0113b5",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "e8f70c6d480a41459a7099c9f4049e5843192a3393f003cdae2810c0db26df51",
+      "outputHash": "b416745cc8ce5cdaa0efcf053a655eab23924c28e79924f1b5dc086c279cd1b7",
+      "decision": "proposed",
+      "reason": "계획과 추론을 하지 못한다는 평가만으로는 어떤 환경에서 어떤 행동을 계획하는지 알 수 없으며, AI를 통제할 방법도 제안하지 않는다."
+    },
+    "review": {
+      "inputHash": "753cf22b4b653bd756f597d1acdc25cece296c588b4d3e476425ab7537f16897",
+      "outputHash": "d245a733a63a7fffb225750467e1575cb0f8210ccb2b89e8e93cbee71adca3a1",
+      "decision": "approved",
+      "reason": "계획과 추론을 하지 못한다는 지적만으로는 행동의 결과를 예측하는 능력이나 세계를 재현하는 능력을 판단할 수 없다. AI 통제 방안도 제시하지 않는다. 비교 발언에서 목표에 맞춰 행동 순서를 짜는 능력을 구체적으로 설명한다는 차이를 정확히 짚었다."
+    }
+  },
+  "perspective": {
+    "x": "-2",
+    "y": "-2",
+    "reason": "모델이 반응적으로 작동한다는 기술적 특성을 설명하며, 계획하거나 추론하지 못한다는 능력의 한계를 명시한다.",
+    "quoteDigest": "17b097485edb42b520d5ba1c8b19bedb2fe7ae2cb6b7dcf8621952df8856b68a",
+    "proposal": "c99ecf3d12e4d4cd686870077981a4be9fca644701dce5673ab1c10534f027c7",
+    "review": "90aee5d3a361124851bdd9e049f0e52e8a0672eaf90d5a3fec345f4b72ed7f84",
+    "verdict": {
+      "decision": "approved",
+      "reason": "모델의 반응적 작동 특성과 계획·추론 능력의 부재를 직접 단언하므로 X=-2, Y=-2가 타당하다. 한국어 설명도 인용문의 기술적 초점과 명시적인 능력 한계를 정확히 반영한다."
+    },
+    "binding": "e201b6ba3965f2fb0e60b7296f4c340623e2d29da275424cd204d6bd5cb1d4e5"
+  },
+  "placementDigest": "ae1cb468700b29395080bfccd56d50a2d1b7ffc55e7254f2fbbc9cef12ef1f2e"
+}
