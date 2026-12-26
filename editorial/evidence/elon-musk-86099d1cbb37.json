@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-26T15:18:05.715301+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 응답에서 일론 머스크 본인의 계정과 발언 원문을 확인했다. 게시물 ID에서 산출한 UTC 게시 시각도 2026-12-26 00:22:44로 일치한다. X 페이지 직접 열람은 제한됐지만 제공된 공식 응답으로 원문을 확인할 수 있다.",
+      "inputHash": "e6ef764a16973cc474e68f82a09658bec02844376a49fd8e6d8728b093086241",
+      "outputHash": "ffa55d3457d0bd71a72bdf9c01a4fee385326db955b64a88f7a58d95fee375f2"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 작성자가 일론 머스크(@elonmusk)로 확인되며, 영문 인용문 전체가 게시물 본문과 연속해서 정확히 일치한다. 게시일은 2026년 12월 26일로 명시되어 있고, 공유 URL도 동일한 원문 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "4518e60b7a4ada513be9f260104cebad53eb8e5cedecf86b45f978226f46e053",
+      "outputHash": "93c22ca37adf8a90225e5b7c2f7932f4aef7ecf93f15f5a0671ee01cca24e1f4"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "18e955a6fe6dcfc55403439a7f15490f58e597937a4be6b60d5280e8eae52fa7",
+      "outputHash": "fbb131eb71dfe188bceb8c8d81644bd6b9b912e0bf14df7d44bf54c7f92c5b33"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 권유, 최상급 표현, 직원에 대한 비유와 챗봇과의 대비를 정확히 전달합니다. 게시일과 작성자는 X 원문에서 확인되며, 맥락 설명의 모든 사실도 원문에 근거합니다.",
+      "inputHash": "1078cc192b0d427baa525eac9222bfd9a690de00c7236874c808033e5098af82",
+      "outputHash": "779332bc172b8d7ea78d791579b1bdd76561ed426fef1b48428e41acb8c7b73e"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2136618679265804741",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2136618679265804741",
+      "checkedAt": "2026-12-26T15:17:04.134240+00:00",
+      "status": "ok",
+      "sha256": "a715a57fd105ab56957adcee1c856aca6876313a9e1bca52909c61c99632f194",
+      "excerpt": "Give Grok @Bot your hardest problems and think of your Bots like you just hired super smart, dedicated employees, not chatbots https://t.co/1WOhqppliy — Elon Mus",
+      "locator": "일론 머스크의 X 게시물(2136618679265804741) 공식 oEmbed 응답 중 본문 첫 문장과 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-26",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2136618679265804741",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2136618679265804741",
+      "checkedAt": "2026-12-26T15:17:04.149015+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    },
+    {
+      "url": "https://news21.cz/en/article/2026-12-26-people-1/",
+      "fetchedUrl": "https://news21.cz/en/article/2026-12-26-people-1/",
+      "checkedAt": "2026-12-26T15:17:04.182267+00:00",
+      "status": "ok",
+      "sha256": "10c2cc1257243de3d7c4381845364410f74c589faf6b04aa69ff37784e02c534",
+      "excerpt": "Elon Musk predicts digital superintelligence will surpass humans… – NEWS21 Labs & modelsChips Elon Musk predicts digital superintelligence will surpass humans in 2027 Saturday, 26 December 2026No. 411 min read Posting on",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Elon Musk predicts digital superintelligence will surpass humans… – NEWS21",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-86099d1cbb37",
+  "decision": "verified",
+  "reason": "번역은 원문의 권유, 최상급 표현, 직원에 대한 비유와 챗봇과의 대비를 정확히 전달합니다. 게시일과 작성자는 X 원문에서 확인되며, 맥락 설명의 모든 사실도 원문에 근거합니다.",
+  "quoteDigest": "452d209fd5025a8f3e620ddaacf60044aa95e88b4d1b3eed224ab1572c800206"
+}
