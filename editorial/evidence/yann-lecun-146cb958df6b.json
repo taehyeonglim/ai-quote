@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-26T15:17:59.171086+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed 자료에서 얀 르쿤 본인의 게시물과 게시일을 확인했다. 당시 자기회귀 대규모 언어 모델의 추론 능력에 관한 견해를 직접 밝힌 문장을 발췌했다. 해커뉴스 게시물도 동일한 원문으로 연결된다.",
+      "inputHash": "190c710933c474630c06609fe1fa019a601b4c165a125d34c27146f09b839878",
+      "outputHash": "bbb6209299106198a3177a062336e2b16c1f8103e1025569cb47189513b45ffb"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed 원문에서 얀 르쿤(@ylecun)이 당시 자기회귀 대규모 언어 모델에 관해 직접 작성한 글임을 확인했다. 두 번째 항목이 인용문과 정확히 일치하며, 게시일과 공유일 모두 2023년 2월 13일이다. 원문과 공유 게시물은 동일하다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "95e129e5f92ef3b6748085a8d0493a0fb3ed6c49d457ed5d4c2379b93f6877b8",
+      "outputHash": "fe606ffe38805c89a18ac2fae66b5a49310a397158564d64e18a780bc7235d51"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "2bf2732c331738fb67831c62a6c983c225420fe45a593d043b3ddd6de8c7d88a",
+      "outputHash": "f5f8214ea0e121b25342d6aadbaea98ef7e5bd166c69e655a325b54bdf2b19c2"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 ‘reactive’와 계획·추론을 모두 부정하는 단정적 표현이 정확히 번역됐다. 게시일, 저자, 당시 자기회귀 대규모 언어 모델이라는 대상, 다섯 가지 견해 중 두 번째 항목이라는 설명도 원문과 일치한다.",
+      "inputHash": "bb175e7a6fc84488de17b33352c57ffdf220fe47532ccd8d6ddcc14f448f6483",
+      "outputHash": "00d6e7889502e9aea81973e9b7bef3c8083002d93159519a77c5651ba079226b"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/1625118108082995203",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F1625118108082995203",
+      "checkedAt": "2026-12-26T15:16:57.800125+00:00",
+      "status": "ok",
+      "sha256": "2e99b98f8a3bb5f245f2a8ac8c614dc82dd744d049ad3905779d7bf7db0113b5",
+      "excerpt": "hey are useful as writing aids. 2. They are \"reactive\" & don't plan nor reason. 3. They make stuff up or retrieve ",
+      "locator": "얀 르쿤의 X 게시물(1625118108082995203) 본문 두 번째 항목 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2023-02-13",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=34786175",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/34786175.json",
+      "checkedAt": "2026-12-26T15:16:57.800613+00:00",
+      "status": "ok",
+      "sha256": "2fda8131236f5a7b89ca7f92264771b60f03476cd9ffcd226b5f2eeb536bd7c5",
+      "excerpt": "Yann LeCun on LLMs Like ChatGPT 2023-02-14T06:33:05+00:00 https://twitter.com/ylecun/status/1625118108082995203 Yann LeCun on LLMs Like ChatGPT",
+      "locator": "Hacker News item 34786175",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Yann LeCun on LLMs Like ChatGPT",
+      "sourceAuthor": "rippercushions",
+      "sourcePublishedAt": "2023-02-14T06:33:05+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-146cb958df6b",
+  "decision": "verified",
+  "reason": "원문의 ‘reactive’와 계획·추론을 모두 부정하는 단정적 표현이 정확히 번역됐다. 게시일, 저자, 당시 자기회귀 대규모 언어 모델이라는 대상, 다섯 가지 견해 중 두 번째 항목이라는 설명도 원문과 일치한다.",
+  "quoteDigest": "17b097485edb42b520d5ba1c8b19bedb2fe7ae2cb6b7dcf8621952df8856b68a"
+}
