@@ -1789,5 +1789,20 @@
     "ko": "지금은 AI와 관련해 대응이 시급한 시점입니다.",
     "context": "샘 올트먼은 2026년 12월 23일 X에 올린 글에서 AI 모델이 이제 몇 가지 중요한 측면에서 사람보다 더 똑똑해졌다며, 이런 질적 변화에 미국 연방정부가 주목해야 한다고 밝혔다.",
     "topic": "AI 규제와 감독"
+  },
+  {
+    "person": "elon-musk",
+    "en": "Give Grok @Bot your hardest problems and think of your Bots like you just hired super smart, dedicated employees, not chatbots",
+    "date": "2026-12-26",
+    "dateKind": "posted",
+    "url": "https://x.com/elonmusk/status/2136618679265804741",
+    "source": "일론 머스크 X 게시물 · Grok 봇 활용에 관한 조언",
+    "sharedUrl": "https://x.com/elonmusk/status/2136618679265804741",
+    "sharedDate": "2026-12-26",
+    "sharedLabel": "X · @elonmusk",
+    "id": "elon-musk-86099d1cbb37",
+    "ko": "여러분이 안고 있는 가장 어려운 문제들을 그록(@Bot)에게 맡겨 보세요. 그리고 여러분의 봇들을 챗봇이 아니라 방금 채용한 무척 똑똑하고 헌신적인 직원들이라고 생각하세요.",
+    "context": "일론 머스크는 2026년 12월 26일 X에 올린 글에서 그록 봇을 새로 채용한 직원에 비유하며 이용자들에게 가장 어려운 문제를 맡겨 보라고 권했다.",
+    "topic": "그록 봇 활용법"
   }
 ]
