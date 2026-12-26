@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-30cd41a28289",
+  "quoteDigest": "d098d4976c9492e960e4593aff94002a941f4e8b965b6c6c132b352e60ee860b",
+  "evidenceDigest": "71caf8a89f2bf34e5b8ae230a84122e7eed78ae39f5b1d1b3ceffd448dbfdc8a",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-26T16:16:27.924477+00:00",
+  "familyId": "family-295a6c218cf35e1f",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "여러 기법을 더한 언어 모델이 수학과 코딩 등 자동 검증이 가능한 과제에 뛰어나다는 평가다. 현실 묘사의 정확도나 행동에 따른 결과 예측은 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "자동 평가와 검증은 모델이 잘하는 과제의 공통점으로 언급한다. 이를 AI의 행동을 감독하거나 개발·공개 여부를 결정하는 데 쓰자고 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-146cb958df6b",
+    "quoteDigest": "17b097485edb42b520d5ba1c8b19bedb2fe7ae2cb6b7dcf8621952df8856b68a",
+    "reason": "두 발언 모두 AI가 어떤 일을 해낼 수 있는지 평가한다. 여기서는 자동 검증이 가능한 수학과 코딩에서 언어 모델의 강점을 짚고, 비교 발언에서는 반응에 그쳐 계획과 추론을 하지 못한다는 한계를 짚는다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2134306072785563740",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2134306072785563740",
+    "checkedAt": "2026-12-26T16:16:12.261947+00:00",
+    "sha256": "0212757640341a25beabd3ad67ef7dc5c22be038ef84df01699e6ff487c9c1d4",
+    "reviewHash": "0212757640341a25beabd3ad67ef7dc5c22be038ef84df01699e6ff487c9c1d4",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "a6fcf6c2b0538404993c7866396ce5bce4f2a08bcd50e59100c0d601b267f1fb",
+      "outputHash": "fc2e9cb88b14bbf80f71fdd6e405ef70024059f17be87dd98b94fb6e7b37ca14",
+      "decision": "proposed",
+      "reason": "자동으로 답을 검증할 수 있는 과제에서 언어 모델이 보이는 강점에 관한 발언이다. 세계의 재현이나 상호작용, AI 통제 방안에 관한 판단 근거는 없다."
+    },
+    "review": {
+      "inputHash": "e5d0b93c4c560896c178cbd9f6d87facf41fa58a0fee11bec19899c7a67f7040",
+      "outputHash": "d6cfdda322bac5bfcdb49f43d9e2fd871b9eec4ca5d6b43b4a2288f7886ed3e7",
+      "decision": "approved",
+      "reason": "자동 검증이 가능한 과제에서 언어 모델이 보이는 강점을 설명한다. 현실 재현이나 행동 결과 예측, 검증을 활용한 통제 방안은 제시하지 않는다. 계획과 추론의 한계를 짚은 발언과의 비교도 적절하다."
+    }
+  },
+  "perspective": {
+    "x": "-2",
+    "y": "2",
+    "reason": "여러 기법으로 보강한 LLM의 기술적 성능에 초점을 두며, 자동 평가나 검증이 가능한 수학과 코딩 등에서 뛰어난 능력을 발휘한다고 강조한다.",
+    "quoteDigest": "d098d4976c9492e960e4593aff94002a941f4e8b965b6c6c132b352e60ee860b",
+    "proposal": "427b336748f321716d8cbf6ec59ee28735fc33ea5aadbbc9524dfa46605e23bc",
+    "review": "ac2c133a133fe153b4e94295a42d512b96b7a3a41d2c83071e8a9c71cc890d57",
+    "verdict": {
+      "decision": "approved",
+      "reason": "X=-2는 여러 기법으로 보강한 LLM의 기술적 성능에 초점을 두고 있어 타당하다. Y=+2도 자동 평가나 검증이 가능한 분야에서의 능력을 ‘amazing’이라고 명시적으로 높이 평가하므로 타당하다. 제안된 설명은 적용 범위를 정확히 한정하고 원문의 긍정적 평가를 충실히 반영한다."
+    },
+    "binding": "2f9fea791e7f5fbbdca01b843ecd5adb3591439aaf81539e439d3d4480d2e356"
+  },
+  "placementDigest": "d80dce6524f455b1c29f43e7ffd941680cd888a9b1114b0a481040c86b5f5b6e"
+}
