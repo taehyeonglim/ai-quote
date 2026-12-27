@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-023d0bca648e",
+  "quoteDigest": "622e8c0339e5f20eb7916c34f6b91beeb9055f592e0ab8187c1b449adc393b1f",
+  "evidenceDigest": "575065155e5dec7fcd4e716dbc5e358df52407ba9c97d197b53a1030b5918086",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-27T17:31:01.230855+00:00",
+  "familyId": "family-277ba0cb52c352b2",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI 시장 지배의 위험을 언급할 뿐, AI가 현실을 얼마나 정확히 재현하거나 환경에 어떻게 작용하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "시장 지배의 가장 큰 위험이 통념과 다르다고만 말하며, 개발·공개 조건을 바꾸거나 AI의 행동을 감독하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-200016634064",
+    "quoteDigest": "e9248e4c45b8943b53c58b29acb3ca89d0690e7b9db54800963ff4daccea43b4",
+    "reason": "두 발언 모두 AI 플랫폼을 둘러싼 문제를 다룬다. 여기서는 시장 지배의 위험이 예상과 다르다고만 말하지만, 비교 발언에서는 인류의 지식과 문화 전체를 반영하려면 플랫폼을 개방해야 한다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2135107275480277207",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2135107275480277207",
+    "checkedAt": "2026-12-27T17:30:48.056465+00:00",
+    "sha256": "99135f6143536214f0d880c6a526a9e7ad3f50724f270486081e915855d6bd41",
+    "reviewHash": "99135f6143536214f0d880c6a526a9e7ad3f50724f270486081e915855d6bd41",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "7264088c4b0905dee75ded4f48d3d446b4dc9165012a7422fe938814ec3ac1e3",
+      "outputHash": "ee52e0acbcb3cc5abca595bfc7089395dca604101da953a8756360cb42796899",
+      "decision": "proposed",
+      "reason": "시장 지배에 따른 위험에 주의를 환기하지만, 구체적인 위험의 내용이나 통제 방안까지 밝히지는 않는다."
+    },
+    "review": {
+      "inputHash": "d58ba1c51f9c5e04bc1baee3049bf03a46caf98d6a07ec3f5270ab533b4a537f",
+      "outputHash": "f411b96b00415631a278ff4d3ec4ce93425fb7d398f8d77d69dd51fc0b45a4c4",
+      "decision": "approved",
+      "reason": "시장 지배의 위험이 예상과 다르다고만 말한다. 세계 재현이나 상호작용 능력, 구체적인 통제 방안은 제시하지 않는다. 플랫폼 개방의 필요성을 주장한 발언과의 차이도 정확히 짚었다."
+    }
+  },
+  "perspective": {
+    "x": "2",
+    "y": "-2",
+    "reason": "AI 시장 지배라는 사회·경제적 현상에 초점을 맞추고, 그로 인한 가장 큰 위험이 통념과 다르다고 강조한다.",
+    "quoteDigest": "622e8c0339e5f20eb7916c34f6b91beeb9055f592e0ab8187c1b449adc393b1f",
+    "proposal": "3b7f6b481cfed6e691ff0e46b97e471b409c1a645c128302206101e115da7dff",
+    "review": "5b961232c304b7246bc730009c770daa23310e552d7b841e50e0d7295eac43f2",
+    "verdict": {
+      "decision": "approved",
+      "reason": "AI 시장 지배라는 사회·경제적 현상에 초점을 두므로 X=+2가 타당하다. 가장 큰 위험이 통념과 다르다고 명시하며 위험 자체를 강조하므로 Y=-2도 타당하다. 한국어 설명은 인용문에 없는 구체적 위험을 덧붙이지 않고 원문의 주장을 충실히 반영한다."
+    },
+    "binding": "d3cc01d4976d515b0720d051fc9645d63716a3ce0a905ecc5a120bf630d95c4f"
+  },
+  "placementDigest": "f4780a8edbbbc07ef592df1fb65a797fde7228834a1c1692db29af4879cc89dd"
+}

@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-476e627294c6",
+  "quoteDigest": "b381f09e7e7b6c2d347b3b3a6496aa8a2708868ea4af2d017351abeba663a081",
+  "evidenceDigest": "1d8d29bcb1eeb9f281742830811127f92f05358cfabf7f971bf10f0f0dd6e0e1",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-27T17:31:01.231072+00:00",
+  "familyId": "family-09c89d39ccb891a5",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "의료용으로 미세 조정한 언어 모델이 의사를 모방할 수 없다고 평가하지만, 어떤 현상을 얼마나 정확히 재현하는지나 행동의 결과를 예측할 수 있는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "의료용 모델의 한계와 활용 가능성을 평가하며, 개발이나 공개를 제한하거나 모델의 행동과 동기에 개입하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "sundar-pichai-3e686b9529ef",
+    "quoteDigest": "03fc2f70d8bb7e094ff0810491598aecfd09c77d7dfd95e19b36e7031da53b3c",
+    "reason": "두 발언 모두 의료용 AI의 역량을 다룬다. 르쿤은 의사를 모방하지 못해도 유용할 수 있다고 말하고, 피차이는 메드젬마 2를 자사의 의료용 공개 모델 중 가장 앞선 모델로 소개한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/1494387847763275790",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F1494387847763275790",
+    "checkedAt": "2026-12-27T17:30:49.153540+00:00",
+    "sha256": "7f9faf6394f378cf3dd9ca5f8ac1c58a4fe7d550c3bf6db2d3f4d07fdca29134",
+    "reviewHash": "7f9faf6394f378cf3dd9ca5f8ac1c58a4fe7d550c3bf6db2d3f4d07fdca29134",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "7264088c4b0905dee75ded4f48d3d446b4dc9165012a7422fe938814ec3ac1e3",
+      "outputHash": "cc1dc87b1aac23da5fefedb2d246c43ca87667694ae3070afe8f31dcb8d58225",
+      "decision": "proposed",
+      "reason": "의사를 모방하는 능력과 의료 현장에서의 유용성을 구분한 발언이다. 세계를 재현하거나 환경과 상호작용하는 구체적인 능력, AI 통제 방안은 판단하기 어렵다."
+    },
+    "review": {
+      "inputHash": "d58ba1c51f9c5e04bc1baee3049bf03a46caf98d6a07ec3f5270ab533b4a537f",
+      "outputHash": "fa96c7657589a4f4d16ad9fb05053d235675aac4a7dc4aeebaa1fcee941dbb2e",
+      "decision": "approved",
+      "reason": "의사 모방의 한계와 의료용 모델의 유용성을 구분하지만, 구체적인 현실 재현이나 행동 결과 예측 능력은 설명하지 않는다. 통제 방안도 없으며, 의료용 공개 모델의 성능을 소개한 발언과의 비교도 적절하다."
+    }
+  },
+  "perspective": {
+    "x": "-1",
+    "y": "0",
+    "reason": "의료용으로 미세 조정한 언어 모델의 수행 능력에 초점을 두며, 의사를 흉내 낼 수 없다는 한계와 그래도 유용할 수 있다는 가능성을 함께 제시한다.",
+    "quoteDigest": "b381f09e7e7b6c2d347b3b3a6496aa8a2708868ea4af2d017351abeba663a081",
+    "proposal": "2eeb2fc4394d43954632d27fc62f7065d32866f799d52d46cab540f6f20b1fa0",
+    "review": "0adc825e553d11378eba8b27f434a9ef3831cda929829f2f29d726b197688d9f",
+    "verdict": {
+      "decision": "approved",
+      "reason": "의료용으로 미세 조정한 언어 모델의 수행 능력이 중심이지만 구체적인 작동 원리까지 다루지는 않아 X=-1이 타당하다. 의사를 모방할 수 없다는 한계와 그럼에도 유용할 수 있다는 가능성을 명시적으로 함께 제시하므로 Y=0도 타당하다. 한국어 설명은 실제 효용이 입증됐다고 과장하지 않고 원문의 취지를 정확히 반영한다."
+    },
+    "binding": "20feedf3c7f5ab81fc363ca431d84285ddfb4dbc5f0ccfcf5b5739e99271d201"
+  },
+  "placementDigest": "9a9c9969bceedcbde80a0c469a70b3a9208825faa6681683c80737f9b096fcf8"
+}
