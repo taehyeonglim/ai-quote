@@ -1864,5 +1864,20 @@
     "ko": "의료 분야에 맞게 미세 조정한 대규모 언어 모델이 의사를 흉내 낼 수 있을까요? 결론부터 말하자면, 아니요! 하지만 그렇다고 해서 이런 모델이 유용할 수 없다는 뜻은 아닙니다.",
     "context": "얀 르쿤은 2022년 2월 17일 트위터(현 X)에서 나블라(@NablaTech)의 작업을 소개하며, 의료용 대규모 언어 모델이 의사를 흉내 내지 못하더라도 유용할 수 있다고 말했다.",
     "topic": "의료용 대규모 언어 모델의 한계와 활용 가능성"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "The biggest dangers of market dominance in AI are not the ones you think.",
+    "date": "2026-12-21",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2135107275480277207",
+    "source": "얀 르쿤의 미국 상원의원 대상 공개 서한",
+    "sharedUrl": "https://x.com/ylecun/status/2135107275480277207",
+    "sharedDate": "2026-12-21",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-023d0bca648e",
+    "ko": "AI 시장 지배가 초래하는 가장 큰 위험은 두 의원님이 생각하시는 것과 다릅니다.",
+    "context": "얀 르쿤이 2026년 12월 21일 미국 상원의원 척 슈머와 엘리자베스 워런에게 보낸 공개 서한의 첫머리다. 르쿤은 소수의 폐쇄적인 기업이 자사 AI 비서를 통해 시민들이 어떤 정보를 접하는지 통제하게 되는 것이 가장 큰 위험이라고 주장했다.",
+    "topic": "AI 비서와 정보 접근"
   }
 ]
