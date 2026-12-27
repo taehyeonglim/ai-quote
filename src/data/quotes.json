@@ -1849,5 +1849,20 @@
     "ko": "그 밖에 가장 자주 나오는 시나리오라면 AI가 우리를 공격하는 경우와 각국이 부족한 자원을 놓고 핵무기로 싸우는 경우겠죠.",
     "context": "2016년 10월 3일 뉴요커가 공개한 인물 기사에 실린 발언이다. 샘 올트먼은 한 모임에서 창업자들에게 취미로 생존에 대비한다고 말하면서, 친구들이 술에 취하면 세상이 어떻게 끝날지 이야기하곤 한다고 설명했다. 치명적인 합성 바이러스가 유출될 가능성을 먼저 언급한 뒤, 친구들 사이에서 자주 거론되는 다른 시나리오 두 가지를 꼽았다.",
     "topic": "AI 안전"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "Can large language models fine-tuned for medicine imitate doctors? Spoiler alert: NO! But that doesn't mean they can't be useful.",
+    "date": "2022-02-17",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/1494387847763275790",
+    "source": "얀 르쿤 X 게시물",
+    "sharedUrl": "https://x.com/ylecun/status/1494387847763275790",
+    "sharedDate": "2022-02-17",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-476e627294c6",
+    "ko": "의료 분야에 맞게 미세 조정한 대규모 언어 모델이 의사를 흉내 낼 수 있을까요? 결론부터 말하자면, 아니요! 하지만 그렇다고 해서 이런 모델이 유용할 수 없다는 뜻은 아닙니다.",
+    "context": "얀 르쿤은 2022년 2월 17일 트위터(현 X)에서 나블라(@NablaTech)의 작업을 소개하며, 의료용 대규모 언어 모델이 의사를 흉내 내지 못하더라도 유용할 수 있다고 말했다.",
+    "topic": "의료용 대규모 언어 모델의 한계와 활용 가능성"
   }
 ]
