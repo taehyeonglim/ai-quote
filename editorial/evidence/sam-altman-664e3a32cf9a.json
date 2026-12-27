@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-27T01:34:37.796783+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "후보 기사가 인용한 2016년 뉴요커의 직접 취재 원문을 확인했다. 올트먼은 자신의 재난 대비 취미를 설명하면서 친구들이 거론하는 종말 시나리오 중 하나로 AI의 공격을 언급했다. 날짜는 원문 온라인 발행일이며, 해당 원문을 직접 공유한 해커뉴스 게시물도 확인했다. 이 발언만으로 나파밸리 공사의 목적을 단정할 수는 없다.",
+      "inputHash": "558db76af7e03d4944885a86a8a0c2030de1703f0ab1fcb75d97d7ea3d02f33d",
+      "outputHash": "439f680e0a729a71d47ac55057cbe106597521c3a072afd985f594761dbab374"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "뉴요커 원문에서 샘 올트먼의 직접 발언으로 확인되며 영어 문구가 정확히 일치한다. 친구들이 술에 취하면 이야기하는 세계 종말 시나리오를 설명하는 맥락이다. 기사 발행일은 2016년 10월 3일이며, 같은 날 해커뉴스 사용자 flylib가 동일한 제목과 원문 URL로 기사를 공유했다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "91fadcbcf72c4e9bc47bee9b1c1ba087b59bd4f40e72a4a138bbaca8869d5c08",
+      "outputHash": "cc2c583d157bb562301795c60ce4c93dc45a7be46c18b647f84a5711ff5d145f"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "513ab1e9274ac2b6e58f45ef0a1998ae3c6f7b046cc6d16cfa3862eea8533928",
+      "outputHash": "a2947708d7aab08c7f5d4c171b040f82abac1821b4f2a2502437c2a995ddb822"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 친구들 사이에서 자주 거론되는 시나리오라는 의미와 원문의 추정적 어조를 정확히 살렸다. 기사 공개일, 발언자, 대화 상황과 발언 순서 모두 원문에서 확인되며, 인용문과 배경 설명도 명확히 구분된다.",
+      "inputHash": "1e0ccec478506c7a06217a2826d3e8d670e2cdee4dc375255fbf55edd3ddc7cc",
+      "outputHash": "6ded2496f887ad86968ed3d1d0a6c79237ed9a0aebefd9425099545751dc330a"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+      "fetchedUrl": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+      "checkedAt": "2026-12-27T01:34:12.227978+00:00",
+      "status": "ok",
+      "sha256": "6b2c9a9457adb4106aa50d9b54ac0cd390760ce6d512c2367919c0a2f2ad05e2",
+      "excerpt": "wenty years became, well, nonzero. The other most popular scenarios would be A.I. that attacks us and nations fighting with nukes over scarce resources.” The Shypmates looked grave. “I tr",
+      "locator": "뉴요커 「Sam Altman’s Manifest Destiny」에서 올트먼이 Shypmate 창업자들에게 생존 대비 취미를 설명하는 대목의 마지막 문장. 해커뉴스 게시물 12625642의 작성자·링크·게시 시각에서 공유 사실 확인.",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Sam Altman’s Manifest Destiny",
+      "sourceAuthor": "Tad Friend",
+      "sourcePublishedAt": "2016-10-03T00:00:00-04:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=12625642",
+      "fetchedUrl": "https://hacker-news.firebaseio.com/v0/item/12625642.json",
+      "checkedAt": "2026-12-27T01:34:12.228313+00:00",
+      "status": "ok",
+      "sha256": "ba8f282c1db14d2127d48fe54f434b61c2ddc49e20003c6cae842f489d43847d",
+      "excerpt": "Sam Altman’s Manifest Destiny 2016-10-03T05:30:53+00:00 http://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny Sam Altman’s Manifest Destiny",
+      "locator": "Hacker News item 12625642",
+      "intermediary": false,
+      "via": "HN Firebase",
+      "sourceTitle": "Sam Altman’s Manifest Destiny",
+      "sourceAuthor": "flylib",
+      "sourcePublishedAt": "2016-10-03T05:30:53+00:00",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://nypost.com/2026/12/21/us-news/openai-ceo-sam-altman-spends-30m-on-sprawling-napa-valley-compound-with-doomsday-bunker/",
+      "fetchedUrl": "https://nypost.com/2026/12/21/us-news/openai-ceo-sam-altman-spends-30m-on-sprawling-napa-valley-compound-with-doomsday-bunker/",
+      "checkedAt": "2026-12-27T01:34:12.228506+00:00",
+      "status": "ok",
+      "sha256": "83afa3663588c34d648847aa362e06759cb6a1f7c8216b984144ff069d08cc88",
+      "excerpt": "Exclusive | Sam Altman’s Napa compound gets major upgrades as Silicon Valley elites buzz over doomsday bunkers 2026-12-21T13:00:00+00:00 US News exclusive Inside Sam Altman’s $30M doomsday prep compound as he prepares fo",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Exclusive | Sam Altman’s Napa compound gets major upgrades as Silicon Valley elites buzz over doomsday bunkers",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-21T13:00:00+00:00",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "sam-altman-664e3a32cf9a",
+  "decision": "verified",
+  "reason": "번역은 친구들 사이에서 자주 거론되는 시나리오라는 의미와 원문의 추정적 어조를 정확히 살렸다. 기사 공개일, 발언자, 대화 상황과 발언 순서 모두 원문에서 확인되며, 인용문과 배경 설명도 명확히 구분된다.",
+  "quoteDigest": "0fa9407596887cee5a69517f9cbe9c47d4ee658614e193217e2bff5ad5388bbe"
+}
