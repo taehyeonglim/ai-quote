@@ -1834,5 +1834,20 @@
     "ko": "대규모 언어 모델(LLM)은 여러 가지 기법으로 보강하면 수학, 코딩을 비롯해 자동 평가나 검증이 가능한 몇몇 다른 분야에서도 놀라운 실력을 발휘합니다.",
     "context": "얀 르쿤은 2026년 12월 19일 X에 올린 글에서 LLM이 자동 평가나 검증이 가능한 분야에서 보이는 강점을 언급한 뒤, LLM을 탑재한 휴머노이드 로봇이 식기세척기에 그릇을 넣거나 집을 청소하고 저녁 식사를 준비할 수 있겠느냐고 물었다.",
     "topic": "대규모 언어 모델의 강점과 한계"
+  },
+  {
+    "person": "sam-altman",
+    "en": "The other most popular scenarios would be A.I. that attacks us and nations fighting with nukes over scarce resources.",
+    "date": "2016-10-03",
+    "dateKind": "publication",
+    "url": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+    "source": "뉴요커 샘 올트먼 심층 취재 인터뷰",
+    "sharedUrl": "https://news.ycombinator.com/item?id=12625642",
+    "sharedDate": "2016-10-03",
+    "sharedLabel": "해커뉴스 flylib의 원문 공유",
+    "id": "sam-altman-664e3a32cf9a",
+    "ko": "그 밖에 가장 자주 나오는 시나리오라면 AI가 우리를 공격하는 경우와 각국이 부족한 자원을 놓고 핵무기로 싸우는 경우겠죠.",
+    "context": "2016년 10월 3일 뉴요커가 공개한 인물 기사에 실린 발언이다. 샘 올트먼은 한 모임에서 창업자들에게 취미로 생존에 대비한다고 말하면서, 친구들이 술에 취하면 세상이 어떻게 끝날지 이야기하곤 한다고 설명했다. 치명적인 합성 바이러스가 유출될 가능성을 먼저 언급한 뒤, 친구들 사이에서 자주 거론되는 다른 시나리오 두 가지를 꼽았다.",
+    "topic": "AI 안전"
   }
 ]
