@@ -1,0 +1,67 @@
+{
+  "quoteId": "sam-altman-664e3a32cf9a",
+  "quoteDigest": "0fa9407596887cee5a69517f9cbe9c47d4ee658614e193217e2bff5ad5388bbe",
+  "evidenceDigest": "842e97aa569b44f83fb47dd03412a46a28129d54752810bde6e60729f4c210e6",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-27T02:53:20.043829+00:00",
+  "familyId": "family-d7b8f33bc2eff98e",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI가 인간을 공격하는 상황을 가상 시나리오로 언급할 뿐, AI가 현실을 얼마나 정확히 재현하거나 행동의 결과를 예측해 계획을 세울 수 있는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI의 공격 가능성을 거론하지만 개발이나 공개에 어떤 제한을 둘지, 공격 동기를 예방하거나 행동을 제지할 방법은 제안하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yoshua-bengio-1a2e7728438f",
+    "quoteDigest": "a147a1df3a4f5932df786bd6395e83c838d953dddaf4a9ddecf131949696bb8d",
+    "reason": "두 발언 모두 AI가 인간에게 위협이 될 수 있는 행동을 다룬다. 올트먼은 인간을 공격하는 AI를 사람들이 흔히 거론하는 시나리오로 소개하고, 벤지오는 현재 최첨단 시스템에서 이미 자기 보존과 기만 행동의 징후가 보인다고 말한다."
+  },
+  "source": {
+    "url": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+    "fetchedUrl": "https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny",
+    "checkedAt": "2026-12-27T02:53:11.430949+00:00",
+    "sha256": "6b2c9a9457adb4106aa50d9b54ac0cd390760ce6d512c2367919c0a2f2ad05e2",
+    "reviewHash": "6b2c9a9457adb4106aa50d9b54ac0cd390760ce6d512c2367919c0a2f2ad05e2",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "d2e7fea3278a529063e9c1f5544c8ce1654b343a02255e7b77a669e6fcd1a6e3",
+      "outputHash": "437e3b1d3adca119bf3f93f901138ccf2b74cf8b9001bdbff1cc28b2e74181cf",
+      "decision": "proposed",
+      "reason": "AI의 인간 공격과 희소 자원을 둘러싼 국가 간 핵전쟁을 흔히 거론되는 시나리오로 열거한다. AI의 구체적인 능력이나 통제 방안을 판단할 근거는 없다."
+    },
+    "review": {
+      "inputHash": "b7bcb848c4558711a0269007ea6f4f6a6e7fc6914b0fb37c33410079bcedb7d6",
+      "outputHash": "caa6f6edddaf403d9a31c599bfab0a8d09fdaab2c46ca7da0b63b2ee8921a89b",
+      "decision": "approved",
+      "reason": "AI가 인간을 공격하는 상황을 거론할 뿐, 세계를 재현하거나 행동의 결과를 예측하는 능력과 구체적인 통제 방안은 설명하지 않는다. 가상 시나리오와 벤지오가 현재 관찰한 위험 징후를 구분한 비교도 적절하다."
+    }
+  },
+  "perspective": {
+    "x": "2",
+    "y": "-2",
+    "reason": "인공지능이 인간을 공격하고 국가들이 희소 자원을 두고 핵전쟁을 벌이는 시나리오를 제시해 인류와 사회에 닥칠 심각한 위험을 강조한다.",
+    "quoteDigest": "0fa9407596887cee5a69517f9cbe9c47d4ee658614e193217e2bff5ad5388bbe",
+    "proposal": "2ac1a4e46c539608ddb36b83230cd61a322daae78fba93eed1b6fc94b19bdc69",
+    "review": "c9b68e4d568a0d643609d7871b73f2fdb69d3e7559ed7fd1aad37db1e03e28a4",
+    "verdict": {
+      "decision": "approved",
+      "reason": "인공지능의 인간 공격과 국가 간 핵전쟁이라는 인류·사회 차원의 결과에 초점을 두므로 X=+2가 타당하다. 두 시나리오 모두 극단적인 위해를 다루므로 Y=-2도 타당하다. 한국어 설명은 이를 위험 시나리오로 정확히 요약하며, 화자가 실제 발생 가능성을 높게 평가했다고 추론하지 않는다."
+    },
+    "binding": "1316c8a92414482d10f6e1448a1cae6e8dcdcd085499c51a776e67f1af4efb30"
+  },
+  "placementDigest": "bb1ef8baabdffb83d310e58d5e7d3854be0e42abceb377cf0d0da003f900057f"
+}
