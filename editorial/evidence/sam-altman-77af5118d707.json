@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-28T16:59:56.331039+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 자료에서 샘 올트먼(@sama)이 직접 작성한 문구와 게시일을 확인했다. 게시물 ID에서 산출한 UTC 날짜도 2026년 12월 22일과 일치한다.",
+      "inputHash": "cc87139e0847bd3bd088afa25adcb13dcecbb769a2e485d5cc3b2d174e2b88ea",
+      "outputHash": "cf0abce5f570523e9b0478ca0c7bae18efc1377b3f3f25fb6bce70f0c92702c7"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed 원문에서 샘 올트먼(@sama)의 게시물임을 확인했다. 인용문은 마지막 콜론까지 원문과 정확히 일치하며, 게시일과 공유일 모두 2026년 12월 22일이다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "20394611275c1e8c3f09baa7b28e0f6418b176097a9720e16d775c1b4d573abe",
+      "outputHash": "49021dc1af131e72caed7ae4925e36d5907137d0a1a809d4564f778318881102"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "79373e55a4da9072b7c8b002d200f5a04d26596b4012c5c3ce8d8e691d88f722",
+      "outputHash": "dcd778e7919c462015ac84b6e304a172e464f2a2bfcca6d9a88cd54d89ac78db"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역이 원문의 가능성, 비교 정도, 협력 의사를 정확히 전달합니다. 작성자, 게시일, 링크 공유 사실과 맥락 설명도 X 게시물에서 확인됩니다.",
+      "inputHash": "ea55156c44838ef1786977e9a0a7169ea5d4a4a1bedaf2bcf89e5fbafb4a37b2",
+      "outputHash": "35d7196ce13f10bd0b43e17476bb7293ec9d634c274279d5080cdc573e0a133b"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/sama/status/2135179055028662577",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135179055028662577",
+      "checkedAt": "2026-12-28T16:59:30.758012+00:00",
+      "status": "ok",
+      "sha256": "f8b6b9b7fa2d4335e3ee9e05d8fc93237bf92fd7511f86e873b73ab3a860ace8",
+      "excerpt": "AI can help make the internet much more secure than it is today, and we want to work with the cryptography community to do that: https://t.co/M0Yvtde1e0 — Sam Altm",
+      "locator": "샘 올트먼(@sama)의 X 게시물 2135179055028662577, 본문 첫 문장과 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Sam Altman (@sama)",
+      "sourcePublishedAt": "2026-12-22",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135179055028662577",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fsama%2Fstatus%2F2135179055028662577",
+      "checkedAt": "2026-12-28T16:59:30.758178+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "sam-altman-77af5118d707",
+  "decision": "verified",
+  "reason": "번역이 원문의 가능성, 비교 정도, 협력 의사를 정확히 전달합니다. 작성자, 게시일, 링크 공유 사실과 맥락 설명도 X 게시물에서 확인됩니다.",
+  "quoteDigest": "12f8c77357f32a409bfa7e917e6441134e62ade26a49b2f945e71e5c1e83c630"
+}
