@@ -1879,5 +1879,20 @@
     "ko": "AI 시장 지배가 초래하는 가장 큰 위험은 두 의원님이 생각하시는 것과 다릅니다.",
     "context": "얀 르쿤이 2026년 12월 21일 미국 상원의원 척 슈머와 엘리자베스 워런에게 보낸 공개 서한의 첫머리다. 르쿤은 소수의 폐쇄적인 기업이 자사 AI 비서를 통해 시민들이 어떤 정보를 접하는지 통제하게 되는 것이 가장 큰 위험이라고 주장했다.",
     "topic": "AI 비서와 정보 접근"
+  },
+  {
+    "person": "elon-musk",
+    "en": "We decided to go with the 1.8T looped model for Grok 4.8, as it far outperformed the 1.7T unlooped.",
+    "date": "2026-12-24",
+    "dateKind": "posted",
+    "url": "https://x.com/elonmusk/status/2136222634945790377",
+    "source": "일론 머스크 X 게시물",
+    "sharedUrl": "https://x.com/elonmusk/status/2136222634945790377",
+    "sharedDate": "2026-12-24",
+    "sharedLabel": "X · @elonmusk",
+    "id": "elon-musk-f9e6a60eca71",
+    "ko": "우리는 그록 4.8에 1.8T 루프형 모델을 사용하기로 했습니다. 이 모델이 1.7T 비루프형 모델보다 성능이 훨씬 뛰어났기 때문입니다.",
+    "context": "일론 머스크는 2026년 12월 24일 X에 올린 글에서 그록 4.8에 사용할 모델을 선택한 이유를 설명했다. 당시 1.8T 모델은 강화학습 중이었으며, 머스크는 그해 크리스마스가 지나고 얼마 안 돼 적어도 베타 버전은 공개하겠다고 밝혔다.",
+    "topic": "그록 4.8 출시 일정과 성능 평가"
   }
 ]
