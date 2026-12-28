@@ -1894,5 +1894,20 @@
     "ko": "우리는 그록 4.8에 1.8T 루프형 모델을 사용하기로 했습니다. 이 모델이 1.7T 비루프형 모델보다 성능이 훨씬 뛰어났기 때문입니다.",
     "context": "일론 머스크는 2026년 12월 24일 X에 올린 글에서 그록 4.8에 사용할 모델을 선택한 이유를 설명했다. 당시 1.8T 모델은 강화학습 중이었으며, 머스크는 그해 크리스마스가 지나고 얼마 안 돼 적어도 베타 버전은 공개하겠다고 밝혔다.",
     "topic": "그록 4.8 출시 일정과 성능 평가"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "You clearly did not understand them, otherwise you would never have quoted me as saying \"LLMs will never be intelligent.\"",
+    "date": "2026-12-24",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2136183709728465319",
+    "source": "얀 르쿤 X 게시물",
+    "sharedUrl": "https://x.com/ylecun/status/2136183709728465319",
+    "sharedDate": "2026-12-24",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-6a4e4ce859b9",
+    "ko": "제가 했던 말들을 분명히 이해하지 못하셨군요. 이해하셨다면 제가 “대규모 언어 모델은 결코 지능을 갖추지 못할 것이다”라고 말했다고 인용하실 리가 없었겠죠.",
+    "context": "2026년 12월 24일 얀 르쿤은 X에서 여러 강연과 패널 토론, 인터뷰에서 자신이 한 발언을 상대방이 잘못 이해했다며, 대규모 언어 모델이 결코 지능을 갖추지 못할 것이라는 말을 자신의 발언으로 인용한 데 반박했다.",
+    "topic": "대규모 언어 모델의 지능에 관한 발언과 오인용"
   }
 ]
