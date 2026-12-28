@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-6a4e4ce859b9",
+  "quoteDigest": "9ee68f3ddc9cbe875e2f9566791cc3edc5edb36116168e7dc44eb9aad140491d",
+  "evidenceDigest": "dcb215f7a73f188b4f97a28b06730f5d238ca1e3a92c07b59340643160fc9e4f",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-28T18:12:36.918670+00:00",
+  "familyId": "family-d9fe761c3b16ed2d",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "대규모 언어 모델이 영원히 지능을 갖지 못할 것이라는 말을 자신에게 돌린 데 이의를 제기한다. 세계 재현이나 행동 계획에 관한 자신의 견해는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "자신의 발언이 잘못 인용됐다고 지적할 뿐, AI 개발에 한도를 두거나 행동을 감시·제지하는 문제는 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-146cb958df6b",
+    "quoteDigest": "17b097485edb42b520d5ba1c8b19bedb2fe7ae2cb6b7dcf8621952df8856b68a",
+    "reason": "두 발언 모두 모델의 지능을 어떻게 평가하는지와 관련된다. 이번 발언은 미래의 지능 가능성을 단정한 말이 자신의 발언이라는 데 이의를 제기하고, 다른 발언은 모델이 반응만 할 뿐 계획하거나 추론하지 못한다고 구체적으로 평가한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2136183709728465319",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2136183709728465319",
+    "checkedAt": "2026-12-28T18:12:20.816494+00:00",
+    "sha256": "28c723acbd3ccc6024ffee4fc5340d334e4ac73d780b924ddd44035af1aa10c3",
+    "reviewHash": "28c723acbd3ccc6024ffee4fc5340d334e4ac73d780b924ddd44035af1aa10c3",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "f45f62943847e311953029a574505fb37a8477763c93ce4cf7b522313cdd57cb",
+      "outputHash": "d4366042154ab8310b9a29c1bffa2801eb1290077a324970c9a022323621e75c",
+      "decision": "proposed",
+      "reason": "잘못된 인용을 바로잡는 발언이므로, 인용문 속 단정을 화자 자신의 능력 평가나 미래 예측으로 볼 수 없다."
+    },
+    "review": {
+      "inputHash": "c5f6e84301b61674bf51e58e14e0d42638326a8b158a24ed86a7a12ba5168387",
+      "outputHash": "c33885d9b9c65c0bcd2582b5f429e5acea9fdf6672355a2e0e1f65e98827fb0d",
+      "decision": "approved",
+      "reason": "화자는 자신에게 돌린 말에 이의를 제기할 뿐 세계 재현이나 행동 계획, AI 통제에 관한 견해를 밝히지 않는다. 다른 발언에서는 계획과 추론 능력을 직접 평가했다는 차이를 정확히 짚었다."
+    }
+  },
+  "perspective": {
+    "x": "?",
+    "y": "?",
+    "reason": "자신의 발언이 잘못 인용됐다고 반박할 뿐, LLM의 기술적 특성이나 사회적 영향에 관해 설명하지 않으며 지능을 갖출 가능성이나 한계도 단정하지 않는다.",
+    "quoteDigest": "9ee68f3ddc9cbe875e2f9566791cc3edc5edb36116168e7dc44eb9aad140491d",
+    "proposal": "fd51c135631f631711dd0b5d44bc5d69006a45b098a32ecdadd1abd17c6d7aa4",
+    "review": "4f05fd9f2889df431e19737090f45442b60e221def07a14969f3261c6ce2d327",
+    "verdict": {
+      "decision": "approved",
+      "reason": "발언의 핵심은 오해와 잘못된 인용에 대한 반박이다. LLM의 기술적 특성이나 사회적 영향을 직접 논하지 않으며, 특정 주장을 자신의 발언으로 인용한 것을 부정했다고 해서 그 반대 주장을 지지한다고 볼 수도 없다. 따라서 두 축 모두 ?가 타당하며 한국어 설명도 원문에 부합한다."
+    },
+    "binding": "c7c942a2ca5a9c47583d29bb93a44f2984878b5096600963a06be1fa1272c68c"
+  },
+  "placementDigest": "754c92dcf57a005884961981ad8226489f854cbfe6ba230750b95604ebfa6f3d"
+}
