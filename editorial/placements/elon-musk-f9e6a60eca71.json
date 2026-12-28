@@ -1,0 +1,67 @@
+{
+  "quoteId": "elon-musk-f9e6a60eca71",
+  "quoteDigest": "3e3186fa6d4351c528dd5e887976576ecc963c183d7e3129b543647f364fad3d",
+  "evidenceDigest": "dac64259dbb376fa4439e2fc60275a2f5b35101ef5cfcfecac6d7dad8ddb0570",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-28T18:12:36.918046+00:00",
+  "familyId": "family-f5f4c8dd169dc063",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "두 모델의 성능 차이를 언급하지만, 세계를 얼마나 정확히 재현하거나 행동의 결과를 얼마나 잘 예측했는지는 밝히지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "성능을 근거로 모델 구조를 선택한 결정이다. 개발 속도나 허용할 능력 수준, 공개 조건을 조정하거나 AI의 행동을 통제하는 조치는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "elon-musk-aae4d0a2912c",
+    "quoteDigest": "7f067757da3fbef11d77f890301881d3f32efa2eda73dff66c194bd69b6e9b96",
+    "reason": "두 발언 모두 그록 4.8에 사용할 모델을 다룬다. 한쪽은 1.7T 모델의 학습 상황과 출시 일정을 알리고, 이번 발언은 1.8T 반복 구조 모델을 선택한 이유로 두 모델의 성능 차이를 든다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2136222634945790377",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2136222634945790377",
+    "checkedAt": "2026-12-28T18:12:18.797572+00:00",
+    "sha256": "c512323e42f3d8a220c2e8ab6637b3a67e0f855eec2416a073cf2afcccc161f5",
+    "reviewHash": "c512323e42f3d8a220c2e8ab6637b3a67e0f855eec2416a073cf2afcccc161f5",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "f45f62943847e311953029a574505fb37a8477763c93ce4cf7b522313cdd57cb",
+      "outputHash": "8125d4dec2a63487ac7405350976538f017db788087726ad88653a7c5bb0a997",
+      "decision": "proposed",
+      "reason": "그록 4.8의 모델 선택 이유는 분명하지만, 성능을 평가한 과제나 AI 통제 방안은 드러나지 않는다."
+    },
+    "review": {
+      "inputHash": "c5f6e84301b61674bf51e58e14e0d42638326a8b158a24ed86a7a12ba5168387",
+      "outputHash": "8f3ab9e0b0ec1ee237cdb65aac404d0ade09b5a513459803d637d68562e614ff",
+      "decision": "approved",
+      "reason": "성능 차이에 따른 모델 선택만 설명해 세계 재현이나 행동 예측 능력, AI 통제 방안은 판단할 수 없다. 다른 발언의 학습 상황과 출시 일정을 이번 모델 선택의 근거와 정확히 구분했다."
+    }
+  },
+  "perspective": {
+    "x": "-2",
+    "y": "2",
+    "reason": "반복 구조의 1.8T 모델과 비반복 구조의 1.7T 모델을 기술적으로 비교하며, 전자의 성능이 훨씬 뛰어나 채택했다고 밝혀 모델의 역량을 강조한다.",
+    "quoteDigest": "3e3186fa6d4351c528dd5e887976576ecc963c183d7e3129b543647f364fad3d",
+    "proposal": "5e1cc06fbb73161c2bdcb5a005f8a67a786e5e219b9748e31ccd00482a85704d",
+    "review": "f434b5293731175f4a458a026613012a91aa38a2b4714e16327742b1b9370f63",
+    "verdict": {
+      "decision": "approved",
+      "reason": "두 모델의 구조와 성능을 직접 비교하므로 X=-2가 타당하다. 단순한 채택 발표를 넘어 반복 구조 모델의 성능이 훨씬 뛰어났다고 명시하고 이를 채택 이유로 제시하므로 Y=+2도 타당하다. 한국어 설명은 인용문의 비교 대상과 채택 근거를 정확히 반영한다."
+    },
+    "binding": "6c3e94c907f66619d03d6d40796d234bf6317a2421914c7ee11917f68cb66b94"
+  },
+  "placementDigest": "ffbf6310e268090f25919d4100d3fa94c371ac3354882e3e5b762bb97bea23ab"
+}
