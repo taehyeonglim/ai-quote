@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-29T16:20:40.884151+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed에서 데미스 허사비스 본인의 계정과 게시일, 영문 원문을 확인했다. AlphaFold Kinome이 질병 연구를 가속하고 가상 세포 구현에 기여한다는 후보 설명과 일치한다.",
+      "inputHash": "39d2556923dbfe98cfc3d14058f326a625599725a2893d5dee329e50d61cae8d",
+      "outputHash": "0471af5a8d6988e33e090ee4e549e0afad0b5d250e352954beb101a40afbed5a"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 데미스 허사비스 본인의 게시물임을 확인했다. 인용문은 AlphaFold Kinome을 소개하는 게시물의 두 번째 문장과 정확히 일치하며, 게시일은 2026년 12월 10일이다. 공유 URL도 동일한 원문을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "ed82528413de9b5266e10ef4337a27ee8c9ae5a409b52f378a7fd5fc12f03134",
+      "outputHash": "ac6713c01b64da4c5d4c2e4da63f46b2ebd544194f769030830cad20d9bb2b06"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "9aced38b9e2c81dac10dceaa27248a7dafdcd0a8938cd8efb9ed4a9fe498ba4b",
+      "outputHash": "ccc65c4b12bccd3b982cabb66a3bfe1aa04a17d770f1615d281f409c876fb109"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 의미와 가상 세포 구현에 한 걸음 더 다가섰다는 진술의 강도를 정확히 반영합니다. 해설의 게시일, 발언자, 알파폴드 키놈 소개 및 1억 5천만 건 이상의 예측 결과 전부를 무료로 공개했다는 내용도 원문에서 확인됩니다.",
+      "inputHash": "8a46c35f4d17cfb1f406cf8971101bc3f2816961626c2a429b97257208c9dc68",
+      "outputHash": "b36e8d7719581b81d14f8768d10995acadc071eb65f3a5b7a69c0bd65eae800b"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/demishassabis/status/2131052223035810213",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fdemishassabis%2Fstatus%2F2131052223035810213",
+      "checkedAt": "2026-12-29T16:20:07.280472+00:00",
+      "status": "ok",
+      "sha256": "09a7d5dd5b2a4a3feafc77d5b7526090e6f546e803754a0f4f474e8944f9a901",
+      "excerpt": "Proud to share AlphaFold Kinome! It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell. We’ve made all 150M+ predictions f",
+      "locator": "@demishassabis의 2026년 12월 10일 X 게시물(2131052223035810213) 본문 두 번째 문장",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Demis Hassabis (@demishassabis)",
+      "sourcePublishedAt": "2026-12-10",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "demis-hassabis-477da94cd52b",
+  "decision": "verified",
+  "reason": "인용문은 원문의 의미와 가상 세포 구현에 한 걸음 더 다가섰다는 진술의 강도를 정확히 반영합니다. 해설의 게시일, 발언자, 알파폴드 키놈 소개 및 1억 5천만 건 이상의 예측 결과 전부를 무료로 공개했다는 내용도 원문에서 확인됩니다.",
+  "quoteDigest": "36624eff9c22fb80ca0d1d0e0761a33b9b1ff58666aa1b9c021d1d95f6951049"
+}
