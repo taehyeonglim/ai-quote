@@ -1,0 +1,67 @@
+{
+  "quoteId": "demis-hassabis-477da94cd52b",
+  "quoteDigest": "36624eff9c22fb80ca0d1d0e0761a33b9b1ff58666aa1b9c021d1d95f6951049",
+  "evidenceDigest": "652d5162792cb4a62c4cce5184b7a90a8b0d7b0a83dfb6a1d7810d4c94a82b49",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-29T17:55:21.297303+00:00",
+  "familyId": "family-2414c879eaad5743",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "가상 세포를 만드는 목표에 가까워졌다고 말하지만, 세포 구조나 현상을 얼마나 정확히 재현하는지 또는 특정 행동의 결과를 예측할 수 있는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "질병에 대한 이해를 앞당기는 연구 성과를 소개하며, AI의 개발·공개 조건을 조정하거나 행동과 동기를 통제하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "demis-hassabis-9403a7d4b20b",
+    "quoteDigest": "da0d72cdfe2283a2735bbc92d40e6d892b5813b52109e96b07de246ef8c2e1c0",
+    "reason": "두 발언 모두 알파폴드를 활용한 생물학 연구를 다룬다. 비교 발언은 단백질의 입체 구조를 원자 수준의 정확도로 예측한다고 밝히고, 이 발언은 질병 연구와 가상 세포 구현이라는 더 넓은 목표에 가까워졌다고 설명한다."
+  },
+  "source": {
+    "url": "https://x.com/demishassabis/status/2131052223035810213",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fdemishassabis%2Fstatus%2F2131052223035810213",
+    "checkedAt": "2026-12-29T17:55:12.153214+00:00",
+    "sha256": "09a7d5dd5b2a4a3feafc77d5b7526090e6f546e803754a0f4f474e8944f9a901",
+    "reviewHash": "09a7d5dd5b2a4a3feafc77d5b7526090e6f546e803754a0f4f474e8944f9a901",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "def85678fcaae69adbb55a0d9a8260db032657f829d0e5f6c9844056c65cbabf",
+      "outputHash": "6b2a3f5775db81df072b128ebe1b797049b41f3043317d790b802c2b450d61d8",
+      "decision": "proposed",
+      "reason": "알파폴드 3를 바탕으로 가상 세포 구현에 한 걸음 다가섰다는 평가다. 구체적인 재현 성능이나 상호작용 능력, AI 통제 방안까지는 밝히지 않았다."
+    },
+    "review": {
+      "inputHash": "b063981ecc1756ae05d58d85b8379bb174ac610fd5176b4a6cc50ceac8bc4c48",
+      "outputHash": "93fa8b4869d2b20bb8a3fbe6700c85c67d219bd6ac2e9726de3e7062758130ea",
+      "decision": "approved",
+      "reason": "질병 이해와 가상 세포 구현이라는 연구 목표만 밝히며, 구체적인 재현 능력이나 행동 결과 예측, AI 통제 방안은 제시하지 않는다. 단백질 구조 예측의 정확도를 명시한 발언과의 비교도 적절하다."
+    }
+  },
+  "perspective": {
+    "x": "1",
+    "y": "2",
+    "reason": "알파폴드 3를 기반으로 한다는 기술적 설명도 있지만 질병 이해를 앞당기는 의학적 효과에 무게를 두며, 가상 세포 구현에 한층 가까워졌다는 가능성을 강조한다.",
+    "quoteDigest": "36624eff9c22fb80ca0d1d0e0761a33b9b1ff58666aa1b9c021d1d95f6951049",
+    "proposal": "db0e4a1e54621c332f0ce9778898be1f326ab8f741a1e9c807cc373d3ca31f3f",
+    "review": "3e9386d0a3a95ff8bbbe760bbb985305fa25ba4a1c5d66ee13d6968c23bc0b16",
+    "verdict": {
+      "decision": "approved",
+      "reason": "X=+1은 알파폴드 3라는 기술적 기반을 언급하면서도 질병 이해를 앞당기는 의학적 연구 효과에 무게를 두므로 타당하다. Y=+2는 질병 이해의 가속과 가상 세포 구현을 향한 진전을 명시적으로 긍정하므로 타당하다. 단순한 공개 소식을 넘어 기대 효과를 강조하며, 한국어 설명도 인용문의 범위에 부합한다."
+    },
+    "binding": "3304a82a0a4fbd0924657f7b5802c2fabb137c3180104ecfd847189d21df0508"
+  },
+  "placementDigest": "207417864d94ece9f36f76a8f291eb85a6e895e501c8b9ac83a2f2e462b29151"
+}
