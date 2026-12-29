@@ -1924,5 +1924,20 @@
     "ko": "AI는 인터넷을 지금보다 훨씬 더 안전하게 만드는 데 도움이 될 수 있습니다. 우리는 이를 위해 암호학계와 협력하고 싶습니다.",
     "context": "샘 올트먼이 2026년 12월 22일 X에 링크를 공유하며 인터넷 보안 강화에 AI가 기여할 가능성과 암호학계와의 협력 의사를 밝혔다.",
     "topic": "AI를 활용한 인터넷 보안 강화"
+  },
+  {
+    "person": "demis-hassabis",
+    "en": "It builds on AlphaFold 3 to further accelerate disease understanding and brings us closer to the longstanding dream of creating a Virtual Cell.",
+    "date": "2026-12-10",
+    "dateKind": "posted",
+    "url": "https://x.com/demishassabis/status/2131052223035810213",
+    "source": "데미스 허사비스 X · AlphaFold Kinome 공개",
+    "sharedUrl": "https://x.com/demishassabis/status/2131052223035810213",
+    "sharedDate": "2026-12-10",
+    "sharedLabel": "X · @demishassabis",
+    "id": "demis-hassabis-477da94cd52b",
+    "ko": "알파폴드 키놈은 알파폴드 3를 기반으로 질병에 대한 이해를 한층 더 앞당기고, 가상 세포를 만들겠다는 오랜 꿈에 우리가 한 걸음 더 다가서게 합니다.",
+    "context": "데미스 허사비스는 2026년 12월 10일 X에서 알파폴드 키놈을 소개하며 1억 5천만 건 이상의 예측 결과를 모두 무료로 공개했다고 밝혔다.",
+    "topic": "알파폴드 키놈과 가상 세포 연구"
   }
 ]
