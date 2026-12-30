@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-30T16:34:23.747943+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 자료에서 일론 머스크 본인의 게시물과 원문을 확인했다. 게시물 ID로 계산한 UTC 게시일도 2026년 12월 8일이며, 리오델 타임스의 인용문과 일치한다. 원문 페이지의 실시간 재조회는 제한됐다.",
+      "inputHash": "477d0f2753651d7f63d5182a1770fff2cd73dde71ffc89d708020682c2b442c7",
+      "outputHash": "0be413ce63611ff0a2bd8773d22f4d2a2475a4015bb9ee1a10500b74a93153a6"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed 원문에서 일론 머스크(@elonmusk)가 2026년 12월 8일 직접 게시한 글임을 확인했다. 인용문은 첫 문장과 문구 및 문장부호까지 정확히 일치한다. 후속 문장에서도 이를 Grok과 Optimus의 목표로 설명한다. 공유 URL은 원문과 동일하며 게시일도 일치한다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "d7b5f27b53192d00ec941beace05eb8243c5830b5e0a55615ef9b234965873fc",
+      "outputHash": "ee26244c00c16818f43de21c11882b9df42e7e7eead6b3c0acca0c992fbabaef"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "36bf9f635d5f5291b79ef0ad754e0463d5116f024e63fb495df0aab44a0913c3",
+      "outputHash": "91212e80a177e4d0eca43cbdc6d60e4c01356a5180478d3baaeceba659eb35c9"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "번역은 원문의 가능성과 비교 시점을 정확히 반영했다. 게시일과 발언자, ‘보편적 초고소득’의 의미, 그록과 옵티머스를 통해 이루려는 목표 모두 원문에서 확인된다.",
+      "inputHash": "e1c7763f928c9807298e87a7d9e2c5489680581a9d41ccca494c79d540965a57",
+      "outputHash": "ab255887d88df223ddf98e461704105fe09d8346c5a422fd3032ec8040690be1"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2130391088187982112",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2130391088187982112",
+      "checkedAt": "2026-12-30T16:33:59.531767+00:00",
+      "status": "ok",
+      "sha256": "9168b4711a97fcc20944d19e739967ebd333f86415bd54cd29e563e748a3c8eb",
+      "excerpt": "What I mean by super intelligence and robotics enabling universal epic income is that everyone can live a better life than any billionaire can today! That’s our goal with Grok and Opti",
+      "locator": "X 공식 oEmbed 응답의 @elonmusk 게시물(2130391088187982112) 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-08",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://www.riodelltimes.com/SuperIntelligence/12.14.26RaceToSuperintelligence/index.htm",
+      "fetchedUrl": "https://www.riodelltimes.com/SuperIntelligence/12.14.26RaceToSuperintelligence/index.htm",
+      "checkedAt": "2026-12-30T16:33:59.532017+00:00",
+      "status": "ok",
+      "sha256": "cae11871375337071ad30b2dd1b0f3e6e24e986b20e2340bdef1067b76b0146b",
+      "excerpt": "The Race to Superintelligence, and What It Costs - Rio Dell Times Rio Dell Times The Race to Superintelligence, and What It Costs Monday, December 14, 2026 Super Intelligence Elon Musk says the world is already “in the s",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "The Race to Superintelligence, and What It Costs - Rio Dell Times",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-334697bcb1a9",
+  "decision": "verified",
+  "reason": "번역은 원문의 가능성과 비교 시점을 정확히 반영했다. 게시일과 발언자, ‘보편적 초고소득’의 의미, 그록과 옵티머스를 통해 이루려는 목표 모두 원문에서 확인된다.",
+  "quoteDigest": "a3c3e71e99c761d0a959e7e4e5ceedb1cc5be604b32048e76627f52624961e89"
+}
