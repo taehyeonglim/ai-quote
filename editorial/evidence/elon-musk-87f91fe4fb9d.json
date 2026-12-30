@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-12-30T16:34:13.975973+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed 자료에서 일론 머스크 본인의 계정(@elonmusk), 게시일, 인용문 전문을 확인했다. 지정된 공유 게시물이 발언 원문이며, NEWS21의 직접 인용과도 일치한다.",
+      "inputHash": "b544cb8f5d852c456e535fc5f7783472f0c996122df12ccb9804788af66a750a",
+      "outputHash": "f3b9eb5781bb4f75bcc29b1f0918fb482130178836fe824839b89deca80985d8"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 일론 머스크(@elonmusk)가 2026년 12월 28일 직접 게시한 글임을 확인했다. 영문 인용문은 원문과 정확히 일치하며, 공유 URL도 동일한 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "02d6d5b38b4ce7c9e393af81bc4092ceeb0c00c28c00ea9d13e07ae499b2d915",
+      "outputHash": "14bef3a2832e9dcf1a456e32a1a631010b0207aa53ab1b1fe16d32f4af7e0b50"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "50e35802842e5af20a3e6bded9ec23e844b15afc401905d7c73615f00ca2e431",
+      "outputHash": "048404723324fc375f543945e5aa6693f9040b980d407d4a24492a133f82019c"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 권유와 비교·부정 표현을 정확히 옮겼으며, 발언자와 게시일이 출처와 일치합니다. 맥락 설명도 원문과 보도 내용에 근거합니다.",
+      "inputHash": "7af26aa274ff6d26524ebeec04290fd6513477429d6c7f0c747b86d1e2222f07",
+      "outputHash": "ea2493b1f74ca5daaa1a2fde42531559cff90c0d136e7ecb5b86834d8a70e36d"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2137416651914317937",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2137416651914317937",
+      "checkedAt": "2026-12-30T16:33:51.447787+00:00",
+      "status": "ok",
+      "sha256": "f2d3c4cbc598874af234a20bed77d217786e1d975530ea17669c926a627a2ada",
+      "excerpt": "Give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot https://t.co/7OLZdx0D1n — Elon Mus",
+      "locator": "X @elonmusk 게시물 2137416651914317937의 본문 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-28",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://news21.cz/en/article/2026-12-29-people-2/",
+      "fetchedUrl": "https://news21.cz/en/article/2026-12-29-people-2/",
+      "checkedAt": "2026-12-30T16:33:51.448119+00:00",
+      "status": "ok",
+      "sha256": "a9c5d070465f938b46bb266b484c65e689b227a3106d2fb0f249e4319a160751",
+      "excerpt": "Elon Musk urges users to treat Grok Bot like a super-smart employee – NEWS21 2026-12-30 Photo: Wikimedia Commons Labs & models Elon Musk urges users to treat Grok Bot like a super-smart employee Tuesday, 29 December 2026",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "Elon Musk urges users to treat Grok Bot like a super-smart employee – NEWS21",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-30",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "elon-musk-87f91fe4fb9d",
+  "decision": "verified",
+  "reason": "원문의 권유와 비교·부정 표현을 정확히 옮겼으며, 발언자와 게시일이 출처와 일치합니다. 맥락 설명도 원문과 보도 내용에 근거합니다.",
+  "quoteDigest": "02be1218a6ae06b6a5a3bc131be3c16d64b686bf06b3ac2ae1c6a9ff73420ac1"
+}
