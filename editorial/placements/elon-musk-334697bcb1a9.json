@@ -1,0 +1,67 @@
+{
+  "quoteId": "elon-musk-334697bcb1a9",
+  "quoteDigest": "a3c3e71e99c761d0a959e7e4e5ceedb1cc5be604b32048e76627f52624961e89",
+  "evidenceDigest": "c763f572b3c0a6679b0d76c991b582a964dbd5d69cf3875e0c2326804d60a751",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-30T17:34:31.700257+00:00",
+  "familyId": "family-5da545abc0abc6af",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "초지능과 로봇이 생활 수준을 높일 수 있다고 전망하지만, AI가 현실을 재현하거나 환경에 작용하는 구체적인 능력은 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "풍요로운 미래를 전망할 뿐, AI 개발이나 공개에 조건을 두거나 AI의 행동과 동기를 통제하는 방안을 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "the-intelligence-age",
+    "quoteDigest": "df3cb633311867498b2f1ca9ee5c32b9c4009fa88794c96cd3c2d48452ca0f6f",
+    "reason": "두 발언 모두 기술 발전으로 사람들이 누릴 미래를 전망한다. 머스크는 오늘날의 억만장자보다 나은 생활을 누구나 누릴 수 있다고 말하고, 올트먼은 앞으로 수십 년 안에 조부모 세대가 마법처럼 여겼을 일을 할 수 있다고 말한다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2130391088187982112",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2130391088187982112",
+    "checkedAt": "2026-12-30T17:34:19.790318+00:00",
+    "sha256": "9168b4711a97fcc20944d19e739967ebd333f86415bd54cd29e563e748a3c8eb",
+    "reviewHash": "9168b4711a97fcc20944d19e739967ebd333f86415bd54cd29e563e748a3c8eb",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "8b05a9c50cc42ce64a543956fedfbd5c5e2523ad587ddfa05a91659ed0c193ec",
+      "outputHash": "a324990ff54d7de19a34412c671488aac8090e50d603a687345a8968bfaa15e0",
+      "decision": "proposed",
+      "reason": "초지능과 로봇이 가져올 풍요의 의미를 생활 수준으로 설명한 발언이다. AI의 구체적인 능력이나 통제 방안은 다루지 않는다."
+    },
+    "review": {
+      "inputHash": "f4cf1233db2361f26d510deb518a44bc038c3232c777565a3962519f811e437f",
+      "outputHash": "81e972d75517921abd3b7f61e80b3b1d0d08dfc341dd3dce1d413caaf2087aaf",
+      "decision": "approved",
+      "reason": "초지능과 로봇이 가져올 생활 수준의 향상을 전망할 뿐, 현실을 재현하거나 환경에 작용하는 구체적인 능력과 AI 통제 방안은 설명하지 않는다. 올트먼의 미래 전망과 비교한 설명도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "2",
+    "y": "2",
+    "reason": "초지능과 로봇 기술이 모든 사람의 생활 수준에 미칠 사회적 효과에 초점을 두고, 누구나 오늘날의 어떤 억만장자보다도 더 나은 삶을 누릴 수 있다는 긍정적 가능성을 강조한다.",
+    "quoteDigest": "a3c3e71e99c761d0a959e7e4e5ceedb1cc5be604b32048e76627f52624961e89",
+    "proposal": "f067cc4581e0b40e56681e3c26b2ab1a85fedb56b955490f2f956421c6637ca9",
+    "review": "5cbee3273f9dc05499b733eb765f9be29236563723bf6ff19b88d98d3d551dff",
+    "verdict": {
+      "decision": "approved",
+      "reason": "발언의 핵심은 초지능과 로봇의 작동 원리보다 모든 사람의 생활 수준이 향상되는 사회적 효과에 있으므로 X=+2가 타당하다. 누구나 현재의 어떤 억만장자보다 더 나은 삶을 누릴 수 있다고 명시적으로 강조하므로 긍정적 가능성에 해당하는 Y=+2도 타당하다. 한국어 설명은 인용문의 의미를 충실히 반영한다."
+    },
+    "binding": "55f6dd653b2b9659975e2a843996a4fc79ef148b44ff926f8ef04c20b5fdef14"
+  },
+  "placementDigest": "d822f32724f5ce5a7b687a94e9e5ec4c3b64a5eee68aec6c7de571977610f061"
+}

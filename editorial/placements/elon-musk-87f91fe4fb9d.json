@@ -1,0 +1,67 @@
+{
+  "quoteId": "elon-musk-87f91fe4fb9d",
+  "quoteDigest": "02be1218a6ae06b6a5a3bc131be3c16d64b686bf06b3ac2ae1c6a9ff73420ac1",
+  "evidenceDigest": "238a0af08eb5c585cbd3354b08797cdca65fa0858ff5d71b73b4f1a9056589ad",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2026-12-30T17:34:31.700605+00:00",
+  "familyId": "family-47291616d049809f",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "그록 봇에 가장 어려운 일을 맡기라고 권하지만, 봇이 행동의 결과를 예측해 계획을 세우거나 현실을 얼마나 정확하게 재현하는지는 언급하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "봇을 유능한 직원처럼 대하라는 조언에는 봇의 행동을 감시하거나 제지하는 방법도, 개발·공개 조건을 조정하는 제안도 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "elon-musk-86099d1cbb37",
+    "quoteDigest": "452d209fd5025a8f3e620ddaacf60044aa95e88b4d1b3eed224ab1572c800206",
+    "reason": "두 발언 모두 그록 봇을 직원처럼 여기고 어려운 일을 맡기라고 권한다. 여기서는 봇 한 대에 가장 어려운 업무를 맡기라고 하고, 다른 발언에서는 여러 봇을 새로 채용한 직원들에 비유하며 헌신적인 태도까지 강조한다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2137416651914317937",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2137416651914317937",
+    "checkedAt": "2026-12-30T17:34:20.683578+00:00",
+    "sha256": "f2d3c4cbc598874af234a20bed77d217786e1d975530ea17669c926a627a2ada",
+    "reviewHash": "f2d3c4cbc598874af234a20bed77d217786e1d975530ea17669c926a627a2ada",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "8b05a9c50cc42ce64a543956fedfbd5c5e2523ad587ddfa05a91659ed0c193ec",
+      "outputHash": "f72261bed57b37b03967e77a2f773bcab4d4edee1a8fcbf7ac98dc51da9b881a",
+      "decision": "proposed",
+      "reason": "사용자에게 그록 봇을 어떻게 대하고 어떤 일을 맡길지 권하는 발언이다. 봇이 실제로 보여 준 능력이나 행동을 통제할 수단은 제시하지 않는다."
+    },
+    "review": {
+      "inputHash": "f4cf1233db2361f26d510deb518a44bc038c3232c777565a3962519f811e437f",
+      "outputHash": "ef1df14829eb49917d6d2f096e78321447fb97b7234e003aab8df83fcf967e2a",
+      "decision": "approved",
+      "reason": "그록 봇을 유능한 직원처럼 대하라는 조언만으로는 현실 재현이나 행동 계획 능력, 개발 조건이나 행동을 통제하는 방안을 판단할 수 없다. 여러 봇을 헌신적인 직원에 비유한 다른 발언과의 비교도 타당하다."
+    }
+  },
+  "perspective": {
+    "x": "1",
+    "y": "2",
+    "reason": "사용자가 그록을 유능한 직원처럼 대하는 업무 활용 방식에 초점을 두며, 가장 어려운 일까지 맡길 수 있다는 능력과 가능성을 강하게 강조한다.",
+    "quoteDigest": "02be1218a6ae06b6a5a3bc131be3c16d64b686bf06b3ac2ae1c6a9ff73420ac1",
+    "proposal": "bc0ec96a186ce19fd71b008d79f2a9e98282da1b2826f0f510439cd468114fcd",
+    "review": "0dce79ca26a3ad0c6cfe7f6bb530e80f05b4b0f4d932efcfa73751cb50482ee0",
+    "verdict": {
+      "decision": "approved",
+      "reason": "모델의 기술적 원리보다 사용자가 그록을 직원처럼 활용하는 방식에 초점을 두되, 광범위한 사회적 영향까지 언급하지 않아 X=+1이 타당하다. 가장 어려운 업무를 맡기라고 적극 권하며 그록의 능력을 강하게 긍정하므로 Y=+2도 적절하다. 한국어 설명은 이러한 강조점을 충실히 반영한다."
+    },
+    "binding": "8a5c18b3eb578dd72e72d305e9c4ce6d500e64dcf053d58c1e876e712c0a3e6d"
+  },
+  "placementDigest": "53caedbadad05fb6b6ba35e8e03fee87583672d117138845c928a5f37933b4b1"
+}
