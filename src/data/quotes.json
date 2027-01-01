@@ -1999,5 +1999,20 @@
     "ko": "시장경제는 경쟁을 촉진하고 상품과 아이디어의 자유로운 교환과 사람들의 자유로운 왕래를 장려해야 합니다. 그런데 정작 우리가 보는 현실은 이렇습니다.\n- AI 분야의 독점에 가까운 상황,",
     "context": "얀 르쿤은 2026년 12월 31일 X에 올린 글에서 미국의 민주주의가 위협받아 왔지만 미국이 시장경제에 기반을 둔다는 점만큼은 위협받아서는 안 된다고 썼다. 이어 시장경제의 원칙과 어긋나는 사례로 AI 분야의 독점에 가까운 상황을 들었다.",
     "topic": "AI 시장의 경쟁과 독점"
+  },
+  {
+    "person": "yann-lecun",
+    "en": "P(physicalAI), P(robots | ~llm), P(OpenFoundationModels), P(ProjectTapestry)",
+    "date": "2026-12-31",
+    "dateKind": "posted",
+    "url": "https://x.com/ylecun/status/2138643274529132659",
+    "source": "얀 르쿤 X 게시물",
+    "sharedUrl": "https://x.com/ylecun/status/2138643274529132659",
+    "sharedDate": "2026-12-31",
+    "sharedLabel": "X · @ylecun",
+    "id": "yann-lecun-038c6d8d5a75",
+    "ko": "P(피지컬 AI), P(로봇 | ~LLM), P(개방형 파운데이션 모델), P(프로젝트 태피스트리)",
+    "context": "얀 르쿤이 2026년 12월 31일 X에 올린 글이다. 두 번째 항목은 ‘~LLM’을 조건으로 둔 조건부 확률 표기다. 각 항목이 구체적으로 어떤 사건을 뜻하는지나 확률값은 밝히지 않았다.",
+    "topic": "피지컬 AI와 로봇, 개방형 파운데이션 모델과 프로젝트 태피스트리"
   }
 ]

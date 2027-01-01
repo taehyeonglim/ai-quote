@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2027-01-01T16:57:17.808583+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "제공된 X 공식 oEmbed 응답에서 얀 르쿤 본인의 작성 문구와 게시일을 확인했다. 게시물 ID에서 산출한 UTC 날짜도 일치한다. 원문에는 2027년과 월드 모델이 명시되지 않아 후보 요약의 해당 해석은 제외했다. X 게시물 직접 열람은 제한됐다.",
+      "inputHash": "d4189eb84e80697955b19d91d96b8dccd824e4f47377833ffb97bdc6b0ccad10",
+      "outputHash": "e466dd1aac255d3d55c8bd53f17fe69085f0311e9657beefa46bc881bba0d9f5"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 작성자가 얀 르쿤(@ylecun)으로 확인되며, 인용문 전체가 조건부 확률 표기까지 원문과 정확히 일치한다. 게시일은 2026년 12월 31일이고 공유 링크도 동일한 원본 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "5675f16365f6a548f89d2bb7d1cbc9fa353e4a7f3d92d0f0e775921ea781e727",
+      "outputHash": "c41fedec0c907b736fef65dabdfb067bc74cb2d6d2da2c667b39304417c1f7ca"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c536745f958a1d6ecd08ef490350dac2f18c01a33225ea64267ab52dfef09416",
+      "outputHash": "4c2f667f3650fc5b10a8cd252ff3b8b194a443a003f1d775855d4e9a01a2370d"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 네 항목과 조건부 확률 표기, 부정 기호가 정확히 보존됐다. 작성자와 게시일이 출처와 일치하며, 구체적인 사건이나 확률값이 제시되지 않았다는 설명도 원문에 부합한다.",
+      "inputHash": "ea47587d4161123772e7c66549dfe2feeefa581f23bd40feca0e0243fd81d901",
+      "outputHash": "2ce1692b4ce9e6b32401914f3fc639f068b1438c366f002cc1a4e2fb5e7b172b"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/2138643274529132659",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2138643274529132659",
+      "checkedAt": "2027-01-01T16:56:51.604146+00:00",
+      "status": "ok",
+      "sha256": "3f44f1d40c2f9676253e143459f8d5679dda1df6b224ab4fbcbd9515b3c9b8fe",
+      "excerpt": "P(physicalAI), P(robots | ~llm), P(OpenFoundationModels), P(ProjectTapestry) — Yann LeCun (@ylecun) December 31",
+      "locator": "얀 르쿤(@ylecun)의 2026년 12월 31일 X 게시물 본문 전체 및 하단 작성자·날짜 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2026-12-31",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2138643274529132659",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2138643274529132659",
+      "checkedAt": "2027-01-01T16:56:51.604376+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "yann-lecun-038c6d8d5a75",
+  "decision": "verified",
+  "reason": "원문의 네 항목과 조건부 확률 표기, 부정 기호가 정확히 보존됐다. 작성자와 게시일이 출처와 일치하며, 구체적인 사건이나 확률값이 제시되지 않았다는 설명도 원문에 부합한다.",
+  "quoteDigest": "c6d4d858628d9cf9db08330c882141417db7bb34bd22e7f9280178b965b321a9"
+}
