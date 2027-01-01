@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2027-01-01T02:49:33.186365+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed에서 일론 머스크 본인의 계정과 게시일, 원문을 확인했다. 후보 제목에서 생략된 표현을 포함해 원문의 첫 문장을 그대로 인용했다.",
+      "inputHash": "21b14913c0c85799b653a64d113ff001664fdb0526541b0c32ac13b3529aacf9",
+      "outputHash": "416b8f6dd81ef8289a34d25b2a61e245a5783740d59b8e80bb7cf1b0a1a23c60"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed 원문에서 일론 머스크(@elonmusk)의 작성자 정보와 2026년 12월 31일 게시일을 확인했다. 인용문은 원문의 첫 문장과 정확히 일치하며, 공유 URL도 동일한 게시물과 게시일을 확인해 준다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "3fc0c770dacc97f83db4d087663c8160456caa59e506521fae422b07fa949c6f",
+      "outputHash": "279561e5490e3afc9c6d84fddf03c6ab3772f46cb0ae0f668851a1535770722f"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "3af4c8483c2730c9a9bfee7933d947ca4b17120825963622fcf43bff814f58df",
+      "outputHash": "ae8e0fb369250207a455e7b87fb23c814477841d341bf86e6d86d10edd88c4b0"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "원문의 성능 제한에 대한 부정과 세계 1위라는 주장이 정확히 반영됐습니다. 게시일과 발언자도 일치하며, 해설의 두 사례와 머스크가 밝힌 신념 모두 원문에서 확인됩니다.",
+      "inputHash": "856b24f856e0d4842a5dcc42843e0817e5dcac3c3f86b4b7e8e5f038256009e2",
+      "outputHash": "7b871de7e91fa3743c5ff04312b578047f951b83d3bb0a36e800f19505fab5a0"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2138751939575746665",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2138751939575746665",
+      "checkedAt": "2027-01-01T02:49:08.742027+00:00",
+      "status": "ok",
+      "sha256": "c628af7e257a578babe47de61f0c06cfc24282831a9b0b77a0ff666bd31cb319",
+      "excerpt": "Importantly, Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so. As with Tesla making all its paten",
+      "locator": "일론 머스크(@elonmusk)의 2026년 12월 31일 X 게시물(2138751939575746665) 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-31",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://twitter.com/elonmusk/status/2138751939575746665",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Felonmusk%2Fstatus%2F2138751939575746665",
+      "checkedAt": "2027-01-01T02:49:08.742322+00:00",
+      "status": "ok",
+      "sha256": "c628af7e257a578babe47de61f0c06cfc24282831a9b0b77a0ff666bd31cb319",
+      "excerpt": "Importantly, Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so. As with Tesla making all its patents open source and SpaceX launching even directly competitive satellite con",
+      "locator": "X official embed",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-31",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Felonmusk%2Fstatus%2F2138751939575746665",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Ftwitter.com%2Felonmusk%2Fstatus%2F2138751939575746665",
+      "checkedAt": "2027-01-01T02:49:08.742559+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "elon-musk-ab3d0d0b027a",
+  "decision": "verified",
+  "reason": "원문의 성능 제한에 대한 부정과 세계 1위라는 주장이 정확히 반영됐습니다. 게시일과 발언자도 일치하며, 해설의 두 사례와 머스크가 밝힌 신념 모두 원문에서 확인됩니다.",
+  "quoteDigest": "1bcb1ab95b3c26185bca967fee587e271257ec64b3ea53125849e2c42ea922bd"
+}
