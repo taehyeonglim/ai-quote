@@ -1,35 +1,35 @@
 {
-  "checkedAt": "2026-12-29T21:24:59.477543+00:00",
+  "checkedAt": "2027-01-01T22:03:42.294249+00:00",
   "stages": {
     "research": {
       "decision": "access_limited",
-      "reason": "ITV의 당일 직접 인용과 대담 전사본에서 머스크의 발언 문구 및 2023년 11월 2일 대담일을 확인했다. 유튜브 게시일은 다음 날인 11월 3일이다. 제공된 X oEmbed는 머스크 본인의 당일 공유를 뒷받침한다. 아카이브의 인용 위치는 946.48초로 기존 기록과 일치하지만, 공식 영상의 음성·자막과 X 첨부 영상에 직접 접근할 수 없어 정확한 발화 시작 시각과 대담 전체 수록 여부는 독립 검증이 필요하다. 오인용을 확정할 근거는 없다.",
-      "inputHash": "47b48f233f33e1ac6a05db2a06085e87a7053ca27152ebee977a1b6186fd5eae",
-      "outputHash": "606103d8f43c11e1becab6637240e597107c7377779695647eb04bb917783339"
+      "reason": "ITV의 당일 직접 인용과 대담 전사본에서 머스크의 발언 문구와 2023년 11월 2일 대담일을 확인했다. 유튜브 게시일은 다음 날인 11월 3일이다. 제공된 X oEmbed는 머스크 본인의 당일 공유를 뒷받침한다. 아카이브의 인용 위치도 15분 46초로 일치한다. 다만 공식 영상의 음성·자막과 X 첨부 영상에 직접 접근할 수 없어 정확한 발화 시작 시각과 대담 전체 수록 여부는 독립 검증이 필요하다. 오인용을 확정할 근거는 없다.",
+      "inputHash": "2bf2cae32deeccca7edb52187aeee7e8abcdb71edb9e21fe662ead8a3ae593db",
+      "outputHash": "69cfef1ff97a5d819195cae6130ad5280bcd3db83034dbc80115ddc47401e0b1"
     },
     "verify": {
       "decision": "hold",
-      "reason": "제3자 전사본에서 머스크의 발언과 인용 문구가 일치하며 해당 구간은 946.48초로 표시된다. 그러나 수낙의 유튜브 원본에서는 메타데이터만 확보되어 실제 발언과 시점을 독립적으로 검증할 수 없다. 11월 2일 대담 및 머스크의 당일 X 공유는 교차 확인된다. 유튜브의 11월 3일은 게시일이다.",
+      "reason": "제3자 아카이브의 전사문에는 머스크의 발언과 인용 문구가 일치하며, AI가 모든 일을 수행할 수 있게 된다는 맥락도 확인된다. 그러나 수낙의 공식 유튜브 자료에는 메타데이터만 있어 발화자와 정확한 문구, 영상 시점을 독립적으로 검증할 수 없다. 머스크의 X 게시일과 대담 주제는 확인되지만, 첨부 영상이 대담 전체인지와 실제 대담일은 확정할 수 없다.",
       "checks": {
         "speaker": "unknown",
         "wording": "unknown",
-        "date": "pass",
-        "sharing": "pass",
+        "date": "unknown",
+        "sharing": "unknown",
         "timestamp": "unknown"
       },
-      "inputHash": "2130a7504b27d0a7b58ae608db8fb5d2258802fca6ef147fda550a3a00ebe2a4",
-      "outputHash": "1565deb07c360bfec7badd9088c5b0df705d7963618112f463828b17ffe5a5c1"
+      "inputHash": "9e86ce26e41ace44d31eca5e57bd9c6c9c0fad816009d4e8a5575cac502d6692",
+      "outputHash": "23b2a5dfc37a2f0bffc46a5383322ad99006928c279da6cf9273dabbd28c4c2b"
     }
   },
   "sources": [
     {
       "url": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
       "fetchedUrl": "https://www.elonmuskarchive.org/video/in-conversation-with-rishi-sunak-2023-11-02",
-      "checkedAt": "2026-12-29T21:24:43.951303+00:00",
+      "checkedAt": "2027-01-01T22:03:22.167739+00:00",
       "status": "ok",
-      "sha256": "d4184879c5976f7d3bf8a70a8618aabe7dc599b3b9275f65bcb130e2b5b2e061",
+      "sha256": "2d2d2d07de3fd75497c6f2d430ea696a74d30649cd8161a8fdc5dd5e57dc2734",
       "excerpt": "ctly what that moment is, but. But there will come a point where no job is needed. You can have a job if you want to ",
-      "locator": "Elon Musk Archive 전사본 940.76~965.44초 구간, 인용 시작 946.48초(15분 46초). Every Elon Musk Interview의 Business Connect 2023 항목 및 머스크의 2023년 11월 2일 X 게시물.",
+      "locator": "제3자 아카이브 전사문 940.76~965.44초 구간, 인용 시작 946.48초(15분 46초). 수낙 공식 유튜브 영상 R2meHtrO1n8의 해당 구간은 검증되지 않음.",
       "intermediary": true,
       "via": "HTML",
       "sourceTitle": "In Conversation with Rishi Sunak – Full transcript",
@@ -40,7 +40,7 @@
     {
       "url": "https://x.com/elonmusk/status/1720188083780370481",
       "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F1720188083780370481",
-      "checkedAt": "2026-12-29T21:24:43.951634+00:00",
+      "checkedAt": "2027-01-01T22:03:22.168096+00:00",
       "status": "ok",
       "sha256": "e6dd71c60cb2a94f3c6fd28844ce6877aa78cedae36a9f3e8be4c1a20fc6dc62",
       "excerpt": "AI discussion with @RishiSunak pic.twitter.com/f5FHGQzE4r — Elon Musk (@elonmusk) November 2, 2023",
@@ -55,9 +55,9 @@
     {
       "url": "https://www.youtube.com/watch?v=R2meHtrO1n8&t=946s",
       "fetchedUrl": "https://www.youtube.com/watch?v=R2meHtrO1n8",
-      "checkedAt": "2026-12-29T21:24:43.951823+00:00",
+      "checkedAt": "2027-01-01T22:03:22.168281+00:00",
       "status": "ok",
-      "sha256": "464aaf5e967a3b95ea6bdf05329b8b530c03ea182509db7405162426a9a2ea6b",
+      "sha256": "3efeb5373b982973f55e8646426b9ceb1d111eab95bb236e738140a885bc28b7",
       "excerpt": "Rishi Sunak & Elon Musk: Talk AI, Tech & the Future Rishi Sunak Video published: 2023-11-03T03:25:36-07:00 Rishi Sunak & Elon Musk: Talk AI, Tech & the Future",
       "locator": "YouTube video metadata; no transcript or timestamp verification",
       "intermediary": false,
@@ -70,7 +70,7 @@
     {
       "url": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed",
       "fetchedUrl": "https://www.itv.com/news/2023-11-02/elon-musk-tells-rishi-sunak-ai-will-bring-a-time-when-no-job-is-needed",
-      "checkedAt": "2026-12-29T21:24:43.952006+00:00",
+      "checkedAt": "2027-01-01T22:03:22.168445+00:00",
       "status": "unavailable",
       "sha256": "",
       "excerpt": "",
@@ -83,11 +83,26 @@
       "accessDetail": "HTML: The read operation timed out"
     },
     {
+      "url": "https://elonmuskarchive.org/elon-musk-quotes-ai-a-time-when-no-job-is-needed",
+      "fetchedUrl": "https://elonmuskarchive.org/elon-musk-quotes-ai-a-time-when-no-job-is-needed",
+      "checkedAt": "2027-01-01T22:03:22.996722+00:00",
+      "status": "ok",
+      "sha256": "19f4899bca33910b95f274bbd3c9172db74de68c9bc72b22a247a5e9a3c7bbd6",
+      "excerpt": "Elon Musk Archive — The Reference Archive of Elon Musk 2023-11-02 Elon Musk about AI Elon Musk about AI — Quote “There will come a point where no job is needed. You can have a job if you want to have a job for sort of pe",
+      "locator": "article text",
+      "intermediary": true,
+      "via": "HTML",
+      "sourceTitle": "Elon Musk Archive — The Reference Archive of Elon Musk",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2023-11-02",
+      "accessDetail": ""
+    },
+    {
       "url": "https://www.youtube.com/watch?v=R2meHtrO1n8",
       "fetchedUrl": "https://www.youtube.com/watch?v=R2meHtrO1n8",
-      "checkedAt": "2026-12-29T21:24:44.828215+00:00",
+      "checkedAt": "2027-01-01T22:03:23.273082+00:00",
       "status": "ok",
-      "sha256": "0491515b4d35e2a8fbf21e1f7c7d06adbce40ce28f0c7afddc7852e19ee68809",
+      "sha256": "f1402ed4b4ebdb05feae0c3477b1f7de68e08242668ecfc59fd9b2a302d16bcd",
       "excerpt": "Rishi Sunak & Elon Musk: Talk AI, Tech & the Future Rishi Sunak Video published: 2023-11-03T03:25:36-07:00 Rishi Sunak & Elon Musk: Talk AI, Tech & the Future",
       "locator": "YouTube video metadata; no transcript or timestamp verification",
       "intermediary": false,
@@ -96,25 +111,10 @@
       "sourceAuthor": "Rishi Sunak",
       "sourcePublishedAt": "2023-11-03T03:25:36-07:00",
       "accessDetail": ""
-    },
-    {
-      "url": "https://www.everyelonmuskinterview.com/2023",
-      "fetchedUrl": "https://www.everyelonmuskinterview.com/2023",
-      "checkedAt": "2026-12-29T21:24:45.128565+00:00",
-      "status": "ok",
-      "sha256": "57b74deb1f498f84025c5660b901211c3efb7706d9f377cbd5a5d807ee1f6e05",
-      "excerpt": "2023 — Every Elon Musk Interview Cathie Wood & Elon Musk 12/21/23 Elon and Cathie join an X Spaces. Topics include mainstream media vs X, SpaceX/Tesla shareholders, Starlink IPO, Grok, FSD, laws, crypto, china, and war. ",
-      "locator": "article text",
-      "intermediary": false,
-      "via": "HTML",
-      "sourceTitle": "2023 — Every Elon Musk Interview",
-      "sourceAuthor": "",
-      "sourcePublishedAt": "",
-      "accessDetail": ""
     }
   ],
   "quoteId": "a-future-without-jobs",
   "decision": "rechecking",
-  "reason": "ITV의 당일 직접 인용과 대담 전사본에서 머스크의 발언 문구 및 2023년 11월 2일 대담일을 확인했다. 유튜브 게시일은 다음 날인 11월 3일이다. 제공된 X oEmbed는 머스크 본인의 당일 공유를 뒷받침한다. 아카이브의 인용 위치는 946.48초로 기존 기록과 일치하지만, 공식 영상의 음성·자막과 X 첨부 영상에 직접 접근할 수 없어 정확한 발화 시작 시각과 대담 전체 수록 여부는 독립 검증이 필요하다. 오인용을 확정할 근거는 없다.",
-  "quoteDigest": "977cd6c7fb934a775e6adeca6404dde86722856cec0ade5f9ff1e5e9bf430753"
+  "reason": "ITV의 당일 직접 인용과 대담 전사본에서 머스크의 발언 문구와 2023년 11월 2일 대담일을 확인했다. 유튜브 게시일은 다음 날인 11월 3일이다. 제공된 X oEmbed는 머스크 본인의 당일 공유를 뒷받침한다. 아카이브의 인용 위치도 15분 46초로 일치한다. 다만 공식 영상의 음성·자막과 X 첨부 영상에 직접 접근할 수 없어 정확한 발화 시작 시각과 대담 전체 수록 여부는 독립 검증이 필요하다. 오인용을 확정할 근거는 없다.",
+  "quoteDigest": "7ba14141e092e33d87830ef6d9078b4acf806c5d84273b3ac54180c5f3dbaa7a"
 }
