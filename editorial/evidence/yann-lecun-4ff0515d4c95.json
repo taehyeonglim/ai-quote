@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2027-01-01T16:56:33.855945+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "지정된 X 게시물의 공식 oEmbed에서 얀 르쿤의 작성자 정보와 게시일, 인용문을 확인했다. 공개 보존본에서도 동일한 문구와 AI 수출 통제 및 오픈소스 AI 배포 금지 제안에 대한 비판을 확인했다. 다만 공개 가중치 모델은 원문에 별도로 명시되지 않았다.",
+      "inputHash": "f0236618a9f8e78b08de709cb0841b71af6b7e00e59c71656bd2935bb7a6aa63",
+      "outputHash": "3d9def31967e271a613ee27eb687b89fd4382c8e6d2d5ce8359e08eaf4fe6b67"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 얀 르쿤(@ylecun)이 직접 작성한 게시물임을 확인했다. 제시된 영문은 원문과 연속적으로 일치하며, 게시일은 2026년 12월 31일이다. 출처와 공유 링크도 동일한 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "0ed58f8452dc990928a8574e95d697709d2002a3039881c6c1ab60e56ea738e3",
+      "outputHash": "654b2d36a0b5c351a39849979da264a2462f486b7becf122c07ca0c7a781739e"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "c73237a5e0bb62014dd4d622d6753f12a0109c342323828802fa03a682705ef5",
+      "outputHash": "2c5aeebf4d7110407c3342ce6eb82d06e3bf14ae8469f7403eb8ba2745bb8da8"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "한국어 인용문은 원문의 당위성과 현실의 대비, ‘독점에 가까운 상황’이라는 한정적 표현을 정확히 반영합니다. 게시일과 작성자가 일치하며, 맥락 설명의 모든 사실은 X 게시물 원문에서 확인됩니다.",
+      "inputHash": "e507190d4b10153499871dafb08cf66ec23dc0a56ac0e5d93b84e453b9b5f9d0",
+      "outputHash": "edd445d345f9b84ea8fb629bb4fa13196c597b0fe4f1bebc04a8d73efac511ed"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/ylecun/status/2138646947971916265",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2138646947971916265",
+      "checkedAt": "2027-01-01T16:56:05.682904+00:00",
+      "status": "ok",
+      "sha256": "6b0d7906d778a301ec0f64dbda3e826b322aef4ba7a0a4688837dfaa16c90336",
+      "excerpt": " its reliance on a market economy. Market economies are supposed to foster competition and free exchange of products, ideas, and people. Instead, we see: - a quasi-monopoly in AI, -… — Yann LeCun (@ylecun) December",
+      "locator": "X @ylecun 게시물 2138646947971916265의 두 번째 문장부터 AI 준독점을 언급한 첫 번째 목록 항목까지",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Yann LeCun (@ylecun)",
+      "sourcePublishedAt": "2026-12-31",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://slackoff.org/card/93dd8d02-fe2e-427d-bb81-94dab6ff964f",
+      "fetchedUrl": "https://slackoff.org/card/93dd8d02-fe2e-427d-bb81-94dab6ff964f",
+      "checkedAt": "2027-01-01T16:56:05.683541+00:00",
+      "status": "ok",
+      "sha256": "2ee7afafe9afa1fdc3f2225e3f8b1a453ff99ce94c112182482807ccfddca5a7",
+      "excerpt": "尽管美国的民主一直面临威胁，但不应该受到威胁的是它的…… 2026-12-31T13:46:41Z 12/31 21:46 社区财联社详情 民营房企滨江集团明年锚定600亿销售目标 融资成本控制在2.7%以内 财联社12月31日讯（记者 王海春） 民营房企 滨江集团 （002244.SZ）将2027年的销售目标，设定为600亿元以上，明年的销售份额争取占全国1%，销售排名确保全国前15名。就这一目标，该公司管理层表示，对一家民营房企而言",
+      "locator": "article text",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "尽管美国的民主一直面临威胁，但不应该受到威胁的是它的……",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "2026-12-31T13:46:41Z",
+      "accessDetail": ""
+    }
+  ],
+  "quoteId": "yann-lecun-4ff0515d4c95",
+  "decision": "verified",
+  "reason": "한국어 인용문은 원문의 당위성과 현실의 대비, ‘독점에 가까운 상황’이라는 한정적 표현을 정확히 반영합니다. 게시일과 작성자가 일치하며, 맥락 설명의 모든 사실은 X 게시물 원문에서 확인됩니다.",
+  "quoteDigest": "94263de23e2166729bd374eaf05bf503f9821be9274dd6223383e9925eee425e"
+}
