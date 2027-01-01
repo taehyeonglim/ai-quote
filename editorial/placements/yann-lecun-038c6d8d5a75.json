@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-038c6d8d5a75",
+  "quoteDigest": "c6d4d858628d9cf9db08330c882141417db7bb34bd22e7f9280178b965b321a9",
+  "evidenceDigest": "bae9aa26c93599e3b6e03f2a85796116c7d0734821351e269ba555e89a41ca56",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2027-01-01T17:58:13.233343+00:00",
+  "familyId": "family-e4faa92550fd586a",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "물리적 AI와 로봇을 언급하지만, 세계를 어떻게 재현하거나 행동의 결과를 예측하는지는 설명하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "공개형 기반 모델을 나열했을 뿐, 모델 공개 조건을 정하거나 AI의 행동과 동기를 통제하자는 제안은 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-ea050e0bdee5",
+    "quoteDigest": "f621c310c3977de909ae7e3513ab171c3fc2a8e7f294a628bf7964542c6db844",
+    "reason": "두 발언 모두 물리적 세계에서의 AI를 화제로 삼는다. 여기서는 물리적 AI와 로봇을 확률 표기로 나열하고, 비교 발언에서는 현실 세계에 적용하려면 세계 모델과 계획 수립이 필요하다고 주장한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2138643274529132659",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2138643274529132659",
+    "checkedAt": "2027-01-01T17:57:58.224702+00:00",
+    "sha256": "3f44f1d40c2f9676253e143459f8d5679dda1df6b224ab4fbcbd9515b3c9b8fe",
+    "reviewHash": "3f44f1d40c2f9676253e143459f8d5679dda1df6b224ab4fbcbd9515b3c9b8fe",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "1ee4eff01d3bbfe6b7a1aa10ca9cee286ff429034884bae3bdb77e4c7a579ce3",
+      "outputHash": "e121bcba43b4ca80ef58da517f5e05967ad278b8991c456a5fc6425d0800668b",
+      "decision": "proposed",
+      "reason": "확률 표기로 여러 주제를 열거한 문구여서 AI의 구체적인 능력이나 통제 방안에 대한 입장을 판단하기 어렵다."
+    },
+    "review": {
+      "inputHash": "2da8f89b9862bd49c2be5bde8bfc5cd5de770a744df1b0b6a2490e5405f755ec",
+      "outputHash": "0e632468a608476e3f398022d9cd7e81bf707cf06a6f628cfc9254802dec3900",
+      "decision": "approved",
+      "reason": "물리적 AI와 로봇, 공개형 기반 모델을 나열할 뿐 세계를 재현하거나 환경에 작용하는 능력도, 공개 조건이나 행동을 통제할 방안도 설명하지 않는다. 세계 모델과 계획 수립이 필요하다고 밝힌 발언과의 차이를 정확히 짚었다."
+    }
+  },
+  "perspective": {
+    "x": "-1",
+    "y": "?",
+    "reason": "물리 AI, 로봇, 개방형 기반 모델 등 기술적 대상을 확률 기호로 나열하지만 구체적 작동 원리는 설명하지 않으며, 사건의 의미와 확률값이 없어 위험이나 가능성에 대한 판단도 드러나지 않는다.",
+    "quoteDigest": "c6d4d858628d9cf9db08330c882141417db7bb34bd22e7f9280178b965b321a9",
+    "proposal": "5b78e900f3c824ee5177eb1d1700a9fcb5720698dbce3f5fe8e5815938ffb625",
+    "review": "6402a1e0a1401c2f6ac6acd20be588cc869135fcc174089faec69a0c262af646",
+    "verdict": {
+      "decision": "approved",
+      "reason": "물리 AI, 로봇, 개방형 기반 모델 등 기술적 대상에 초점을 두지만 작동 원리까지 설명하지 않아 X=-1이 타당하다. 확률 표기만으로는 구체적인 사건이나 확률값을 알 수 없고, 위험이나 긍정적 가능성에 대한 평가도 드러나지 않아 Y=?가 타당하다. 제안된 한국어 설명도 인용문에 충실하다."
+    },
+    "binding": "9d3c866dec08f320fa72508b433f69a0dca574a4f06ea99aaaa25ff8c9922eac"
+  },
+  "placementDigest": "df16d412b773e2b29edc8bc529eac6f8f7c61efeb68fe92591a7ac71cfcfa236"
+}

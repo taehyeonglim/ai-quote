@@ -1,0 +1,67 @@
+{
+  "quoteId": "yann-lecun-4ff0515d4c95",
+  "quoteDigest": "94263de23e2166729bd374eaf05bf503f9821be9274dd6223383e9925eee425e",
+  "evidenceDigest": "ee97609175559c28af17c3e2d680f56c5d3f6d390487f195c368ee87a2210c57",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2027-01-01T17:58:13.233525+00:00",
+  "familyId": "family-e4faa92550fd586a",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "AI 시장의 경쟁 상황을 비판하며, 모델이 현실을 얼마나 충실히 재현하는지나 환경에 어떻게 작용하는지는 다루지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "AI 시장이 독점에 가깝다고 지적하지만, 개발 속도나 공개 조건을 조정하거나 AI 행동을 감독하는 방안은 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "yann-lecun-023d0bca648e",
+    "quoteDigest": "622e8c0339e5f20eb7916c34f6b91beeb9055f592e0ab8187c1b449adc393b1f",
+    "reason": "두 발언 모두 AI 시장의 지배력 집중을 문제 삼는다. 여기서는 자유로운 경쟁과 교환이라는 시장경제의 취지에 비춰 현재의 준독점을 비판하고, 비교 발언에서는 시장 지배가 초래하는 가장 큰 위험이 통념과 다르다고 말한다."
+  },
+  "source": {
+    "url": "https://x.com/ylecun/status/2138646947971916265",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Fylecun%2Fstatus%2F2138646947971916265",
+    "checkedAt": "2027-01-01T17:57:59.263128+00:00",
+    "sha256": "6b0d7906d778a301ec0f64dbda3e826b322aef4ba7a0a4688837dfaa16c90336",
+    "reviewHash": "6b0d7906d778a301ec0f64dbda3e826b322aef4ba7a0a4688837dfaa16c90336",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "1ee4eff01d3bbfe6b7a1aa10ca9cee286ff429034884bae3bdb77e4c7a579ce3",
+      "outputHash": "31b0ae2f0735ebf146922241d927dc8d9db11b5b36002c1f90a8f6eedc21382f",
+      "decision": "proposed",
+      "reason": "시장경제가 촉진해야 할 경쟁과 AI 시장의 준독점 사이의 괴리를 지적한 발언으로, 두 기준에 해당하는 능력 평가나 개입 제안은 없다."
+    },
+    "review": {
+      "inputHash": "2da8f89b9862bd49c2be5bde8bfc5cd5de770a744df1b0b6a2490e5405f755ec",
+      "outputHash": "5a28a4f5a81d02a757c5f00ff0432a9d9b1a7d4b58a47ef51381352d9f64ad33",
+      "decision": "approved",
+      "reason": "AI 시장의 준독점을 비판하지만 AI가 세계를 재현하거나 환경과 상호작용하는 능력은 다루지 않으며, 개발·공개 조건이나 행동에 개입할 방안도 제시하지 않는다. 시장 지배의 위험이 통념과 다르다는 발언과의 비교도 정확하다."
+    }
+  },
+  "perspective": {
+    "x": "2",
+    "y": "-2",
+    "reason": "AI 시장의 경쟁과 자유로운 교환이라는 사회경제적 문제에 초점을 두고, 준독점 상태를 시장경제의 원칙에 어긋나는 부정적 현실로 지적한다.",
+    "quoteDigest": "94263de23e2166729bd374eaf05bf503f9821be9274dd6223383e9925eee425e",
+    "proposal": "6e07b4a96920d0a96928f06b14218d7a22d27b03c9f570d139cc76cee0ffd559",
+    "review": "66c6e37f0d013ae1822daafb3e921dc0f7aaff4412b116022910299c70e5e863",
+    "verdict": {
+      "decision": "approved",
+      "reason": "AI 분야의 준독점을 시장경제의 경쟁과 자유로운 교환이라는 사회경제적 관점에서 다루므로 X=2가 타당하다. ‘Instead’로 시장경제의 원칙과 준독점 현실을 명확히 대비하며 이를 부정적으로 평가하므로 Y=-2도 타당하다. 한국어 설명은 인용문의 비판적 취지를 정확히 반영한다."
+    },
+    "binding": "a018ddb15f1accbfa14db534c619b414615fc5b787c047b2c931678f28fe3764"
+  },
+  "placementDigest": "967374b57d7c3fe0bbf0f5ae2102bea8392c25b5191d1dbeaf690c90509c4809"
+}
