@@ -2014,5 +2014,20 @@
     "ko": "P(피지컬 AI), P(로봇 | ~LLM), P(개방형 파운데이션 모델), P(프로젝트 태피스트리)",
     "context": "얀 르쿤이 2026년 12월 31일 X에 올린 글이다. 두 번째 항목은 ‘~LLM’을 조건으로 둔 조건부 확률 표기다. 각 항목이 구체적으로 어떤 사건을 뜻하는지나 확률값은 밝히지 않았다.",
     "topic": "피지컬 AI와 로봇, 개방형 파운데이션 모델과 프로젝트 태피스트리"
+  },
+  {
+    "person": "elon-musk",
+    "en": "“Training on your data” in the case of Grok @Bot actually just means being able to figure what to fix when Bot makes mistakes.",
+    "date": "2026-12-20",
+    "dateKind": "publication",
+    "url": "https://x.com/elonmusk/status/2134671113447731499",
+    "source": "일론 머스크의 X 게시물",
+    "sharedUrl": "https://x.com/elonmusk/status/2134671113447731499",
+    "sharedDate": "2026-12-20",
+    "sharedLabel": "X · @elonmusk",
+    "id": "elon-musk-a0e8ff7ab93e",
+    "ko": "그록 봇(@Bot)의 경우 ‘여러분의 데이터로 학습한다’는 말은 실제로는 봇이 실수했을 때 무엇을 고쳐야 할지 파악할 수 있다는 뜻일 뿐입니다.",
+    "context": "일론 머스크는 2026년 12월 20일 X 게시물에서 그록 봇이 사용자 데이터로 학습한다는 말의 의미를 설명했다. 그는 이를 테슬라의 완전자율주행(FSD)에 빗대어 AI/SI가 모두 맞히는 쉬운 사례는 100만 건이 더 있어도 필요 없다고 말했다.",
+    "topic": "그록 봇의 사용자 데이터 학습"
   }
 ]
