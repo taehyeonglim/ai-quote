@@ -1,0 +1,84 @@
+{
+  "checkedAt": "2027-01-02T16:11:59.750481+00:00",
+  "stages": {
+    "research": {
+      "decision": "found",
+      "reason": "X 공식 oEmbed 자료에서 일론 머스크의 계정과 게시일을 확인했다. 게시물 앞부분에 그록 봇의 실수를 통해 개선할 점을 파악한다는 설명이 완전한 문장으로 수록돼 있다.",
+      "inputHash": "b7d677a7c046feee248a16b0bec4403df81cc0cad42012e33add7f8370472462",
+      "outputHash": "bd851ada3735b5e0c29bb01079ab2e7296481b574fa9d9bbf6b5ac97292ade5d"
+    },
+    "verify": {
+      "decision": "pass",
+      "reason": "X 공식 oEmbed에서 게시자가 일론 머스크(@elonmusk)이며 게시일이 2026년 12월 20일임을 확인했다. 인용문은 게시물 첫 문장과 정확히 일치하며, 공유 URL도 동일한 원본 게시물을 가리킨다.",
+      "checks": {
+        "speaker": "pass",
+        "wording": "pass",
+        "date": "pass",
+        "sharing": "pass",
+        "timestamp": "not_applicable"
+      },
+      "inputHash": "0c4437156ac4edadc48ebf37baedee0f9f8b21f0936ea5ca0b0d018d98327e16",
+      "outputHash": "6f2bd0f9281d817965f8ff9a0ed87a6e80da5211bc0b15d46843d8e379290e4e"
+    },
+    "edit": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "1ac97ce1a197a84a213e9c778d05d82329c7748e9f9bbf77a6f45868802e2e64",
+      "outputHash": "58560df648578099221b3083812b04b78ca794bd1f35deb51ccb74adc547888f"
+    },
+    "review": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 의미와 한정 표현을 정확히 옮겼습니다. 게시일과 발언자, 테슬라 FSD 비유, 쉬운 사례 100만 건이 추가로 필요 없다는 설명도 모두 제공된 출처에서 확인됩니다.",
+      "inputHash": "17c799cc858af0273d6b8d697c165e2ce28f8c716e8bac7b970519e4ca277100",
+      "outputHash": "d9ddacc0242fb7c133b73c6ea97cb008da2c5ecd95b29fde63ff63c2c75180d1"
+    },
+    "edit-revision": {
+      "decision": "draft",
+      "reason": "검증된 원문을 기준으로 번역과 맥락을 편집했습니다.",
+      "inputHash": "1ac97ce1a197a84a213e9c778d05d82329c7748e9f9bbf77a6f45868802e2e64",
+      "outputHash": "58560df648578099221b3083812b04b78ca794bd1f35deb51ccb74adc547888f"
+    },
+    "review-revision": {
+      "decision": "pass",
+      "reason": "인용문은 원문의 의미와 한정 표현을 정확히 옮겼습니다. 게시일과 발언자, 테슬라 FSD 비유, 쉬운 사례 100만 건이 추가로 필요 없다는 설명도 모두 제공된 출처에서 확인됩니다.",
+      "inputHash": "17c799cc858af0273d6b8d697c165e2ce28f8c716e8bac7b970519e4ca277100",
+      "outputHash": "d9ddacc0242fb7c133b73c6ea97cb008da2c5ecd95b29fde63ff63c2c75180d1"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://x.com/elonmusk/status/2134671113447731499",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2134671113447731499",
+      "checkedAt": "2027-01-02T16:11:22.282854+00:00",
+      "status": "ok",
+      "sha256": "b8d0f6b473a809bec71f4cd90f0dbdd07629ff76337cb1d5320fcfa3761672c4",
+      "excerpt": "“Training on your data” in the case of Grok @Bot actually just means being able to figure what to fix when Bot makes mistakes. It’s like Tesla FSD: We don’t need",
+      "locator": "X 게시물 2134671113447731499의 공식 oEmbed 본문 첫 문장 및 하단 작성자·게시일 표기",
+      "intermediary": false,
+      "via": "X oEmbed",
+      "sourceTitle": "",
+      "sourceAuthor": "Elon Musk (@elonmusk)",
+      "sourcePublishedAt": "2026-12-20",
+      "accessDetail": ""
+    },
+    {
+      "url": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2134671113447731499",
+      "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2134671113447731499",
+      "checkedAt": "2027-01-02T16:11:22.283190+00:00",
+      "status": "unavailable",
+      "sha256": "",
+      "excerpt": "",
+      "locator": "HTML: Expected readable HTML page",
+      "intermediary": false,
+      "via": "HTML",
+      "sourceTitle": "",
+      "sourceAuthor": "",
+      "sourcePublishedAt": "",
+      "accessDetail": "HTML: Expected readable HTML page"
+    }
+  ],
+  "quoteId": "elon-musk-a0e8ff7ab93e",
+  "decision": "verified",
+  "reason": "인용문은 원문의 의미와 한정 표현을 정확히 옮겼습니다. 게시일과 발언자, 테슬라 FSD 비유, 쉬운 사례 100만 건이 추가로 필요 없다는 설명도 모두 제공된 출처에서 확인됩니다.",
+  "quoteDigest": "c6be7afe22156893437d57172581834c4022d6d7fde29d7b415b4e20ecebb714"
+}
