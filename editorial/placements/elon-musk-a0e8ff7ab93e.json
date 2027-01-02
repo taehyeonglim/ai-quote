@@ -1,0 +1,67 @@
+{
+  "quoteId": "elon-musk-a0e8ff7ab93e",
+  "quoteDigest": "c6be7afe22156893437d57172581834c4022d6d7fde29d7b415b4e20ecebb714",
+  "evidenceDigest": "6f407cf7c8a6fd36ff01a270ccbe84f4c9ed1486ca949bdc9fd6e39e786eec72",
+  "editionId": "corpus-e2aab8f9e384",
+  "editionDigest": "0fd93d3324654cdbbd985e7dd7deb7bb8a04929f0c21047b78091f347fa62618",
+  "methodVersion": "ac41567677a714ef7eb75214438b0919cdd03919e8bcbbde88da1671ae57280b",
+  "analyzedAt": "2027-01-02T17:46:49.551572+00:00",
+  "familyId": "family-bb380606e770d21e",
+  "axes": {
+    "axis1": {
+      "score": null,
+      "rationale": "봇의 실수에서 수정할 부분을 찾는다는 설명만으로는 세계를 얼마나 정확히 재현하는지, 행동의 결과를 예측하거나 계획하는지 알 수 없다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    },
+    "axis2": {
+      "score": null,
+      "rationale": "사용자 데이터로 오류를 진단한다고 설명하지만, AI의 행동을 감시하거나 제지하는 방안이나 개발·공개 조건을 조정하는 조치는 제시하지 않는다.",
+      "excerpt": "",
+      "sourceUrl": "",
+      "locator": ""
+    }
+  },
+  "comparison": {
+    "quoteId": "elon-musk-0699305e27b1",
+    "quoteDigest": "f91a2f3d5e155ae83c673147b0b48210b97ab724f5e803124126191861f55662",
+    "reason": "두 발언 모두 그록 봇의 사용자 데이터 학습을 다룬다. 여기서는 봇이 실수했을 때 수정할 부분을 찾는 용도라고 설명하고, 비교 발언에서는 수익으로 비용을 충당하지 못할 경우 사용자가 데이터 학습을 허용해야 한다는 이용 조건을 밝힌다."
+  },
+  "source": {
+    "url": "https://x.com/elonmusk/status/2134671113447731499",
+    "fetchedUrl": "https://publish.x.com/oembed?url=https%3A%2F%2Fx.com%2Felonmusk%2Fstatus%2F2134671113447731499",
+    "checkedAt": "2027-01-02T17:46:40.976744+00:00",
+    "sha256": "b8d0f6b473a809bec71f4cd90f0dbdd07629ff76337cb1d5320fcfa3761672c4",
+    "reviewHash": "b8d0f6b473a809bec71f4cd90f0dbdd07629ff76337cb1d5320fcfa3761672c4",
+    "anchors": []
+  },
+  "stages": {
+    "placement": {
+      "inputHash": "ffc252ace56edc2833fc9f2c3507b5cfbd22b7d94b1c29f7b32d271ffd77a491",
+      "outputHash": "5185498f6c99ba813a629e8df7978250437f63be638ffd58b7ba80125a4733d1",
+      "decision": "proposed",
+      "reason": "그록 봇이 사용자 데이터를 학습한다는 표현의 의미를 오류 진단으로 한정한 발언이다. 세계를 재현하거나 환경과 상호작용하는 능력, AI를 통제하기 위한 구체적인 조치까지는 다루지 않는다."
+    },
+    "review": {
+      "inputHash": "3d9413e4954280865b1c81e48d6eec14785c55b9d05088ddf67efb4a91a4abb8",
+      "outputHash": "7ac27ed10da62abc6f5ae9cb1c5f1f331caf68edfc5f688ed5b23f83c1477a26",
+      "decision": "approved",
+      "reason": "봇이 실수했을 때 수정할 부분을 찾는다는 설명만으로는 세계 재현이나 행동 계획 능력, 개발·공개 조건이나 행동 통제 방안을 판단할 수 없다. 비교 발언과의 차이도 데이터의 사용 목적과 이용 조건으로 정확히 구분했다."
+    }
+  },
+  "perspective": {
+    "x": "-2",
+    "y": "1",
+    "reason": "사용자 데이터로 학습한다는 의미를 봇의 오류를 분석하는 기술적 과정으로 설명하며, 무엇을 고쳐야 하는지 파악할 수 있다는 제한적인 가능성을 제시한다.",
+    "quoteDigest": "c6be7afe22156893437d57172581834c4022d6d7fde29d7b415b4e20ecebb714",
+    "proposal": "64d2150f1d91a2a4a3d70940c33afa170257c44baa54fa4de7b0eb5f9005fc59",
+    "review": "840fd74cb49331f86262b1de42d377eafffa039a9fd95f43bdf03ed1f1c84019",
+    "verdict": {
+      "decision": "approved",
+      "reason": "사용자 데이터 학습의 의미를 봇의 오류가 발생했을 때 수정할 부분을 파악하는 기술적 과정으로 설명하므로 X=-2가 타당하다. 오류 자체의 위험보다 수정할 부분을 파악할 수 있다는 제한적 능력에 초점을 두므로 Y=+1도 적절하다. 한국어 설명은 실제 오류 개선이나 사회적 편익까지 확대 해석하지 않고 원문의 범위를 충실히 반영한다."
+    },
+    "binding": "889c65c09e5aa17204d46c82a66d227e84f75418940fb911629232a91bd2788b"
+  },
+  "placementDigest": "4275e724720960f50c7fed74e6902bdd7b29e81c4af4231fcd5e49cb164bcd6b"
+}
